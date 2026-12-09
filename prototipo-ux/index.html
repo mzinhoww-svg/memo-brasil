@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revela · protótipo de UI/UX (cara-propria)</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap">
+<style>
+/* ============ TOKENS · mesmos nomes do app (web/src/styles/tokens.css) ============
+   Mundo: a câmera descartável sobre a mesa da festa, fotografada com flash.
+   Material: papelão e papel de foto sob luz dura. Luz: sombra com deslocamento (sem borda no mesmo card).
+   Ação: laranja --revela, UM bloco cheio por tela. Voz: Gloock (convite) + Schibsted (interface) + mono (carimbo). */
+:root {
+  --bg:#0E0C0B; --surface-1:#191614; --surface-2:#24201D; --surface-3:#302A26;
+  --line:#3E3732; --ink:#F6EFE6; --ink-muted:#B5AA9F;
+  --revela:#FF4D1F; --on-revela:#1A0700; --revela-text:#FF8A5E; --revela-soft:#3D1A10;
+  --carimbo:#FFA23A; --carimbo-on-paper:#9E5400; --champanhe:#E8CF9E;
+  --paper:#F7F2EA; --on-paper:#17120F; --paper-ink:#6A6058;
+  --success:#5BC98F; --danger:#FF6B6B; --focus:#FFB199;
+  --scrim:#000000B8; --hl:#ffffff14;
+
+  --font-display:Gloock, Georgia, serif;
+  --font-sans:"Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-stamp:"Share Tech Mono", ui-monospace, monospace;
+
+  /* escala 1,25 a partir de 16px */
+  --t-rotulo:13px; --t-corpo:16px; --t-1:20px; --t-2:25px; --t-3:31px; --t-4:39px; --t-5:49px; --t-6:61px; --t-7:76px; --t-8:96px;
+
+  /* espaço: base 8 */
+  --e-1:8px; --e-2:16px; --e-3:24px; --e-4:32px; --e-5:40px; --e-6:48px; --e-8:64px; --e-10:80px; --e-12:96px;
+  --margem:clamp(16px, 5vw, 40px);
+  --conteudo:76rem;
+
+  /* raios: um por família */
+  --r-controle:12px; --r-card:18px; --r-print:3px; --r-pilula:999px;
+
+  --sombra-print:0 18px 36px #000000B3, 0 2px 6px #00000099;
+  --sombra-gaveta:0 -16px 40px #00000099;
+  --alvo:44px; --alvo-cta:56px;
+  --curva:cubic-bezier(.2,.8,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;font-family:var(--font-sans);font-size:var(--t-corpo);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;text-wrap:balance;letter-spacing:-.02em;line-height:1.08}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+::selection{background:var(--revela);color:var(--on-revela)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* ============ barra de teste (não faz parte do produto) ============ */
+.teste{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:var(--e-1);padding:6px var(--margem);background:#0a0908;border-bottom:1px solid var(--line)}
+.teste b{font:400 var(--t-rotulo)/1 var(--font-stamp);letter-spacing:.08em;text-transform:uppercase;color:var(--carimbo);margin-right:auto;white-space:nowrap}
+.teste a{min-height:var(--alvo);display:inline-flex;align-items:center;padding:0 14px;border-radius:var(--r-pilula);text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-muted);white-space:nowrap;transition:background-color 120ms var(--curva),color 120ms var(--curva)}
+.teste a[aria-current="page"]{background:var(--surface-3);color:var(--ink)}
+@media (max-width:520px){.teste b{display:none}.teste{justify-content:center}}
+
+/* ============ moldura: igual em toda tela ============ */
+.tela{width:100%;max-width:var(--conteudo);margin-inline:auto;padding:var(--e-4) var(--margem) var(--e-12)}
+.moldura{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--e-2) var(--e-3);margin-bottom:var(--e-4)}
+.sobre{font:400 var(--t-rotulo)/1.2 var(--font-stamp);letter-spacing:.1em;text-transform:uppercase;color:var(--carimbo)}
+.moldura h1{font-size:clamp(var(--t-4),8vw,var(--t-6));margin-top:var(--e-1)}
+.moldura h1 i{font-style:normal;color:var(--revela-text)}
+.sub{color:var(--ink-muted);margin-top:var(--e-1);max-width:46ch}
+.controles{display:flex;gap:var(--e-1);flex-wrap:wrap}
+
+/* ============ botões ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--alvo);padding:0 20px;border:0;border-radius:var(--r-controle);background:var(--surface-3);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform 120ms var(--curva),background-color 120ms var(--curva)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.cta{min-height:var(--alvo-cta);background:var(--revela);color:var(--on-revela);font-size:18px;width:100%}
+.btn.papel{background:var(--paper);color:var(--on-paper)}
+.btn.sutil{background:transparent;color:var(--revela-text);padding:0 8px}
+@media (hover:hover){.btn:not(.cta):not(.papel):hover{background:var(--line)}.btn.cta:hover{background:#ff6238}.btn.papel:hover{background:#fff}}
+
+/* ============ tab bar do convidado ============ */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#0e0c0bee;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-muted)}
+.tabbar a[aria-current="page"]{color:var(--revela-text)}
+.tabbar-pad{height:76px}
+
+/* ============ A · convidado · estrutura dominante: o VISOR com as poses ============ */
+.convidado{max-width:520px}
+.visor{position:relative;display:grid;gap:var(--e-3);padding:var(--e-3) var(--e-3) var(--e-3);background:var(--surface-1);border-radius:var(--r-card);box-shadow:var(--sombra-print);overflow:hidden}
+.visor::before{content:"";position:absolute;inset:14px;border-radius:10px;pointer-events:none;
+  background:
+   linear-gradient(var(--carimbo),var(--carimbo)) top left/18px 2px no-repeat,
+   linear-gradient(var(--carimbo),var(--carimbo)) top left/2px 18px no-repeat,
+   linear-gradient(var(--carimbo),var(--carimbo)) top right/18px 2px no-repeat,
+   linear-gradient(var(--carimbo),var(--carimbo)) top right/2px 18px no-repeat,
+   linear-gradient(var(--carimbo),var(--carimbo)) bottom left/18px 2px no-repeat,
+   linear-gradient(var(--carimbo),var(--carimbo)) bottom left/2px 18px no-repeat,
+   linear-gradient(var(--carimbo),var(--carimbo)) bottom right/18px 2px no-repeat,
+   linear-gradient(var(--carimbo),var(--carimbo)) bottom right/2px 18px no-repeat;opacity:.75}
+.poses{display:flex;align-items:baseline;gap:var(--e-2);padding:var(--e-2) var(--e-2) 0}
+.poses .n{font:400 clamp(88px,30vw,128px)/.85 var(--font-stamp);color:var(--carimbo);text-shadow:0 0 28px #ff8a2a66}
+.poses .l{font-size:var(--t-1);font-weight:700;line-height:1.2}
+.poses .l small{display:block;font-size:15px;font-weight:400;color:var(--ink-muted);margin-top:4px}
+.visor .aviso{font-size:15px;color:var(--ink-muted);padding:0 var(--e-2)}
+.visor .btn.cta{margin-top:var(--e-1)}
+
+.bloco{margin-top:var(--e-8)}            /* 2×: o assunto muda */
+.bloco h2{font-size:var(--t-3)}
+.bloco .sub{margin-bottom:var(--e-3)}
+
+.rolo{display:flex;gap:6px;overflow-x:auto;margin-inline:calc(var(--margem) * -1);padding:var(--e-2) var(--margem);background:#080706;border-block:1px solid var(--line);scroll-snap-type:x proximity;scrollbar-width:none}
+.rolo::-webkit-scrollbar{display:none}
+.quadro{flex:none;width:68px;height:92px;scroll-snap-align:start;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;border-radius:4px;font:400 13px/1 var(--font-stamp);color:var(--ink-muted)}
+.quadro.usado{background:var(--surface-3);color:var(--ink)}
+.quadro.livre{border:1.5px dashed var(--line)}
+.quadro.proximo{border:1.5px solid var(--revela);color:var(--revela-text)}
+.rolo-nota{margin-top:var(--e-2);font-size:15px;color:var(--ink-muted)}
+
+.revela-em{display:flex;align-items:center;justify-content:space-between;gap:var(--e-2);margin-top:var(--e-8);padding:var(--e-3);background:var(--paper);color:var(--on-paper);border-radius:var(--r-print);box-shadow:var(--sombra-print);transform:rotate(-.6deg)}
+.revela-em .t{font:400 var(--t-rotulo)/1.2 var(--font-stamp);letter-spacing:.08em;text-transform:uppercase;color:var(--carimbo-on-paper)}
+.revela-em .v{font:400 clamp(30px,9vw,48px)/1 var(--font-stamp);color:var(--carimbo-on-paper);white-space:nowrap}
+.revela-em p{font-size:15px;max-width:12ch;color:var(--paper-ink)}
+
+.linha{list-style:none;margin:0;padding:0;position:relative}
+.linha::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.linha li{position:relative;display:grid;grid-template-columns:24px 1fr;gap:var(--e-2);padding:0 0 var(--e-3)}
+.linha li:last-child{padding-bottom:0}
+.linha .pt{width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--line);position:relative;z-index:1}
+.linha .agora .pt{border-color:var(--revela);background:var(--revela)}
+.linha .hora{font:400 var(--t-rotulo)/1.2 var(--font-stamp);color:var(--carimbo);letter-spacing:.06em}
+.linha strong{display:block;font-size:var(--t-1);line-height:1.25}
+.linha span.d{color:var(--ink-muted);font-size:15px}
+
+/* ============ B · anfitrião · estrutura dominante: o NÚMERO que vai ser revelado ============ */
+.navpainel{display:flex;gap:4px;overflow-x:auto;margin:0 calc(var(--margem) * -1) var(--e-4);padding:0 var(--margem);border-bottom:1px solid var(--line);scrollbar-width:none}
+.navpainel::-webkit-scrollbar{display:none}
+.navpainel a{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 14px;text-decoration:none;font-weight:600;color:var(--ink-muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.navpainel a[aria-current="page"]{color:var(--ink);border-color:var(--revela)}
+.grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e-3)}
+.c8{grid-column:span 8}.c4{grid-column:span 4}.c7{grid-column:span 7}.c5{grid-column:span 5}
+@media (max-width:900px){.c8,.c4,.c7,.c5{grid-column:1/-1}}
+
+.gigante{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:var(--e-4);min-height:340px;padding:var(--e-4);background:var(--revela);color:var(--on-revela);border-radius:var(--r-card);overflow:hidden}
+.gigante .sobre{color:var(--on-revela);opacity:.85}
+.gigante .n{font:400 clamp(72px,17vw,var(--t-8))/.9 var(--font-display);letter-spacing:-.03em}
+.gigante .n small{display:block;font:700 var(--t-1)/1.2 var(--font-sans);letter-spacing:0;margin-top:var(--e-1)}
+.gigante .rodape{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-4);align-items:flex-end;justify-content:space-between}
+.gigante .rodape div b{display:block;font:400 var(--t-3)/1 var(--font-stamp)}
+.gigante .rodape div span{font-size:15px;font-weight:600;opacity:.85}
+.gigante img{position:absolute;right:-24px;top:-12px;width:min(46%,260px);opacity:.95;pointer-events:none;filter:drop-shadow(0 24px 24px #00000066)}
+@media (max-width:600px){.gigante img{width:150px;right:-30px;top:-6px;opacity:.5}}
+
+.pendencias h2{font-size:var(--t-2);margin-bottom:var(--e-1)}
+.pendencias ul{list-style:none;margin:var(--e-2) 0 0;padding:0}
+.pendencias li{display:grid;grid-template-columns:28px 1fr auto;gap:var(--e-2);align-items:center;padding:var(--e-2) 0;border-top:1px solid var(--line)}
+.pendencias .ok{color:var(--success)}
+.pendencias .falta{color:var(--carimbo)}
+.pendencias strong{display:block;font-size:17px;line-height:1.3}
+.pendencias small{font-size:15px;color:var(--ink-muted)}
+.pendencias li.feito strong{color:var(--ink-muted);font-weight:500}
+
+.sec{margin-top:var(--e-8)}
+.sec>h2{font-size:var(--t-3);margin-bottom:var(--e-3)}
+.grafico{background:var(--surface-1);border-radius:var(--r-card);padding:var(--e-3);box-shadow:var(--sombra-print)}
+.grafico svg{width:100%;height:auto;display:block}
+.grafico figcaption{margin-top:var(--e-2);font-size:15px;color:var(--ink-muted)}
+.grafico .bar{fill:var(--surface-3)}.grafico .bar.pico{fill:var(--revela)}
+.grafico text{font:400 12px var(--font-stamp);fill:var(--ink-muted)}
+
+.pessoas{list-style:none;margin:0;padding:0}
+.pessoas li{display:grid;grid-template-columns:40px 1fr 56px;gap:var(--e-2);align-items:center;min-height:64px;border-top:1px solid var(--line)}
+.pessoas li:first-child{border-top:0}
+.pessoas .av{width:40px;height:40px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-weight:700;font-size:15px}
+.pessoas .nome{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.pessoas .nome span{color:var(--ink-muted);font-weight:400;font-size:15px}
+.pessoas .barra{height:6px;border-radius:3px;background:var(--surface-3);margin-top:8px;overflow:hidden}
+.pessoas .barra i{display:block;height:100%;background:var(--champanhe);border-radius:3px}
+.pessoas .q{font:400 var(--t-1)/1 var(--font-stamp);text-align:right;color:var(--carimbo)}
+
+/* ============ C · revelação · estrutura dominante: a MESA de impressões ============ */
+.mesa{columns:2 160px;column-gap:var(--e-3);padding-top:var(--e-2)}
+@media (min-width:900px){.mesa{columns:4}}
+.print{break-inside:avoid;margin:0 0 var(--e-4);padding:10px 10px 36px;background:var(--paper);color:var(--on-paper);border-radius:var(--r-print);box-shadow:var(--sombra-print);position:relative;transition:transform 180ms var(--curva)}
+.print:nth-child(3n+1){transform:rotate(-1.6deg)}
+.print:nth-child(3n+2){transform:rotate(1.2deg) translateY(10px)}
+.print:nth-child(3n){transform:rotate(-.5deg)}
+@media (hover:hover){.print:hover{transform:rotate(0) scale(1.03);z-index:2}}
+.print img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.9) contrast(.96) brightness(1.04)}
+.print figcaption{position:absolute;left:12px;right:12px;bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--paper-ink)}
+.print figcaption b{font:400 14px/1 var(--font-stamp);color:var(--carimbo-on-paper)}
+.revelou-barra{position:sticky;bottom:0;z-index:20;margin-inline:calc(var(--margem) * -1);padding:var(--e-2) var(--margem) calc(var(--e-2) + env(safe-area-inset-bottom));background:linear-gradient(#0e0c0b00,var(--bg) 40%)}
+.revelou-barra .btn{max-width:420px;margin-inline:auto;display:flex}
+
+/* ============ entrada: um momento autoral por tela ============ */
+@media (prefers-reduced-motion:no-preference){
+  .print{animation:cai 520ms var(--curva) both}
+  .print:nth-child(2){animation-delay:70ms}.print:nth-child(3){animation-delay:140ms}.print:nth-child(4){animation-delay:210ms}
+  .print:nth-child(5){animation-delay:280ms}.print:nth-child(6){animation-delay:350ms}.print:nth-child(n+7){animation-delay:420ms}
+  @keyframes cai{from{opacity:0;translate:0 -28px}to{opacity:1;translate:0 0}}
+  .flash{position:fixed;inset:0;z-index:60;background:#FFF7EA;opacity:0;pointer-events:none}
+  .flash.on{animation:clarao 140ms cubic-bezier(.16,1,.3,1)}
+  @keyframes clarao{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.flash{display:none}.print,.print:nth-child(n){transform:none}}
+
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-rolo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></symbol>
+  <symbol id="i-falta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.1"/></symbol>
+  <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<nav class="teste" aria-label="Telas do protótipo">
+  <b>Protótipo · dados de exemplo</b>
+  <a href="#convidado" data-r="convidado">Convidado</a>
+  <a href="#anfitriao" data-r="anfitriao">Anfitrião</a>
+  <a href="#revelacao" data-r="revelacao">Revelação</a>
+</nav>
+
+<!-- ========================= A · CONVIDADO ========================= -->
+<main id="t-convidado" class="tela convidado" data-tela hidden>
+  <header class="moldura">
+    <div>
+      <p class="sobre">Casamento · 14.03</p>
+      <h1>Ana &amp; Bruno<i>.</i></h1>
+      <p class="sub">Tire as fotos da festa. Você só vê o resultado na revelação.</p>
+    </div>
+  </header>
+
+  <section class="visor" aria-labelledby="poses-t">
+    <div class="poses">
+      <span class="n num" id="poses-n" aria-hidden="true">17</span>
+      <p class="l" id="poses-t"><span id="poses-txt">17 poses restantes</span><small>de 24 · filme Noite</small></p>
+    </div>
+    <p class="aviso">A câmera não mostra a foto depois do clique. É a graça.</p>
+    <button class="btn cta" id="obturador" type="button"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg>Tirar foto</button>
+  </section>
+
+  <section class="bloco" aria-labelledby="rolo-t">
+    <h2 id="rolo-t">Seu rolo.</h2>
+    <p class="sub">Cada quadro é uma pose. Fica escuro até a revelação.</p>
+    <div class="rolo" id="rolo" role="img" aria-label="Rolo com 24 quadros: 7 usados, 17 livres"></div>
+  </section>
+
+  <div class="revela-em" role="timer" aria-live="off">
+    <div>
+      <div class="t">Revela em</div>
+      <div class="v num" id="contagem">2d 04h 12m</div>
+    </div>
+    <p>Todo mundo vê tudo ao mesmo tempo.</p>
+  </div>
+
+  <section class="bloco" aria-labelledby="prog-t">
+    <h2 id="prog-t">Programação.</h2>
+    <p class="sub">Sábado, no Espaço Jardim.</p>
+    <ol class="linha">
+      <li><span class="pt"></span><div><span class="hora">16:00</span><strong>Cerimônia</strong><span class="d">Jardim principal</span></div></li>
+      <li class="agora"><span class="pt"></span><div><span class="hora">19:00 · agora</span><strong>Jantar</strong><span class="d">Salão azul, mesas por número</span></div></li>
+      <li><span class="pt"></span><div><span class="hora">22:00</span><strong>Pista</strong><span class="d">Hora de gastar o filme</span></div></li>
+      <li><span class="pt"></span><div><span class="hora">00:00</span><strong>Revelação</strong><span class="d">As fotos de todos aparecem juntas</span></div></li>
+    </ol>
+  </section>
+  <div class="tabbar-pad"></div>
+  <nav class="tabbar" aria-label="Navegação do convidado">
+    <a href="#convidado" aria-current="page"><svg class="ico"><use href="#i-cam"/></svg>Câmera</a>
+    <a href="#convidado"><svg class="ico"><use href="#i-rolo"/></svg>Rolo</a>
+    <a href="#convidado"><svg class="ico"><use href="#i-cal"/></svg>Programação</a>
+    <a href="#convidado"><svg class="ico"><use href="#i-user"/></svg>Você</a>
+  </nav>
+</main>
+
+<!-- ========================= B · ANFITRIÃO ========================= -->
+<main id="t-anfitriao" class="tela" data-tela hidden>
+  <header class="moldura">
+    <div>
+      <p class="sobre">Painel · Ana &amp; Bruno</p>
+      <h1>Resumo<i>.</i></h1>
+      <p class="sub">A revelação é sábado à meia-noite. Falta resolver 2 coisas antes.</p>
+    </div>
+    <div class="controles">
+      <a class="btn" href="#convidado">Ver como convidado</a>
+      <a class="btn papel" href="#revelacao">Pré-visualizar revelação</a>
+    </div>
+  </header>
+
+  <nav class="navpainel" aria-label="Seções do painel">
+    <a href="#anfitriao" aria-current="page">Resumo</a><a href="#anfitriao">Convidados</a><a href="#anfitriao">Fotos e recados</a><a href="#anfitriao">Avisos</a><a href="#anfitriao">Convite e QR</a><a href="#anfitriao">Equipe</a>
+  </nav>
+
+  <div class="grade">
+    <section class="c8 gigante" aria-labelledby="g-t">
+      <img src="img/cam-hero.webp" alt="" width="260" height="260">
+      <p class="sobre">Guardadas até a revelação</p>
+      <p class="n num" id="g-t">1.284<small>fotos de 63 convidados</small></p>
+      <div class="rodape">
+        <div><b class="num">2d 04h</b><span>para revelar</span></div>
+        <div><b class="num">71%</b><span>do filme gasto</span></div>
+        <div><b class="num">3</b><span>fotos denunciadas</span></div>
+      </div>
+    </section>
+
+    <section class="c4 pendencias" aria-labelledby="p-t">
+      <h2 id="p-t">Antes de revelar.</h2>
+      <p class="sub" style="margin-top:0">Uma ação por linha.</p>
+      <ul>
+        <li><svg class="ico falta"><use href="#i-falta"/></svg><div><strong>Revisar 3 denúncias</strong><small>Fotos ocultas ficam fora do álbum</small></div><a class="btn sutil" href="#anfitriao" aria-label="Revisar denúncias">Revisar<svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+        <li><svg class="ico falta"><use href="#i-falta"/></svg><div><strong>11 convidados sem aviso</strong><small>Sem WhatsApp ou e-mail</small></div><a class="btn sutil" href="#anfitriao" aria-label="Avisar convidados">Avisar<svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+        <li class="feito"><svg class="ico ok"><use href="#i-ok"/></svg><div><strong>Horário da revelação</strong><small>Sáb 00:00</small></div><span></span></li>
+        <li class="feito"><svg class="ico ok"><use href="#i-ok"/></svg><div><strong>Pagamento confirmado</strong><small>Plano Ouro</small></div><span></span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="grade sec">
+    <section class="c7" aria-labelledby="h-t">
+      <h2 id="h-t" style="font-size:var(--t-3);margin-bottom:var(--e-3)">Quando a festa fotografou.</h2>
+      <figure class="grafico" style="margin:0">
+        <svg viewBox="0 0 560 220" role="img" aria-label="Fotos por hora: pico entre 22 e 23 horas, com 312 fotos">
+          <g id="barras"></g>
+        </svg>
+        <figcaption>O pico foi às 22h, na pista: 312 fotos em uma hora.</figcaption>
+      </figure>
+    </section>
+    <section class="c5" aria-labelledby="pe-t">
+      <h2 id="pe-t" style="font-size:var(--t-3);margin-bottom:var(--e-3)">Quem mais fotografou.</h2>
+      <ul class="pessoas">
+        <li><span class="av" aria-hidden="true">MC</span><div><div class="nome">Marina Costa <span>mesa 4</span></div><div class="barra"><i style="width:100%"></i></div></div><span class="q num">24</span></li>
+        <li><span class="av" aria-hidden="true">RP</span><div><div class="nome">Rafael Pires <span>mesa 1</span></div><div class="barra"><i style="width:92%"></i></div></div><span class="q num">22</span></li>
+        <li><span class="av" aria-hidden="true">TL</span><div><div class="nome">Tia Lúcia <span>mesa 2</span></div><div class="barra"><i style="width:83%"></i></div></div><span class="q num">20</span></li>
+        <li><span class="av" aria-hidden="true">JA</span><div><div class="nome">João Alves <span>mesa 7</span></div><div class="barra"><i style="width:62%"></i></div></div><span class="q num">15</span></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<!-- ========================= C · REVELAÇÃO ========================= -->
+<main id="t-revelacao" class="tela" data-tela hidden>
+  <header class="moldura">
+    <div>
+      <p class="sobre">Álbum · Ana &amp; Bruno · 14.03</p>
+      <h1>Revelou<i>.</i></h1>
+      <p class="sub">1.284 fotos de 63 pessoas, todas abertas agora.</p>
+    </div>
+  </header>
+
+  <div class="mesa" id="mesa"></div>
+
+  <div class="revelou-barra"><a class="btn cta" href="#revelacao"><svg class="ico" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar álbum completo</a></div>
+</main>
+
+<script>
+(function(){
+  /* ---- roteamento por hash ---- */
+  var telas=[].slice.call(document.querySelectorAll('[data-tela]'));
+  var links=[].slice.call(document.querySelectorAll('.teste a'));
+  function rota(){
+    var id=(location.hash||'#convidado').slice(1);
+    if(!document.getElementById('t-'+id))id='convidado';
+    telas.forEach(function(t){t.hidden=t.id!=='t-'+id});
+    links.forEach(function(a){a.toggleAttribute('aria-current',a.dataset.r===id);if(a.dataset.r===id)a.setAttribute('aria-current','page')});
+    window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',rota);rota();
+
+  /* ---- rolo: 24 quadros, 7 usados ---- */
+  var TOTAL=24,usadas=7,rolo=document.getElementById('rolo');
+  function desenhaRolo(){
+    rolo.innerHTML='';
+    for(var i=1;i<=TOTAL;i++){
+      var q=document.createElement('div');
+      q.className='quadro '+(i<=usadas?'usado':i===usadas+1?'proximo':'livre');
+      q.textContent=String(i).padStart(2,'0');
+      rolo.appendChild(q);
+    }
+    rolo.setAttribute('aria-label','Rolo com '+TOTAL+' quadros: '+usadas+' usados, '+(TOTAL-usadas)+' livres');
+    var n=TOTAL-usadas;
+    document.getElementById('poses-n').textContent=n;
+    document.getElementById('poses-txt').textContent=n===1?'1 pose restante':n+' poses restantes';
+  }
+  desenhaRolo();
+  document.getElementById('obturador').addEventListener('click',function(){
+    if(usadas>=TOTAL)return;
+    usadas++;desenhaRolo();
+    var f=document.getElementById('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+    if(usadas>=TOTAL){this.disabled=true;this.textContent='Filme acabou'}
+  });
+
+  /* ---- contagem regressiva (exemplo: daqui a 2d 04h 12m) ---- */
+  var alvo=Date.now()+((2*24+4)*60+12)*60000;
+  function conta(){
+    var s=Math.max(0,Math.floor((alvo-Date.now())/60000));
+    var d=Math.floor(s/1440),h=Math.floor(s%1440/60),m=s%60;
+    document.getElementById('contagem').textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m';
+  }
+  conta();setInterval(conta,30000);
+
+  /* ---- gráfico: fotos por hora ---- */
+  var horas=[['16h',38],['17h',64],['18h',52],['19h',118],['20h',141],['21h',204],['22h',312],['23h',255],['00h',100]];
+  var max=312,g=document.getElementById('barras'),ns='http://www.w3.org/2000/svg',w=44,gap=16,base=190;
+  horas.forEach(function(p,i){
+    var h=Math.round(p[1]/max*160),x=i*(w+gap)+8;
+    var r=document.createElementNS(ns,'rect');
+    r.setAttribute('x',x);r.setAttribute('y',base-h);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',4);
+    r.setAttribute('class','bar'+(p[1]===max?' pico':''));g.appendChild(r);
+    var t=document.createElementNS(ns,'text');t.setAttribute('x',x+w/2);t.setAttribute('y',base+20);t.setAttribute('text-anchor','middle');t.textContent=p[0];g.appendChild(t);
+    if(p[1]===max){var v=document.createElementNS(ns,'text');v.setAttribute('x',x+w/2);v.setAttribute('y',base-h-8);v.setAttribute('text-anchor','middle');v.style.fill='var(--ink)';v.textContent=p[1];g.appendChild(v)}
+  });
+
+  /* ---- mesa de impressões ---- */
+  var fotos=[
+    ['sc-pista.jpg','Pista de dança iluminada pelo flash','Marina','’27 03 14'],
+    ['sc-brinde.jpg','Brinde com taças erguidas','Rafael','’27 03 14'],
+    ['sc-bolo.jpg','Bolo de casamento na mesa','Tia Lúcia','’27 03 14'],
+    ['sc-aliancas.jpg','Alianças sobre o papel','João','’27 03 14'],
+    ['sc-baloes.jpg','Balões no teto do salão','Marina','’27 03 14'],
+    ['sc-camera.jpg','Câmera descartável sobre a mesa','Rafael','’27 03 14'],
+    ['sc-brinde.jpg','Outro brinde, de perto','João','’27 03 14'],
+    ['sc-pista.jpg','Pista cheia perto da meia-noite','Tia Lúcia','’27 03 14']
+  ];
+  var mesa=document.getElementById('mesa');
+  fotos.forEach(function(f){
+    var fig=document.createElement('figure');fig.className='print';
+    fig.innerHTML='<img src="img/'+f[0]+'" alt="'+f[1]+'" width="480" height="600" loading="lazy"><figcaption><span>'+f[2]+'</span><b>'+f[3]+'</b></figcaption>';
+    mesa.appendChild(fig);
+  });
+})();
+</script>
+</body>
+</html>

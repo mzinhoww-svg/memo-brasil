@@ -48,41 +48,24 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
           </span>
         </div>
         {extra && <div className="stack" style={{ "marginTop": "12px" }}>{extra}</div>}
-        <div className="tiles" style={{ "marginTop": "12px" }}>
-          <div className="tile">
-            <span>
-              Convidados
-            </span>
-            <b>
-              {tiles.guests}
-            </b>
-            <small>
-              {tiles.guestsOf}
-            </small>
+        {/* Estrutura dominante: o número de fotos guardadas (único bloco cheio na cor de ação). Convidados e denúncias são fatos de apoio. */}
+        <section className="pr-hero" aria-label="Fotos guardadas">
+          <span className="pr-hero-k">Fotos guardadas</span>
+          <b className="pr-hero-n">{tiles.photos}</b>
+          <small>{tiles.photosNote}</small>
+        </section>
+        <dl className="pr-facts">
+          <div className="pr-fact">
+            <span>Convidados</span>
+            <b>{tiles.guests}</b>
+            <small>{tiles.guestsOf}</small>
           </div>
-          <div className="tile">
-            <span>
-              Fotos
-            </span>
-            <b>
-              {tiles.photos}
-            </b>
-            <small>
-              {tiles.photosNote}
-            </small>
+          <div className={`pr-fact${Number(tiles.reports.replace(/\D/g, "")) > 0 ? " pr-fact--alerta" : ""}`}>
+            <span>Denúncias</span>
+            <b>{tiles.reports}</b>
+            <small>{tiles.reportsNote}</small>
           </div>
-          <div className="tile">
-            <span>
-              Denúncias
-            </span>
-            <b>
-              {tiles.reports}
-            </b>
-            <small>
-              {tiles.reportsNote}
-            </small>
-          </div>
-        </div>
+        </dl>
         <div className="stack" style={{ "marginTop": "14px" }}>
           <div className={`gauge${gauge.warn ? " gauge--warn" : ""}`}>
             <div className="row between">
@@ -111,9 +94,10 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
             <b>
               Convidados
             </b>
-            <span>
+            <span className="pcard-sub">
               {cards[0].sub}
             </span>
+            <i className="pcard-go" aria-hidden="true" />
           </Link>
           <Link href={cards[1].href} className="pcard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -122,9 +106,10 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
             <b>
               Convites e mesas
             </b>
-            <span>
+            <span className="pcard-sub">
               {cards[1].sub}
             </span>
+            <i className="pcard-go" aria-hidden="true" />
           </Link>
           <Link href={cards[2].href} className="pcard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -134,9 +119,10 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
             <b>
               Programação
             </b>
-            <span>
+            <span className="pcard-sub">
               {cards[2].sub}
             </span>
+            <i className="pcard-go" aria-hidden="true" />
           </Link>
           <Link href={cards[3].href} className="pcard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -146,9 +132,10 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
             <b>
               Avisos
             </b>
-            <span>
+            <span className="pcard-sub">
               {cards[3].sub}
             </span>
+            <i className="pcard-go" aria-hidden="true" />
           </Link>
           <Link href={cards[4].href} className="pcard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -157,9 +144,10 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
             <b>
               Moderação
             </b>
-            <span>
+            <span className="pcard-sub">
               {cards[4].sub}
             </span>
+            <i className="pcard-go" aria-hidden="true" />
           </Link>
           <Link href={cards[5].href} className="pcard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -168,9 +156,10 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
             <b>
               Downloads
             </b>
-            <span>
+            <span className="pcard-sub">
               {cards[5].sub}
             </span>
+            <i className="pcard-go" aria-hidden="true" />
           </Link>
           <Link href={cards[6].href} className="pcard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -183,9 +172,10 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
             <b>
               Aparência
             </b>
-            <span>
+            <span className="pcard-sub">
               {cards[6].sub}
             </span>
+            <i className="pcard-go" aria-hidden="true" />
           </Link>
           <Link href={cards[7].href} className="pcard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -194,9 +184,10 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
             <b>
               Plano
             </b>
-            <span>
+            <span className="pcard-sub">
               {cards[7].sub}
             </span>
+            <i className="pcard-go" aria-hidden="true" />
           </Link>
         </div>
       </div>

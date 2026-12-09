@@ -462,11 +462,6 @@ body.rv2 { margin: 0; background: var(--bg); color: var(--ink); font-family: var
 .mail { background: var(--k-fbf8f3); border-radius: 10px; padding: 20px; box-shadow: 0 6px 18px var(--k-0000001f); }
 .mail .rv-print { box-shadow: 0 10px 20px var(--k-00000044); }
 /* ===== Painel ===== */
-.pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pcard { padding: 14px; border-radius: var(--radius-md); background: var(--surface-2); display: flex; flex-direction: column; gap: 2px; }
-.pcard svg { width: 22px; height: 22px; color: var(--revela-text); margin-bottom: 8px; }
-.pcard b { font: 600 15px/20px var(--font-sans); }
-.pcard span { font: 400 12px/16px var(--font-sans); color: var(--ink-muted); }
 .inv-off { opacity: .45; }
 .area { height: 130px; align-items: flex-start; padding-top: 14px; }
 .area textarea { all: unset; flex: 1; height: 100%; font: 400 17px/24px var(--font-sans); color: var(--ink); white-space: pre-wrap; }
@@ -723,3 +718,45 @@ body:has(.rv-tab-cam) .safe--tabs { padding-bottom: calc(var(--tabs-h) + 30px); 
   .scr-lab .countdown .rvm-odo.rv-odo > span, .scr-lab .countdown .rvm-odo i { height: 32px; line-height: 32px; }
 }
 @media (max-height: 620px) { .scr-lab { --lab-k: .5; } }
+/* Resumo do painel (cara-propria): número gigante + fatos + lista. Antes: 3 tiles iguais + grade de 8 cartões iguais.
+   Estrutura dominante: o número de fotos guardadas. Por quê: é a única coisa que o anfitrião confere ao abrir o painel.
+   Um único bloco cheio na cor de ação; o resto em superfície, separado por linha fina (lista é lista). */
+.pr-hero { flex: none; position: relative; margin-top: var(--space-3); padding: var(--space-6) var(--space-5) var(--space-5); border-radius: var(--radius-lg); background: var(--revela); color: var(--on-revela); display: flex; flex-direction: column; gap: var(--space-1); overflow: hidden; }
+.pr-hero-k { font: 400 12px/16px var(--font-stamp); letter-spacing: .1em; text-transform: uppercase; }
+.pr-hero-n { font: 400 clamp(72px, 24vw, 104px)/.9 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: var(--space-2); }
+.pr-hero small { font: 600 15px/20px var(--font-sans); }
+.pr-facts { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin: var(--space-5) var(--space-1) 0; }
+.pr-fact { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pr-fact span { font: 600 13px/18px var(--font-sans); color: var(--ink-muted); }
+.pr-fact b { font: 400 40px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.pr-fact small { font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
+.pr-fact--alerta b, .pr-fact--alerta small { color: var(--carimbo); }
+.pgrid { flex: none; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.pcard { position: relative; display: grid; grid-template-columns: 28px 1fr auto 16px; grid-template-areas: "ic t s go"; align-items: center; column-gap: var(--space-3); min-height: 56px; padding: var(--space-2) var(--space-1); border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background-color 120ms var(--rv-ease-out); }
+.pcard svg { grid-area: ic; width: 22px; height: 22px; color: var(--revela-text); }
+.pcard b { grid-area: t; font: 600 16px/22px var(--font-sans); }
+.pcard .pcard-sub { grid-area: s; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); text-align: right; }
+.pcard-go { grid-area: go; width: 8px; height: 8px; border-top: 2px solid var(--ink-muted); border-right: 2px solid var(--ink-muted); transform: rotate(45deg); justify-self: end; margin-right: 4px; }
+@media (hover: hover) { .pcard:hover { background: var(--surface-1); } }
+.pcard:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--radius-sm); }
+
+/* Início do convidado (cara-propria): o visor com as poses é a estrutura dominante de quem ainda vai fotografar.
+   Número em mono com brilho de carimbo, cantos de visor, e o botão cheio logo abaixo. */
+.lab-poses { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-5); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--shadow-print); }
+.lab-poses::before { content: ""; position: absolute; inset: 8px; border-radius: var(--radius-sm); pointer-events: none; opacity: .75;
+  background:
+    linear-gradient(var(--carimbo), var(--carimbo)) top left / 14px 2px no-repeat, linear-gradient(var(--carimbo), var(--carimbo)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--carimbo), var(--carimbo)) top right / 14px 2px no-repeat, linear-gradient(var(--carimbo), var(--carimbo)) top right / 2px 14px no-repeat,
+    linear-gradient(var(--carimbo), var(--carimbo)) bottom left / 14px 2px no-repeat, linear-gradient(var(--carimbo), var(--carimbo)) bottom left / 2px 14px no-repeat,
+    linear-gradient(var(--carimbo), var(--carimbo)) bottom right / 14px 2px no-repeat, linear-gradient(var(--carimbo), var(--carimbo)) bottom right / 2px 14px no-repeat; }
+.lab-poses b { font: 400 72px/.9 var(--font-stamp); color: var(--carimbo); text-shadow: 0 0 20px var(--glow-carimbo); font-variant-numeric: tabular-nums; }
+.lab-poses span { font: 700 18px/22px var(--font-sans); white-space: pre-line; }
+.safe--tabs .lab-poses + .row { margin-top: var(--space-3); }
+/* O visor ocupa lugar: a pilha de fotos encolhe, a coluna rola em tela baixa e o botão da câmera fica fixo acima das abas. */
+.safe--tabs:has(.lab-poses) { overflow-y: auto; overscroll-behavior: contain; }
+.safe--tabs:has(.lab-poses) > * { flex-shrink: 0; }
+.safe--tabs:has(.lab-poses) .lab { padding: var(--space-3) 0 var(--space-4); }
+.safe--tabs:has(.lab-poses) .stackviz { transform: scale(.74); transform-origin: top center; margin-bottom: -56px; }
+.lab-poses { padding: var(--space-3) var(--space-5); margin-top: var(--space-4); }
+.lab-poses b { font-size: 56px; }
+.safe--tabs:has(.lab-poses) .lab-poses + .row { position: sticky; bottom: 0; z-index: 2; padding-top: var(--space-3); background: linear-gradient(to bottom, transparent, var(--bg) 24%); }
