@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Sheet } from "@/components/revela";
 import { useApp } from "@/features/app/provider";
-import { browserSupabase } from "@/lib/supabase/client";
 import { visibleEmail } from "@/features/whatsapp/technical-email";
 
 const ROW_BTN = { width: "100%", background: "none", border: 0, textAlign: "left" as const, cursor: "pointer", font: "inherit" };
@@ -21,7 +20,8 @@ export function AccountMenu() {
   useEffect(() => {
     if (!open || backend !== "supabase") return;
     let live = true;
-    void browserSupabase().auth.getUser().then(({ data }) => { if (live) setEmail(visibleEmail(data.user?.email)); }, () => undefined);
+    // import sob demanda: o menu só aparece para quem entrou, e o SDK não precisa ir no pacote da home
+    void import("@/lib/supabase/client").then(({ browserSupabase }) => browserSupabase().auth.getUser()).then(({ data }) => { if (live) setEmail(visibleEmail(data.user?.email)); }, () => undefined);
     return () => { live = false; };
   }, [open, backend]);
   if (!user) return null;

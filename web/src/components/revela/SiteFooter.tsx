@@ -20,8 +20,8 @@ export function SiteFooter() {
   useEffect(() => {
     if (!show) return;
     let alive = true;
-    // a API de cobrança só entra nas páginas públicas que mostram o rodapé (fora do bundle comum do layout raiz)
-    void import("@/features/billing/api").then((m) => m.getPublicSettings()).then((s) => { if (alive) setSettings(s); }, () => undefined);
+    // REST direto (sem o SDK do Supabase) e só nas páginas públicas que mostram o rodapé (fora do bundle comum do layout raiz)
+    void import("@/features/billing/public-settings").then((m) => m.fetchPublicSettings()).then((s) => { if (alive) setSettings(s); }, () => undefined);
     return () => { alive = false; };
   }, [show]);
   if (!show) return null;
