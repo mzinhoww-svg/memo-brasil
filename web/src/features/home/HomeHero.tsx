@@ -102,7 +102,7 @@ export function HomeHero() {
         <Link href="/eventos" className="rv-link center">Minhas câmeras</Link>
       ) : cloud ? (
         // uma frase só (login + aceite): menos texto no topo, a mesma informação
-        <p className="rv-caption center home-legal">Você entra com o Google e aceita os <Link href="/termos" className="link">Termos</Link> e a <Link href="/privacidade" className="link">Privacidade</Link>.{emailLoginEnabled() && <> Ou <Link href="/entrar" className="link">receba um link por e-mail</Link>.</>}</p>
+        <p className="rv-caption center home-legal">Ao entrar com Google, você aceita <Link href="/termos" className="link">Termos</Link> e <Link href="/privacidade" className="link">Privacidade</Link>.{emailLoginEnabled() && <> Ou <Link href="/entrar" className="link">receba um link por e-mail</Link>.</>}</p>
       ) : null}
     </>
   );
@@ -112,7 +112,7 @@ export function HomeHero() {
       <section className="home-hero" aria-label="Início">
       <Main
         title={<>A câmera dos convidados{" "}<br />para o seu evento.</>}
-        lead="Grátis para começar. Os convidados fotografam pelo celular, sem app."
+        lead="Comece grátis. Convidados fotografam pelo celular, sem app."
         account={host && user && cloud ? <AccountMenu /> : undefined}
         hideLegal={cloud}
         banner={<Suspense fallback={null}><LoginErrorBanner /></Suspense>}
