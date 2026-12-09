@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { browserSupabase } from "@/lib/supabase/client";
 
-/** Número de WhatsApp guardado na conta (Política v4, seção 3): preenche sozinho nos próximos eventos; campanhas só com autorização própria. */
+/** Número de WhatsApp guardado na conta (Política v5, seção 3): preenche sozinho nos próximos eventos; campanhas só com autorização própria. */
 export type ContactPhone = { phone: string; marketing: boolean };
 
 /** "5565999990000" → "(65) 99999-0000"; fixo "556533221100" → "(65) 3322-1100". */

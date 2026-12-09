@@ -4,7 +4,7 @@ import { LEGAL_UPDATED_AT, PRIVACY_TEXT, PRIVACY_UPDATED_AT, TERMS_TEXT, type Le
 
 const flat = (sections: LegalSection[]) => sections.flatMap((s) => [s.title, ...s.blocks.flat()]).join("\n");
 
-describe("textos legais (Termos 2026-11-16-v3, Política 2026-11-16-v4)", () => {
+describe("textos legais (Termos 2026-12-09-v3, Política 2026-12-09-v5)", () => {
   it("têm onze seções cada, numeradas", () => {
     for (const t of [TERMS_TEXT, PRIVACY_TEXT]) {
       expect(t).toHaveLength(11);
@@ -12,10 +12,10 @@ describe("textos legais (Termos 2026-11-16-v3, Política 2026-11-16-v4)", () => 
     }
   });
   it("a versão vigente do código é a do texto publicado", () => {
-    expect(TERMS_VERSION).toBe("2026-11-16-v3");
-    expect(PRIVACY_VERSION).toBe("2026-11-16-v4");
-    expect(LEGAL_UPDATED_AT).toBe("16 de novembro de 2026");
-    expect(PRIVACY_UPDATED_AT).toBe("16 de novembro de 2026");
+    expect(TERMS_VERSION).toBe("2026-12-09-v3");
+    expect(PRIVACY_VERSION).toBe("2026-12-09-v5");
+    expect(LEGAL_UPDATED_AT).toBe("9 de dezembro de 2026");
+    expect(PRIVACY_UPDATED_AT).toBe("9 de dezembro de 2026");
   });
   it("seção 11: busca facial opcional, com aceite separado, 12 meses e processamento nos EUA", () => {
     const p = flat(PRIVACY_TEXT);
@@ -32,6 +32,13 @@ describe("textos legais (Termos 2026-11-16-v3, Política 2026-11-16-v4)", () => 
     expect(p).toContain("Sem essa autorização, não enviamos propaganda.");
     expect(p).toContain("até você apagá-lo em Você");
     expect(t).toContain("Novidades e ofertas do Revela só são enviadas com uma autorização separada");
+  });
+  it("seção 6: medição de acesso sem cookies, sem IP, respeitando Não rastrear, com retenção de 400 dias", () => {
+    const p = flat(PRIVACY_TEXT);
+    expect(p).toContain("Medição de acesso, sem cookies");
+    expect(p).toContain("Não guardamos o seu IP");
+    expect(p).toContain("Respeitamos o sinal \"Não rastrear\"");
+    expect(p).toContain("apagados em até 400 dias");
   });
   it("publicam os prazos de retenção: 90 dias de disponibilidade e exclusão em até 30 dias", () => {
     const t = flat(TERMS_TEXT);

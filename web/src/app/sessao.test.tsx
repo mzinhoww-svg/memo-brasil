@@ -25,6 +25,7 @@ vi.mock("@/features/app/hooks", async (orig) => ({ ...(await orig<typeof import(
 vi.mock("@/features/events/guest-context", () => ({ useHostNav: () => null, useGuestOptional: () => null, useGuest: () => ({ event: { id: "e1", code: "ABCD2345", shotsPerPerson: 10, revealStatus: "desativada", revealEnabled: false }, user: app.user, now: 1, photos: [], counts: { mine: 0, total: 0 }, isHost: false }) }));
 vi.mock("@/features/studio/useBrandImages", () => ({ useBrandImages: () => ({}) }));
 vi.mock("@/features/invitations/qr", () => ({ qrDataUrl: async () => "data:image/png;base64,AA==" }));
+vi.mock("@/features/host-whatsapp/HostWhatsappOptIn", () => ({ HostWhatsappOptIn: () => null })); // cartão próprio, testado à parte
 
 beforeEach(() => {
   mode = "supabase"; app.backend = "supabase"; app.canSwitchIdentity = false; app.canCreate = false; app.user = { id: "u1", name: "Ana", createdAt: 1 };
@@ -68,7 +69,7 @@ describe("painel (UX-11, E5, UX-06)", () => {
 describe("home (UX-13, E6)", () => {
   it("home com ?erro=login mostra banner", async () => {
     search = "erro=login";
-    const { default: Home } = await import("./page");
+    const { HomeHero: Home } = await import("@/features/home/HomeHero");
     render(<Home />);
     expect(await screen.findByRole("alert")).toHaveTextContent("Não conseguimos entrar com o Google. Tente de novo.");
     await userEvent.click(screen.getByRole("button", { name: "Fechar aviso" }));
@@ -76,7 +77,7 @@ describe("home (UX-13, E6)", () => {
   });
   it("sem o parâmetro não há banner e não há guia nem exemplos sintéticos", async () => {
     process.env.NEXT_PUBLIC_MM_DEV_TOOLS = "1";
-    const { default: Home } = await import("./page");
+    const { HomeHero: Home } = await import("@/features/home/HomeHero");
     render(<Home />);
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.queryByText(/Guia de componentes|revelação em 2 minutos/i)).toBeNull();
@@ -85,16 +86,18 @@ describe("home (UX-13, E6)", () => {
   });
   it("home não lista eventos; com sessão de anfitrião oferece Minhas câmeras", async () => {
     app.canCreate = true;
-    const { default: Home } = await import("./page");
+    const { HomeHero: Home } = await import("@/features/home/HomeHero");
     render(<Home />);
     expect(screen.queryByRole("heading", { name: /Seus eventos|Festas em que você entrou/ })).toBeNull();
     expect(screen.getByRole("link", { name: "Minhas câmeras" })).toHaveAttribute("href", "/eventos");
-    expect(screen.getByRole("link", { name: "Montar câmera" })).toHaveAttribute("href", "/criar");
+    // um botão só no topo (o fixo do celular fica escondido até rolar)
+    expect(screen.getByRole("link", { name: "Criar a câmera do meu evento" })).toHaveAttribute("href", "/criar");
+    expect(screen.getByRole("heading", { level: 1, name: "A câmera dos convidados para o seu evento." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Tenho um convite" })).toHaveAttribute("href", "/entrar#codigo");
   });
   it("visitante sem sessão não vê Meus eventos", async () => {
     app.user = undefined;
-    const { default: Home } = await import("./page");
+    const { HomeHero: Home } = await import("@/features/home/HomeHero");
     render(<Home />);
     expect(screen.queryByRole("link", { name: "Minhas câmeras" })).toBeNull();
   });

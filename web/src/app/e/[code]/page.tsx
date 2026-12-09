@@ -92,7 +92,7 @@ export default function Convite() {
       .then(({ data: on }) => { if (live) setWaAvailable(on === true); }, () => undefined);
     return () => { live = false; };
   }, [backend]);
-  // número guardado na conta (Política v4): preenche sozinho e traz a escolha sobre campanhas
+  // número guardado na conta (Política v5): preenche sozinho e traz a escolha sobre campanhas
   useEffect(() => {
     if (!waAvailable || !user) return;
     let live = true;

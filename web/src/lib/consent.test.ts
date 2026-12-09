@@ -48,12 +48,12 @@ describe("versões vigentes", () => {
   it("sem confirmações marcadas, currentConsent não as inventa", () => {
     expect(currentConsent("convidado", null, { termsAccepted: false, privacyAcknowledged: false })).toMatchObject({ termsAccepted: false, privacyAcknowledged: false });
   });
-  it("a versão vigente: Termos 2026-11-16-v3 e Política 2026-11-16-v4", () => {
-    expect(TERMS_VERSION).toBe("2026-11-16-v3");
-    expect(PRIVACY_VERSION).toBe("2026-11-16-v4");
+  it("a versão vigente: Termos 2026-12-09-v3 e Política 2026-12-09-v5", () => {
+    expect(TERMS_VERSION).toBe("2026-12-09-v3");
+    expect(PRIVACY_VERSION).toBe("2026-12-09-v5");
   });
   it("as versões do código existem na migration que as publica (sem divergência)", () => {
-    const sql = readFileSync(resolve(__dirname, "../../../supabase/migrations/20261118000500_contact_phone.sql"), "utf8");
+    const sql = readFileSync(resolve(__dirname, "../../../supabase/migrations/20261209000200_contact_phone.sql"), "utf8");
     expect(sql).toContain(`('terms', '${TERMS_VERSION}'`);
     expect(sql).toContain(`('privacy', '${PRIVACY_VERSION}'`);
   });

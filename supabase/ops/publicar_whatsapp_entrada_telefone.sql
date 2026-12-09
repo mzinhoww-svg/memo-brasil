@@ -1,4 +1,4 @@
--- Revela · publicar: WhatsApp na entrada (20261118000400) + número guardado na conta, Termos v3 e Política v4 (20261118000500).
+-- Revela · publicar: WhatsApp na entrada (20261209000100) + número guardado na conta, Termos v3 e Política v5 (20261209000200).
 -- Rodar inteiro no SQL Editor do projeto newmemocuiaba, ANTES do merge do PR #38. Tudo ou nada (uma transação).
 begin;
 
@@ -60,19 +60,19 @@ $$;
 revoke all on function public.whatsapp_available() from public;
 grant execute on function public.whatsapp_available() to anon, authenticated;
 
-insert into supabase_migrations.schema_migrations (version, name) values ('20261118000400', 'whatsapp_prejoin') on conflict (version) do nothing;
+insert into supabase_migrations.schema_migrations (version, name) values ('20261209000100', 'whatsapp_prejoin') on conflict (version) do nothing;
 
 -- Número de WhatsApp guardado na conta + campanhas com autorização separada. ADITIVA.
 --
 -- O convidado digita o WhatsApp no formulário de entrada. Guardamos o número na conta (uma linha por usuário) para:
---   * preencher sozinho em próximos eventos (finalidade informada na Política v4, seção 3, e nos Termos v3, seção 2);
+--   * preencher sozinho em próximos eventos (finalidade informada na Política v5, seção 3, e nos Termos v3, seção 2);
 --   * campanhas e novidades do Revela, SOMENTE com autorização própria (caixa separada, nunca pré-marcada; LGPD art. 8º, §4º).
 -- Os avisos de um evento (participant_whatsapp) continuam com o ciclo próprio: o número de lá é apagado ao sair do evento.
 -- Cliente não escreve na tabela: só pelas funções abaixo, sempre sobre a própria conta. Equipe (master) lê para campanhas.
 
 insert into public.legal_documents (kind, version, source, legal_review) values
-  ('privacy', '2026-11-16-v4', 'v3 + número de WhatsApp guardado na conta e campanhas com autorização separada, a pedido do operador', 'nenhuma revisão jurídica profissional registrada'),
-  ('terms', '2026-11-16-v3', 'v2 + WhatsApp opcional na entrada (seção 2), a pedido do operador', 'nenhuma revisão jurídica profissional registrada')
+  ('privacy', '2026-12-09-v5', 'v4 + número de WhatsApp guardado na conta e campanhas com autorização separada, a pedido do operador', 'nenhuma revisão jurídica profissional registrada'),
+  ('terms', '2026-12-09-v3', 'v2 + WhatsApp opcional na entrada (seção 2), a pedido do operador', 'nenhuma revisão jurídica profissional registrada')
 on conflict do nothing;
 
 create table public.user_contact_phone (
@@ -113,7 +113,7 @@ begin
   if n is null then raise exception 'invalid' using errcode = 'MM005'; end if;
   insert into public.user_contact_phone as c (user_id, phone, first_event_id, marketing_optin, marketing_optin_at, privacy_version)
   values (uid, n, (select id from public.events where id = p_event and deleted_at is null), coalesce(p_marketing, false),
-          case when p_marketing then now() end, '2026-11-16-v4')
+          case when p_marketing then now() end, '2026-12-09-v5')
   on conflict (user_id) do update set
     phone = excluded.phone,
     privacy_version = excluded.privacy_version,
@@ -149,5 +149,5 @@ end $$;
 revoke all on function public.normalize_br_phone(text), public.save_my_phone(text, boolean, uuid), public.set_my_marketing(boolean), public.forget_my_phone() from public, anon;
 grant execute on function public.normalize_br_phone(text), public.save_my_phone(text, boolean, uuid), public.set_my_marketing(boolean), public.forget_my_phone() to authenticated;
 
-insert into supabase_migrations.schema_migrations (version, name) values ('20261118000500', 'contact_phone') on conflict (version) do nothing;
+insert into supabase_migrations.schema_migrations (version, name) values ('20261209000200', 'contact_phone') on conflict (version) do nothing;
 commit;

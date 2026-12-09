@@ -13,8 +13,8 @@ select is(public.normalize_br_phone('+55 65 3322-1100'), '556533221100', 'normal
 select is(public.normalize_br_phone('065999990000'), '5565999990000', 'tira o zero do DDD');
 select is(public.normalize_br_phone('12345'), null, 'curto demais: inválido');
 select is(public.normalize_br_phone('(00) 99999-0000'), null, 'DDD inválido');
-select ok(exists (select 1 from public.legal_documents where kind = 'privacy' and version = '2026-11-16-v4'), 'Política v4 publicada');
-select ok(exists (select 1 from public.legal_documents where kind = 'terms' and version = '2026-11-16-v3'), 'Termos v3 publicados');
+select ok(exists (select 1 from public.legal_documents where kind = 'privacy' and version = '2026-12-09-v5'), 'Política v5 publicada');
+select ok(exists (select 1 from public.legal_documents where kind = 'terms' and version = '2026-12-09-v3'), 'Termos v3 publicados');
 
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-4000-8000-0000000043a1', 'role', 'authenticated')::text, true);
@@ -23,7 +23,7 @@ select throws_ok($$select public.save_my_phone('123')$$, 'MM005', null, 'número
 select lives_ok($$select public.save_my_phone('(65) 99999-0000', false)$$, 'guarda o número');
 select is((select phone from public.user_contact_phone), '5565999990000', 'vê o próprio número, normalizado');
 select is((select marketing_optin from public.user_contact_phone), false, 'campanhas desligadas por padrão');
-select is((select privacy_version from public.user_contact_phone), '2026-11-16-v4', 'registra a versão da Política');
+select is((select privacy_version from public.user_contact_phone), '2026-12-09-v5', 'registra a versão da Política');
 
 select lives_ok($$select public.save_my_phone('65 98888-7777', true)$$, 'autoriza campanhas');
 select is((select marketing_optin and marketing_optin_at is not null and marketing_revoked_at is null from public.user_contact_phone), true, 'autorização com data');
