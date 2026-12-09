@@ -93,26 +93,28 @@ export function HomeHero() {
   const go = () => void signInWithGoogle("/criar");
   // um botão só (item 6): leva a /criar; sem sessão na nuvem, o mesmo botão abre o login do Google e volta para /criar
   const cta = host && user || !cloud
-    ? <Link href="/criar" className="rv-btn rv-btn--block rv-btn--paper"><Icon name="camera" decorative size={20} />{CTA}</Link>
-    : <button type="button" className="rv-btn rv-btn--block rv-btn--paper" onClick={go}><Icon name="camera" decorative size={20} />{CTA}</button>;
+    ? <Link href="/criar" className="rv-btn rv-btn--block rv-btn--paper" data-cta="principal"><Icon name="camera" decorative size={20} />{CTA}</Link>
+    : <button type="button" className="rv-btn rv-btn--block rv-btn--paper" data-cta="principal" onClick={go}><Icon name="camera" decorative size={20} />{CTA}</button>;
   const actions = (
     <>
       {cta}
       {host && user ? (
         <Link href="/eventos" className="rv-link center">Minhas câmeras</Link>
       ) : cloud ? (
-        <p className="rv-caption center">Você entra com a sua conta Google.{emailLoginEnabled() && <> Ou <Link href="/entrar" className="link">receba um link por e-mail</Link>.</>}</p>
+        // uma frase só (login + aceite): menos texto no topo, a mesma informação
+        <p className="rv-caption center home-legal">Você entra com o Google e aceita os <Link href="/termos" className="link">Termos</Link> e a <Link href="/privacidade" className="link">Privacidade</Link>.{emailLoginEnabled() && <> Ou <Link href="/entrar" className="link">receba um link por e-mail</Link>.</>}</p>
       ) : null}
     </>
   );
 
   return (
-    <main>
+    <>
+      <section className="home-hero" aria-label="Início">
       <Main
         title={<>A câmera dos convidados{" "}<br />para o seu evento.</>}
-        lead="Grátis para começar. Os convidados fotografam pelo celular, sem baixar nada."
+        lead="Grátis para começar. Os convidados fotografam pelo celular, sem app."
         account={host && user && cloud ? <AccountMenu /> : undefined}
-        hideLegal={Boolean(host && user && cloud)}
+        hideLegal={cloud}
         banner={<Suspense fallback={null}><LoginErrorBanner /></Suspense>}
         actions={actions}
         extra={<>
@@ -127,10 +129,11 @@ export function HomeHero() {
         </>}
       />
       <div ref={heroEnd} aria-hidden="true" />
+      </section>
       <StickyCta show={pastHero}>{host && user || !cloud
-        ? <Link href="/criar" className="rv-btn rv-btn--block rv-btn--primary">{CTA}</Link>
-        : <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={go}>{CTA}</button>}</StickyCta>
+        ? <Link href="/criar" className="rv-btn rv-btn--block rv-btn--primary" data-cta>{CTA}</Link>
+        : <button type="button" className="rv-btn rv-btn--block rv-btn--primary" data-cta onClick={go}>{CTA}</button>}</StickyCta>
       {splash && <div className="rv-splash" aria-hidden="true"><AberturaSplash /></div>}
-    </main>
+    </>
   );
 }

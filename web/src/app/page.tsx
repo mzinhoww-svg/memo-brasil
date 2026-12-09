@@ -19,9 +19,9 @@ export const revalidate = 3600;
 export default async function Home() {
   const tiers = await loadPublicTiers();
   return (
-    <>
+    <main>
       <HomeHero />
       <Landing tiers={tiers} />
-    </>
+    </main>
   );
 }
