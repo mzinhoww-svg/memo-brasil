@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource/gloock/400.css";
 @import "@fontsource-variable/schibsted-grotesk/index.css";
 @import "@fontsource/share-tech-mono/400.css";
 @import "../styles/tokens.css";
@@ -58,3 +57,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: bala
 .rv-skip { position: absolute; left: var(--space-4); top: -100px; padding: var(--space-3) var(--space-4); background: var(--revela); color: var(--on-revela); border-radius: var(--radius-md); z-index: 100; }
 .rv-skip:focus { top: var(--space-4); }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* Gloock vem de next/font/local (layout.tsx): o arquivo latino é pré-carregado e o fallback tem métricas ajustadas, o que adianta o LCP (o título do topo). */
+:root, [data-theme] { --font-display: var(--font-gloock), Gloock, Georgia, serif; }

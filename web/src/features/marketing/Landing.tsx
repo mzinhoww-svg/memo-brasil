@@ -9,7 +9,8 @@ const STEPS = [
   { n: "02", t: "Espalhe o QR Code nas mesas", d: "Cada convidado entra pelo celular, sem app, e tem 36 poses para a festa." },
   { n: "03", t: "A festa revela junta", d: "Na hora marcada, todas as fotos aparecem para todos. Você baixa tudo de uma vez." },
 ];
-const GARANTIAS = ["Sem app para os convidados", "Revelação na hora que você escolher", "Download de todas as fotos", "Pix ou cartão"];
+// "sem app" e "revelação na hora" já foram ditos no topo e no "Como funciona": aqui fica só o que é novo
+const GARANTIAS = ["Download de todas as fotos", "Pix ou cartão"];
 const PRECOS_H = "Quantos convidados vão à festa?";
 
 /** Dados estruturados (Google): organização, produto com as faixas pagas em reais e as dúvidas frequentes. */
@@ -36,15 +37,24 @@ function jsonLd(tiers: Tier[]) {
 /** Seções de texto da home, renderizadas no servidor (o que o Google lê): como funciona, preços, dúvidas e chamada final. */
 export function Landing({ tiers }: { tiers: Tier[] }) {
   return (
-    <div className="lp">
-      <section className="lp-sec lp-intro" aria-labelledby="lp-intro">
-        <div className="lp-wrap">
-          <h2 id="lp-intro" className="lp-h2 lp-h2--lead">As fotos do casamento, tiradas por quem estava lá.</h2>
-          <p className="lp-lead">Os convidados escaneiam um QR Code e fotografam pelo celular, sem baixar app. Ninguém vê nada até a hora da revelação: aí todas as fotos aparecem juntas.</p>
+    <>
+      <section className="lp lp-sec lp-intro" aria-labelledby="lp-intro">
+        <div className="lp-wrap lp-intro-grid">
+          <div className="lp-intro-text">
+            <h2 id="lp-intro" className="lp-h2 lp-h2--lead">As fotos do casamento, tiradas por quem estava lá.</h2>
+            <p className="lp-lead">Os convidados escaneiam um QR Code e fotografam pelo celular, sem baixar app. Ninguém vê nada até a hora da revelação: aí todas as fotos aparecem juntas.</p>
+          </div>
+          {/* fotos de exemplo (mesmo tratamento do álbum): mostram o resultado antes de qualquer explicação */}
+          <div className="lp-fotos" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element -- WebP estático em duas larguras */}
+            <img className="lp-foto lp-foto--a" src="/revela/exemplo/sc-aliancas-360.webp" srcSet="/revela/exemplo/sc-aliancas-360.webp 360w, /revela/exemplo/sc-aliancas-720.webp 720w" sizes="(min-width: 900px) 280px, 60vw" alt="" width={360} height={480} loading="lazy" decoding="async" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- WebP estático em duas larguras */}
+            <img className="lp-foto lp-foto--b" src="/revela/exemplo/sc-brinde-360.webp" srcSet="/revela/exemplo/sc-brinde-360.webp 360w, /revela/exemplo/sc-brinde-720.webp 720w" sizes="(min-width: 900px) 280px, 60vw" alt="" width={360} height={480} loading="lazy" decoding="async" />
+          </div>
         </div>
       </section>
 
-      <section id="como" className="lp-sec lp-sec--alt" aria-labelledby="lp-como">
+      <section id="como" className="lp lp-sec lp-sec--alt" aria-labelledby="lp-como">
         <div className="lp-wrap">
           <h2 id="lp-como" className="lp-h2">Como funciona</h2>
           <ol className="lp-steps">
@@ -59,31 +69,31 @@ export function Landing({ tiers }: { tiers: Tier[] }) {
         </div>
       </section>
 
-      <section id="precos" className="lp-sec" aria-labelledby="lp-precos">
+      <section id="precos" className="lp lp-sec" aria-labelledby="lp-precos">
         <div className="lp-wrap">
           <h2 id="lp-precos" className="lp-h2">{PRECOS_H}</h2>
-          <p className="lp-lead">Pagamento único por evento. Sem assinatura. Cada convidado tem 36 poses.</p>
+          <p className="lp-lead">Pagamento único, sem assinatura. 36 poses por convidado.</p>
           <div className="lp-tiers">
             {tiers.map((t) => (
               <div key={t.code} className="lp-tier" data-highlighted={t.highlighted || undefined}>
                 <span className="lp-tier-label">{t.label}</span>
                 <span className="lp-tier-price">{t.price}</span>
                 <span className="lp-muted lp-tier-note">{t.note}</span>
-                <Link href={t.priceCents > 0 ? `/criar?plano=${encodeURIComponent(t.code)}` : "/criar"} className={`rv-btn rv-btn--block ${t.highlighted ? "rv-btn--primary" : "rv-btn--line"}`}>
+                <Link href={t.priceCents > 0 ? `/criar?plano=${encodeURIComponent(t.code)}` : "/criar"} className={`rv-btn rv-btn--block ${t.highlighted ? "rv-btn--primary" : "rv-btn--line"}`} data-cta>
                   {t.priceCents > 0 ? `Escolher ${t.label.toLowerCase()}` : "Criar evento grátis"}
                 </Link>
               </div>
             ))}
           </div>
           <div className="lp-sales">
-            <p><strong>Mais de 300 convidados?</strong> <span className="lp-muted">A gente monta um preço para a sua festa.</span></p>
-            <a className="rv-btn rv-btn--line" href={salesContactHref()} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+            <p><strong>Mais de 300 convidados?</strong> <span className="lp-muted">Preço sob medida.</span></p>
+            <a className="rv-btn rv-btn--line" data-cta href={salesContactHref()} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
           </div>
           <ul className="lp-garantias lp-muted">{GARANTIAS.map((g) => <li key={g}>{g}</li>)}</ul>
         </div>
       </section>
 
-      <section id="duvidas" className="lp-sec lp-sec--alt" aria-labelledby="lp-duvidas">
+      <section id="duvidas" className="lp lp-sec lp-sec--alt" aria-labelledby="lp-duvidas">
         <div className="lp-wrap lp-wrap--narrow">
           <h2 id="lp-duvidas" className="lp-h2">Dúvidas frequentes</h2>
           {FAQ.map((f) => (
@@ -95,14 +105,14 @@ export function Landing({ tiers }: { tiers: Tier[] }) {
         </div>
       </section>
 
-      <section className="lp-sec lp-final" aria-labelledby="lp-final">
+      <section className="lp lp-sec lp-final" aria-labelledby="lp-final">
         <div className="lp-wrap lp-wrap--narrow">
           <h2 id="lp-final" className="lp-h2">Monte a câmera do seu casamento hoje.</h2>
-          <Link href="/criar" className="rv-btn rv-btn--primary">Criar a câmera do meu evento</Link>
+          <Link href="/criar" className="rv-btn rv-btn--primary" data-cta>Criar a câmera do meu evento</Link>
         </div>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(tiers)).replace(/</g, "\\u003c") }} />
-    </div>
+    </>
   );
 }

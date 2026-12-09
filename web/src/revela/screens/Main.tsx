@@ -56,7 +56,7 @@ export function Main({ inviteHref = "/entrar#codigo", title, lead, account, hide
       <div className="fade-bottom" />
       <div className="safe" style={{ "position": "relative", "zIndex": "2" }}>
         <div className="row between">
-          <Link href="/" className="row" style={{ "gap": "10px" }} aria-label="Revela, início">
+          <Link href="/" className="row" style={{ "gap": "10px", "minHeight": "44px" }} aria-label="Revela, início">
             <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true" style={{ flex: "none", width: 40, height: 40 }}>
               <rect width="64" height="64" rx="16" fill="var(--surface-1)" />
               <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
@@ -92,7 +92,7 @@ export function Main({ inviteHref = "/entrar#codigo", title, lead, account, hide
         </div>
         {banner}
         <div className="grow" />
-        <h1 className="rv-display" style={{ "fontSize": "44px", "lineHeight": "46px" }}>
+        <h1 className="rv-display rv-display--main">
           {title ?? <>Cada convidado<br />é uma câmera.</>}
         </h1>
         <p className="rv-body muted" style={{ "margin": "14px 0 24px", "maxWidth": "320px" }}>

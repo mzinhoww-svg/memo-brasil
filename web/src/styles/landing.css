@@ -38,3 +38,32 @@
 .home-sticky[data-show="1"] { transform: none; }
 @media (min-width: 768px) { .home-sticky { display: none; } }
 @media (prefers-reduced-motion: reduce) { .home-sticky { transition: none; } }
+
+/* ── Chicotada (auditoria de conversão): título maior no computador, fundo com luz, cards centrados, fotos e relevo ── */
+/* Título do topo: 44px no celular (cabe em 4 linhas a 360px); 56px a partir do tablet, onde a coluna tem 440px. */
+.rv-display--main { font-size: 44px; line-height: 46px; }
+@media (min-width: 768px) { .rv-display--main { font-size: 56px; line-height: 58px; letter-spacing: -0.025em; } }
+/* Frase de login + aceite: texto de leitura, então 16px (não 13px). */
+.home-legal { font-size: 16px; line-height: 1.45; }
+
+/* Atmosfera: cada seção tem uma luz quente vinda de um canto (a cor da câmera, bem baixa), por cima do fundo do tema. */
+.lp-sec { background-color: var(--bg); background-image: radial-gradient(70% 60% at 85% 0%, color-mix(in srgb, var(--revela) 9%, transparent), transparent 70%); }
+.lp-sec--alt { background-color: var(--surface-1); background-image: radial-gradient(80% 70% at 10% 100%, color-mix(in srgb, var(--champanhe) 8%, transparent), transparent 70%); }
+.lp-final { background-image: radial-gradient(60% 80% at 50% 100%, color-mix(in srgb, var(--revela) 16%, transparent), transparent 75%); }
+.rv-rodape { background-color: var(--bg); background-image: radial-gradient(90% 120% at 50% 0%, color-mix(in srgb, var(--champanhe) 6%, transparent), transparent 70%); }
+.rv-rodape a { min-width: 44px; justify-content: center; }
+
+/* Abertura: texto à esquerda, duas fotos de exemplo à direita (no celular, abaixo), em leque. */
+.lp-intro-grid { display: grid; gap: var(--space-8); align-items: center; }
+.lp-intro-text { display: flex; flex-direction: column; gap: var(--space-6); }
+@media (min-width: 900px) { .lp-intro-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.lp-fotos { position: relative; height: 380px; max-width: 420px; width: 100%; margin: 0 auto; }
+.lp-foto { position: absolute; width: 62%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-lg); background: var(--surface-2);
+  box-shadow: 0 1px 2px var(--shade), 0 8px 18px var(--shade), 0 24px 48px var(--shade); outline: 6px solid var(--paper); outline-offset: -1px; }
+.lp-foto--a { left: 0; top: 0; transform: rotate(-5deg); }
+.lp-foto--b { right: 0; bottom: 0; transform: rotate(4deg); }
+
+/* Como funciona: o conteúdo do card centrado, com relevo (contato + média + longa). */
+.lp-step { align-items: center; text-align: center; box-shadow: inset 0 1px 0 var(--hl), 0 1px 2px var(--shade), 0 10px 24px var(--shade); }
+.lp-tier { box-shadow: inset 0 1px 0 var(--hl), 0 1px 2px var(--shade), 0 12px 28px var(--shade); }
+.lp-tier-note { font-size: 16px; }

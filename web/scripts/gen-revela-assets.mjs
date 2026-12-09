@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { mkdir, copyFile, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const src = (p) => join(root, "design-system", "revela", p);
@@ -49,7 +50,15 @@ await webp("efeitos/leak.png", "fx/leak.webp", 390, { quality: 60 });
 
 // Vídeo da abertura + poster
 await mkdir(out("video"), { recursive: true });
-await copyFile(src("video/revela-abertura.mp4"), out("video/revela-abertura.mp4"));
+// O original (~560 KB) estoura o orçamento de peso da home: recomprime em H.264 CRF 31 (~230 KB, SSIM 0,985), sem áudio e com faststart.
+// Sem ffmpeg na máquina, copia o original e avisa.
+try {
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", src("video/revela-abertura.mp4"), "-an", "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p",
+    "-preset", "veryslow", "-crf", "31", "-tune", "film", "-movflags", "+faststart", out("video/revela-abertura.mp4")], { stdio: "inherit" });
+} catch {
+  console.warn("ffmpeg indisponível: vídeo da abertura copiado sem recompressão (~560 KB).");
+  await copyFile(src("video/revela-abertura.mp4"), out("video/revela-abertura.mp4"));
+}
 await webp("video/revela-abertura-poster.jpg", "video/revela-abertura-poster.webp", 540, { quality: 72 });
 
 // Logos (SVG) e ícones do PWA
