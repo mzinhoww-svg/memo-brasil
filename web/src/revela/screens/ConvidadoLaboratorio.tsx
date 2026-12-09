@@ -21,12 +21,14 @@ export interface LaboratorioProps {
   extra?: ReactNode;
   /** texto do botão principal, ex.: "Abrir câmera · 18 poses" */
   cta?: string;
+  /** poses que restam à pessoa; `null` (sem limite) ou ausente esconde o visor */
+  poses?: number | null;
 }
 const LOCK = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
 );
 
-export function ConvidadoLaboratorio({ code, stamp = "SÁB 14 MAR", title = "Ana & Leo", live = true, photos = 418, guests = 32, countdown = { h: 27, m: 17, s: 40 }, revealLabel = "Revela domingo, 12:00", cta = "Abrir câmera · 18 poses", extra }: LaboratorioProps = {}) {
+export function ConvidadoLaboratorio({ code, stamp = "SÁB 14 MAR", title = "Ana & Leo", live = true, photos = 418, guests = 32, countdown = { h: 27, m: 17, s: 40 }, revealLabel = "Revela domingo, 12:00", cta = "Abrir câmera · 18 poses", extra, poses = 18 }: LaboratorioProps = {}) {
   // foto nova chegando no laboratório: a pilha da frente "pula" para dentro (rv-pop), sem mostrar nada
   const [pop, setPop] = useState(0);
   const last = useRef(photos);
@@ -72,6 +74,13 @@ export function ConvidadoLaboratorio({ code, stamp = "SÁB 14 MAR", title = "Ana
         <p className="rv-caption" style={{ "textAlign": "center", "marginTop": "8px" }}>{revealLabel}</p>
         {extra}
         <div className="grow" />
+        {typeof poses === "number" && (
+          /* o botão já diz quantas poses restam; o visor só dá peso ao número (decorativo para leitor de tela) */
+          <div className="lab-poses" aria-hidden="true">
+            <b>{poses}</b>
+            <span>{poses === 1 ? "pose\nrestante" : "poses\nrestantes"}</span>
+          </div>
+        )}
         <div className="row" style={{ "gap": "8px" }}>
           <Link href={code ? `/e/${code}/postar` : "#"} className="rv-btn rv-btn--block rv-btn--primary" style={{ "flex": "1" }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
