@@ -6,6 +6,7 @@ import { Button, ScreenSkeleton } from "@/components/revela";
 import { CameraPronta } from "@/revela/screens/CameraPronta";
 import { useEventData } from "@/features/app/hooks";
 import { inviteUrl } from "@/features/invitations/links";
+import { inviteMessage } from "@/features/invitations/message";
 import { HostWhatsappOptIn } from "@/features/host-whatsapp/HostWhatsappOptIn";
 
 export default function Pronto() {
@@ -28,8 +29,8 @@ export default function Pronto() {
   );
   if (!event) return <main className="app-col app-fluid"><div className="app-screen"><h1 className="titulo-tela app-h1">Não achamos esse evento.</h1><Button href="/" block>Voltar ao início</Button></div></main>;
 
-  const text = `Você foi convidado para "${event.title}" no Revela. Entre com o código ${event.code} ou pelo link: ${link}`;
   async function share() {
+    const text = inviteMessage(event!, link);
     if (navigator.share) {
       try {
         await navigator.share({ title: event!.title, text });

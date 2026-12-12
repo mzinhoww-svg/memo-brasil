@@ -41,7 +41,7 @@ export default function Convidados() {
     finally { setBusy(false); }
   }
   async function invite() {
-    const r = await shareInvite(event, siteOrigin());
+    const r = await shareInvite(event, siteOrigin(), undefined, now);
     flash(r === "compartilhado" ? "Convite compartilhado." : r === "copiado" ? "Convite copiado." : "Não conseguimos copiar o convite.");
   }
 

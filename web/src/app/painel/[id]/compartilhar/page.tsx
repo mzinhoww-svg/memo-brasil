@@ -9,6 +9,7 @@ import { qrMatrix } from "@/features/invitations/qr-export";
 import { inviteUrl } from "@/features/invitations/links";
 import { copyText, shareInvite } from "@/features/invitations/share";
 import { siteOrigin } from "@/lib/site";
+import { inviteMessage } from "@/features/invitations/message";
 import { QRCompartilhar } from "@/revela/screens/QRCompartilhar";
 import { QrSvg, useFlash } from "@/revela/painel-ui";
 
@@ -18,7 +19,7 @@ const QrDownloadSheet = dynamic(() => import("@/features/invitations/QrDownload"
 /** Compartilhar (26): link do evento, WhatsApp, Stories, QR na tela e download do QR code. */
 export default function Compartilhar() {
   const router = useRouter();
-  const { event } = useAdmin();
+  const { event, now } = useAdmin();
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -27,14 +28,14 @@ export default function Compartilhar() {
   const url = inviteUrl(origin, event.code);
   const modules = useMemo(() => qrMatrix(inviteUrl(siteOrigin(), event.code)), [event.code]);
   const tables = useMemo(() => Array.from({ length: event.tables }, (_, i) => `Mesa ${String(i + 1).padStart(2, "0")}`), [event.tables]);
-  const text = `Você foi convidado para "${event.title}" no Revela. Entre com o código ${event.code} ou pelo link: ${url}`;
+  const text = inviteMessage(event, url, now);
 
   async function copy() {
     if (await copyText(url)) { setCopied(true); setTimeout(() => setCopied(false), 2000); }
     else flash("Não conseguimos copiar. Selecione o link e copie.");
   }
   async function stories() {
-    const r = await shareInvite(event, origin);
+    const r = await shareInvite(event, origin, undefined, now);
     if (r === "copiado") flash("Convite copiado. Cole nos Stories.");
     else if (r === "falhou") flash("Não conseguimos compartilhar agora.");
   }
