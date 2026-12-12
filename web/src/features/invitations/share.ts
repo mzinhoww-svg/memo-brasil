@@ -1,9 +1,10 @@
 import { inviteUrl } from "./links";
+import { inviteMessage, type InviteEvent } from "./message";
 
 /** Compartilha o convite do evento (folha do aparelho) ou, sem ela, copia. Nunca diz "copiado" sem ter copiado. */
-export async function shareInvite(event: { title: string; code: string }, origin: string, table?: string): Promise<"compartilhado" | "copiado" | "falhou"> {
+export async function shareInvite(event: InviteEvent, origin: string, table?: string, now = Date.now()): Promise<"compartilhado" | "copiado" | "falhou"> {
   const link = inviteUrl(origin, event.code, table);
-  const text = `Você foi convidado para "${event.title}" no Revela. Entre com o código ${event.code} ou pelo link: ${link}`;
+  const text = inviteMessage(event, link, now);
   if (typeof navigator !== "undefined" && navigator.share) {
     try {
       await navigator.share({ title: event.title, text });
