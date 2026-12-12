@@ -22,13 +22,15 @@ export interface PainelAvisoProps {
   onSend?: () => void;
   onClear?: () => void;
   onBack?: () => void;
+  /** "Também pelo WhatsApp": só aparece quando há convidados que deram o ok. Nunca mostra números, só a contagem. */
+  whatsapp?: { count: number; on: boolean; note?: string; last?: string; onToggle: () => void };
 }
 
 export const AVISO_REF = {
   text: "O bolo vai ser cortado às 22:30. Guardem umas poses para esse momento!", max: 140, when: "sáb, 14 mar, 22:15", previewName: "Ana & Leo", previewTime: "22:15", cta: "Agendar aviso",
 };
 
-export function PainelAviso({ text = AVISO_REF.text, max = AVISO_REF.max, mode = "agendar", when = AVISO_REF.when, previewName = AVISO_REF.previewName, previewTime = AVISO_REF.previewTime, cta = AVISO_REF.cta, busy = false, disabled = false, error, current, onText, onMode, onWhen, onSend, onClear, onBack }: PainelAvisoProps = {}) {
+export function PainelAviso({ text = AVISO_REF.text, max = AVISO_REF.max, mode = "agendar", when = AVISO_REF.when, previewName = AVISO_REF.previewName, previewTime = AVISO_REF.previewTime, cta = AVISO_REF.cta, busy = false, disabled = false, error, current, onText, onMode, onWhen, onSend, onClear, onBack, whatsapp }: PainelAvisoProps = {}) {
   const seg = (m: "agora" | "agendar", label: string) => (
     <span className={mode === m ? "on" : ""} role={onMode ? "button" : undefined} tabIndex={onMode ? 0 : undefined} aria-pressed={onMode ? mode === m : undefined}
       onClick={onMode ? () => onMode(m) : undefined} onKeyDown={onMode ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onMode(m); } } : undefined} style={onMode ? { cursor: "pointer" } : undefined}>
@@ -76,6 +78,24 @@ export function PainelAviso({ text = AVISO_REF.text, max = AVISO_REF.max, mode =
             </RowAction>
           </div>
         )}
+        {whatsapp && (
+          <div className="rv-group" style={{ "marginTop": "16px" }}>
+            <RowAction role="switch" checked={whatsapp.on} onClick={whatsapp.onToggle} label="Também pelo WhatsApp">
+              <svg {...svgProps}>
+                <path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z" />
+              </svg>
+              <div className="rv-row__text">
+                Também pelo WhatsApp
+                <span className="rv-row__meta">
+                  {whatsapp.count === 1 ? "Para 1 convidado que deu o ok" : `Para ${whatsapp.count} convidados que deram o ok`}
+                </span>
+              </div>
+              <span className={`rv-toggle${whatsapp.on ? " rv-toggle--on" : ""}`} aria-hidden="true" />
+            </RowAction>
+          </div>
+        )}
+        {whatsapp?.on && whatsapp.note && <p className="rv-caption" style={{ "marginTop": "6px" }}>{whatsapp.note}</p>}
+        {whatsapp?.last && <p className="rv-caption" style={{ "marginTop": "6px" }}>{whatsapp.last}</p>}
         <h2 className="rv-group-h">
           Prévia
         </h2>

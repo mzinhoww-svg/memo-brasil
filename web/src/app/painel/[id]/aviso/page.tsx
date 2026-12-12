@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Field, Sheet } from "@/components/revela";
 import { MIN_REVEAL_LEAD_MS, epochToZoned, zonedToEpoch } from "@/domain/reveal";
@@ -9,12 +9,16 @@ import { shortWhen } from "@/features/admin/panel-format";
 import { useApp } from "@/features/app/provider";
 import { updateSettings } from "@/features/events/service";
 import { hhmm } from "@/features/guest/format";
+import { WA_HOURLY_CAP, cancelNoticeWhatsapp, getNoticeAudience, lastNoticeLine, sendNoticeWhatsapp, type NoticeAudience } from "@/features/whatsapp/notice";
 import { PainelAviso } from "@/revela/screens/PainelAviso";
 
 const MAX = 140;
 const HALF_HOUR = 30 * 60_000;
 
-/** Aviso aos convidados (17g): uma mensagem curta no Agora, enviada já ou agendada. Um aviso por vez. */
+/**
+ * Aviso aos convidados (17g): uma mensagem curta no Agora, enviada já ou agendada. Um aviso por vez.
+ * "Também pelo WhatsApp" manda o mesmo texto, no mesmo horário, a quem deu o ok (o anfitrião só vê a contagem).
+ */
 export default function Aviso() {
   const router = useRouter();
   const { repos, now: clock } = useApp();
@@ -27,7 +31,16 @@ export default function Aviso() {
   const [pickError, setPickError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
+  const [wa, setWa] = useState<NoticeAudience | null>(null);
+  const [waOn, setWaOn] = useState(false);
   const body = text.trim();
+
+  useEffect(() => {
+    let alive = true;
+    void getNoticeAudience(event.id).then((a) => { if (alive) setWa(a); }, () => undefined);
+    return () => { alive = false; };
+  }, [event.id]);
+  const waCount = wa?.enabled ? wa.optedIn : 0;
 
   const n = event.notice;
   const live = n && (!n.expiresAt || n.expiresAt > now);
@@ -41,15 +54,26 @@ export default function Aviso() {
     try {
       const r = await updateSettings(repos, event.id, { notice: { text: body, ...(mode === "agendar" ? { startsAt: at } : {}) } });
       if (!r.ok) throw new Error(r.reason);
-      router.push(`/painel/${event.id}`);
     } catch {
       setError("Não foi possível enviar o aviso. Tente de novo.");
       setBusy(false);
+      return;
     }
+    try {
+      // o aviso novo substitui o anterior: o que ainda não saiu pelo WhatsApp é cancelado
+      if (waOn && waCount > 0) await sendNoticeWhatsapp(event.id, body, mode === "agendar" ? at : undefined);
+      else if (wa?.enabled) await cancelNoticeWhatsapp(event.id);
+    } catch {
+      setError("O aviso está no app, mas não foi possível mandar pelo WhatsApp. Tente de novo.");
+      setBusy(false);
+      return;
+    }
+    router.push(`/painel/${event.id}`);
   }
   async function clear() {
     try {
       await updateSettings(repos, event.id, { notice: undefined });
+      if (wa?.enabled) await cancelNoticeWhatsapp(event.id);
       await refresh();
       setError(undefined);
     } catch { setError("Não foi possível apagar o aviso. Tente de novo."); }
@@ -73,6 +97,11 @@ export default function Aviso() {
         onWhen={() => { setPickError(undefined); setPicking(epochToZoned(at, tz)); }}
         onSend={() => void send()} onClear={() => void clear()}
         onBack={() => router.push(`/painel/${event.id}`)}
+        whatsapp={waCount > 0 ? {
+          count: waCount, on: waOn, onToggle: () => setWaOn((v) => !v),
+          note: waCount > WA_HOURLY_CAP ? `O WhatsApp manda até ${WA_HOURLY_CAP} mensagens por hora: o aviso chega a todos aos poucos.` : undefined,
+          last: lastNoticeLine(wa?.last ?? null),
+        } : undefined}
       />
       {picking && (
         <Sheet title="Quando enviar" onClose={() => setPicking(undefined)}>
