@@ -426,11 +426,11 @@ body.rv2 { margin: 0; background: var(--bg); color: var(--ink); font-family: var
 .pick i { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--revela); color: var(--on-revela); display: flex; align-items: center; justify-content: center; }
 .pick i svg { width: 16px; height: 16px; stroke-width: 2.6; }
 /* status do envio, foto a foto: ninguém fica sem saber se subiu */
-.pick .pick-ok { background: var(--success); color: #fff; }
-.pick-st { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.pick .pick-ok { background: var(--success); color: var(--paper); }
+.pick-st { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(0, 0, 0, .55); color: var(--paper); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
 .pick-st--fila { background: rgba(0, 0, 0, .35); font-weight: 500; opacity: .9; }
 .pick-st--erro { background: rgba(120, 20, 10, .6); }
-.pick-spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .3); border-top-color: #fff; animation: pick-spin .8s linear infinite; }
+.pick-spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .3); border-top-color: var(--paper); animation: pick-spin .8s linear infinite; }
 @keyframes pick-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .pick-spin { animation-duration: 2.4s; } }
 .pick-status { text-align: center; margin: 0 0 10px; }
