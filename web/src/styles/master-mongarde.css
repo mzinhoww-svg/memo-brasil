@@ -1,0 +1,147 @@
+/* Master · Estilo Mongarde — estilo de Matheus Mongarde (ZapFlow OS, licença MIT: github.com/xCONEx/estilo-mongarde).
+   Só aparência do console /master/*: nenhuma tela muda de estrutura, texto ou comportamento. Carregado depois de revela2.css e
+   master-responsivo.css; os seletores começam por `.dsk` ou `.mmodal` para valer só aqui.
+   Cores: tokens.css (claro por padrão, escuro com html[data-mtheme="dark"]). Regras do estilo:
+   - preto, branco e cinza; cor só para status; o laranja do Revela é o único acento (barras, progresso, "agora");
+   - ação principal em pílula preta (branca no escuro); cartões de 22 px com borda fina e sombra larga e suave;
+   - Plus Jakarta Sans; títulos grandes e leves com tracking negativo; números tabulares com o contexto pequeno e cinza ao lado;
+   - menu lateral flutuante e arredondado; o item ativo é um bloco sólido escuro. */
+
+:is(.dsk, .mmodal) {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sans);
+  --font-stamp: var(--font-sans);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
+  --mg-pill: 999px;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
+.dsk { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+.dsk .grain { display: none; }
+.dsk :is(b, strong, .tile b, .mtr, .hbar b, .bars b) { font-variant-numeric: tabular-nums; }
+
+/* ---- menu lateral flutuante ---- */
+.dsk .mside { background: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); gap: 3px; }
+.dsk .mtag { font: 600 10px/1 var(--font-sans); letter-spacing: .12em; color: var(--ink-faint); }
+.dsk .mnav { border-radius: 12px; font: 500 14px/1 var(--font-sans); color: var(--ink-muted); text-decoration: none; }
+.dsk .mnav:hover { background: var(--surface-2); color: var(--ink); }
+.dsk .mnav.on, .dsk .mnav.on:hover { background: var(--mg-active); color: var(--mg-on-active); font-weight: 600; }
+.dsk .mnav.on svg { color: inherit; }
+.dsk .muser { border-radius: 16px; background: var(--surface-2); }
+.dsk .mside .avatar--sm { background: var(--mg-active); color: var(--mg-on-active); font: 600 16px/1 var(--font-sans); box-shadow: none; }
+.dsk .mside-close:hover { background: var(--surface-2); }
+@media (max-width: 1023.98px) {
+  .dsk .mside { top: 8px; bottom: 8px; left: 8px; height: calc(100dvh - 16px); border-radius: 24px; }
+  .dsk[data-menu="open"] .mside { box-shadow: var(--mg-shadow-lg), inset 0 0 0 1px var(--line); }
+  .dsk .mscrim { background: var(--scrim); }
+}
+@media (min-width: 1024px) {
+  .dsk .mside { top: 12px; height: calc(100dvh - 24px); margin: 12px 0 12px 12px; border-radius: 26px; padding: 20px 12px; }
+}
+
+/* ---- barra de cima: busca em pílula, selo de ambiente, pílula sol/lua ---- */
+.dsk .mtop { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.dsk .mmenu-btn { border-radius: var(--mg-pill); background: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); }
+.dsk .mmenu-btn:hover { background: var(--surface-2); }
+.dsk .msearch { border-radius: var(--mg-pill); background: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); padding: 0 18px; }
+.dsk .msearch:focus-within { box-shadow: var(--mg-shadow), inset 0 0 0 1.5px var(--ink); }
+.dsk .msearch input { color: var(--ink); }
+.dsk .envb { border-radius: var(--mg-pill); height: 36px; padding: 0 14px; box-sizing: border-box; }
+.mtheme { flex: none; display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 4px; border: 0; border-radius: var(--mg-pill); background: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); color: var(--ink-faint); cursor: pointer; box-sizing: border-box; }
+.mtheme span { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; transition: background-color .15s, color .15s; }
+.mtheme span.on { background: var(--mg-active); color: var(--mg-on-active); }
+.mtheme svg { width: 18px; height: 18px; }
+.mtheme:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 559.98px) { .dsk .mtop .envb { margin-left: 0; } .dsk .mtop .mtheme { margin-left: auto; } }
+
+/* ---- títulos e textos ---- */
+.dsk .rv-title-lg, .mmodal .rv-title-lg { font: 400 34px/40px var(--font-sans); letter-spacing: -.035em; }
+.dsk .rv-title, .mmodal .rv-title { font-family: var(--font-sans); font-weight: 500; letter-spacing: -.02em; }
+.dsk .rv-caption, .mmodal .rv-caption { color: var(--ink-muted); }
+.dsk .mcard h2, .dsk .mcard h3 { font-family: var(--font-sans); letter-spacing: -.015em; }
+@media (max-width: 1023.98px) { .dsk .rv-title-lg { font-size: 28px; line-height: 34px; } }
+
+/* ---- cartões: brancos, borda fina, sombra larga e suave ---- */
+.dsk :is(.mcard, .mtable, .mmod, .mtiles .tile) { border-radius: var(--radius-lg); background-color: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); }
+.dsk .mcard .mtable { box-shadow: none; background: transparent; border-radius: 0; }
+.dsk .mtiles { gap: 14px; }
+.dsk .mtiles .tile { padding: 18px 20px; gap: 6px; }
+.dsk .mtiles .tile span { font: 500 13px/18px var(--font-sans); color: var(--ink-muted); }
+.dsk .mtiles .tile b { font-family: var(--font-sans); font-weight: 400; letter-spacing: -.035em; color: var(--ink); }
+.dsk .mtiles .tile small { font: 400 12px/16px var(--font-sans); color: var(--ink-faint); }
+
+/* ---- tabelas: cabeçalho discreto, linhas finas ---- */
+.dsk .mth { background: transparent; color: var(--ink-faint); font: 600 11px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; }
+.dsk .mtr:not(.mth):hover { background: var(--surface-2); }
+.dsk .mtable .mtr:not(.mth) { transition: background-color .12s; }
+.dsk .prow.changed { background: var(--revela-soft); }
+.dsk .prow b, .dsk .diff b, .dsk b.was, .dsk .pplan b, .dsk .pplan strong { font-family: var(--font-sans); letter-spacing: -.02em; }
+
+/* ---- status: pílulas com cor só de status ---- */
+:is(.dsk, .mmodal) .st { font: 600 12px/1 var(--font-sans); padding: 6px 10px; border-radius: var(--mg-pill); }
+:is(.dsk, .mmodal) .st--ok { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); }
+:is(.dsk, .mmodal) .st--bad { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+:is(.dsk, .mmodal) .st--wait { color: var(--carimbo); background: color-mix(in srgb, var(--carimbo) 13%, transparent); }
+:is(.dsk, .mmodal) .st--info { color: var(--ink-muted); background: var(--surface-3); }
+:is(.dsk, .mmodal) .st--mute { color: var(--ink-muted); background: var(--surface-2); }
+
+/* ---- chips e segmentos: neutros; o ativo é um bloco escuro ---- */
+.dsk .chip { border-radius: var(--mg-pill); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; padding: 0 14px; }
+.dsk .chip:hover { background: var(--surface-2); }
+.dsk .chip.on { background: var(--mg-active); color: var(--mg-on-active); box-shadow: none; }
+.dsk .seg { border-radius: var(--mg-pill); background: var(--surface-2); }
+.dsk .seg span, .dsk .seg a { border-radius: var(--mg-pill); }
+.dsk .seg span.on, .dsk .seg a.on { background: var(--surface-1); color: var(--ink); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); }
+
+/* ---- botões: pílulas; a ação principal é preta (branca no escuro) ---- */
+:is(.dsk, .mmodal) .rv-btn { border-radius: var(--mg-pill); font-family: var(--font-sans); font-weight: 600; background: var(--surface-1); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+:is(.dsk, .mmodal) .rv-btn:hover { background: var(--surface-2); }
+:is(.dsk, .mmodal) :is(.rv-btn--primary, .rv-btn--primario, .rv-btn--cta) { background: var(--mg-action); color: var(--mg-on-action); box-shadow: 0 8px 20px color-mix(in srgb, var(--mg-action) 18%, transparent); }
+:is(.dsk, .mmodal) :is(.rv-btn--primary, .rv-btn--primario, .rv-btn--cta):hover { background: color-mix(in srgb, var(--mg-action) 86%, var(--bg)); }
+:is(.dsk, .mmodal) :is(.rv-btn--line, .rv-btn--secundario) { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+:is(.dsk, .mmodal) :is(.rv-btn--text, .rv-btn--texto) { background: transparent; box-shadow: none; color: var(--ink-muted); }
+:is(.dsk, .mmodal) :is(.rv-btn--text, .rv-btn--texto):hover { color: var(--ink); background: var(--surface-2); }
+:is(.dsk, .mmodal) .rv-btn--destrutivo { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 45%, transparent); }
+:is(.dsk, .mmodal) .rv-btn--paper { background: var(--surface-1); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ---- campos, notas, barras ---- */
+:is(.dsk, .mmodal) .mfield { border-radius: 12px; background: var(--surface-1); }
+:is(.dsk, .mmodal) .mfield--on { box-shadow: inset 0 0 0 1.5px var(--ink); }
+:is(.dsk, .mmodal) .mnote { border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-muted); }
+:is(.dsk, .mmodal) .mnote svg { color: var(--ink-muted); }
+:is(.dsk, .mmodal) :is(textarea, select, .rv-field-input) { font-family: var(--font-sans); }
+.dsk .bars i { border-radius: 8px 8px 3px 3px; background: var(--surface-3); }
+.dsk .bars i.on { background: var(--revela); }
+.dsk .bars span, .dsk .bars--retro small { font-family: var(--font-sans); }
+.dsk .bars:not(.bars--retro) span { font-size: 10px; color: var(--ink-faint); overflow: visible; max-width: none; } /* a Jakarta é mais larga que a mono: o rótulo (a cada 5 dias) passa da largura da barra sem cortar */
+.dsk .hbar i { border-radius: var(--mg-pill); }
+.dsk .hbar i s { border-radius: var(--mg-pill); }
+.dsk .meter { border-radius: var(--mg-pill); }
+.dsk .meter i { border-radius: var(--mg-pill); }
+.dsk .tl i { box-shadow: 0 0 0 4px var(--surface-1); }
+
+/* ---- barra de publicar e folhas ---- */
+.dsk .mpublish { background: var(--surface-1); box-shadow: var(--mg-shadow-lg), inset 0 0 0 1px var(--line); }
+.dsk .mpublish > span > svg { color: var(--ink-muted); }
+.mmodal { background: var(--scrim); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); font-family: var(--font-sans); color: var(--ink); }
+.mmodal .mmodal-card { border-radius: var(--radius-xl); background: var(--surface-1); box-shadow: var(--mg-shadow-lg), inset 0 0 0 1px var(--line); }
+.mmodal :is(.diff, .pplan) { border-radius: 16px; }
+
+/* ---- grupos de linhas do Revela (Saúde, LGPD, Configurações) ---- */
+.dsk .rv-group { border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); }
+
+/* ---- entrada (M00) ---- */
+.dsk .mlogin { background: var(--bg); }
+.dsk .mlogin-card { border-radius: var(--radius-xl); background: var(--surface-1); box-shadow: var(--mg-shadow-lg), inset 0 0 0 1px var(--line); }
+
+/* ---- detalhes: campos e códigos neutros (o laranja fica só no acento) ---- */
+:is(.dsk, .mmodal) .rv-field { border-radius: 16px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line); }
+:is(.dsk, .mmodal) .rv-field--focus, :is(.dsk, .mmodal) .rv-field:focus-within { box-shadow: inset 0 0 0 1.5px var(--ink); }
+:is(.dsk, .mmodal) .rv-field--err { box-shadow: inset 0 0 0 1.5px var(--danger); }
+:is(.dsk, .mmodal) .rv-field-input:focus { box-shadow: inset 0 0 0 1.5px var(--ink); }
+:is(.dsk, .mmodal) .mfield i { white-space: nowrap; }
+:is(.dsk, .mmodal) :is(.mtr code, .kv code) { font: 500 13px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink-muted); }
