@@ -4,7 +4,7 @@
    (`aside.mside a.mnav`) continuam valendo. A escolha do trilho fica no localStorage (com try/catch) e, antes da hidratação, num atributo do <html>. */
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { MASTER_HREF, MASTER_LOGO, MASTER_NAV, MASTER_NAV_APP, type MasterNavId } from "./master-icons";
-import { DESKTOP_QUERY, RAIL_KEY } from "./master-menu";
+import { DESKTOP_QUERY, RAIL_KEY, THEME_ATTR, THEME_KEY } from "./master-menu";
 
 export interface MasterUser { name: string; role: string }
 
@@ -119,6 +119,35 @@ export function MenuToggle() {
   return (
     <button ref={setButton} type="button" className="mmenu-btn" data-rsp="" aria-label={expanded ? "Recolher menu" : "Abrir menu"} aria-expanded={expanded} aria-controls={asideId} onClick={toggle}>
       <svg {...SV}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+  );
+}
+
+/* Tema do console (Estilo Mongarde): claro por padrão, escuro opcional. A verdade é o atributo do <html>, que o script de boot
+   aplica antes da primeira pintura; a escolha fica no localStorage (com try/catch). */
+type MTheme = "light" | "dark";
+const themeListeners = new Set<() => void>();
+const readTheme = (): MTheme => (document.documentElement.getAttribute(THEME_ATTR) === "dark" ? "dark" : "light");
+const serverTheme = (): MTheme => "light";
+function subscribeTheme(cb: () => void) {
+  themeListeners.add(cb);
+  return () => { themeListeners.delete(cb); };
+}
+function writeTheme(t: MTheme) {
+  if (t === "dark") document.documentElement.setAttribute(THEME_ATTR, "dark");
+  else document.documentElement.removeAttribute(THEME_ATTR);
+  try { window.localStorage.setItem(THEME_KEY, t); } catch { /* vale só nesta página */ }
+  themeListeners.forEach((l) => l());
+}
+
+/** Pílula sol/lua da barra de cima: alterna o tema claro e o escuro do console. */
+export function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, serverTheme);
+  const dark = theme === "dark";
+  return (
+    <button type="button" className="mtheme" data-rsp="" aria-pressed={dark} aria-label="Tema escuro" title={dark ? "Voltar ao tema claro" : "Usar o tema escuro"} onClick={() => writeTheme(dark ? "light" : "dark")}>
+      <span className={dark ? undefined : "on"}><svg {...SV}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></span>
+      <span className={dark ? "on" : undefined}><svg {...SV}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg></span>
     </button>
   );
 }
