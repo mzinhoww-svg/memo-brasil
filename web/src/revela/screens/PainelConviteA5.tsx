@@ -1,6 +1,6 @@
 "use client";
 /* Painel-convite-a5.html (17k): mesmo markup da referência; dados reais por props (padrão = desenho). */
-import { ScreenHeader, QrSvg, ScreenFoot, svgProps } from "../painel-ui";
+import { ScreenHeader, QrSvg, ScreenFoot, svgProps, PainelFoot, useEmbedded } from "../painel-ui";
 
 export interface PainelConviteA5Props {
   name?: string;
@@ -19,12 +19,22 @@ export const CONVITE_A5_REF = {
 };
 
 export function PainelConviteA5({ name = CONVITE_A5_REF.name, date = CONVITE_A5_REF.date, steps = CONVITE_A5_REF.steps, code = CONVITE_A5_REF.code, footer = CONVITE_A5_REF.footer, qr, onBack, onDownload }: PainelConviteA5Props = {}) {
+  // no quadro do painel o botão principal fica no rodapé fixo, fora do convite (A4 da auditoria)
+  const embedded = useEmbedded();
+  const download = (
+    <button type="button" className="rv-btn rv-btn--block rv-btn--primary" style={embedded ? undefined : { "flex": "1" }} onClick={onDownload}>
+      <svg {...svgProps}>
+        <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+      </svg>
+      Baixar QR code
+    </button>
+  );
   return (
     <>
     <div className="scr">
       <div className="safe">
         <ScreenHeader onBack={onBack} title="Convite A5" />
-        <div className="grow" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center" }}>
+        <div className="grow a5-stage" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center" }}>
           <div className="a5">
             <div className="row" style={{ "gap": "8px", "justifyContent": "center" }}>
               <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
@@ -70,14 +80,7 @@ export function PainelConviteA5({ name = CONVITE_A5_REF.name, date = CONVITE_A5_
             </div>
           </div>
         </div>
-        <div className="row" style={{ "gap": "8px", "marginTop": "16px" }}>
-          <button type="button" className="rv-btn rv-btn--block rv-btn--primary" style={{ "flex": "1" }} onClick={onDownload}>
-            <svg {...svgProps}>
-              <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
-            </svg>
-            Baixar QR code
-          </button>
-        </div>
+        {embedded ? <PainelFoot>{download}</PainelFoot> : <div className="row" style={{ "gap": "8px", "marginTop": "16px" }}>{download}</div>}
       </div>
       <ScreenFoot />
     </div>

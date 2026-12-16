@@ -34,12 +34,14 @@
 /* rodapé fixo opcional (ex.: Revelar agora, Salvar): preso embaixo, acima da área segura */
 .pf-foot { position: sticky; bottom: 0; z-index: 9; display: flex; flex-direction: column; gap: var(--space-2); background: var(--bg); border-top: 1px solid var(--line); padding: var(--space-3) var(--space-4) max(12px, env(safe-area-inset-bottom)); }
 .pf-foot:empty { display: none; }
+.pf-foot > * { flex: none; } /* coluna: nada encolhe no rodapé fixo (A4) */
 html:has(.pf) { scroll-padding-top: calc(var(--pf-top, 112px) + var(--space-3)); scroll-padding-bottom: calc(var(--pf-foot, 0px) + var(--space-3)); }
 
 /* telas Revela (.scr) dentro do quadro: sem altura fixa, sem fundo próprio e sem cabeçalho duplicado */
 .pf .scr, .pf .scr.sheet-scr { height: auto; min-height: 0; max-width: none; overflow: visible; background: transparent; }
 .pf .scr .safe { padding: var(--space-4) var(--space-5) 0; min-height: 0; flex: none; }
 .pf .scr .safe > .grow { flex: 1 0 var(--space-4); min-height: var(--space-4); }
+.pf .scr .safe > .a5-stage { flex: 1 0 auto; padding: var(--space-2) 0; } /* o convite manda na altura; não vaza sob o cabeçalho (A4) */
 .pf .scr .home-ind, .pf .scr .grain { display: none; }
 .pf .sheet-full { position: static; inset: auto; height: auto !important; padding: var(--space-4) var(--space-5) 0; background: transparent; border-radius: 0; box-shadow: none; overflow: visible; }
 .pf .sheet-full > * { flex-shrink: 0; }
