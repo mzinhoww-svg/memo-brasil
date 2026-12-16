@@ -10,3 +10,8 @@
 .login-wa-ou { margin: 14px 0; text-align: center; font: 600 13px/18px var(--font-sans); color: var(--ink-muted); }
 .login-wa-btn svg { width: 20px; height: 20px; margin-right: 8px; }
 @media (prefers-reduced-motion: reduce) { .login-wa-dot { animation: none; opacity: 1; } }
+
+/* Presente de boas-vindas (WelcomeOffer): sobrelinha em carimbo, preço em Gloock pelo .titulo-card */
+.presente-card { text-align: left; }
+.presente-over { margin: 0; font: 400 13px/16px var(--font-stamp); letter-spacing: .1em; text-transform: uppercase; color: var(--carimbo); }
+.presente-de { display: block; margin-top: 4px; font: 400 15px/20px var(--font-sans); color: var(--ink-muted); text-decoration: line-through; }

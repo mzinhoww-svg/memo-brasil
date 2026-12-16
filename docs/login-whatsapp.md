@@ -32,6 +32,15 @@ dela. A mensagem diz claramente "Quero entrar no Revela" e o bot avisa do acesso
 - **Pendente no gateway (fora deste repositório):** as respostas automáticas a opt-in e login saem ~1 s depois (`REPLY_GAP_MS`), fora
   da vaga de 60 a 90 s.
 
+## Presente de boas-vindas (régua de ofertas, item 1)
+
+Quem termina o assistente sem escolher faixa cai em `/criar/pronto/<id>`, que chama `claim_welcome_offer`: 20% em qualquer plano pago
+por 72 h (nunca depois do fim da festa), só para evento grátis criado nas últimas 24 h. Aparece na tela (cartão "Presente de boas-vindas")
+e no painel enquanto vale; não manda WhatsApp. Quem veio da home com `?plano=` vai direto ao plano e não ganha o presente.
+Usa a mesma linha de `upgrade_offers` da oferta de limite: se o limite chega com o presente valendo, a oferta vira "limite"
+(20%, sem somar, prazo = o mais longo) e o aviso de limite sai como antes. Migração `20261217000200_presente_boas_vindas.sql`,
+teste `55_presente_boas_vindas.test.sql`.
+
 ## Publicar (depois do ok)
 ```
 supabase db push                                      # 20261217000100_login_whatsapp.sql
