@@ -23,7 +23,7 @@ for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     const { id } = await createViaWizard(page, { title: "Axe plano" });
     await page.goto(`/painel/${id}/plano`);
-    await page.getByRole("heading", { name: "De que tamanho é a festa?" }).waitFor();
+    await page.getByRole("heading", { name: "Quantos convidados vão à festa?" }).waitFor();
     await page.evaluate(() => document.fonts.ready);
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     const problems = r.violations.map((v) => `[${v.impact}] ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
@@ -32,20 +32,20 @@ for (const width of [390, 1280]) {
 }
 
 for (const width of [390, 1280]) {
-  test(`axe: 0 violações nos 8 passos do assistente de criação a ${width}px`, async ({ page }) => {
+  test(`axe: 0 violações nos 7 passos do assistente de criação a ${width}px`, async ({ page }) => {
     test.setTimeout(150_000);
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/criar");
     await seedHost(page, "Emy");
     const problems: string[] = [];
-    for (let passo = 1; passo <= 8; passo++) {
-      await page.getByText(`${passo}/8`, { exact: true }).waitFor();
+    for (let passo = 1; passo <= 7; passo++) {
+      await page.getByText(`${passo}/7`, { exact: true }).waitFor();
       await page.evaluate(() => document.fonts.ready);
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       for (const v of r.violations) problems.push(`passo ${passo} [${v.impact}] ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
       if (passo === 2) await page.getByLabel("Nome do evento").fill("Axe");
       if (passo === 4) await page.getByRole("button", { name: /Quando a festa acabar/ }).click();
-      if (passo < 8) await page.getByRole("button", { name: "Próximo" }).click();
+      if (passo < 7) await page.getByRole("button", { name: "Próximo" }).click();
     }
     expect(problems, problems.join("\n")).toEqual([]);
   });

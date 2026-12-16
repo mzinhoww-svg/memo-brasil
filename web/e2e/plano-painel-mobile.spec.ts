@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
  * EMULAÇÃO de viewport no Chromium: não substitui aparelho físico (iOS Safari: barra dinâmica, teclado).
  */
 const NATIVO = process.env.NEXT_PUBLIC_VALIDAPAY_CHECKOUT === "1";
-const BOTAO = NATIVO ? /^Escolher para Casamento · R\$ 189$/ : /^Pagar com Mercado Pago · R\$\s189,00$/;
+const BOTAO = NATIVO ? /^Escolher para Festa · R\$ 29$/ : /^Pagar com Mercado Pago · R\$\s29,00$/; // o primeiro plano acima do atual vem escolhido
 const TAMANHOS = [
   { nome: "390×844", width: 390, height: 844 },
   { nome: "360×640", width: 360, height: 640 },
@@ -24,22 +24,21 @@ async function abrir(page: Page, vp: { width: number; height: number }, query = 
 }
 
 for (const vp of TAMANHOS) {
-  test(`plano no quadro em ${vp.nome}: Confirmar visível sem rolar, sem rolagem lateral, h1 único e abas`, async ({ page }) => {
+  test(`plano no quadro em ${vp.nome}: Confirmar visível sem rolar, sem rolagem lateral, h1 único e sem abas`, async ({ page }) => {
     const botao = await abrir(page, vp);
     // sem rolar nada: o botão está inteiro na tela
     await expect(botao).toBeInViewport({ ratio: 1 });
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
-    // quadro: um h1 ("Plano"), abas presentes com Plano atual, sem migalhas nem menu lateral
+    // quadro: um h1 ("Plano"), sem abas no celular (P1), sem migalhas nem menu lateral
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plano");
-    await expect(page.getByRole("navigation", { name: "Seções do painel" })).toBeVisible();
-    await expect(page.locator('.pf-tabs [aria-current="page"]')).toHaveText("Plano");
+    await expect(page.getByRole("navigation", { name: "Seções do painel" })).toBeHidden();
     await expect(page.getByRole("navigation", { name: "Trilha de navegação" })).toHaveCount(0);
     await expect(page.locator(".scr")).toHaveCount(0);
-    // alvos de toque de 44 px (botão e abas)
-    const alturas = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".pf-foot .rv-btn, .pf-tab, .pf-head .rv-icon-btn")].map((e) => Math.round(e.getBoundingClientRect().height)));
-    expect(alturas.length).toBeGreaterThan(3);
+    // alvos de toque de 44 px (botão principal e seta)
+    const alturas = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".pf-foot .rv-btn, .pf-head .rv-icon-btn")].map((e) => Math.round(e.getBoundingClientRect().height)));
+    expect(alturas.length).toBeGreaterThanOrEqual(2);
     for (const h of alturas) expect(h).toBeGreaterThanOrEqual(44);
     // o corpo reserva a altura do rodapé: rolando até o fim, o último item termina acima dele e o botão segue à vista
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
