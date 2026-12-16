@@ -19,9 +19,9 @@ export function ApoioOffline({
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
-          <div className="vf-title">
+          <h1 className="vf-title" style={{ margin: 0 }}>
             {title}
-          </div>
+          </h1>
           <button className="glass" aria-label="Flash">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M13 2L4 14h7l-1 8 9-12h-7z" />

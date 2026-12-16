@@ -25,9 +25,9 @@ export function ApoioAjuda({ faqs = FAQ_REF, openId = "app", query = "", support
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="rv-title" style={{ "fontSize": "18px" }}>
+          <h1 className="rv-title" style={{ "fontSize": "18px" }}>
             Ajuda
-          </span>
+          </h1>
           <span style={{ "width": "44px" }} />
         </div>
         <label className="rv-field" style={{ "marginTop": "16px" }}>

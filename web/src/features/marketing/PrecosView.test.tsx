@@ -40,4 +40,14 @@ describe("PrecosView (30 · Preços)", () => {
     expect(await screen.findByText("Não deu para carregar os preços agora")).toBeInTheDocument();
     expect(screen.queryByTestId("preco-gratis")).toBeNull();
   });
+  it("enquanto o catálogo chega, mostra esqueleto no lugar dos planos e anuncia o carregamento", async () => {
+    let done!: () => void;
+    api.listPublicPlans.mockReturnValue(new Promise((r) => { done = () => r(ALL); })); api.getPublicSettings.mockResolvedValue(S);
+    render(<PrecosView />);
+    expect(screen.getAllByTestId("esqueleto-preco")).toHaveLength(3);
+    expect(screen.getByRole("status")).toHaveTextContent("Carregando os preços…");
+    done();
+    expect(await screen.findByTestId("preco-ate150")).toBeInTheDocument();
+    expect(screen.queryByTestId("esqueleto-preco")).toBeNull();
+  });
 });
