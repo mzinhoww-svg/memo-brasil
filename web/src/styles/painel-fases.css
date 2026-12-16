@@ -35,6 +35,8 @@
   .dz .safe { padding-left: var(--space-8); padding-right: var(--space-8); padding-top: var(--space-8); }
   .dz-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-12); align-items: start; }
   .dz-side > section:first-child .dz-group-h { margin-top: var(--space-4); }
+  /* dentro do quadro do painel (coluna de 480 px) continua uma coluna só */
+  .pf .dz-cols { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) { .dz .pcard { transition: none; } }
