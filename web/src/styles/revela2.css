@@ -94,7 +94,7 @@ body.rv2 { margin: 0; background: var(--bg); color: var(--ink); font-family: var
 
 /* Tab bar: régua inferior, sem pílula */
 .rv-tabbar { display: flex; justify-content: space-around; align-items: center; height: 64px; background: var(--nav-glass); box-shadow: inset 0 1px 0 var(--line); width: 100%; box-sizing: border-box; }
-.rv-tab { flex: 1; height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--ink-faint); font: 600 11px/14px var(--font-sans); text-decoration: none; }
+.rv-tab { flex: 1; height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--ink-muted); font: 600 12px/14px var(--font-sans); text-decoration: none; }
 .rv-tab svg { width: 24px; height: 24px; }
 .rv-tab--on { color: var(--ink); }
 .rv-tab--on svg { color: var(--revela); }

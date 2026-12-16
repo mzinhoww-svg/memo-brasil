@@ -51,7 +51,7 @@ describe("PainelShell: rotas migradas para o PainelFrame", () => {
     m.path = "/painel/e1/conteudo";
     render(<PainelShell><p>x</p></PainelShell>);
     const labels = within(screen.getByRole("navigation", { name: "Seções do painel" })).getAllByRole("link").map((a) => a.textContent?.replace(/\d+$/, ""));
-    expect(labels).toEqual(["Geral", "Plano", "Conteúdo", "Convidados", "Momentos", "QR", "Aparência", "Ajustes", "Downloads"]);
+    expect(labels).toEqual(["Geral", "Plano", "Conteúdo", "Convidados", "Programação", "QR", "Aparência", "Ajustes", "Downloads"]);
   });
 
   it.each([

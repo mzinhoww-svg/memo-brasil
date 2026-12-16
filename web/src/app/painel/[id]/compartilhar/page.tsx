@@ -12,6 +12,7 @@ import { siteOrigin } from "@/lib/site";
 import { inviteMessage } from "@/features/invitations/message";
 import { QRCompartilhar } from "@/revela/screens/QRCompartilhar";
 import { QrSvg, useFlash } from "@/revela/painel-ui";
+import { wrapOf } from "@/domain/options";
 
 // a folha de download (PDF/PNG do QR) só abre no toque: fora do bundle da página
 const QrDownloadSheet = dynamic(() => import("@/features/invitations/QrDownload").then((m) => m.QrDownloadSheet), { ssr: false });
@@ -43,7 +44,7 @@ export default function Compartilhar() {
   return (
     <>
       <QRCompartilhar
-        cam={`/revela/3d/cam-${event.cameraStyle}-960.webp`}
+        cam={`/revela/3d/cam-${wrapOf(event.cameraStyle)}-960.webp`}
         link={`${origin.replace(/^https?:\/\//, "")}/e/${event.code}`} copied={copied}
         onClose={() => router.push(`/painel/${event.id}`)}
         onCopy={() => void copy()}
