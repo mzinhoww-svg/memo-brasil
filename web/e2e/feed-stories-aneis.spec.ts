@@ -6,10 +6,10 @@ for (const [w, h] of [[390, 844], [768, 1024]] as const) {
     await page.setViewportSize({ width: w, height: h });
     await page.goto("/dev/seed");
     await page.waitForURL(/agora/);
-    const row = page.locator(".stories").first();
+    const row = page.locator(".cv-people").first();
     await expect(row).toBeVisible();
     const rowBox = (await row.boundingBox())!;
-    const avatars = row.locator(".story .avatar");
+    const avatars = row.locator(".cv-person i");
     expect(await avatars.count()).toBeGreaterThan(1);
     for (let i = 0; i < await avatars.count(); i++) {
       const b = (await avatars.nth(i).boundingBox())!;

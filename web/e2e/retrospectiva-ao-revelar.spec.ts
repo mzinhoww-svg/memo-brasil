@@ -12,9 +12,9 @@ test("revelou no meio da festa: o feed mostra o link da retrospectiva e Download
   await postViaFile(page, code);
   await page.clock.fastForward("04:00"); // revelou; a festa (6 h) segue
   await page.goto(`/e/${code}/agora`);
-  await expect(page.locator("article.post").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Ver a retrospectiva" })).toBeVisible();
-  await page.getByRole("link", { name: "Ver a retrospectiva" }).click();
+  await expect(page.locator("article.cv-post").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Ver a retrospectiva/ })).toBeVisible();
+  await page.getByRole("link", { name: /^Ver a retrospectiva/ }).click();
   await expect(page.getByText("A retrospectiva ainda não abriu.")).toHaveCount(0);
 
   // volta a ser o anfitrião e confere o cartão em Downloads

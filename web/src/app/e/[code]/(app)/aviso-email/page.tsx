@@ -54,7 +54,7 @@ export default function AvisoEmail() {
     setBusy(true);
     const ok = await optOutMine(event.id);
     setBusy(false);
-    if (ok) { setMine(await getMyEmail(event.id)); setEmail(""); setNote("Pronto, sem mais e-mails. As fotos continuam no feed."); }
+    if (ok) { setMine(await getMyEmail(event.id)); setEmail(""); setNote("Pronto, sem mais e-mails. As fotos continuam na Festa."); }
     else setNote(emailFailureText("unavailable"));
   }
 

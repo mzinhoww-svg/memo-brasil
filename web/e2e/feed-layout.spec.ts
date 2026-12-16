@@ -9,21 +9,22 @@ for (const vp of [{ width: 430, height: 932 }, { width: 360, height: 740 }]) {
     await switchPerson(page, code, "Ana");
     for (let i = 0; i < 3; i++) await postViaFile(page, code);
     await page.goto(`/e/${code}/agora`);
-    const posts = page.locator("article.post");
+    const posts = page.locator("article.cv-post");
     await expect(posts).toHaveCount(3);
 
-    const print = posts.first().locator(".rv-print");
+    const print = posts.first().locator(".cv-print");
     const box = await print.boundingBox();
     expect(box).not.toBeNull();
     expect(Math.abs((box?.width ?? 0) - (vp.width - 40))).toBeLessThanOrEqual(2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    const img = await posts.first().locator(".rv-print img").boundingBox();
+    await expect(posts.first().locator(".cv-print img")).toBeVisible();
+    const img = await posts.first().locator(".cv-print img").boundingBox();
     expect(img && box && img.width <= box.width && img.height <= box.height).toBe(true);
 
     const last = posts.last();
     await last.scrollIntoViewIfNeeded();
-    await page.locator(".safe").evaluate((el) => { el.scrollTop = el.scrollHeight; });
-    const tabs = await page.locator(".tabs").boundingBox();
+    await page.locator(".cv-scroll").evaluate((el) => { el.scrollTop = el.scrollHeight; });
+    const tabs = await page.locator(".cv-bar").boundingBox();
     const end = await last.boundingBox();
     expect(tabs).not.toBeNull();
     expect((end?.y ?? 0) + (end?.height ?? 0)).toBeLessThanOrEqual((tabs?.y ?? 0) + 1);

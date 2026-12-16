@@ -47,9 +47,10 @@ test("álbum manual: onboarding com galeria, busca indisponível não envia nada
   await switchPerson(page, code, "Ana");
   await postViaFile(page, code);
   await setFlag(page, "ui");
-  await page.goto(`/e/${code}/agora`);
+  await page.goto(`/e/${code}/minhas`);
+  // na aba Fotos, a linha "Minhas Fotos" leva ao álbum (favoritas, encontradas)
   const tab = page.locator('[data-tab="fotos"]');
-  await expect(tab).toHaveText("Minhas Fotos");
+  await expect(tab).toContainText("Minhas Fotos");
   await tab.click();
   await page.waitForURL(/minhas-fotos$/);
 
@@ -111,7 +112,7 @@ test("busca simulada: consentimento explícito, resultados só visíveis, oculta
   await switchPerson(page, code, "Ana");
   await postViaFile(page, code);
   await page.goto(`/e/${code}/agora`);
-  const photoId = await page.locator("article.post").first().getAttribute("data-post-id");
+  const photoId = await page.locator("article.cv-post").first().getAttribute("data-post-id");
   expect(photoId).toBeTruthy();
   await setFlag(page, "face");
   await page.goto(`/e/${code}/minhas-fotos`);

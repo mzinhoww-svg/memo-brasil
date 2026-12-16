@@ -18,6 +18,8 @@ export interface CvFotoAbertaProps {
   onComment?: () => void;
   onMore?: () => void;
   onDownload?: () => void;
+  /** primeira vez que a foto abre: sai do banho do laboratório (rv-develop) */
+  develop?: boolean;
 }
 
 /**
@@ -101,7 +103,7 @@ export function CvFotoAberta(p: CvFotoAbertaProps) {
         <div ref={stage} className="cv-viewer__stage">
           <div style={{ width: "100%", display: "grid", placeItems: "center" }}>
             <span className="cv-viewer__photo" style={{ display: "block", width: "min(100%, calc((100dvh - 330px) * .72))" }}>
-              <CvPrint id={`aberta-${x.id}`} src={x.full} alt={`Foto de ${x.author}`} capLeft={x.stamp} capRight={`por ${x.author}`} eager />
+              <CvPrint id={`aberta-${x.id}`} src={x.full} alt={`Foto de ${x.author}`} capLeft={x.stamp} capRight={`por ${x.author}`} eager develop={p.develop} />
             </span>
           </div>
           {p.onPrev && <button type="button" className="cv-iconbtn cv-viewer__nav rv-press" style={{ left: 4 }} aria-label="Foto anterior" onClick={p.onPrev}><IcVoltar /></button>}

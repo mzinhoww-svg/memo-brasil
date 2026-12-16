@@ -62,7 +62,7 @@ export function ConvidadoFim({ taken = 27, ended, revealed, remainingMs = 13 * 3
           {ended ? "A câmera fechou" : "Seu filme acabou"}
         </h1>
         <p className="rv-body muted" style={{ "margin": "12px 0 0", "maxWidth": "300px" }}>
-          {body ?? `Suas ${taken} fotos estão no laboratório. Quando todas forem reveladas, você recebe um aviso e elas entram no feed do evento.`}
+          {body ?? `Suas ${taken} fotos estão no laboratório. Quando todas forem reveladas, você recebe um aviso e elas aparecem na Festa.`}
         </p>
         <div className="grow" />
         {!revealed && ms > 0 && (
@@ -100,8 +100,8 @@ export function ConvidadoFim({ taken = 27, ended, revealed, remainingMs = 13 * 3
         )}
         {!revealed && extra}
         {revealed && feedHref
-          ? <Link href={feedHref} className="rv-btn rv-btn--block rv-btn--primary">Ver o feed</Link>
-          : <button type="button" className="rv-btn rv-btn--block" aria-disabled="true">Ver o feed quando abrir</button>}
+          ? <Link href={feedHref} className="rv-btn rv-btn--block rv-btn--primary">Ver a Festa</Link>
+          : <button type="button" className="rv-btn rv-btn--block" aria-disabled="true">Ver a Festa quando revelar</button>}
       </div>
       <div className="home-ind" />
       <div className="grain" />

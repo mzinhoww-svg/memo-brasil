@@ -87,7 +87,7 @@ test("publicado: revelação programada (espera, contagem, revelação sem rede)
   await context.setOffline(true);
   await page.clock.fastForward("04:00");
   await expect(page.getByTestId("transicao-revelacao")).toBeVisible();
-  await page.getByRole("button", { name: "Abrir o feed" }).click({ timeout: 8000 });
+  await page.getByRole("button", { name: "Ver as fotos" }).click({ timeout: 8000 });
   await expect(page.locator("article.post .rv-print img").first()).toBeVisible();
   await context.setOffline(false);
 });

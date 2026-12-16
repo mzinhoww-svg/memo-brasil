@@ -308,3 +308,11 @@
 .cv-timeline li[data-state="on"] time { color: var(--carimbo); }
 .cv-timeline li[data-state="on"] > span { font-weight: 700; }
 .cv-timeline li[data-state="on"] > span::before { background: var(--revela); }
+
+/* abas da direção nova em telas que ainda não usam a moldura .cv (ex.: Minhas Fotos): presas ao pé da janela */
+.cv-fixedbar {
+  --cv-bar-h: 64px;
+  --cv-bar-gap: max(var(--space-3), env(safe-area-inset-bottom));
+  position: fixed; z-index: 40; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: min(100%, 480px); height: 0;
+}

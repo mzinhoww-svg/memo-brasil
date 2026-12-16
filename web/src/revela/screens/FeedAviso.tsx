@@ -12,7 +12,7 @@ export interface FeedAvisoProps {
   onOpen?: () => void;
 }
 
-export function FeedAviso({ stamp = "DOM 15 MAR", time = "12:00", body = "As 418 fotos de Ana & Leo estão no feed. 27 são suas.", background = "/revela/ref/sc-pista.jpg", onOpen }: FeedAvisoProps = {}) {
+export function FeedAviso({ stamp = "DOM 15 MAR", time = "12:00", body = "As 418 fotos de Ana & Leo estão na Festa. 27 são suas.", background = "/revela/ref/sc-pista.jpg", onOpen }: FeedAvisoProps = {}) {
   const tap = onOpen && { role: "button" as const, tabIndex: 0, "aria-label": "Abrir a notificação: Revelou!", style: { cursor: "pointer" }, onClick: onOpen, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); } } };
   return (
     <>

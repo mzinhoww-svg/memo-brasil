@@ -3,7 +3,7 @@
 import { HostBar } from "./HostBar";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type UIEvent } from "react";
-import { retrospectiveOpen, isRevealed } from "@/domain/event";
+import { eventStatus, retrospectiveOpen, isRevealed } from "@/domain/event";
 import { visiblePhotos, type ReactionKind } from "@/domain/photo";
 import { useApp } from "@/features/app/provider";
 import { usePhotoUrls } from "@/features/app/hooks";
@@ -131,7 +131,7 @@ export function RevealedFeed() {
   // virada da revelação: se o feed nasceu da passagem pendente → revelada, as primeiras fotos chegam borradas e viram fotos reais
   const [veil, setVeil] = useState<{ ids: string[]; done: boolean } | null>(null);
   const [unveiled, setUnveiled] = useState<ReadonlySet<string>>(new Set());
-  if (veil === null && !direcao && developed && !TURNED.has(event.id) && page.length > 0) setVeil({ ids: page.slice(0, 4).map((p) => p.id), done: false });
+  if (veil === null && developed && !TURNED.has(event.id) && page.length > 0) setVeil({ ids: page.slice(0, 4).map((p) => p.id), done: false });
   const [veilWaited, setVeilWaited] = useState(false);
   useEffect(() => {
     if (!veil) return;
@@ -143,8 +143,8 @@ export function RevealedFeed() {
     if (!veil || veil.done || celebrating || turning.current) return;
     if (!veilWaited && veil.ids.some((id) => !urls[id])) return; // espera as fotos reais chegarem
     const items = veil.ids.flatMap((id) => {
-      const post = document.querySelector(`article.post[data-post-id="${id}"]`);
-      const photo = post?.querySelector<HTMLElement>(".rv-print img");
+      const post = document.querySelector(`article.post[data-post-id="${id}"], article.cv-post[data-post-id="${id}"]`);
+      const photo = post?.querySelector<HTMLElement>(".rv-print img, .cv-print img");
       return photo ? [{ id, photo, lock: post?.querySelector<HTMLElement>(".rvm-lock") ?? undefined }] : [];
     });
     turning.current = true;
@@ -227,11 +227,12 @@ export function RevealedFeed() {
       id: p.id, thumb: urls[p.id] ?? "", full: fullUrls[p.id] ?? urls[p.id] ?? "", author: firstName(p.authorName), avatar: initialOf(p.authorName),
       pose: poseLabel(p, all, event), stamp: printStamp(photoMoment(p), event.timezone), moment: p.moment, caption: p.caption,
       likes: likeCount(p.id), comments: counts[p.id] ?? 0, liked: Boolean(mine(p.id)),
+      veiled: Boolean(veil && !veil.done && veil.ids.includes(p.id) && !unveiled.has(p.id)),
     });
     return (
       <>
         <CvFestaRevelada
-          stamp={stampDay(event.startAt, event.timezone)} title={event.title} live={false} revealLine={revealShort(event, true)}
+          stamp={stampDay(event.startAt, event.timezone)} title={event.title} live={eventStatus(event, now) === "ativo"} revealLine={revealShort(event, revealed)}
           notice={cvNotice} agenda={agenda.resumo} onAgenda={agenda.onAgenda} tabs={cvTabs}
           hostBar={viewer.host ? (
             <div style={{ marginBottom: "var(--space-3)" }}>
@@ -256,7 +257,7 @@ export function RevealedFeed() {
         />
         {openPhoto && (
           <CvFotoAberta
-            photo={toCv(openPhoto)} position={`${open + 1} de ${shown.length}`}
+            photo={toCv(openPhoto)} position={`${open + 1} de ${shown.length}`} develop={develop}
             reactions={reactionItems(openPhoto.id, reactions, user.id).map((r) => ({ kind: r.id, label: r.label, count: r.count, mine: Boolean(r.on) }))}
             onClose={shared.close} onPrev={open > 0 ? () => shared.go(shown[open - 1].id) : undefined} onNext={open < shown.length - 1 ? () => shared.go(shown[open + 1].id) : undefined}
             onReact={(k) => void onReact(openPhoto.id, k as ReactionKind)} onComment={() => setCommentsFor(openPhoto.id)} onMore={() => setMoreFor(openPhoto.id)}

@@ -137,8 +137,8 @@ export interface CvFestaReveladaProps extends CvFestaBase {
   onScroll?: (e: UIEvent<HTMLDivElement>) => void;
 }
 
-const likes = (n: number) => (n === 1 ? "1 curtida" : `${n} curtidas`);
-const comments = (n: number) => (n === 0 ? "Comentar" : n === 1 ? "Ver o comentário" : `Ver os ${n} comentários`);
+const likes = (n: number) => (n === 0 ? "Nenhuma curtida ainda" : n === 1 ? "1 curtida" : `${n} curtidas`);
+const comments = (n: number) => (n === 1 ? "Ver o comentário" : `Ver os ${n} comentários`);
 
 /** Festa depois da revelação: quem fotografou, e as fotos impressas uma abaixo da outra (ou em grade). */
 export function CvFestaRevelada(p: CvFestaReveladaProps) {
@@ -172,17 +172,17 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
           </div>
         </div>
         {view === "grade" ? (
-          <div className="cv-grid">
+          <div className="cv-grid" data-testid="feed-grade">
             {shown.map((x, i) => <CvPrint key={x.id} id={x.id} src={x.thumb} alt={`Abrir a foto de ${x.author}, ${x.pose}`} capRight={x.author} onOpen={() => p.onOpen(x.id)} flat eager={i < 9} />)}
           </div>
         ) : shown.map((x, i) => (
-          <article key={x.id} className="cv-post" aria-label={`Foto de ${x.author}, ${x.pose}`}>
+          <article key={x.id} className="cv-post" data-post-id={x.id} aria-label={`Foto de ${x.author}, ${x.pose}`}>
             <div className="cv-post__h">
               <span className="cv-avatar" aria-hidden="true">{x.avatar}</span>
               <div className="cv-post__who"><b>{x.author}</b><span>{x.pose}</span></div>
               <button type="button" className="cv-iconbtn cv-iconbtn--ghost" aria-label={`Mais opções da foto de ${x.author}`} onClick={() => p.onMore(x.id)}><IcMais /></button>
             </div>
-            <CvPrint id={x.id} src={x.thumb} alt={`Abrir a foto de ${x.author}`} capLeft={x.stamp} capRight={x.author} onOpen={() => p.onOpen(x.id)} eager={i < 2} />
+            <CvPrint id={x.id} src={x.thumb} alt={`Abrir a foto de ${x.author}`} capLeft={x.stamp} capRight={x.author} onOpen={() => p.onOpen(x.id)} eager={i < 2} veiled={x.veiled} />
             <div className="cv-post__acts">
               <button type="button" className="cv-act rv-press" aria-pressed={x.liked} aria-label={x.liked ? "Tirar curtida" : "Curtir"} onClick={() => p.onLike(x.id)}><IcCoracao /></button>
               <button type="button" className="cv-act rv-press" aria-label="Comentar" onClick={() => p.onComments(x.id)}><IcComentario /></button>
@@ -192,7 +192,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
             </div>
             <p className="cv-post__meta"><b className="cv-num">{likes(x.likes)}</b></p>
             {x.caption && <p className="cv-post__meta"><b>{x.author}</b> {x.caption}</p>}
-            <button type="button" className="cv-post__more" onClick={() => p.onComments(x.id)}>{comments(x.comments)}</button>
+            {x.comments > 0 && <button type="button" className="cv-post__more" onClick={() => p.onComments(x.id)}>{comments(x.comments)}</button>}
           </article>
         ))}
         {shown.length === 0 && (

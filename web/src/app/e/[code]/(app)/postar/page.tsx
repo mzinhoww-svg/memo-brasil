@@ -474,7 +474,7 @@ function PostarSession() {
   );
 
   if (phase === "publicada") return (
-    <GuestShell closeHref={close} action={<div className="app-stack-sm"><Button href={close} block>Ver o feed</Button>{(left === null || left > 0) && <Button variant="secundario" block onClick={again}>Tirar outra</Button>}</div>}>
+    <GuestShell closeHref={close} action={<div className="app-stack-sm"><Button href={close} block>Ver a Festa</Button>{(left === null || left > 0) && <Button variant="secundario" block onClick={again}>Tirar outra</Button>}</div>}>
       <div className="rv-stack" aria-hidden="true"><span className="rvl-print rvl-print--back" /><span className="rvl-print rvl-print--back" /><span className="rvl-print rvl-print--back" /></div>
       <div className="rv-guest__center">
         <h1 className="titulo-pagina app-h1">Foi para o laboratório</h1>
@@ -500,9 +500,9 @@ function PostarSession() {
     const ms = event.revealEnabled && event.revealAt ? Math.max(0, event.revealAt - now) : 0;
     const notify = typeof Notification !== "undefined" && Notification.permission === "granted";
     const text = ended
-      ? (revealed ? "Não dá mais para fotografar. As fotos já estão no feed do evento." : "Não dá mais para fotografar. Suas fotos estão no laboratório até a revelação.")
-      : revealed ? `Suas ${used} fotos já estão no feed do evento.`
-      : notify ? undefined : `Suas ${used} fotos estão no laboratório. Quando todas forem reveladas, elas entram no feed do evento.`;
+      ? (revealed ? "Não dá mais para fotografar. As fotos já estão na Festa." : "Não dá mais para fotografar. Suas fotos estão no laboratório até a revelação.")
+      : revealed ? `Suas ${used} fotos já estão na Festa.`
+      : notify ? undefined : `Suas ${used} fotos estão no laboratório. Quando todas forem reveladas, elas aparecem na Festa.`;
     return (
       <EventTheme wrap={event.cameraStyle}>
         <ConvidadoFim taken={used} ended={ended} revealed={revealed} remainingMs={ms} notify={notify} body={text} closeHref={close} feedHref={close}

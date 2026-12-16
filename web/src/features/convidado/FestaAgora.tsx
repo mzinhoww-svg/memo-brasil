@@ -72,7 +72,7 @@ export function RetroRow() {
   return (
     <div className="cv-list" style={{ marginTop: "var(--space-3)" }}>
       <Link href={`/e/${event.code}/retrospectiva`} className="cv-row rv-press">
-        <span className="cv-row__text"><span>A retrospectiva da festa</span><small>Os números de quem fotografou o quê</small></span>
+        <span className="cv-row__text"><span>Ver a retrospectiva</span><small>Os números de quem fotografou o quê</small></span>
         <span className="cv-row__chev"><IcSeta /></span>
       </Link>
     </div>

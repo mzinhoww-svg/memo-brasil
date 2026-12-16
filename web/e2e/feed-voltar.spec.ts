@@ -7,7 +7,7 @@ import { createViaWizard, postViaFile, switchPerson } from "./helpers";
  * com o relógio de teste (`?agora=`, guardado na sessão), como em flows.spec.ts.
  */
 const HOURS = 3_600_000;
-const SAFE = ".scr .safe";
+const SAFE = ".cv-scroll";
 
 /** Evento de exemplo (12 fotos, revelação desligada) com o anfitrião Emy, direto no Feed. */
 async function seedDemo(page: Page): Promise<string> {
@@ -23,14 +23,14 @@ const savedTop = (page: Page, code: string) =>
   }, code);
 
 /** O link "Ver a retrospectiva" fica no topo da lista; o clique por script não rola o Feed antes de navegar. */
-const openRetroKeepingScroll = (page: Page) => page.getByRole("link", { name: "Ver a retrospectiva" }).evaluate((el) => (el as HTMLElement).click());
+const openRetroKeepingScroll = (page: Page) => page.getByRole("link", { name: /^Ver a retrospectiva/ }).evaluate((el) => (el as HTMLElement).click());
 
 for (const vp of [{ width: 390, height: 844 }, { width: 430, height: 932 }]) {
   test(`${vp.width}×${vp.height}: voltar da Retrospectiva e das abas devolve o Feed à posição em que estava`, async ({ page }) => {
     await page.setViewportSize(vp);
     const code = await seedDemo(page);
     await page.goto(`/e/${code}/agora?agora=${Date.now() + 9 * HOURS}`);
-    const posts = page.locator("article.post");
+    const posts = page.locator("article.cv-post");
     await expect(posts).toHaveCount(12);
 
     const safe = page.locator(SAFE);
@@ -50,7 +50,7 @@ for (const vp of [{ width: 390, height: 844 }, { width: 430, height: 932 }]) {
     // Feed → Minhas → aba Feed
     await page.getByRole("link", { name: "Fotos", exact: true }).click();
     await expect(page).toHaveURL(/\/minhas/);
-    await page.getByRole("link", { name: "Feed", exact: true }).click();
+    await page.getByRole("link", { name: "Festa", exact: true }).click();
     await expect(page).toHaveURL(/\/agora/);
     await expect(posts).toHaveCount(12);
     await expect.poll(() => safe.evaluate((el, t) => Math.abs(el.scrollTop - t), target)).toBeLessThanOrEqual(40);
@@ -58,11 +58,11 @@ for (const vp of [{ width: 390, height: 844 }, { width: 430, height: 932 }]) {
     // Feed → Você → aba Feed
     await page.getByRole("link", { name: "Você", exact: true }).click();
     await expect(page).toHaveURL(/\/voce/);
-    await page.getByRole("link", { name: "Feed", exact: true }).click();
+    await page.getByRole("link", { name: "Festa", exact: true }).click();
     await expect.poll(() => safe.evaluate((el, t) => Math.abs(el.scrollTop - t), target)).toBeLessThanOrEqual(40);
 
     // autores (stories) rolam na horizontal sem barra visível
-    const stories = page.locator(".stories");
+    const stories = page.locator(".cv-people");
     expect(await stories.evaluate((el) => getComputedStyle(el).overflowX)).toBe("auto");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
@@ -79,7 +79,7 @@ test("430×932: a paginação do Feed (mais de 20 fotos) volta igual depois da R
     for (let i = 0; i < 10; i++) await postViaFile(page, code);
   }
   await page.goto(`/e/${code}/agora?agora=${Date.now() + 7 * HOURS}`);
-  const posts = page.locator("article.post");
+  const posts = page.locator("article.cv-post");
   await expect(posts).toHaveCount(20);
   const safe = page.locator(SAFE);
   // rola até o fim: a sentinela pede a segunda página
@@ -105,13 +105,13 @@ test("link direto para a Retrospectiva: voltar cai no Feed, dentro do app, sem r
   await page.getByRole("link", { name: "Voltar" }).click();
   await expect(page).toHaveURL(new RegExp(`/e/${code}/agora`));
   expect(page.url().startsWith(origin)).toBe(true);
-  await expect(page.locator("article.post").first()).toBeVisible();
+  await expect(page.locator("article.cv-post").first()).toBeVisible();
   // a entrada da Retrospectiva foi trocada: voltar mais uma vez não reabre a Retrospectiva
   await page.goBack();
   await expect(page).not.toHaveURL(/\/retrospectiva/);
 });
 
-test("anfitrião: Painel → Feed → Retrospectiva → voltar → Painel pela aba", async ({ page }) => {
+test("anfitrião: Painel → Festa → Retrospectiva → voltar → Painel pela faixa do anfitrião", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const { code, id } = await createViaWizard(page, { title: "Ciclo do anfitrião", reveal: "desligada" });
   await postViaFile(page, code);
@@ -122,10 +122,10 @@ test("anfitrião: Painel → Feed → Retrospectiva → voltar → Painel pela a
   await expect(page).toHaveURL(new RegExp(`/e/${code}/agora`));
   await expect(page.getByTestId("host-bar")).toBeVisible();
 
-  await page.getByRole("link", { name: "Ver a retrospectiva" }).click();
+  await page.getByRole("link", { name: /^Ver a retrospectiva/ }).click();
   await expect(page).toHaveURL(/\/retrospectiva/);
   await page.getByRole("link", { name: "Voltar" }).click();
   await expect(page).toHaveURL(new RegExp(`/e/${code}/agora`));
-  await page.getByRole("link", { name: "Painel do evento" }).click();
+  await page.getByTestId("host-bar").getByRole("link", { name: "Voltar ao painel" }).click();
   await expect(page).toHaveURL(new RegExp(`/painel/${id}$`));
 });

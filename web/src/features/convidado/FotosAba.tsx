@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { isRevealed, shotsLeft, eventStatus } from "@/domain/event";
@@ -19,6 +20,7 @@ import { CvFotoAberta } from "@/revela/convidado/CvFotoAberta";
 import { CvFotos, type CvFotosSeg } from "@/revela/convidado/CvFotos";
 import type { CvPhoto } from "@/revela/convidado/CvPrint";
 import { useSharedPhoto } from "@/revela/convidado/useSharedPhoto";
+import { IcRosto, IcSeta } from "@/revela/convidado/icons";
 import { useCvTabs } from "./tabs";
 
 type FaceState = "desligada" | "sem-selfie" | "pronta";
@@ -87,7 +89,17 @@ export function FotosAba({ initial }: { initial?: CvFotosSeg }) {
         used={used} total={event.shotsPerPerson} takenAt={takenAt} mine={revealed ? mine.map(toCv) : []}
         face={face ? { state: face.state, photos: facePhotos.map(toCv), onSetup: () => router.push(`/e/${event.code}/minhas-fotos`) } : null}
         onOpen={shared.open} onRoll={roll.open} canShoot={canShoot} initial={initial}
-        extra={<div style={{ marginTop: "var(--space-5)" }}><WhatsappOptIn variant="compacta" eventId={event.id} revealed={revealed} />{note && <p className="cv-sub" role="status">{note}</p>}</div>}
+        extra={<div style={{ marginTop: "var(--space-5)" }}>
+          {faceUi && (
+            <div className="cv-list" style={{ marginBottom: "var(--space-4)" }}>
+              <Link href={`/e/${event.code}/minhas-fotos`} className="cv-row rv-press" data-tab="fotos">
+                <span className="cv-row__icon"><IcRosto /></span>
+                <span className="cv-row__text"><span>Minhas Fotos</span><small>Favoritas e as fotos em que você aparece</small></span>
+                <span className="cv-row__chev"><IcSeta /></span>
+              </Link>
+            </div>
+          )}
+          <WhatsappOptIn variant="compacta" eventId={event.id} revealed={revealed} />{note && <p className="cv-sub" role="status">{note}</p>}</div>}
       />
     );
   };

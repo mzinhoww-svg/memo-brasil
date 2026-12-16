@@ -9,7 +9,7 @@ test("anfitrião dentro do evento volta ao painel e a Meus eventos (aba, faixa d
 
   await page.goto(`/e/${code}/agora`);
   await expect(page.getByTestId("host-bar")).toBeVisible();
-  await page.getByRole("link", { name: "Painel do evento" }).click(); // aba
+  await page.getByTestId("host-bar").getByRole("link", { name: "Voltar ao painel" }).click(); // faixa do anfitrião na Festa
   await expect(page).toHaveURL(new RegExp(`/painel/${id}$`));
 
   await page.goto(`/e/${code}/voce`);

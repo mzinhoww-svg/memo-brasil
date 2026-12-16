@@ -8,7 +8,7 @@ test("feed: curtir, abrir a foto, comentar e denunciar", async ({ page }) => {
   await postViaFile(page, code);
   await page.goto(`/e/${code}/agora`);
 
-  const post = page.locator("article.post").first();
+  const post = page.locator("article.cv-post").first();
   await expect(post).toContainText("Ana");
   await expect(post).toContainText(/pose 1 de 10/);
   await expect(post.getByText("Nenhuma curtida ainda")).toBeVisible();
@@ -20,7 +20,7 @@ test("feed: curtir, abrir a foto, comentar e denunciar", async ({ page }) => {
   await expect(page.getByText("1 de 1", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /^Uau/ }).click();
   await expect(page.getByRole("button", { name: /^Uau/ })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Fechar" }).click();
+  await page.getByRole("button", { name: "Fechar a foto" }).click();
 
   // 24e: comentários
   await post.getByRole("button", { name: "Comentar", exact: true }).click();
@@ -34,7 +34,7 @@ test("feed: curtir, abrir a foto, comentar e denunciar", async ({ page }) => {
   await expect(post.getByText("Ver o comentário")).toBeVisible();
 
   // 24g: denunciar a foto pelo Mais
-  await post.getByRole("button", { name: "Mais" }).click();
+  await post.getByRole("button", { name: /^Mais opções da foto/ }).click();
   await page.getByRole("button", { name: "Pedir para remover" }).click();
   const denuncia = page.getByRole("dialog", { name: "Denunciar esta foto" });
   await denuncia.getByRole("radio", { name: "Conteúdo impróprio" }).click();
@@ -42,13 +42,13 @@ test("feed: curtir, abrir a foto, comentar e denunciar", async ({ page }) => {
   await expect(denuncia.getByText("Denúncia enviada")).toBeVisible();
 });
 
-test("24i abre pelo sino com a folha do e-mail; 24j mostra link inválido sem servidor", async ({ page }) => {
+test("24i abre pelo link do e-mail com a folha do aviso; 24j mostra link inválido sem servidor", async ({ page }) => {
   const { code } = await createViaWizard(page, { title: "Aviso e-mail", reveal: "desligada" });
   await switchPerson(page, code, "Ana");
   await postViaFile(page, code);
   await page.goto(`/e/${code}/agora`);
-  await page.getByRole("link", { name: "Notificações" }).click();
-  await page.waitForURL(/aviso-email$/);
+  // o sino saiu da Festa (o aviso mora em Você); a página continua viva para quem chega pelo e-mail
+  await page.goto(`/e/${code}/aviso-email`);
   const sheet = page.getByRole("dialog", { name: "Aviso por e-mail" });
   await expect(sheet).toContainText("o único e-mail que enviamos");
   await expect(page.getByText("Revelou, Ana.")).toBeVisible();

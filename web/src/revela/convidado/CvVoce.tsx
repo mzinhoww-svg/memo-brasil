@@ -44,9 +44,9 @@ function Switch({ icon, label, detail, on, onToggle }: { icon: ReactNode; label:
   );
 }
 
-function LinkRow({ icon, label, href }: { icon: ReactNode; label: string; href: string }) {
+function LinkRow({ icon, label, href, testId }: { icon: ReactNode; label: string; href: string; testId?: string }) {
   return (
-    <Link href={href} className="cv-row rv-press">
+    <Link href={href} className="cv-row rv-press" data-testid={testId}>
       <span className="cv-row__icon">{icon}</span>
       <span className="cv-row__text"><span>{label}</span></span>
       <span className="cv-row__chev"><IcSeta /></span>
@@ -88,8 +88,8 @@ export function CvVoce(p: CvVoceProps) {
         <div className="cv-section">
           <h2 className="cv-label" style={{ margin: "0 0 var(--space-2) var(--space-4)" }}>Anfitrião</h2>
           <div className="cv-list">
-            <LinkRow icon={<IcFesta />} label="Voltar ao painel do evento" href={p.host.panelHref} />
-            <LinkRow icon={<IcCamera />} label="Meus eventos" href={p.host.eventsHref} />
+            <LinkRow icon={<IcFesta />} label="Voltar ao painel do evento" href={p.host.panelHref} testId="voce-painel" />
+            <LinkRow icon={<IcCamera />} label="Meus eventos" href={p.host.eventsHref} testId="voce-eventos" />
           </div>
         </div>
       )}
@@ -101,7 +101,7 @@ export function CvVoce(p: CvVoceProps) {
             : <Row icon={<IcAviso />} label="Avisar quando revelar" detail="No celular e por e-mail" />)}
           <Row icon={<IcEmail />} label="E-mail do aviso" detail={p.emailLabel ?? "Adicionar e-mail"} onClick={p.onEmail} />
           {p.whatsapp}
-          {p.face && <Row icon={<IcRosto />} label="Busca por rosto" detail={p.face} onClick={p.onFace} />}
+          {p.face && <Row icon={<IcRosto />} label="Minhas Fotos" detail={`Busca por rosto · ${p.face}`} onClick={p.onFace} />}
           {p.vibrar && <Switch icon={<IcCamera />} label="Vibrar ao fotografar" detail="E quando as fotos revelarem" on={p.vibrar.on} onToggle={p.vibrar.onToggle} />}
         </div>
       </div>

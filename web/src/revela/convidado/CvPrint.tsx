@@ -21,19 +21,22 @@ export interface CvPhoto {
   likes: number;
   comments: number;
   liked: boolean;
+  /** virada da revelação: chega borrada e com cadeado, e a animação troca pela real */
+  veiled?: boolean;
 }
 
 /**
  * Foto impressa: papel com borda, proporção 3:4 reservada (nada pula quando a imagem chega), entrada com fade.
  * Sem `src` mostra o verso do papel (hachura); `locked` põe o cadeado do laboratório.
  */
-export function CvPrint({ id, src, alt, capLeft, capRight, onOpen, locked, flat, eager }: { id?: string; src?: string; alt: string; capLeft?: string; capRight?: string; onOpen?: () => void; locked?: boolean; flat?: boolean; eager?: boolean }) {
+export function CvPrint({ id, src, alt, capLeft, capRight, onOpen, locked, flat, eager, veiled, develop }: { id?: string; src?: string; alt: string; capLeft?: string; capRight?: string; onOpen?: () => void; locked?: boolean; flat?: boolean; eager?: boolean; veiled?: boolean; develop?: boolean }) {
   const [loaded, setLoaded] = useState(false);
   const body = (
     <>
       <span className="cv-print__img" data-cv-photo={id}>
-        {src && <img src={src} alt={onOpen ? "" : alt} loading={eager ? "eager" : "lazy"} decoding="async" data-loaded={loaded} onLoad={() => setLoaded(true)} ref={(el) => { if (el?.complete && el.naturalWidth > 0 && !loaded) setLoaded(true); }} />}
+        {src && <img src={src} alt={onOpen ? "" : alt} loading={eager ? "eager" : "lazy"} decoding="async" className={veiled ? "rv-blurred" : develop ? "rv-develop" : undefined} data-loaded={loaded} onLoad={() => setLoaded(true)} ref={(el) => { if (el?.complete && el.naturalWidth > 0 && !loaded) setLoaded(true); }} />}
         {locked && <span className="cv-print__lock"><IcCadeado /></span>}
+        {veiled && <span className="rvm-lock" style={{ inset: 0 }}><IcCadeado /></span>}
       </span>
       {(capLeft || capRight) && <span className="cv-print__cap" aria-hidden="true"><span>{capLeft}</span>{capRight && <span>{capRight}</span>}</span>}
     </>
