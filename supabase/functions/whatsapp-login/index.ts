@@ -2,7 +2,9 @@
 // (webhook assinado) + o segredo do pedido que só o navegador que começou conhece. Nunca registra telefone, segredo, e-mail nem link.
 //   POST {action:"start", phone, marketing?}  → {requestId, secret, waLink, expiresAt?}
 //   POST {action:"poll", requestId, secret}    → {status: pendente|expirado|outro_numero|invalido|ok, tokenHash?}
+//   POST {action:"link", token}                → {status: ok|expirado|usado|invalido, tokenHash?, path?} (link logado das mensagens)
 import { createOptin } from "../_shared/wa-gateway.ts";
+import { handleLinkConsume } from "../_shared/wa-link.ts";
 import { handleLoginPoll, handleLoginStart, phoneTechnicalEmail } from "../_shared/wa-login.ts";
 import { sha256Hex } from "../_shared/wa-optin.ts";
 import { adminClient, corsPreflight, corsResponder, logWa, siteOrigin, waConfig } from "../_shared/wa-runtime.ts";
@@ -16,6 +18,21 @@ Deno.serve(async (req) => {
   let body: Record<string, unknown> = {};
   try { body = (await req.json()) as Record<string, unknown>; } catch { return json({ error: "invalid" }, 400); }
   const admin = adminClient();
+  const emailFor = async (userId: string) => {
+    const { data, error } = await admin.auth.admin.getUserById(userId);
+    if (error || !data.user) throw new Error("user");
+    if (data.user.email) return data.user.email;
+    const email = phoneTechnicalEmail(crypto.randomUUID());
+    const upd = await admin.auth.admin.updateUserById(userId, { email, email_confirm: true });
+    if (upd.error) throw new Error("email");
+    return email;
+  };
+  const magicLink = async (email: string) => {
+    const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email });
+    const hash = data?.properties?.hashed_token;
+    if (error || !hash) throw new Error("link");
+    return hash;
+  };
 
   try {
     if (body.action === "start") {
@@ -59,27 +76,27 @@ Deno.serve(async (req) => {
           if (error || !data.user) throw new Error("create");
           return data.user.id;
         },
-        emailFor: async (userId) => {
-          const { data, error } = await admin.auth.admin.getUserById(userId);
-          if (error || !data.user) throw new Error("user");
-          if (data.user.email) return data.user.email;
-          const email = phoneTechnicalEmail(crypto.randomUUID());
-          const upd = await admin.auth.admin.updateUserById(userId, { email, email_confirm: true });
-          if (upd.error) throw new Error("email");
-          return email;
-        },
-        magicLink: async (email) => {
-          const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email });
-          const hash = data?.properties?.hashed_token;
-          if (error || !hash) throw new Error("link");
-          return hash;
-        },
+        emailFor,
+        magicLink,
         finish: async (id, userId) => {
           const { error } = await admin.rpc("login_wa_finish", { p_id: id, p_user: userId });
           if (error) throw new Error("finish");
         },
       });
       logWa(FN, `poll:${String(r.body.status ?? r.status)}`);
+      return json(r.body, r.status);
+    }
+    if (body.action === "link") {
+      const r = await handleLinkConsume({ token: body.token }, {
+        consume: async (tokenHash) => {
+          const { data, error } = await admin.rpc("host_link_consume", { p_hash: tokenHash });
+          if (error) throw new Error("consume");
+          return (data ?? { status: "invalido" }) as { status: "ok" | "expirado" | "usado" | "invalido"; userId?: string; path?: string };
+        },
+        emailFor,
+        magicLink,
+      });
+      logWa(FN, `link:${String(r.body.status)}`);
       return json(r.body, r.status);
     }
     return json({ error: "invalid" }, 400);

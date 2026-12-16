@@ -93,6 +93,25 @@ export async function pollLogin(s: Pick<LoginStart, "requestId" | "secret">): Pr
   return "ok";
 }
 
+/** Resultado do link logado das mensagens: `ok` já abriu a sessão; o resto manda entrar de novo. */
+export type LinkResult = { status: "ok" | "entrar"; path: string };
+
+const safePath = (p: unknown) => (typeof p === "string" && p.startsWith("/") && !p.startsWith("//") ? p : "/eventos");
+
+/** /entrar/link/<chave>: gasta a chave (uso único) e abre a sessão. Vencida, usada, inválida ou erro: pedir para entrar de novo. */
+export async function consumeLoginLink(token: string): Promise<LinkResult> {
+  try {
+    const r = await browserSupabase().functions.invoke("whatsapp-login", { body: { action: "link", token } });
+    const d = (r.data ?? {}) as Record<string, unknown>;
+    const path = safePath(d.path);
+    if (r.error || d.status !== "ok" || typeof d.tokenHash !== "string") return { status: "entrar", path };
+    const { error } = await browserSupabase().auth.verifyOtp({ token_hash: d.tokenHash, type: "magiclink" });
+    return { status: error ? "entrar" : "ok", path };
+  } catch {
+    return { status: "entrar", path: "/eventos" };
+  }
+}
+
 /** Pedido em andamento desta aba (a ida ao WhatsApp pode recarregar a página no celular). */
 export type Pending = LoginStart & { phone: string };
 export function savePending(p: Pending | null): void {

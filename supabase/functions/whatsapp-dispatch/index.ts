@@ -3,7 +3,8 @@
 // aleatória de 3 a 5,5 s antes de cada mensagem. Teto de 55/h continua (o gateway limita a 60/h). Nunca para quem saiu.
 import { sendMessage } from "../_shared/wa-gateway.ts";
 import { runDispatch, type ClaimedItem } from "../_shared/wa-dispatch.ts";
-import { buildHostMessage, type HostItem } from "../_shared/wa-host.ts";
+import { type HostItem } from "../_shared/wa-host.ts";
+import { buildHostMessageLogged } from "../_shared/wa-link.ts";
 import { adminClient, jsonResponse, logWa, sameSecret, siteOrigin, waConfig } from "../_shared/wa-runtime.ts";
 
 const FN = "whatsapp-dispatch";
@@ -77,7 +78,12 @@ Deno.serve(async (req) => {
         const { data } = await admin.from("host_outbox").select("user_id").eq("id", it.id).maybeSingle();
         if (data?.user_id) await admin.rpc("host_whatsapp_apply_event", { p_type: "optin.revoked", p_user: data.user_id, p_phone: null, p_at: new Date().toISOString() });
       },
-      build: buildHostMessage,
+      // link que entra já logado (uso único, 24 h); se a chave não sair, vai o link comum
+      build: (it, origin) => buildHostMessageLogged(it, origin, async (outboxId, tokenHash, path) => {
+        const { data, error } = await admin.rpc("host_link_mint", { p_outbox: outboxId, p_hash: tokenHash, p_path: path });
+        if (error) throw new Error("link");
+        return data === true;
+      }),
       sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
       pace,
       siteOrigin: siteOrigin(),

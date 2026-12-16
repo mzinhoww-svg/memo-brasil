@@ -41,6 +41,15 @@ Usa a mesma linha de `upgrade_offers` da oferta de limite: se o limite chega com
 (20%, sem somar, prazo = o mais longo) e o aviso de limite sai como antes. Migração `20261217000200_presente_boas_vindas.sql`,
 teste `55_presente_boas_vindas.test.sql`.
 
+## Link que entra já logado (mensagens ao anfitrião)
+
+Cada mensagem da fila do anfitrião leva `/entrar/link/<chave>` no lugar do link comum da mesma tela. A chave nasce na hora do envio
+(`host_link_mint`), é de uso único e vale 24 h. Só sai com a flag `login_whatsapp` ligada e para quem está com os avisos confirmados.
+Na página, `whatsapp-login` (`action: "link"`) gasta a chave e devolve o token do link mágico; o navegador abre a sessão e segue
+para a tela. Vencida, já usada ou de quem saiu (SAIR): vai para `/entrar/anfitriao?next=<tela>`. A chave só é gasta pelo JavaScript
+da página, então a prévia de link do WhatsApp não a consome. Se a chave não sair, a mensagem vai igual com o link comum.
+Migração `20261217000300_link_logado.sql`, teste `56_link_logado.test.sql`.
+
 ## Publicar (depois do ok)
 ```
 supabase db push                                      # 20261217000100_login_whatsapp.sql

@@ -17,7 +17,7 @@ export type DispatchDeps<T extends SendableItem = ClaimedItem> = {
   /** registra a saída (optin.revoked) quando o gateway diz que a pessoa não tem opt-in */
   revoke: (item: T) => Promise<void>;
   /** texto da mensagem (padrão: aviso de revelação ao convidado); null = tipo desconhecido */
-  build?: (item: T, origin: string) => string | null;
+  build?: (item: T, origin: string) => string | null | Promise<string | null>;
   sleep: (ms: number) => Promise<void>;
   /** ritmo único entre todas as filas: espera até a próxima vaga (ms) e reserva a vaga; null = a vaga não cabe nesta rodada */
   pace?: { waitMs: () => Promise<number>; reserve: (maxWaitMs: number) => Promise<number | null> };
@@ -58,7 +58,7 @@ export async function runDispatch<T extends SendableItem = ClaimedItem>(d: Dispa
   for (let n = 0; n < items.length; n++) {
     const it = items[n];
     if (!it.phone) { await d.mark(it, "revogado", { error: "sem_telefone" }); r.revoked++; continue; }
-    const text = d.build ? d.build(it, d.siteOrigin) : buildMessage(it as unknown as ClaimedItem, d.siteOrigin);
+    const text = d.build ? await d.build(it, d.siteOrigin) : buildMessage(it as unknown as ClaimedItem, d.siteOrigin);
     if (!text) { await d.mark(it, "falhou", { error: "tipo_desconhecido" }); r.failed++; continue; }
     if (d.pace) {
       const wait = await d.pace.reserve(PACE_MAX_WAIT_MS);
