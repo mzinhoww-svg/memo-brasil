@@ -284,3 +284,73 @@
   --wa-green-press: #1FB959;
   --wa-teal: #075E54;
 }
+
+/* --- Master · Estilo Mongarde (estilo de Matheus Mongarde, ZapFlow OS, MIT) ---
+   Só o console /master/*. Claro é o padrão; o escuro vem de html[data-mtheme="dark"] (botão sol/lua na barra de cima).
+   Paleta sóbria em preto, branco e cinza; cor só para status; o laranja do Revela é o único acento (progresso, "agora", picos). */
+html:not([data-mtheme="dark"]) :is(.dsk, .mmodal) {
+  --bg:#F2F2F0;
+  --surface-1:#FFFFFF;
+  --surface-2:#F4F4F2;
+  --surface-3:#E8E8E5;
+  --line:#E6E6E3;
+  --ink:#121212;
+  --ink-muted:#6B6B6B;
+  --ink-faint:#9E9E9E;
+  --revela:#E23E12;
+  --revela-text:#B3300C;
+  --revela-soft:#FFE6DC;
+  --on-revela:#FFFFFF;
+  --carimbo:#9E5400;
+  --champanhe:#7E5F22;
+  --success:#1E7F52;
+  --success-soft:#1E7F521A;
+  --danger:#C42B3E;
+  --focus:#121212;
+  --paper:#FFFFFF;
+  --on-paper:#121212;
+  --viewfinder:#FFFFFF;
+  --scrim:#12121259;
+  --hl:#FFFFFF00;
+  --shade:#1212120F;
+  --mg-action:#121212;
+  --mg-on-action:#FFFFFF;
+  --mg-active:#121212;
+  --mg-on-active:#FFFFFF;
+  --mg-shadow:0 1px 2px #1212120A, 0 14px 36px #1212120F;
+  --mg-shadow-lg:0 28px 70px #12121226;
+  --mt-shade:#12121224;
+}
+html[data-mtheme="dark"] :is(.dsk, .mmodal) {
+  --bg:#0B0B0C;
+  --surface-1:#151517;
+  --surface-2:#1C1C1F;
+  --surface-3:#27272B;
+  --line:#26262A;
+  --ink:#F4F4F5;
+  --ink-muted:#A1A1A8;
+  --ink-faint:#6B6B72;
+  --revela:#FF4D1F;
+  --revela-text:#FF8A5E;
+  --revela-soft:#3D1A10;
+  --on-revela:#1A0700;
+  --carimbo:#FFA23A;
+  --champanhe:#E8CF9E;
+  --success:#5BC98F;
+  --success-soft:#5BC98F1F;
+  --danger:#FF6B6B;
+  --focus:#F4F4F5;
+  --paper:#F4F4F5;
+  --on-paper:#0B0B0C;
+  --viewfinder:#151517;
+  --scrim:#000000A6;
+  --hl:#FFFFFF00;
+  --shade:#00000066;
+  --mg-action:#F4F4F5;
+  --mg-on-action:#0B0B0C;
+  --mg-active:#F4F4F5;
+  --mg-on-active:#0B0B0C;
+  --mg-shadow:0 1px 0 #FFFFFF08 inset, 0 14px 36px #00000059;
+  --mg-shadow-lg:0 28px 70px #000000B3;
+  --mt-shade:#00000073;
+}

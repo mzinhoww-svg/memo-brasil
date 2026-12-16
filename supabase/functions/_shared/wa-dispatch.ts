@@ -3,7 +3,7 @@
 // 429/401 param o lote, e os envios são espaçados (o gateway ainda aplica a fila de 4 a 9 s e o teto de 60/h).
 import { WaGatewayError } from "./wa-gateway.ts";
 
-export type ClaimedItem = { event_id: string; user_id: string; kind: string; phone: string | null; title: string; code: string; attempts: number };
+export type ClaimedItem = { event_id: string; user_id: string; kind: string; phone: string | null; title: string; code: string; attempts: number; body?: string | null };
 export type MarkStatus = "enviado" | "pendente" | "revogado" | "falhou";
 /** O que o worker precisa de cada item; avisos ao convidado (ClaimedItem) e ao anfitrião (wa-host.ts) usam o mesmo laço. */
 export type SendableItem = { phone: string | null; attempts: number };
@@ -29,6 +29,12 @@ const SPACING_MS = 1500;
 const clean = (s: string, max: number) => s.replace(/\s+/g, " ").trim().slice(0, max);
 
 export function buildMessage(i: ClaimedItem, origin = ""): string | null {
+  if (i.kind.startsWith("aviso_")) {
+    // aviso do anfitrião (painel → Aviso, "também pelo WhatsApp"); sem texto não há o que mandar
+    const body = clean(i.body ?? "", 300);
+    if (!body) return null;
+    return `📣 Aviso de "${clean(i.title, 60)}":\n${body}\n\nAbrir o evento: ${origin}/e/${i.code}/agora\n\nPara parar de receber avisos, responda SAIR.`;
+  }
   if (i.kind !== "revealed") return null;
   return `Suas fotos de "${clean(i.title, 60)}" foram reveladas no Revela! 🎉\nVeja o álbum: ${origin}/e/${i.code}/agora\n\nPara parar de receber avisos, responda SAIR.`;
 }

@@ -31,6 +31,18 @@ describe("buildMessage", () => {
     expect(t).not.toMatch(/\n\n\n/);
     expect(t.length).toBeLessThan(400);
   });
+  it("aviso do anfitrião: leva o texto, o evento, o link e a saída", () => {
+    const t = buildMessage(item({ kind: "aviso_20261212220000123456", body: "Bolo  às\n22h!" }), "https://app.example.test")!;
+    expect(t).toContain('Aviso de "Casamento Ana e Beto"');
+    expect(t).toContain("Bolo às 22h!");
+    expect(t).toContain("https://app.example.test/e/AB23CD45/agora");
+    expect(t).toContain("SAIR");
+  });
+  it("aviso do anfitrião sem texto não gera mensagem; texto enorme é aparado", () => {
+    expect(buildMessage(item({ kind: "aviso_1", body: "   " }))).toBeNull();
+    expect(buildMessage(item({ kind: "aviso_1", body: null }))).toBeNull();
+    expect(buildMessage(item({ kind: "aviso_1", body: "x".repeat(2000) }))!.length).toBeLessThan(500);
+  });
   it("tipo desconhecido não gera texto", () => {
     expect(buildMessage(item({ kind: "outro" }))).toBeNull();
   });

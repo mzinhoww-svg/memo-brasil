@@ -6,7 +6,7 @@ import { createViaWizard, postViaFile, seedHost } from "./helpers";
 test("home mostra a proposta, um botão só (Criar a câmera do meu evento) e Tenho um convite, sem botão de experimentar câmera, sem exemplo em banco nem guia de componentes", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "A câmera dos convidados para o seu evento.", level: 1 })).toBeVisible();
-  await expect(page.getByText("Grátis para começar. Os convidados fotografam pelo celular, sem baixar nada.")).toBeVisible();
+  await expect(page.getByText("Comece grátis. Convidados fotografam pelo celular, sem app.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Criar a câmera do meu evento" }).first()).toHaveAttribute("href", "/criar");
   await expect(page.getByRole("link", { name: "Tenho um convite" })).toHaveAttribute("href", "/entrar#codigo");
   for (const t of [/Guia de componentes/i, /Ver uma festa de exemplo/i, /revelação em 2 minutos/i]) await expect(page.getByText(t)).toHaveCount(0);
@@ -132,12 +132,13 @@ test("configurações confirmam 'Salvo.' ao mudar uma regra", async ({ page }) =
 
 test("/precos local mostra só o Grátis, o aviso de planos em breve, h1 e o CTA", async ({ page }) => {
   await page.goto("/precos");
-  await expect(page.getByRole("heading", { level: 1, name: "Um preço por festa." })).toBeVisible();
-  await expect(page.getByText("Sem assinatura. Convidados não pagam nada e não precisam baixar app.")).toBeVisible();
-  await expect(page.getByTestId("preco-gratis")).toContainText("10 convidados · 10 poses cada");
+  await expect(page.getByRole("heading", { level: 1, name: "Quantos convidados vão à festa?" })).toBeVisible();
+  await expect(page.getByText("Pagamento único por evento, sem assinatura. Convidados não pagam nada e não precisam baixar app.")).toBeVisible();
+  await expect(page.getByTestId("preco-gratis")).toContainText("Até 10 convidados");
+  await expect(page.getByTestId("preco-gratis")).toContainText("10 poses por convidado");
   await expect(page.locator('[data-testid^="preco-"]')).toHaveCount(1);
   await expect(page.getByText("Os planos pagos voltam em breve")).toBeVisible();
-  await page.getByRole("button", { name: "Montar câmera" }).click();
+  await page.getByRole("button", { name: "Criar evento grátis" }).click();
   await page.waitForURL(/\/criar$/);
 });
 
@@ -161,13 +162,13 @@ test("rodapé tem Termos, Privacidade, Ajuda e a assinatura nas rotas públicas,
   await expect(page.getByRole("contentinfo")).toHaveCount(0);
 });
 
-test("painel mostra os atalhos do resumo com o plano e os links certos", async ({ page }) => {
+test("painel inicial mostra os atalhos por fase com o plano e os links certos", async ({ page }) => {
   const { id } = await createViaWizard(page, { title: "Painel plano" });
   await page.goto(`/painel/${id}`);
   const plano = page.locator(".pgrid").getByRole("link", { name: /^Plano/ });
   await expect(plano).toContainText("Grátis");
   await expect(plano).toHaveAttribute("href", `/painel/${id}/plano`);
-  await expect(page.locator(".pgrid").getByRole("link", { name: /^Convites e mesas/ })).toHaveAttribute("href", `/painel/${id}/convites`);
+  await expect(page.locator(".pgrid").getByRole("link", { name: /^Convites e QR/ })).toHaveAttribute("href", `/painel/${id}/convites`);
   await expect(page.locator(".pgrid").getByRole("link", { name: /^Moderação/ })).toHaveAttribute("href", `/painel/${id}/moderacao`);
   await expect(page.locator(".pgrid").getByRole("link", { name: /^Downloads/ })).toHaveAttribute("href", `/painel/${id}/downloads`);
 });

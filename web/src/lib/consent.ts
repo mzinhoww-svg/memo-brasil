@@ -1,9 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { browserSupabase } from "./supabase/client";
 
-/** Versões publicadas em `legal_documents` (migrations 20261022001300, 20261118000100, 20261117000400 e 20261119000100). Origem: texto fornecido pelo operador; nenhuma revisão jurídica profissional registrada. */
-export const TERMS_VERSION = "2026-11-16-v2"; // v2: seção 11 (busca facial opcional)
-export const PRIVACY_VERSION = "2026-11-17-v4"; // v2: avisos por WhatsApp; v3: seção 11 (busca facial opcional); v4: seção 6 (medição de acesso sem cookies)
+/** Versões publicadas em `legal_documents` (migrations 20261022001300, 20261118000100, 20261117000400, 20261119000100 e 20261209000200). Origem: texto fornecido pelo operador; nenhuma revisão jurídica profissional registrada. */
+export const TERMS_VERSION = "2026-12-09-v3"; // v2: seção 11 (busca facial opcional); v3: WhatsApp opcional na entrada (seção 2)
+export const PRIVACY_VERSION = "2026-12-09-v5"; // v2: avisos por WhatsApp; v3: seção 11 (busca facial opcional); v4: seção 6 (medição de acesso sem cookies); v5: número guardado na conta e novidades
 
 export type ConsentRole = "organizador" | "convidado";
 export type ConsentContext = "criar-evento" | "entrar-evento";
@@ -23,10 +22,12 @@ export const currentConsent = (role: ConsentRole, eventId: string | null, acks: 
 });
 
 /** Grava o aceite no servidor (ator, horário e auditoria são do banco). Falha vira ConsentError: a tela não pode seguir como se tivesse gravado. */
-export async function recordConsent(input: ConsentInput, client: SupabaseClient = browserSupabase()): Promise<void> {
+export async function recordConsent(input: ConsentInput, client?: SupabaseClient): Promise<void> {
   if (input.role !== "organizador" && input.role !== "convidado") throw new ConsentError();
   if (!input.termsAccepted || !input.privacyAcknowledged) throw new ConsentError(); // nada vale por omissão: o servidor também recusa
-  const { error } = await client.rpc("record_consent", {
+  // import sob demanda: as versões dos textos (acima) são lidas pelas páginas de Termos e Privacidade, que não usam o SDK
+  const sb = client ?? (await import("./supabase/client")).browserSupabase();
+  const { error } = await sb.rpc("record_consent", {
     p_terms_version: input.termsVersion, p_privacy_version: input.privacyVersion, p_role: input.role, p_event_id: input.eventId,
     p_terms_accepted: input.termsAccepted, p_privacy_ack: input.privacyAcknowledged, p_context: input.context,
   });

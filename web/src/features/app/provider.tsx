@@ -8,8 +8,7 @@ import { identityPolicy, type IdentityMode } from "@/features/cloud/import-plan"
 import { createLocalScheduler } from "@/lib/services/notifications";
 import type { NotificationScheduler } from "@/lib/services";
 import { createLocalRepositories, createMemoryRepositories, StorageUnavailableError, type Repositories, type User } from "@/repositories";
-import { createSupabaseRepositories } from "@/repositories/supabase";
-import { browserSupabase } from "@/lib/supabase/client";
+import { createLazySupabaseRepositories } from "@/repositories/supabase/lazy";
 import { backendMode } from "@/lib/supabase/env";
 import { serverRevealAuthority } from "@/features/authority";
 import { clearAppData, markAppDataStale } from "./data-cache";
@@ -64,7 +63,8 @@ const Ctx = createContext<AppState | null>(null);
 export function AppProvider({ children }: { children: ReactNode }) {
   const mode = useMemo(() => backendMode(), []);
   const local = useMemo(() => {
-    const base = mode === "supabase" ? { repos: createSupabaseRepositories(browserSupabase()), persistent: true } : createLocalRepositories();
+    // na nuvem o SDK do Supabase só é baixado quando algum repositório é usado (e o visitante sem sessão nem chega a isso)
+    const base = mode === "supabase" ? { repos: createLazySupabaseRepositories(), persistent: true } : createLocalRepositories();
     return { ...base, repos: cached(base.repos) };
   }, [mode]);
   const [canCreate, setCanCreate] = useState(mode === "local");
@@ -165,6 +165,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (mode !== "supabase") return;
       const safe = next.startsWith("/") && !next.startsWith("//") ? next : "/";
       // `select_account`: o Google mostra a lista de contas em vez de entrar direto na última usada (trocar de conta)
+      const { browserSupabase } = await import("@/lib/supabase/client");
       await browserSupabase().auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(safe)}`, ...(opts?.chooseAccount ? { queryParams: { prompt: "select_account" } } : {}) } });
     },
     [mode],
@@ -174,6 +175,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     async (email: string, next = "/criar") => {
       if (mode !== "supabase") return "Disponível só com o servidor ligado.";
       const safe = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+      const { browserSupabase } = await import("@/lib/supabase/client");
       const { error } = await browserSupabase().auth.signInWithOtp({ email: email.trim().toLowerCase(), options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(safe)}`, shouldCreateUser: true } });
       return error ? "Não conseguimos enviar o link agora. Confira o e-mail e tente de novo." : null;
     },

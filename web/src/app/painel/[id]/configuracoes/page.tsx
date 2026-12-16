@@ -13,6 +13,7 @@ import { useAdmin } from "@/features/admin/context";
 import { shortWhen } from "@/features/admin/panel-format";
 import { usePlanInfo } from "@/features/admin/PlanInfo";
 import { formatDate, formatTime } from "@/features/app/hooks";
+import { wrapOf } from "@/domain/options";
 import { useApp } from "@/features/app/provider";
 import { limitChoices } from "@/features/billing/limits";
 import { RedeemCodeSheet, type RedeemCodeProps } from "@/features/billing/RedeemCode";
@@ -85,7 +86,7 @@ export default function Configuracoes() {
     <>
       <AnfitriaoAjustes
         name={event.title}
-        cam={`/revela/3d/cam-${event.cameraStyle}-640.webp`}
+        cam={`/revela/3d/cam-${wrapOf(event.cameraStyle)}-640.webp`}
         plan={`${planName} · ${event.capacity === null ? "convidados sem limite" : `até ${event.capacity} convidados`}`}
         closes={shortWhen(endAt(event), event.timezone)}
         reveals={reveals}

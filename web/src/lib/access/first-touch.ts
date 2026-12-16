@@ -5,7 +5,6 @@
  * por ele, no pedido). Respeita o "não rastrear" do navegador. Visitas seguintes não sobrescrevem o primeiro toque; o último toque
  * (a origem mais recente antes de criar) também vai para o evento e o pedido.
  */
-import { browserSupabase } from "@/lib/supabase/client";
 import { backendMode } from "@/lib/supabase/env";
 import { classifyOrigin } from "./classify";
 
@@ -62,6 +61,8 @@ export async function recordEventOrigin(eventId: string): Promise<void> {
     const none = { source: null, medium: "direto", campaign: null, at: 0 };
     const ft = readFirstTouch() ?? none;
     const lt = readFirstTouch(LAST_TOUCH_KEY) ?? ft;
+    // import sob demanda: este arquivo roda em toda página (Tracker), e o SDK só é preciso aqui, depois de criar o evento
+    const { browserSupabase } = await import("@/lib/supabase/client");
     await browserSupabase().rpc("set_event_origin", {
       p_event: eventId, p_source: ft.source, p_medium: ft.medium, p_campaign: ft.campaign,
       p_last_source: lt.source, p_last_medium: lt.medium, p_last_campaign: lt.campaign,

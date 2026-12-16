@@ -101,7 +101,7 @@ select is((select actor_id from public.audit_logs where action = 'export.csv' an
 select is((select detail -> 'filters' ->> 'q' from public.audit_logs where action = 'export.csv' and target_id = 'eventos' and detail -> 'filters' ? 'q' order by id desc limit 1), 'Casório', 'e os filtros usados');
 select ok(not exists (select 1 from public.audit_logs where action = 'export.csv' and detail::text ~ 'Maria|Mimi|segredo32'), 'a auditoria não guarda o conteúdo exportado');
 reset role;
-select is((select actor_role from public.audit_logs where action = 'export.csv' and target_id = 'auditoria' limit 1), 'auditor', 'exportação do auditor registra papel auditor');
+select is((select actor_role from public.audit_logs where action = 'export.csv' and target_id = 'auditoria' and actor_id = '00000000-0000-4000-8000-0000000032c3'::uuid order by id limit 1), 'auditor', 'exportação do auditor registra papel auditor');
 
 -- ===================================================================== limite de 50 mil linhas
 insert into public.audit_logs (action, target_type, target_id) select 'zz32.lote', 'lote', g::text from generate_series(1, 50005) g;

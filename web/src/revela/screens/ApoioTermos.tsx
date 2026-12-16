@@ -25,9 +25,9 @@ export function ApoioTermos({ tab = "privacy", stamp = "ATUALIZADO EM 09 NOV 202
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="rv-title" style={{ "fontSize": "18px" }}>
+          <h1 className="rv-title" style={{ "fontSize": "18px" }}>
             {tab === "terms" ? "Termos" : "Privacidade"}
-          </span>
+          </h1>
           <span style={{ "width": "44px" }} />
         </div>
         <div style={{ "marginTop": "14px" }}>

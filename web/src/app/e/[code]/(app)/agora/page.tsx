@@ -28,6 +28,7 @@ function Laboratorio() {
       countdown={ms === null ? null : countdown(ms)}
       revealLabel={event.revealAt ? revealLine(event.revealAt, event.timezone) : "Revela na hora"}
       extra={ms !== null && ms > 0 ? <WhatsappOptIn variant="compacta" eventId={event.id} /> : undefined}
+      poses={left}
       cta={left === null || left <= 0 ? "Abrir câmera" : `Abrir câmera · ${left} ${left === 1 ? "pose" : "poses"}`}
     />
   );

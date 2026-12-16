@@ -6,7 +6,9 @@ import { Button, ScreenSkeleton } from "@/components/revela";
 import { CameraPronta } from "@/revela/screens/CameraPronta";
 import { useEventData } from "@/features/app/hooks";
 import { inviteUrl } from "@/features/invitations/links";
+import { inviteMessage } from "@/features/invitations/message";
 import { HostWhatsappOptIn } from "@/features/host-whatsapp/HostWhatsappOptIn";
+import { wrapOf } from "@/domain/options";
 
 export default function Pronto() {
   const { id } = useParams<{ id: string }>();
@@ -28,8 +30,8 @@ export default function Pronto() {
   );
   if (!event) return <main className="app-col app-fluid"><div className="app-screen"><h1 className="titulo-tela app-h1">Não achamos esse evento.</h1><Button href="/" block>Voltar ao início</Button></div></main>;
 
-  const text = `Você foi convidado para "${event.title}" no Revela. Entre com o código ${event.code} ou pelo link: ${link}`;
   async function share() {
+    const text = inviteMessage(event!, link);
     if (navigator.share) {
       try {
         await navigator.share({ title: event!.title, text });
@@ -60,7 +62,7 @@ export default function Pronto() {
 
   return (
     <>
-      <CameraPronta name={event.title} cam={`/revela/3d/cam-${event.cameraStyle}-960.webp`} shareLabel={copied ? "Convite copiado" : "Compartilhar convite"} printHref={`/painel/${event.id}/qr`} onShare={() => void share()}
+      <CameraPronta name={event.title} cam={`/revela/3d/cam-${wrapOf(event.cameraStyle)}-960.webp`} shareLabel={copied ? "Convite copiado" : "Compartilhar convite"} printHref={`/painel/${event.id}/qr`} onShare={() => void share()}
         extra={<div style={{ textAlign: "left", marginTop: "8px" }}><HostWhatsappOptIn variant="criacao" /></div>} />
       {/* leitura por teste/automação e foco de cópia quando a área de transferência falha; fora da vista */}
       <div className="rv-sr-only">

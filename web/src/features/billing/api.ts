@@ -31,10 +31,11 @@
  *   unauthorized (401), forbidden (403), nao_encontrado (404), ou o código do banco (ex.: MM004) nas RPCs.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { EMPTY_PUBLIC_SETTINGS, parsePublicSettings } from "./public-settings";
 import { browserSupabase } from "@/lib/supabase/client";
 import { backendMode } from "@/lib/supabase/env";
 import { devToolsEnabled } from "@/lib/dev-tools";
-import type { OrderStatus, OrderView, PaymentProvider, PaymentsEnv, GiftStatus, GiftView, PosePack, PublicPlan, PublicSettings, Quote, QuoteReason, RedeemReason, RedeemResult, UpgradeOffer } from "./types";
+import type { OrderStatus, OrderView, PaymentProvider, GiftStatus, GiftView, PosePack, PublicPlan, PublicSettings, Quote, QuoteReason, RedeemReason, RedeemResult, UpgradeOffer } from "./types";
 
 export type { OrderStatus, OrderView, PaymentProvider, PaymentsEnv, PosePack, PublicPlan, PublicSettings, Quote, QuoteReason, RedeemReason, RedeemResult, UpgradeOffer } from "./types";
 
@@ -208,19 +209,8 @@ export async function listPosePacks(): Promise<PosePack[]> {
 }
 
 export async function getPublicSettings(): Promise<PublicSettings> {
-  if (backendMode() !== "supabase") {
-    return { supportEmail: null, supportPhone: null, companyLegalName: null, companyCnpj: null, paymentsEnv: "desligado", capacityGracePct: 0 };
-  }
-  const s = (await rpc<Json | null>("get_public_settings")) ?? {};
-  const env = s.payments_env;
-  return {
-    supportEmail: strOrNull(s.support_email),
-    supportPhone: strOrNull(s.support_phone),
-    companyLegalName: strOrNull(s.company_legal_name),
-    companyCnpj: strOrNull(s.company_cnpj),
-    paymentsEnv: env === "sandbox" || env === "production" ? (env as PaymentsEnv) : "desligado",
-    capacityGracePct: typeof s.capacity_grace_pct === "number" ? s.capacity_grace_pct : Number(s.capacity_grace_pct ?? 0) || 0,
-  };
+  if (backendMode() !== "supabase") return EMPTY_PUBLIC_SETTINGS;
+  return parsePublicSettings(await rpc<Json | null>("get_public_settings"));
 }
 
 export async function quote(eventId: string, planCode: string): Promise<Quote> {

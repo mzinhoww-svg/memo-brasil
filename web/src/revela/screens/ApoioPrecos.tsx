@@ -7,9 +7,9 @@ export const PRECOS_REF: PrecoView[] = [
   { code: "ate300", name: "Até 300 convidados", line: "36 poses por convidado", price: "R$ 297" },
 ];
 
-export interface ApoioPrecosProps { plans?: PrecoView[]; payNote?: string; payProvider?: string; salesHref?: string; onBack?: () => void; onNext?: () => void }
+export interface ApoioPrecosProps { plans?: PrecoView[]; /** Catálogo ainda chegando: esqueleto no lugar dos planos, para a página não parecer vazia. */ loading?: boolean; payNote?: string; payProvider?: string; salesHref?: string; onBack?: () => void; onNext?: () => void }
 
-export function ApoioPrecos({ plans = PRECOS_REF, payNote = "Pix ou cartão, sem sair do app", payProvider = "ValidaPay", salesHref, onBack, onNext }: ApoioPrecosProps = {}) {
+export function ApoioPrecos({ plans = PRECOS_REF, loading = false, payNote = "Pix ou cartão, sem sair do app", payProvider = "ValidaPay", salesHref, onBack, onNext }: ApoioPrecosProps = {}) {
   return (
     <>
     <div className="scr">
@@ -28,8 +28,10 @@ export function ApoioPrecos({ plans = PRECOS_REF, payNote = "Pix ou cartão, sem
         <p className="rv-body muted" style={{ "margin": "10px 0 20px" }}>
           Pagamento único por evento, sem assinatura. Convidados não pagam nada e não precisam baixar app.
         </p>
-        <div className="stack" style={{ "gap": "8px" }}>
-          {plans.map((p) => (
+        <div className="stack" style={{ "gap": "8px" }} aria-busy={loading || undefined}>
+          {loading && <span className="rv-sr-only" role="status">Carregando os preços…</span>}
+          {loading && [0, 1, 2].map((i) => <span key={i} className="rv-skeleton" data-testid="esqueleto-preco" aria-hidden="true" />)}
+          {!loading && plans.map((p) => (
             <div key={p.code} className={`pplan${p.on ? " on" : ""}`} data-testid={`preco-${p.code}`}>
               <div>
                 <b>

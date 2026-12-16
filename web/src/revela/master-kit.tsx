@@ -1,8 +1,10 @@
 /* Peças do Master (desktop 1440×900) com o markup e as classes de design-system/revela/html/Master-*.html.
    As 15 telas de `screens/Master*.tsx` e as páginas reais de `app/master/**` usam estas mesmas peças: o desenho e o app não divergem. */
 import type { CSSProperties, ReactNode } from "react";
+import "@fontsource-variable/plus-jakarta-sans/wght.css";
+import "@/styles/master-mongarde.css";
 import { MASTER_HREF, type MasterNavId } from "./master-icons";
-import { MasterAside, MasterChrome, MenuToggle, type MasterUser } from "./master-shell";
+import { MasterAside, MasterChrome, MenuToggle, ThemeToggle, type MasterUser } from "./master-shell";
 
 const SV = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
@@ -66,6 +68,7 @@ export function MasterTop({ env = "production", q, links = false }: { env?: stri
         <Ico n="lock" />
         {ENV_LABEL[env] ?? env}
       </span>
+      <ThemeToggle />
     </div>
   );
 }
