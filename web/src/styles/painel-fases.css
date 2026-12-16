@@ -1,4 +1,4 @@
-/* Proposta de direção (amostra): painel por fases. Só tokens; nenhum hex (ver no-hex.test.ts). */
+/* Painel por fases (P1): linha das fases, próximo passo e atalhos agrupados. Só tokens; nenhum hex (ver no-hex.test.ts). */
 
 /* Linha da festa: quatro fases, a atual em destaque. */
 .dz-rail { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; }
@@ -47,4 +47,4 @@
 .dz-demo a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 420px) { .dz-demo { font-size: 12px; } .dz-demo a { padding: 0 8px; } }
 .dz-demo ~ .dz .safe { padding-bottom: 96px; }
-@media (max-width: 380px) { .dz-rail__f b { font-size: 12px; } .dz-rail__m { font-size: 11px; letter-spacing: .02em; } }
+@media (max-width: 380px) { .dz-rail__f b { font-size: 12px; } .dz-rail__m { letter-spacing: .02em; } }

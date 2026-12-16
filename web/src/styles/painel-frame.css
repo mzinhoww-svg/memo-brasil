@@ -18,6 +18,8 @@
   -webkit-mask-image: linear-gradient(to right, transparent 0, var(--black-1) var(--pf-fade-start), var(--black-1) calc(100% - var(--pf-fade-end)), transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, var(--black-1) var(--pf-fade-start), var(--black-1) calc(100% - var(--pf-fade-end)), transparent 100%); }
 .pf-tabs::-webkit-scrollbar { display: none; }
+/* no celular as pílulas saem (A3/P1): o painel inicial já leva a cada parte, e a seta de voltar leva a ele */
+@media (max-width: 767px) { .pf-tabs-wrap { display: none; } }
 .pf-tabs[data-start="true"] { --pf-fade-start: 28px; }
 .pf-tabs[data-end="true"] { --pf-fade-end: 28px; }
 .pf-tab { flex: none; scroll-snap-align: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); font: 600 14px/20px var(--font-sans); color: var(--ink-muted); text-decoration: none; background: var(--surface-2); }

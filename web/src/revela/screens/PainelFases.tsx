@@ -1,14 +1,16 @@
 "use client";
 /*
- * Proposta de direção (amostra, não substitui o PainelResumo): o painel do anfitrião organizado pelas fases da festa.
+ * Painel inicial do anfitrião (P1 da auditoria): o painel do anfitrião organizado pelas fases da festa.
  * - Linha da festa: Preparar · Festa · Laboratório · Revelado, com a fase atual marcada (aria-current="step").
  * - Próximo passo: UMA ação, escolhida pelos dados do evento (no lugar de lembrete + banner + lista competindo).
  * - Número herói muda com a fase (dias que faltam antes da festa; fotos guardadas depois). Continua o único bloco cheio.
  * - Atalhos agrupados por fase, com o grupo da fase atual primeiro. Mesmos destinos do painel atual.
- * Só tokens (sem hex). Estilos em styles/direcao.css.
+ * Só tokens (sem hex). Estilos em styles/painel-fases.css.
  */
 import Link from "next/link";
-import "@/styles/direcao.css";
+import "@/styles/painel-fases.css";
+import { NextStep } from "@/components/revela/NextStep";
+import { PhaseRail } from "@/components/revela/PhaseRail";
 import type { ReactNode } from "react";
 import { ScreenHeader, svgProps } from "../painel-ui";
 
@@ -72,25 +74,11 @@ export function PainelFases({ name, fase, marcos, semRevelacao, hero, facts, pro
 
         <div className="dz-cols">
         <div className="dz-main">
-        <ol className="dz-rail" aria-label="Fases do evento">
-          {fases.map((f, i) => (
-            <li key={f} className={`dz-rail__f${i < at ? " is-done" : ""}${i === at ? " is-now" : ""}`} aria-current={i === at ? "step" : undefined}>
-              <i aria-hidden="true" />
-              <b>{nomes[i]}</b>
-              <span className="dz-rail__m">{marcos[i]}</span>
-              {i === at && <span className="rv-sr-only"> (fase atual)</span>}
-            </li>
-          ))}
-        </ol>
+        <PhaseRail fases={nomes.slice(0, fases.length)} marcos={marcos} atual={at} />
 
         {extra && <div className="stack" style={{ marginTop: "12px" }}>{extra}</div>}
 
-        <section className={`dz-next${proximo.tom === "alerta" ? " dz-next--alerta" : ""}`} aria-labelledby="dz-next-t">
-          <span className="dz-next__k">Próximo passo</span>
-          <h2 id="dz-next-t" className="dz-next__t">{proximo.titulo}</h2>
-          <p className="dz-next__p">{proximo.texto}</p>
-          <Link href={proximo.href} className="rv-btn rv-btn--paper rv-btn--sm dz-next__a">{proximo.acao}</Link>
-        </section>
+        <NextStep {...proximo} />
 
         <section className="pr-hero" aria-label={hero.k}>
           <span className="pr-hero-k">{hero.k}</span>
