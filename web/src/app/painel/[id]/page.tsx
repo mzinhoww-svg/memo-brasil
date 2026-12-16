@@ -19,13 +19,14 @@ import { useApp } from "@/features/app/provider";
 import { plural } from "@/lib/plural";
 import { PainelResumo } from "@/revela/screens/PainelResumo";
 import { PainelFases, type Fase, type PainelFasesProps } from "@/revela/screens/PainelFases";
+import { direcaoExperimentalLiberada } from "@/lib/dev-tools";
 
 const nf = (n: number) => n.toLocaleString("pt-BR");
 
 /** Resumo do evento (17d): números, lotação e atalhos para cada parte do painel. */
 export default function VisaoGeral() {
   const router = useRouter();
-  const direcaoNova = useSearchParams()?.get("direcao") === "nova";
+  const direcaoNova = useSearchParams()?.get("direcao") === "nova" && direcaoExperimentalLiberada();
   const { repos } = useApp();
   const { event, now, photos, participants } = useAdmin();
   const info = usePlanInfo(event.id, event.version);
