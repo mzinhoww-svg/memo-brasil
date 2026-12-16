@@ -76,7 +76,7 @@ export function QRConvite({ name = QR_CONVITE_REF.name, date = QR_CONVITE_REF.da
   // no quadro do painel a seta e o título são do quadro, e o botão principal fica no rodapé fixo
   const embedded = useEmbedded();
   const download = (
-    <button type="button" className="rv-btn rv-btn--block rv-btn--primary" style={{ "flex": "1" }} onClick={() => onDownload?.(shown)}>
+    <button type="button" className="rv-btn rv-btn--block rv-btn--primary" style={embedded ? undefined : { "flex": "1" }} onClick={() => onDownload?.(shown)}>
       <svg {...svgProps}>
         <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
       </svg>
