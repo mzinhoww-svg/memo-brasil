@@ -3,10 +3,8 @@ import { createViaWizard, postViaFile } from "./helpers";
 
 /** Varredura mobile do painel: cada rota rola até o fim, sem rolagem horizontal e com o último elemento à vista. */
 const ROTAS = ["", "/conteudo", "/convidados", "/convites", "/convite", "/moderacao", "/downloads", "/momentos", "/aviso", "/compartilhar", "/qr", "/plano", "/aparencia", "/configuracoes", "/excluir"];
-/** Todas as rotas do painel estão no PainelFrame (quadro mobile único): 1 h1, abas, rolagem normal da página. */
+/** Todas as rotas do painel estão no PainelFrame (quadro mobile único): 1 h1, rolagem normal da página. No celular as abas saem (P1): o painel inicial leva a cada parte. */
 const MIGRADAS = ROTAS;
-/** Rotas que têm aba própria (a atual leva aria-current e precisa estar à vista). */
-const COM_ABA = ["", "/conteudo", "/convidados", "/momentos", "/qr", "/plano", "/aparencia", "/configuracoes", "/downloads"];
 
 async function ultimoItemAVista(page: Page, rota: string) {
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -46,29 +44,21 @@ for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 640 }]) {
       expect(cut, `conteúdo cortado em ${r || "/"}`).toBe(0);
       if (!MIGRADAS.includes(r)) continue;
 
-      // quadro único: um h1, sem migalhas, abas presentes
+      // quadro único: um h1, sem migalhas; no celular as abas saem e a seta de voltar leva ao painel inicial
       await expect(page.getByRole("heading", { level: 1 }), `h1 em ${r}`).toHaveCount(1);
       await expect(page.getByRole("navigation", { name: "Trilha de navegação" })).toHaveCount(0);
-      await expect(page.getByRole("navigation", { name: "Seções do painel" })).toBeVisible();
+      await expect(page.getByRole("navigation", { name: "Seções do painel" })).toBeHidden();
       // cabeçalho fixo: continua no topo depois de rolar
       await ultimoItemAVista(page, r);
       const topo = await page.locator(".pf-top").boundingBox();
       expect(topo?.y ?? 99, `cabeçalho fixo em ${r}`).toBeLessThanOrEqual(1);
-      // abas rolam e a atual está inteira à vista
-      if (COM_ABA.includes(r)) {
-        const cur = page.locator('.pf-tabs [aria-current="page"]');
-        await expect(cur, `aba atual em ${r}`).toHaveCount(1);
-        const [cb, sb] = await Promise.all([cur.boundingBox(), page.locator(".pf-tabs").boundingBox()]);
-        expect(cb!.x, `aba atual cortada à esquerda em ${r}`).toBeGreaterThanOrEqual(sb!.x - 1);
-        expect(cb!.x + cb!.width, `aba atual cortada à direita em ${r}`).toBeLessThanOrEqual(sb!.x + sb!.width + 1);
-      }
     }
   });
 }
 
-test("abas do painel rolam para o lado, com sombra só do lado que ainda tem abas", async ({ page }) => {
+test("no computador, as abas do painel rolam para o lado, com sombra só do lado que ainda tem abas", async ({ page }) => {
   test.setTimeout(180_000);
-  await page.setViewportSize({ width: 360, height: 640 });
+  await page.setViewportSize({ width: 1024, height: 768 });
   const { id } = await createViaWizard(page, {});
   await page.goto(`/painel/${id}/downloads`); // a última aba: abre rolada para o fim
   const tabs = page.locator(".pf-tabs");
@@ -106,14 +96,16 @@ for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 640 }]) {
     const base = `/painel/${id}`;
     const abas = page.getByRole("navigation", { name: "Seções do painel" });
 
-    // visão geral: abas, o nome do evento é o único h1, Ajustes no cabeçalho, atalhos à vista e seta para Meus eventos
+    // painel inicial (P1): sem abas no celular, o nome do evento é o único h1, a fase atual marcada, Ajustes no cabeçalho, atalhos e seta para Meus eventos
     await page.goto(base);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Casamento Ana e Leo");
-    await expect(abas.locator('[aria-current="page"]')).toHaveText("Geral");
+    await expect(abas).toBeHidden();
+    await expect(page.getByRole("list", { name: "Fases do evento" }).locator('[aria-current="step"]')).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 2, name: /./ }).first()).toBeVisible();
     await expect(page.locator(".pf-action").getByRole("link", { name: "Ajustes" })).toBeVisible();
     await expect(page.locator(".pgrid").getByRole("link", { name: /^Plano/ })).toBeVisible();
-    await expect(page.locator(".tiles")).toBeVisible();
+    await expect(page.locator(".pr-hero")).toBeVisible();
     const ajustes = await page.locator(".pf-action .rv-icon-btn").boundingBox();
     expect(ajustes!.width).toBeGreaterThanOrEqual(44);
     expect(ajustes!.height).toBeGreaterThanOrEqual(44);
@@ -124,7 +116,7 @@ for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 640 }]) {
     await page.goto(`${base}/qr`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("QR para as mesas");
-    await expect(abas.locator('[aria-current="page"]')).toHaveText("QR");
+    await expect(abas).toBeHidden();
     await expect(page.getByRole("group", { name: "Modelos do cartão de mesa" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Fechar" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Voltar" })).toHaveCount(1);
@@ -137,8 +129,8 @@ for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 640 }]) {
     // Plano (modo local: pagamentos desligados): título do quadro e seta para os Ajustes
     await page.goto(`${base}/plano`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plano");
-    await expect(abas.locator('[aria-current="page"]')).toHaveText("Plano");
-    await expect(page.getByRole("heading", { level: 2, name: "De que tamanho é a festa?" })).toBeVisible();
+    await expect(abas).toBeHidden();
+    await expect(page.getByRole("heading", { level: 2, name: "Quantos convidados vão à festa?" })).toBeVisible();
     await page.getByRole("button", { name: "Voltar" }).click();
     await page.waitForURL(/\/configuracoes$/);
   });
