@@ -17,7 +17,7 @@ export const SECTIONS = [
   { slug: "plano", label: "Plano", short: "Plano" },
   { slug: "conteudo", label: "Conteúdo", short: "Conteúdo" },
   { slug: "convidados", label: "Convidados", short: "Convidados" },
-  { slug: "momentos", label: "Momentos", short: "Momentos" },
+  { slug: "momentos", label: "Programação", short: "Programação" },
   { slug: "qr", label: "QR Code Studio", short: "QR" },
   { slug: "aparencia", label: "Aparência", short: "Aparência" },
   { slug: "configuracoes", label: "Configurações", short: "Ajustes" },
