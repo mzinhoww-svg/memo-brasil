@@ -81,6 +81,19 @@ export async function loadPhotoUrls(repo: PhotoRepository, photos: Pick<Photo, "
   await Promise.all(photos.map((p) => c.inflight.get(keyOf(p.id, size))));
   const urls = peekPhotoUrls(repo, photos, size);
   for (const [id, u] of Object.entries(owned)) urls[id] = u.url;
+  // URL local (sem validade) pedida ao mesmo tempo por outro chamador: ela ficou com ele e não entra no cache. Sem isto, quem
+  // esperou o pedido do outro ficava sem URL (no modo local, as fotos apareciam como papel em branco).
+  const orphan = photos.filter((p) => !skip.has(p.id) && !urls[p.id] && !missing.includes(p));
+  if (orphan.length) {
+    const got = await fetchBatch(repo, orphan, size);
+    for (const p of orphan) {
+      const u = got[p.id];
+      if (!u) continue;
+      urls[p.id] = u.url;
+      if (u.expiresAt === undefined) owned[p.id] = u;
+      else c.urls.set(keyOf(p.id, size), u);
+    }
+  }
   return { urls, owned };
 }
 
