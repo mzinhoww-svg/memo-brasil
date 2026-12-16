@@ -6,7 +6,7 @@ import type { Tier } from "./pricing";
 
 const STEPS = [
   { n: "01", t: "Monte a câmera do evento", d: "Escolha o nome, a embalagem e a hora da revelação. Leva dois minutos." },
-  { n: "02", t: "Espalhe o QR Code nas mesas", d: "Cada convidado entra pelo celular, sem app, e tem 36 poses para a festa." },
+  { n: "02", t: "Espalhe o QR Code nas mesas", d: "Cada convidado entra pelo celular, sem app, e tem até 36 poses para a festa." },
   { n: "03", t: "A festa revela junta", d: "Na hora marcada, todas as fotos aparecem para todos. Você baixa tudo de uma vez." },
 ];
 // "sem app" e "revelação na hora" já foram ditos no topo e no "Como funciona": aqui fica só o que é novo
@@ -72,7 +72,7 @@ export function Landing({ tiers }: { tiers: Tier[] }) {
       <section id="precos" className="lp lp-sec" aria-labelledby="lp-precos">
         <div className="lp-wrap">
           <h2 id="lp-precos" className="lp-h2">{PRECOS_H}</h2>
-          <p className="lp-lead">Pagamento único, sem assinatura. 36 poses por convidado.</p>
+          <p className="lp-lead">Pagamento único, sem assinatura. Até 36 poses por convidado.</p>
           <div className="lp-tiers">
             {tiers.map((t) => (
               <div key={t.code} className="lp-tier" data-highlighted={t.highlighted || undefined}>
