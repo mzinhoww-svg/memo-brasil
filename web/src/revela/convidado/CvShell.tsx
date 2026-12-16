@@ -1,7 +1,7 @@
 "use client";
 import "./convidado.css";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, useState, type ReactNode, type Ref, type UIEvent } from "react";
 import { IcCamera, IcFesta, IcFotos, IcVoce } from "./icons";
 
 export type CvTab = "festa" | "fotos" | "voce";
@@ -62,12 +62,13 @@ export interface CvScreenProps {
   tabs: CvTabBarProps;
   children: ReactNode;
   scrollRef?: Ref<HTMLDivElement>;
+  onScroll?: (e: UIEvent<HTMLDivElement>) => void;
   /** id do título, para `aria-labelledby` da tela */
   id?: string;
 }
 
 /** Moldura de toda tela de aba do convidado: título grande que encolhe, conteúdo que rola, abas flutuantes. */
-export function CvScreen({ title, kicker, sub, trailing, tabs, children, scrollRef, id = "cv-titulo" }: CvScreenProps) {
+export function CvScreen({ title, kicker, sub, trailing, tabs, children, scrollRef, onScroll, id = "cv-titulo" }: CvScreenProps) {
   const [collapsed, setCollapsed] = useState(false);
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -85,7 +86,7 @@ export function CvScreen({ title, kicker, sub, trailing, tabs, children, scrollR
         <span className="cv-nav__title">{title}</span>
         <span />
       </div>
-      <div className="cv-scroll" ref={scrollRef}>
+      <div className="cv-scroll" ref={scrollRef} onScroll={onScroll}>
         <header className="cv-head">
           {kicker && <div className="cv-kicker">{kicker}</div>}
           <div className="cv-head__row">

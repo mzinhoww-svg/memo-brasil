@@ -1,5 +1,5 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode, type Ref, type UIEvent } from "react";
 import { Odo } from "../Odo";
 import { CvScreen, type CvTabBarProps } from "./CvShell";
 import { CvPrint, type CvPhoto } from "./CvPrint";
@@ -60,6 +60,10 @@ export interface CvFestaLabProps extends CvFestaBase {
   /** poses que restam; null = sem limite */
   poses: number | null;
   total: number | null;
+  /** fotos na fila do aparelho, esperando subir */
+  queue?: number;
+  /** linha extra no fim (aviso pelo WhatsApp) */
+  extra?: ReactNode;
 }
 
 /** Festa antes da revelação. Estrutura dominante (DESIGN 6.8): pilha trancada + contagem + visor de poses junto do obturador. */
@@ -85,15 +89,27 @@ export function CvFestaLab(p: CvFestaLabProps) {
           </div>
         )}
       </section>
-      {p.poses !== null && (
+      {p.poses !== null && (p.poses > 0 ? (
         <div className="cv-poses" style={{ marginTop: "var(--space-3)" }}>
           <b className="cv-num" aria-hidden="true">{p.poses}</b>
           <span>{p.poses === 1 ? "pose restante" : "poses restantes"}<small className="cv-num">{p.total !== null ? `${p.total - p.poses} de ${p.total} tiradas` : ""}</small></span>
           <span className="rv-sr-only">{`${p.poses} ${p.poses === 1 ? "pose restante" : "poses restantes"}`}</span>
         </div>
-      )}
+      ) : (
+        <div className="cv-poses" style={{ marginTop: "var(--space-3)" }}>
+          <b className="cv-num" aria-hidden="true">0</b>
+          <span>Filme acabou.<small>Suas {p.total} poses estão no laboratório. Agora é esperar a revelação.</small></span>
+        </div>
+      ))}
+      {p.queue ? (
+        <div className="cv-block cv-queue" role="status" style={{ marginTop: "var(--space-3)" }}>
+          <span className="cv-queue__n cv-num" aria-hidden="true">{p.queue}</span>
+          <p>{p.queue === 1 ? "1 foto na fila para subir" : `${p.queue} fotos na fila para subir`}<small>Ficam guardadas neste celular e sobem sozinhas, mesmo se o sinal cair.</small></p>
+        </div>
+      ) : null}
       <Notice text={p.notice} />
       <AgendaRow agenda={p.agenda} onAgenda={p.onAgenda} />
+      {p.extra && <div style={{ marginTop: "var(--space-3)" }}>{p.extra}</div>}
     </CvScreen>
   );
 }
@@ -110,6 +126,15 @@ export interface CvFestaReveladaProps extends CvFestaBase {
   onMore: (id: string) => void;
   /** botão da retrospectiva, quando aberta */
   retro?: ReactNode;
+  /** filtro por pessoa controlado de fora (as fotos já chegam filtradas) */
+  who?: string;
+  onWho?: (id: string) => void;
+  view?: "lista" | "grade";
+  onView?: (v: "lista" | "grade") => void;
+  /** fim da lista: sentinela da paginação, recados, convite */
+  after?: ReactNode;
+  scrollRef?: Ref<HTMLDivElement>;
+  onScroll?: (e: UIEvent<HTMLDivElement>) => void;
 }
 
 const likes = (n: number) => (n === 1 ? "1 curtida" : `${n} curtidas`);
@@ -117,11 +142,15 @@ const comments = (n: number) => (n === 0 ? "Comentar" : n === 1 ? "Ver o coment�
 
 /** Festa depois da revelação: quem fotografou, e as fotos impressas uma abaixo da outra (ou em grade). */
 export function CvFestaRevelada(p: CvFestaReveladaProps) {
-  const [who, setWho] = useState("t");
-  const [view, setView] = useState<"lista" | "grade">("lista");
-  const shown = who === "t" ? p.photos : p.photos.filter((x) => x.author === p.people.find((y) => y.id === who)?.name);
+  const [whoState, setWhoState] = useState("t");
+  const [viewState, setViewState] = useState<"lista" | "grade">("lista");
+  const who = p.who ?? whoState;
+  const setWho = p.onWho ?? setWhoState;
+  const view = p.view ?? viewState;
+  const setView = p.onView ?? setViewState;
+  const shown = p.onWho || who === "t" ? p.photos : p.photos.filter((x) => x.author === p.people.find((y) => y.id === who)?.name);
   return (
-    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<b>{p.revealLine}</b>} tabs={p.tabs}>
+    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<b>{p.revealLine}</b>} tabs={p.tabs} scrollRef={p.scrollRef} onScroll={p.onScroll}>
       {p.hostBar}
       <Notice text={p.notice} />
       <AgendaRow agenda={p.agenda} onAgenda={p.onAgenda} />
@@ -169,6 +198,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
         {shown.length === 0 && (
           <div className="cv-empty"><h3>Ainda sem fotos.</h3><p>Viu alguma coisa boa? Fotografe. Ela entra aqui na hora.</p></div>
         )}
+        {p.after}
       </section>
     </CvScreen>
   );

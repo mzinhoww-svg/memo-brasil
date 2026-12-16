@@ -15,8 +15,8 @@ export interface CvFotoAbertaProps {
   onPrev?: () => void;
   onNext?: () => void;
   onReact: (kind: string) => void;
-  onComment: () => void;
-  onMore: () => void;
+  onComment?: () => void;
+  onMore?: () => void;
   onDownload?: () => void;
 }
 
@@ -95,7 +95,7 @@ export function CvFotoAberta(p: CvFotoAbertaProps) {
         <div className="cv-viewer__top">
           <button ref={closeBtn} type="button" className="cv-iconbtn rv-press" aria-label="Fechar a foto" onClick={p.onClose}><IcFechar /></button>
           <span className="cv-viewer__pos" aria-live="polite">{p.position}</span>
-          <button type="button" className="cv-iconbtn rv-press" aria-label="Mais opções da foto" onClick={p.onMore}><IcMais /></button>
+          {p.onMore ? <button type="button" className="cv-iconbtn rv-press" aria-label="Mais opções da foto" onClick={p.onMore}><IcMais /></button> : <span style={{ width: 44 }} />}
         </div>
         <h2 id={title} className="rv-sr-only">{`Foto de ${x.author}, ${x.pose}`}</h2>
         <div ref={stage} className="cv-viewer__stage">
@@ -117,7 +117,7 @@ export function CvFotoAberta(p: CvFotoAbertaProps) {
         <div className="cv-viewer__by">
           <span className="cv-avatar" aria-hidden="true">{x.avatar}</span>
           <div className="cv-post__who" style={{ flex: 1 }}><b>{x.author}</b><span>{[x.pose, x.moment].filter(Boolean).join(" · ")}</span></div>
-          <button type="button" className="cv-iconbtn rv-press" aria-label="Comentários" onClick={p.onComment}><IcComentario /></button>
+          {p.onComment && <button type="button" className="cv-iconbtn rv-press" aria-label="Comentários" onClick={p.onComment}><IcComentario /></button>}
           {p.onDownload && <button type="button" className="cv-iconbtn rv-press" aria-label="Baixar em alta" onClick={p.onDownload}><IcBaixar /></button>}
         </div>
       </div>

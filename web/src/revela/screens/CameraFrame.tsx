@@ -92,6 +92,8 @@ export function CameraFrame({
   }), []);
   return (
     <div className="scr camscr" data-wrap={wrap} data-fase={fase}>
+      {/* A7: o leitor de tela anuncia onde a pessoa está; visualmente a câmera não tem título */}
+      <h1 className="rv-sr-only">{`Câmera · ${title}`}</h1>
       <div className="vf" ref={vf}>
         {viewfinder ?? <img src="/revela/ref/sc-pista.jpg" alt="Visor da câmera" />}
         {flash && <div className="flashfx" />}

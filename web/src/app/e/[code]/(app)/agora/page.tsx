@@ -10,6 +10,8 @@ import { WhatsappOptIn } from "@/features/whatsapp/WhatsappOptIn";
 import { RevealedFeed } from "@/features/feed/RevealedFeed";
 import { RevealIntro } from "@/features/reveal/RevealIntro";
 import { useGuest } from "@/features/events/guest-context";
+import { FestaLab } from "@/features/convidado/FestaAgora";
+import { useDirecaoConvidado } from "@/revela/convidado/flag";
 
 /** 23b · Feed antes da revelação: o convidado vê só a contagem, a espera e o botão da câmera. */
 function Laboratorio() {
@@ -44,6 +46,7 @@ function Revelado() {
 
 export default function Agora() {
   const g = useGuest();
-  if (!g.viewer.host && !isRevealed(g.event, g.now)) return <Laboratorio />;
+  const direcao = useDirecaoConvidado();
+  if (!g.viewer.host && !isRevealed(g.event, g.now)) return direcao ? <FestaLab /> : <Laboratorio />;
   return <Revelado />;
 }

@@ -9,9 +9,16 @@ import { myPoseTimes } from "@/features/photos/pose-times";
 import { useRollPicker } from "@/features/photos/roll-picker";
 import { ConvidadoMinhas } from "@/revela/screens/ConvidadoMinhas";
 import { WhatsappOptIn } from "@/features/whatsapp/WhatsappOptIn";
+import { FotosAba } from "@/features/convidado/FotosAba";
+import { useDirecaoConvidado } from "@/revela/convidado/flag";
 
-/** 23c · Minhas poses */
+/** Fotos (P3) na direção nova; 23c · Minhas poses na atual. */
 export default function Minhas() {
+  const direcao = useDirecaoConvidado();
+  return direcao ? <FotosAba /> : <MinhasAtual />;
+}
+
+function MinhasAtual() {
   const { event, user, photos, counts, revealStatus } = useGuest();
   const roll = useRollPicker();
   const [times, setTimes] = useState<number[]>([]);

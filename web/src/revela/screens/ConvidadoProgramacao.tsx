@@ -25,9 +25,9 @@ export function ConvidadoProgramacao({ place = "Espaço Vila Jardim", address = 
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="rv-title" style={{ "fontSize": "18px" }}>
+          <h1 className="rv-title" style={{ "fontSize": "18px" }}>
             Programação
-          </span>
+          </h1>
           <span style={{ "width": "44px" }} />
         </div>
         <div className="place">

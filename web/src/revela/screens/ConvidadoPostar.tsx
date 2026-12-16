@@ -28,7 +28,7 @@ export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEM
     <>
     <div className="scr sheet-scr">
       <div className="sheet-full" style={{ "top": "50px" }}>
-        <button type="button" className="rv-sheet__grab" aria-label="Fechar" onClick={onClose} style={{ border: 0, padding: 0, cursor: "pointer" }} />
+        <button type="button" className="rv-sheet__grab" aria-hidden="true" tabIndex={-1} onClick={onClose} style={{ border: 0, padding: 0, cursor: "pointer" }} />
         <div className="row between">
           <div>
             <h1 className="rv-title">
@@ -38,7 +38,13 @@ export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEM
               {perPerson === null ? "O anfitrião liberou fotos sem limite por pessoa." : `O anfitrião liberou até ${perPerson} fotos por pessoa.`}
             </p>
           </div>
-          <span className="rv-stamp" style={{ "fontSize": "13px" }}>{`${n}/${cap}`}</span>
+          <div className="row" style={{ gap: "8px", alignItems: "center" }}>
+            <span className="rv-stamp" style={{ "fontSize": "13px" }}>{`${n}/${cap}`}</span>
+            {/* A10: fechar com uma mão, alvo de 44px (a alça fica só como desenho) */}
+            <button type="button" className="rv-icon-btn rv-press" aria-label="Fechar" onClick={onClose}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
         </div>
         <div className="pickgrid">
           {items.map((it, i) => (

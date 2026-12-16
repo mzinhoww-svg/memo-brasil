@@ -1,6 +1,6 @@
-import { ScreenSkeleton } from "@/components/revela/ScreenSkeleton";
+import { CvSkeleton } from "@/revela/convidado/CvSkeleton";
 
-/** Esqueleto enquanto a rota chega (mesmo quadro da tela final). */
+/** Esqueleto enquanto a rota chega: a mesma moldura da tela final (título grande, blocos, abas). */
 export default function Loading() {
-  return <ScreenSkeleton variant="grade" label="Carregando suas poses…" tabs />;
+  return <CvSkeleton variant="fotos" label="Carregando suas fotos…" />;
 }
