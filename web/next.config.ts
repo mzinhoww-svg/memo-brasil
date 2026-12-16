@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
   // Fixa em "0" quando não definido: o código do relógio de teste sai do bundle de produção.
   env: {
     NEXT_PUBLIC_MM_TEST_CLOCK: process.env.NEXT_PUBLIC_MM_TEST_CLOCK ?? "0",
+    // Ambiente da Vercel visível no cliente: as amostras de direção (?direcao=…) nunca ligam em produção.
+    NEXT_PUBLIC_MM_VERCEL_ENV: process.env.VERCEL_ENV ?? "",
     // Versão do service worker = deploy; cache antigo é descartado ao ativar.
     NEXT_PUBLIC_BUILD_ID: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? String(Date.now()),
   },

@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { acceptTerms, seedHost } from "./helpers";
 
-test("assistente Revela: os 8 passos com as telas do desenho, e a câmera é criada com o filme escolhido", async ({ page }) => {
+test("assistente Revela: os passos com as telas do desenho (contador de 7), e a câmera é criada com o filme escolhido", async ({ page }) => {
   const next = () => page.getByRole("button", { name: "Próximo" }).click();
   await page.goto("/criar");
   await seedHost(page, "Emy");
 
   // 1 · Escolha a embalagem
   await expect(page.getByRole("heading", { name: "Escolha a embalagem" })).toBeVisible();
-  await expect(page.getByText("1/8")).toBeVisible();
+  await expect(page.getByText("1/7")).toBeVisible();
   await expect(page.getByRole("radio")).toHaveText(["Festa", "Casamento", "Aniversário", "Noite"]);
   await page.getByRole("radio", { name: "Casamento" }).click();
   await expect(page.getByText("Marfim com faixa dourada. O nome do casal sai impresso.")).toBeVisible();
@@ -17,7 +17,7 @@ test("assistente Revela: os 8 passos com as telas do desenho, e a câmera é cri
 
   // 2 · Nome do evento: prévia da embalagem, chips e campo real (sem teclado desenhado)
   await expect(page.getByRole("heading", { name: "Nome do evento" })).toBeVisible();
-  await expect(page.getByText("2/8")).toBeVisible();
+  await expect(page.getByText("2/7")).toBeVisible();
   await expect(page.getByAltText("Embalagem com o nome do evento")).toHaveAttribute("src", "/revela/ref/label-casamento.jpg");
   await expect(page.getByText("espaço", { exact: true })).toHaveCount(0);
   await next();
@@ -29,7 +29,7 @@ test("assistente Revela: os 8 passos com as telas do desenho, e a câmera é cri
 
   // 3 · Quando é a festa?
   await expect(page.getByRole("heading", { name: "Quando é a festa?" })).toBeVisible();
-  await expect(page.getByText("3/8")).toBeVisible();
+  await expect(page.getByText("3/7")).toBeVisible();
   await expect(page.getByText("câmera abre", { exact: true })).toBeVisible();
   await expect(page.getByText(/^Horário de .+\. Dá para mudar depois nos ajustes\.$/)).toBeVisible();
   await page.getByLabel("Começa").fill("22:00");
@@ -48,18 +48,11 @@ test("assistente Revela: os 8 passos com as telas do desenho, e a câmera é cri
   await page.getByRole("button", { name: /No dia seguinte/ }).click();
   await next();
 
-  // 5 · Quantas poses? (depois de "quando é" e "quando revelar")
-  await expect(page.getByRole("heading", { name: "Quantas poses?" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^27/ })).toHaveCount(0); // a opção de 27 saiu (salto de preço por 3 poses)
-  await page.getByRole("button", { name: /^36/ }).click();
-  await expect(page.locator(".rv-counter b")).toHaveText("36");
-  await page.getByRole("button", { name: /^10/ }).click();
-  await expect(page.locator(".rv-counter b")).toHaveText("10");
-  await next();
+  // as poses saíram do assistente: o número vem do plano escolhido no fim
 
   // 6 · Qual filme? duas fotos reais lado a lado
   await expect(page.getByRole("heading", { name: "Qual filme?" })).toBeVisible();
-  await expect(page.getByText("6/8")).toBeVisible();
+  await expect(page.getByText("5/7")).toBeVisible();
   await expect(page.getByAltText("Sem filme")).toHaveAttribute("src", "/revela/ref/sc-bolo-natural.jpg");
   await expect(page.getByAltText("Com filme 35mm")).toHaveAttribute("src", "/revela/ref/sc-bolo.jpg");
   await expect(page.getByRole("radio", { name: "Filme 35mm" })).toBeChecked();
@@ -69,16 +62,16 @@ test("assistente Revela: os 8 passos com as telas do desenho, e a câmera é cri
 
   // 7 · Quem vê o quê
   await expect(page.getByRole("heading", { name: "Quem vê o quê" })).toBeVisible();
-  await expect(page.getByText("7/8")).toBeVisible();
+  await expect(page.getByText("6/7")).toBeVisible();
   await expect(page.getByRole("switch", { name: "Convidados veem o feed" })).toBeChecked();
   // "Permitir baixar em alta" vale de verdade (events.guest_download_high): ligado por padrão no assistente
   await expect(page.getByRole("switch", { name: "Permitir baixar em alta" })).toBeChecked();
   await next();
 
-  // 8 · Escolha o plano
-  await expect(page.getByRole("heading", { name: "Escolha o plano" })).toBeVisible();
-  await expect(page.getByText("8/8")).toBeVisible();
-  await expect(page.getByRole("radio", { name: /^Grátis/ })).toBeChecked();
+  // 8 · Escolha o plano (sem catálogo de planos, no modo local, o passo se chama "Tudo pronto")
+  await expect(page.getByRole("heading", { name: /^(Escolha o plano|Tudo pronto)$/ })).toBeVisible();
+  await expect(page.getByText("7/7")).toBeVisible();
+  if (await page.getByRole("radio", { name: /^Grátis/ }).count()) await expect(page.getByRole("radio", { name: /^Grátis/ })).toBeChecked();
   await page.getByRole("button", { name: "Criar câmera" }).click();
   await acceptTerms(page);
   await page.waitForURL(/\/criar\/pronto\//);

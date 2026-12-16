@@ -38,3 +38,5 @@ export { ShotCounter } from "./ShotCounter";
 export { ToggleRow } from "./Toggle";
 export { Abertura } from "./Abertura";
 export { GuestShell, PrintBack } from "./GuestShell";
+export { PhaseRail, type PhaseRailProps } from "./PhaseRail";
+export { NextStep, type NextStepProps } from "./NextStep";
