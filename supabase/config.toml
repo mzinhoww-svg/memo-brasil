@@ -470,3 +470,8 @@ verify_jwt = false
 # Aberta a visitantes sem conta (a chave publicável nova não é JWT): a função valida o corpo e limita por IP.
 [functions.funnel-lead]
 verify_jwt = false
+
+# Login do anfitrião pelo WhatsApp: quem chama está sem sessão. A prova é a mensagem enviada do próprio número (webhook assinado)
+# + o segredo do pedido, que só o navegador que começou conhece.
+[functions.whatsapp-login]
+verify_jwt = false

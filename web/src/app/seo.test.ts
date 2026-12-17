@@ -8,7 +8,7 @@ describe("SEO: robots e sitemap", () => {
     const r = robots();
     const rules = Array.isArray(r.rules) ? r.rules[0] : r.rules;
     expect(rules.allow).toBe("/");
-    expect(rules.disallow).toEqual(["/painel", "/master", "/e/", "/api", "/conta", "/eventos", "/criar", "/dev", "/auth"]);
+    expect(rules.disallow).toEqual(["/painel", "/master", "/e/", "/api", "/conta", "/eventos", "/criar", "/dev", "/auth", "/entrar/link"]);
     expect(r.sitemap).toBe(`${siteOrigin()}/sitemap.xml`);
   });
   it("sitemap lista as páginas públicas no domínio canônico, home com prioridade máxima", () => {

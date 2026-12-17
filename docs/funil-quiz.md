@@ -67,7 +67,7 @@ evento criado, pedido aberto, pedido pago e receita. Conserta-se sempre o primei
 
 ## Publicar
 ```
-supabase db push                                   # migration 20261216000100_funil_quiz.sql
+supabase db push                                   # migration 20261218000100_funil_quiz.sql
 supabase functions deploy funnel-lead --no-verify-jwt        # aberta a visitantes; valida o corpo e limita por IP
 supabase functions deploy whatsapp-webhook --no-verify-jwt   # passa a reconhecer o subject lead.<id>
 ```

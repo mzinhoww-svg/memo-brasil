@@ -1,11 +1,26 @@
 // Worker de envio, chamado pelo pg_cron a cada minuto (ver supabase/ops/schedule_whatsapp_dispatch.sql). Só o service_role chama.
-// Lote pequeno e teto de 55 envios por hora (o gateway limita a 60/h): nunca em loop apertado, nunca para quem saiu.
+// Ritmo do operador (16/12/2026): uma pessoa a cada 60 a 90 s somando as duas filas (vaga no banco: wa_pace_reserve) e espera
+// aleatória de 3 a 5,5 s antes de cada mensagem. Teto de 55/h continua (o gateway limita a 60/h). Nunca para quem saiu.
 import { sendMessage } from "../_shared/wa-gateway.ts";
 import { runDispatch, type ClaimedItem } from "../_shared/wa-dispatch.ts";
-import { buildHostMessage, type HostItem } from "../_shared/wa-host.ts";
+import { type HostItem } from "../_shared/wa-host.ts";
+import { buildHostMessageLogged } from "../_shared/wa-link.ts";
 import { adminClient, jsonResponse, logWa, sameSecret, siteOrigin, waConfig } from "../_shared/wa-runtime.ts";
 
 const FN = "whatsapp-dispatch";
+
+const paceFor = (admin: ReturnType<typeof adminClient>) => ({
+  waitMs: async () => {
+    const { data, error } = await admin.rpc("wa_pace_wait_ms");
+    if (error) throw new Error("pace");
+    return Number(data ?? 0);
+  },
+  reserve: async (maxWaitMs: number) => {
+    const { data, error } = await admin.rpc("wa_pace_reserve", { p_max_wait_ms: maxWaitMs });
+    if (error) throw new Error("pace");
+    return data === null || data === undefined ? null : Number(data);
+  },
+});
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return jsonResponse({ error: "method" }, 405);
@@ -14,6 +29,7 @@ Deno.serve(async (req) => {
   const cfg = waConfig();
   if (!cfg) { logWa(FN, "sem_configuracao"); return jsonResponse({ error: "indisponivel" }, 503); }
   const admin = adminClient();
+  const pace = paceFor(admin);
 
   try {
     const report = await runDispatch({
@@ -38,8 +54,9 @@ Deno.serve(async (req) => {
         await admin.rpc("whatsapp_apply_event", { p_type: "optin.revoked", p_event: it.event_id, p_user: it.user_id, p_phone: null, p_at: new Date().toISOString() });
       },
       sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+      pace,
       siteOrigin: siteOrigin(),
-      batch: 4, hourlyCap: 55, maxAttempts: 5,
+      batch: 1, hourlyCap: 55, maxAttempts: 5,
     });
     logWa(FN, JSON.stringify(report));
     // avisos ao anfitrião (recuperação de pedido, ativação): mesma flag, mesmo gateway e o mesmo teto por hora (o banco soma as duas filas)
@@ -61,10 +78,16 @@ Deno.serve(async (req) => {
         const { data } = await admin.from("host_outbox").select("user_id").eq("id", it.id).maybeSingle();
         if (data?.user_id) await admin.rpc("host_whatsapp_apply_event", { p_type: "optin.revoked", p_user: data.user_id, p_phone: null, p_at: new Date().toISOString() });
       },
-      build: buildHostMessage,
+      // link que entra já logado (uso único, 24 h); se a chave não sair, vai o link comum
+      build: (it, origin) => buildHostMessageLogged(it, origin, async (outboxId, tokenHash, path) => {
+        const { data, error } = await admin.rpc("host_link_mint", { p_outbox: outboxId, p_hash: tokenHash, p_path: path });
+        if (error) throw new Error("link");
+        return data === true;
+      }),
       sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+      pace,
       siteOrigin: siteOrigin(),
-      batch: 4, hourlyCap: 55, maxAttempts: 5,
+      batch: 1, hourlyCap: 55, maxAttempts: 5,
     });
     if (host) logWa(FN, `host:${JSON.stringify(host)}`);
     return jsonResponse({ ok: true, ...report, host });

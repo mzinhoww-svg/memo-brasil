@@ -34,6 +34,16 @@ Deno.serve(async (req) => {
       if (error) throw new Error("apply_lead");
       return data as "applied" | "stale" | "unknown_subject";
     },
+    applyLogin: async (i) => {
+      const { data, error } = i.type === "optin.confirmed"
+        ? await admin.rpc("login_wa_confirm", { p_id: i.requestId, p_phone: i.phone })
+        : await admin.rpc("login_wa_revoke", { p_id: i.requestId, p_at: i.at });
+      if (error) {
+        if (error.code === "MM005") return "invalid";
+        throw new Error("apply_login");
+      }
+      return data as "applied" | "stale" | "blocked" | "unknown_subject";
+    },
   });
   logWa(FN, `${r.status}:${String(r.body.outcome ?? r.body.ignored ?? r.body.error ?? "ok")}`);
   return jsonResponse(r.body, r.status);

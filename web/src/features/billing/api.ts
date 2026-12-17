@@ -229,9 +229,21 @@ export async function quote(eventId: string, planCode: string): Promise<Quote> {
 
 /** Oferta de upgrade válida do evento (só o anfitrião); null sem oferta, vencida ou já usada. */
 export async function upgradeOffer(eventId: string): Promise<UpgradeOffer | null> {
-  const r = await rpc<Json | null>("event_upgrade_offer", { p_event: eventId });
+  return toOffer(await rpc<Json | null>("event_upgrade_offer", { p_event: eventId }));
+}
+
+/** Presente de boas-vindas de quem ficou no grátis (20% por 72 h). Idempotente; null quando não cabe (pago, antigo, encerrado). */
+export async function claimWelcomeOffer(eventId: string): Promise<UpgradeOffer | null> {
+  return toOffer(await rpc<Json | null>("claim_welcome_offer", { p_event: eventId }));
+}
+
+function toOffer(r: Json | null): UpgradeOffer | null {
   if (!r || typeof r.percent !== "number" || typeof r.expiresAt !== "string") return null;
-  return { percent: r.percent, expiresAt: r.expiresAt };
+  return {
+    percent: r.percent, expiresAt: r.expiresAt,
+    ...(r.kind === "boas_vindas" || r.kind === "limite" ? { kind: r.kind } : {}),
+    ...(typeof r.listCents === "number" && typeof r.amountCents === "number" ? { listCents: r.listCents, amountCents: r.amountCents } : {}),
+  };
 }
 
 export async function orderStatus(orderId: string): Promise<OrderView> {

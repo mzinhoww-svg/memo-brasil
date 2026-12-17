@@ -1,3 +1,4 @@
+"use client";
 /* Master-impressoes--erro.html (M29.e). */
 import { MasterStatePage } from "../master/MasterState";
 import { MasterFrame } from "../master-kit";

@@ -1,7 +1,8 @@
 "use client";
 
 import { HostWhatsappOptIn } from "@/features/host-whatsapp/HostWhatsappOptIn";
-import { UpgradeBanner } from "@/features/billing/UpgradeBanner";
+import { UpgradeBanner, limitState } from "@/features/billing/UpgradeBanner";
+import { WelcomeOffer } from "@/features/billing/WelcomeOffer";
 import { FunnelOfferBanner } from "@/features/funnel/FunnelOfferBanner";
 
 import { useEffect, useState } from "react";
@@ -53,6 +54,9 @@ export default function VisaoGeral() {
     <FunnelOfferBanner eventId={event.id} />
     <UpgradeBanner eventId={event.id} isFree={info.loaded && (info.current?.isFree ?? true)} guests={guests} capacity={event.capacity}
       posesFull={posesFull} ended={eventStatus(event, now) === "encerrado"} />
+    {/* o presente de boas-vindas some quando o aviso de limite aparece (o aviso já mostra o desconto) */}
+    {info.loaded && (info.current?.isFree ?? true) && eventStatus(event, now) !== "encerrado" && !limitState(guests, event.capacity, posesFull)
+      && <WelcomeOffer eventId={event.id} mode="show" />}
     <HostWhatsappOptIn />
   </>;
 
