@@ -61,6 +61,7 @@ export function offerText(o: CrmOffer | null, now?: Date): string {
 export const MESSAGE_KIND: Record<string, string> = {
   pedido_1h: "Pagamento não concluído (1 h)", pedido_24h: "Pagamento não concluído (24 h)", ativ_criado: "Câmera pronta",
   ativ_3d: "Faltam 3 dias", ativ_vespera: "Véspera da festa", ativ_limite: "Limite do grátis (20%)",
+  oferta_presente: "Oferta: presente do grátis (R$ 19,90)",
 };
 export const messageKind = (k: string | null | undefined): string => (k ? MESSAGE_KIND[k] ?? k : "—");
 export const MESSAGE_STATUS: Record<string, { label: string; tone: Tone }> = {
