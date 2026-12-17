@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { salesContactHref } from "@/lib/contact";
+import { OFFER_FALLBACK, OFFER_MINUTES } from "@/features/funnel/offer-terms";
 import { siteOrigin } from "@/lib/site";
 import { FAQ } from "./faq";
 import type { Tier } from "./pricing";
@@ -12,6 +13,9 @@ const STEPS = [
 // "sem app" e "revelação na hora" já foram ditos no topo e no "Como funciona": aqui fica só o que é novo
 const GARANTIAS = ["Download de todas as fotos", "Pix ou cartão"];
 const PRECOS_H = "Quantos convidados vão à festa?";
+const OFERTA_PRECO = `R$ ${(OFFER_FALLBACK.priceCents / 100).toFixed(2).replace(".", ",")}`;
+/** A página da oferta cria o prazo ao abrir (30 minutos de verdade, conferidos no servidor); a origem marca que veio da home. */
+const OFERTA_HREF = "/oferta?utm_source=site&utm_medium=home&utm_campaign=oferta50";
 
 /** Dados estruturados (Google): organização, produto com as faixas pagas em reais e as dúvidas frequentes. */
 function jsonLd(tiers: Tier[]) {
@@ -66,6 +70,16 @@ export function Landing({ tiers }: { tiers: Tier[] }) {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="oferta" className="lp lp-sec lp-oferta" aria-labelledby="lp-oferta">
+        <div className="lp-wrap lp-wrap--narrow">
+          <p className="lp-oferta-selo">Oferta de entrada</p>
+          <h2 id="lp-oferta" className="lp-h2">Festa de até {OFFER_FALLBACK.maxGuests} convidados? {OFERTA_PRECO} no Pix.</h2>
+          <p className="lp-lead">A câmera completa, com {OFFER_FALLBACK.maxShots} poses por convidado e pagamento único. A oferta vale {OFFER_MINUTES} minutos a partir do momento em que você abre.</p>
+          <Link href={OFERTA_HREF} className="rv-btn rv-btn--primary" data-cta>Ver a oferta de {OFERTA_PRECO}</Link>
+          <p className="lp-muted lp-oferta-nota">A festa cresceu? Você muda de faixa depois e paga só a diferença.</p>
         </div>
       </section>
 

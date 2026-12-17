@@ -6,13 +6,12 @@
 import { readFirstTouch, LAST_TOUCH_KEY } from "@/lib/access/first-touch";
 import { browserSupabase } from "@/lib/supabase/client";
 import { backendMode } from "@/lib/supabase/env";
+import { OFFER_FALLBACK, OFFER_MINUTES } from "./offer-terms";
 
 export const LEAD_KEY = "mm-funil-lead";
 const LOCAL_KEY = "mm-funil-local";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-export const OFFER_MINUTES = 30;
-/** Termos da oferta no modo local e antes de o servidor responder (espelham o plano `ate50` da migration do funil). */
-export const OFFER_FALLBACK = { planCode: "ate50", priceCents: 990, maxGuests: 50, maxShots: 36 } as const;
+export { OFFER_FALLBACK, OFFER_MINUTES };
 
 export type LeadCreated = { leadId: string; expiresAt: string; waLink: string | null };
 export type LeadView = {

@@ -67,3 +67,9 @@
 .lp-step { align-items: center; text-align: center; box-shadow: inset 0 1px 0 var(--hl), 0 1px 2px var(--shade), 0 10px 24px var(--shade); }
 .lp-tier { box-shadow: inset 0 1px 0 var(--hl), 0 1px 2px var(--shade), 0 12px 28px var(--shade); }
 .lp-tier-note { font-size: 1rem; }
+
+/* oferta de entrada do funil (home): bloco centralizado antes dos preços */
+.lp-oferta { text-align: center; }
+.lp-oferta .lp-wrap { align-items: center; }
+.lp-oferta-selo { margin: 0; font-family: var(--font-stamp); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--revela-text); }
+.lp-oferta-nota { margin: 0; }
