@@ -1,4 +1,4 @@
--- pgTAP · funil de quiz: o lead nasce sem dado pessoal, a oferta "Até 50 convidados" por R$ 19,90 vale 30 minutos de verdade, só para
+-- pgTAP · funil de quiz: o lead nasce sem dado pessoal, a oferta "Até 50 convidados" por R$ 9,90 vale 30 minutos de verdade, só para
 -- o evento ligado ao lead, e o plano da oferta fica fora do catálogo público. O desconto de 20% do limite não se soma à oferta.
 begin;
 select no_plan();
@@ -34,7 +34,7 @@ select ok(not has_function_privilege('anon', 'public.funnel_offer_claim(uuid, uu
 select ok(has_function_privilege('anon', 'public.funnel_lead_view(uuid)', 'execute'), 'a página da oferta lê o lead pelo id');
 
 -- ===================================================== plano só de oferta: fora do catálogo público
-select is((select price_cents from public.plans where code = 'ate50'), 1990, 'plano da oferta custa R$ 19,90');
+select is((select price_cents from public.plans where code = 'ate50'), 990, 'plano da oferta custa R$ 9,90');
 select is((select max_guests from public.plans where code = 'ate50'), 50, 'plano da oferta: até 50 convidados');
 select ok(not exists (select 1 from jsonb_array_elements(public.list_public_plans()) p where p ->> 'code' = 'ate50'), 'catálogo público não mostra o plano da oferta');
 select ok(exists (select 1 from jsonb_array_elements(public.list_public_plans()) p where p ->> 'code' = 'ate150'), 'catálogo público segue com as faixas normais');
@@ -48,7 +48,7 @@ select throws_ok($$select public.funnel_lead_create('sinais', null, 0, null, nul
 
 set local role anon;
 select is(public.funnel_lead_view(:'l1'::uuid) ->> 'active', 'true', 'visitante vê a oferta ativa pelo id do lead');
-select is(public.funnel_lead_view(:'l1'::uuid) ->> 'priceCents', '1990', 'a página recebe o preço do servidor');
+select is(public.funnel_lead_view(:'l1'::uuid) ->> 'priceCents', '990', 'a página recebe o preço do servidor');
 select is(public.funnel_lead_view(:'l1'::uuid) ->> 'eventId', null, 'visitante não vê evento');
 select is(public.funnel_lead_view(gen_random_uuid()), null, 'lead desconhecido: nada');
 reset role;
@@ -70,12 +70,12 @@ select is(public.funnel_offer_claim(:'l1'::uuid, '00000000-0000-4000-8000-000000
 select is(public.funnel_offer_claim(:'l1'::uuid, '00000000-0000-4000-8000-0000000051e1') ->> 'planCode', 'ate50', 'ligar de novo ao mesmo evento não quebra');
 select is(public.funnel_offer_claim(:'l1'::uuid, '00000000-0000-4000-8000-0000000051e2'), null, 'um lead vale para um evento só');
 
--- ===================================================== com a oferta: R$ 19,90, e só para aquele evento
+-- ===================================================== com a oferta: R$ 9,90, e só para aquele evento
 select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate50') - 'offerExpiresAt',
-          '{"planCode":"ate50","fromPlanCode":"gratis","amountCents":1990,"payable":true,"reason":"ok"}'::jsonb, 'cotação da oferta: R$ 19,90');
+          '{"planCode":"ate50","fromPlanCode":"gratis","amountCents":990,"payable":true,"reason":"ok"}'::jsonb, 'cotação da oferta: R$ 9,90');
 select is(public.payments_quote('00000000-0000-4000-8000-0000000051e2', 'ate50') ->> 'reason', 'plano_inativo', 'outro evento do mesmo anfitrião não ganha a oferta');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate150') ->> 'amountCents', '14700', 'as outras faixas seguem no preço de tabela');
-select is(public.event_funnel_offer('00000000-0000-4000-8000-0000000051e1') ->> 'priceCents', '1990', 'painel mostra a oferta');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate150') ->> 'amountCents', '2990', 'as outras faixas seguem no preço de tabela');
+select is(public.event_funnel_offer('00000000-0000-4000-8000-0000000051e1') ->> 'priceCents', '990', 'painel mostra a oferta');
 select is(public.funnel_lead_view(:'l1'::uuid) ->> 'eventId', '00000000-0000-4000-8000-0000000051e1', 'o dono do lead vê o próprio evento');
 reset role;
 select tests.login('00000000-0000-4000-8000-0000000051a2');
@@ -86,7 +86,7 @@ reset role;
 -- o desconto de 20% do limite do grátis não se soma ao preço de oferta
 insert into public.upgrade_offers (event_id) values ('00000000-0000-4000-8000-0000000051e1');
 select tests.login('00000000-0000-4000-8000-0000000051a1');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate50') ->> 'amountCents', '1990', 'oferta do funil não acumula com os 20%');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate50') ->> 'amountCents', '990', 'oferta do funil não acumula com os 20%');
 select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate150') ->> 'amountCents', '11760', 'os 20% seguem valendo nas faixas normais');
 reset role;
 delete from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000000051e1';
@@ -95,7 +95,7 @@ delete from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000
 select tests.login('00000000-0000-4000-8000-0000000051a1');
 select public.payments_open_order('00000000-0000-4000-8000-0000000051e1', 'ate50', gen_random_uuid()) ->> 'orderId' as o1 \gset
 reset role;
-select is((select amount_cents from public.payment_orders where id = :'o1'::uuid), 1990, 'pedido com R$ 19,90');
+select is((select amount_cents from public.payment_orders where id = :'o1'::uuid), 990, 'pedido com R$ 9,90');
 
 -- ===================================================== prazo real: passou de 30 minutos, acabou
 update public.payment_orders set status = 'cancelado' where id = :'o1'::uuid;
@@ -117,7 +117,7 @@ insert into public.event_entitlements (event_id, plan_code, max_guests, max_shot
 select is((select max_guests from public.effective_entitlement('00000000-0000-4000-8000-0000000051e1')), 50, 'pago: evento liberado para 50 convidados');
 select tests.login('00000000-0000-4000-8000-0000000051a1');
 select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate50') ->> 'reason', 'ja_incluido', 'pago: não vende de novo');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate150') ->> 'amountCents', '12710', 'subir para 150 custa só a diferença (R$ 147 - R$ 19,90)');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate150') ->> 'amountCents', '2000', 'subir para 150 custa só a diferença (R$ 29,90 - R$ 9,90)');
 select is(public.funnel_lead_view(:'l1'::uuid) ->> 'paid', 'true', 'a página da oferta sabe que foi pago');
 reset role;
 

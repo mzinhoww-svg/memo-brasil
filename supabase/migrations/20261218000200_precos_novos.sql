@@ -6,6 +6,8 @@
 
 update public.plans set price_cents = 2990, updated_at = now() where code = 'ate150';
 update public.plans set price_cents = 5390, updated_at = now() where code = 'ate300';
+-- oferta do quiz (plano só de oferta, 30 min): R$ 9,90 (decisão de 16/12/2026; antes R$ 19,90)
+update public.plans set price_cents = 990, updated_at = now() where code = 'ate50';
 
 -- preço do presente por plano (null = o plano não tem preço de presente; vale o percentual da oferta)
 alter table public.plans add column if not exists welcome_price_cents int check (welcome_price_cents is null or welcome_price_cents > 0);
@@ -31,8 +33,7 @@ $$;
 revoke all on function public.offer_pct(int, int) from public, anon, authenticated;
 
 -- ---------------------------------------------------------------- cotação (a de produção, com o valor do presente)
--- Convive com o plano de oferta do funil (plans.offer_only, PR 50, já aplicado em produção): lido por to_jsonb para a função
--- compilar também num banco sem essa coluna; funnel_offer_active só é chamada para plano de oferta.
+-- Mantém as regras do plano de oferta do funil (20261218000100_funil_quiz.sql): offer_only sem desconto e só com a oferta valendo.
 create or replace function public.payments_quote_internal(p_event uuid, p_plan text) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare
@@ -51,7 +52,7 @@ begin
   if not found then raise exception 'forbidden' using errcode = 'MM004'; end if;
   select * into pl from public.plans where code = p_plan;
   if not found then raise exception 'invalid' using errcode = 'MM005'; end if;
-  v_offer_only := coalesce((to_jsonb(pl) ->> 'offer_only')::boolean, false);
+  v_offer_only := pl.offer_only;
   select * into eff from public.effective_entitlement(p_event);
   if eff.source = 'pago' then
     select p.price_cents into from_price from public.plans p where p.code = eff.plan_code;

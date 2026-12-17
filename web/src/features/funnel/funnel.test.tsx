@@ -12,7 +12,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 const LEAD = "11111111-2222-4333-8444-555555555555";
 const view = (over: Partial<LeadView> = {}): LeadView => ({
   quiz: "sinais", profile: "pista", guests: 130, expiresAtMs: Date.now() + 20 * 60_000, clockOffsetMs: 0, active: true,
-  planCode: "ate50", priceCents: 1990, maxGuests: 50, maxShots: 36, claimed: false, eventId: null, paid: false, ...over,
+  planCode: "ate50", priceCents: 990, maxGuests: 50, maxShots: 36, claimed: false, eventId: null, paid: false, ...over,
 });
 
 beforeEach(() => { localStorage.clear(); push.mockReset(); });
@@ -95,7 +95,7 @@ describe("Oferta", () => {
     expect(await screen.findByRole("heading", { name: "Seu perfil: Pista sem Registro" })).toBeInTheDocument();
     expect(screen.getByText(/1\.560 fotos/)).toBeInTheDocument();
     expect(screen.getByTestId("funil-relogio")).toHaveTextContent(/A oferta acaba em (19:5\d|20:00)/);
-    expect(screen.getByRole("link", { name: "Destravar por R$ 19,90 no Pix" })).toHaveAttribute("href", "/criar?plano=ate50");
+    expect(screen.getByRole("link", { name: "Destravar por R$ 9,90 no Pix" })).toHaveAttribute("href", "/criar?plano=ate50");
     expect(screen.getByText(/Sua festa passa de 50\?/)).toBeInTheDocument();
     expect(localStorage.getItem(LEAD_KEY)).toBe(LEAD);
   });
