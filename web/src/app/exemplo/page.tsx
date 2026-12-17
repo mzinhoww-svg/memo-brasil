@@ -121,14 +121,14 @@ export default function Exemplo() {
           <div className="safe" style={{ paddingBottom: "0", overflow: "hidden auto" }}>
             <div className="row between">
               <div>
-                <div className="rv-stamp" style={{ fontSize: "12px" }} data-testid="selo-exemplo">Exemplo · nada é salvo</div>
-                <h1 className="rv-display" style={{ fontSize: "34px", lineHeight: "36px", marginTop: "4px" }}>{title}</h1>
+                <div className="rv-stamp" style={{ fontSize: "0.75rem" }} data-testid="selo-exemplo">Exemplo · nada é salvo</div>
+                <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "36px", marginTop: "4px" }}>{title}</h1>
               </div>
               <button className="rv-icon-btn" aria-label="Voltar para a câmera" onClick={() => setView("camera")}>
                 <svg {...svg}><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3" /></svg>
               </button>
             </div>
-            <h2 className="rv-title" style={{ fontSize: "22px", marginTop: "16px" }}>Agora</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.375rem", marginTop: "16px" }}>Agora</h2>
             <p className="rv-caption">Assim a festa aparece para todo mundo. As fotos da Ana, do Beto e da turma são de exemplo.</p>
             {photos.map((p, i) => (
               <article className="post" key={p.id}>
@@ -166,16 +166,16 @@ export default function Exemplo() {
           <div className="vf-top">
             <Link href="/" className="glass" aria-label="Sair"><svg {...svg}><path d="M6 6l12 12M18 6L6 18" /></svg></Link>
             <h1 className="vf-title">{title}</h1>
-            <span data-testid="selo-exemplo" className="rv-stamp" style={{ fontSize: "10px", color: "var(--paper)", maxWidth: "80px", textAlign: "right" }}>Exemplo · nada é salvo</span>
+            <span data-testid="selo-exemplo" className="rv-stamp" style={{ fontSize: "0.625rem", color: "var(--paper)", maxWidth: "80px", textAlign: "right" }}>Exemplo · nada é salvo</span>
           </div>
           {message && (
-            <div role="status" style={{ position: "absolute", left: "24px", right: "24px", bottom: "90px", display: "grid", gap: "10px", justifyItems: "center", textAlign: "center", padding: "12px 14px", borderRadius: "var(--radius-md)", background: "var(--shade)", color: "var(--paper)", font: "500 14px/19px var(--font-sans)" }}>
+            <div role="status" style={{ position: "absolute", left: "24px", right: "24px", bottom: "90px", display: "grid", gap: "10px", justifyItems: "center", textAlign: "center", padding: "12px 14px", borderRadius: "var(--radius-md)", background: "var(--shade)", color: "var(--paper)", font: "500 0.875rem/1.1875rem var(--font-sans)" }}>
               <span>{message}</span>
               {(camera === "parada" || camera === "recusada") && <button className="rv-btn rv-btn--primary" onClick={() => void startCamera()}>{camera === "recusada" ? "Tentar de novo" : "Ligar a câmera"}</button>}
             </div>
           )}
           {camera === "ligada" && (
-            <button className="glass" style={{ position: "absolute", right: "12px", bottom: "16px", width: "auto", padding: "0 14px", borderRadius: "22px", font: "500 14px/18px var(--font-sans)" }} onClick={() => { stop(); setCamera("parada"); }}>Desligar a câmera</button>
+            <button className="glass" style={{ position: "absolute", right: "12px", bottom: "16px", width: "auto", padding: "0 14px", borderRadius: "22px", font: "500 0.875rem/1.125rem var(--font-sans)" }} onClick={() => { stop(); setCamera("parada"); }}>Desligar a câmera</button>
           )}
           <div className="vf-corners"><i /><i /><i /><i /></div>
         </div>

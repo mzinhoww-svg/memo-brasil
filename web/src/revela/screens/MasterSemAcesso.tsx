@@ -56,7 +56,7 @@ export function MasterSemAcessoView({
         <MCard>
           <div className="mstate" style={{ padding: "26px 8px" }}>
             <Ico n="lock" />
-            <h2 className="rv-title" style={{ fontSize: "20px" }}>{title}</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.25rem" }}>{title}</h2>
             <p className="rv-caption">{text}</p>
           </div>
           <div className="rv-group">
@@ -71,7 +71,7 @@ export function MasterSemAcessoView({
           </div>
         </MCard>
         <MCard style={{ paddingBottom: "8px" }}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>O que cada papel vê</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>O que cada papel vê</h2>
           <div className="mtable" tabIndex={0} role="region" aria-label="Tabela">
             <div className="mtr mth" style={{ gridTemplateColumns: COLS }}><span /><span>master</span><span>support</span><span>auditor</span></div>
             {rows.map((r) => (

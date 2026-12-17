@@ -29,7 +29,7 @@ export function Voce({ name = "Ana Ribeiro", initial = "A", caption = "3 câmera
             ) : initial}
           </span>
           <div>
-            <h1 className="rv-title" style={{ "fontSize": "26px" }}>
+            <h1 className="rv-title" style={{ "fontSize": "1.625rem" }}>
               {name}
             </h1>
             {email && <p className="rv-caption" data-testid="voce-email" style={{ overflowWrap: "anywhere" }}>Entrou com {email}</p>}

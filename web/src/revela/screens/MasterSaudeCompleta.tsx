@@ -58,7 +58,7 @@ export function MasterSaudeCompletaView({ caption = "Situação dos serviços ag
       </div>
       <div className="mgrid2" style={{ gridTemplateColumns: "1fr 1.6fr" }}>
         <MCard>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Armazenamento</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Armazenamento</h2>
           <div className="stack" style={{ marginTop: "14px", gap: "12px" }}>
             {gauges.map((g) => (
               <div className={g.warn ? "gauge gauge--warn" : "gauge"} key={g.key}>
@@ -75,7 +75,7 @@ export function MasterSaudeCompletaView({ caption = "Situação dos serviços ag
           </div>
         </MCard>
         <MCard style={{ paddingBottom: "8px" }}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Jobs agendados</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Jobs agendados</h2>
           <MTable cols="1.8fr 1.15fr .6fr 1.15fr .9fr" head={["Job", "Última execução", "Status", "Falhas seguidas", "Últimas 8"]} rows={jobs.map((j) => ({
             key: j.key, cells: [j.name, j.last ?? "—", <St key="s" tone={j.tone}>{j.label}</St>, String(j.fails),
               <span key="r" className="runs">{j.dots.map((bad, i) => <i key={i} className={bad ? "bad" : ""} />)}</span>],

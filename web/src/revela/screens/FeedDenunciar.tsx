@@ -33,7 +33,7 @@ export function FeedDenunciar({ title = "Ana & Leo", heading = "Denunciar esta f
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="rv-title" style={{ fontSize: "18px" }}>{title}</span>
+          <span className="rv-title" style={{ fontSize: "1.125rem" }}>{title}</span>
           <span style={{ width: "44px" }} />
         </div>
       </div>

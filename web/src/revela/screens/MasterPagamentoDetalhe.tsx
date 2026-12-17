@@ -37,7 +37,7 @@ export function MasterPagamentoDetalheView({
       </MHead>
       <div className="mgrid2">
         <MCard>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Linha do tempo</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Linha do tempo</h2>
           <div className="tls">
             {timeline.map((t) => (
               <div className={`tl tl--${t.tone}`} key={t.key}>
@@ -51,7 +51,7 @@ export function MasterPagamentoDetalheView({
           </div>
         </MCard>
         <MCard>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Dados</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Dados</h2>
           <div className="rv-group" style={{ marginTop: "14px" }}>
             {data.map((d) => (
               <div className="rv-row" key={d.label}>

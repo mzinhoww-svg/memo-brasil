@@ -39,7 +39,7 @@ export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEM
             </p>
           </div>
           <div className="row" style={{ gap: "8px", alignItems: "center" }}>
-            <span className="rv-stamp" style={{ "fontSize": "13px" }}>{`${n}/${cap}`}</span>
+            <span className="rv-stamp" style={{ "fontSize": "0.8125rem" }}>{`${n}/${cap}`}</span>
             {/* A10: fechar com uma mão, alvo de 44px (a alça fica só como desenho) */}
             <button type="button" className="rv-icon-btn rv-press" aria-label="Fechar" onClick={onClose}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>

@@ -42,7 +42,7 @@ export function ConvidadoLaboratorio({ code, stamp = "SÁB 14 MAR", title = "Ana
       <div className="safe safe--tabs safe--scroll">
         <div className="row between">
           <div>
-            <div className="rv-stamp" style={{ "fontSize": "12px" }}>{stamp}</div>
+            <div className="rv-stamp" style={{ "fontSize": "0.75rem" }}>{stamp}</div>
             <h1 className="rv-display lab-title">{title}</h1>
           </div>
           {live ? <span className="live"><i className="rv-live-dot" />Rolando</span> : <span className="rv-caption">Encerrada</span>}

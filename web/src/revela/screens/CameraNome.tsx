@@ -34,7 +34,7 @@ export function CameraNome({ wrap = "casamento", name = "Ana & Leo", suggestions
             <h1 className="rv-title">Nome do evento</h1>
             <p className="rv-caption" style={{ marginTop: "4px" }}>Sai impresso na embalagem.</p>
           </div>
-          <span className="rv-stamp" style={{ fontSize: "12px", marginTop: "6px" }} aria-label="Passo 2 de 7">2/7</span>
+          <span className="rv-stamp" style={{ fontSize: "0.75rem", marginTop: "6px" }} aria-label="Passo 2 de 7">2/7</span>
         </div>
         <div className="rv-steps">
           {Array.from({ length: 7 }, (_, i) => <i key={i} className={`rv-seg${i < 2 ? " on" : ""}`} data-on={i < 2} />)}

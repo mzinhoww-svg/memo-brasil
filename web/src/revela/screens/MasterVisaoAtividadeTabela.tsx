@@ -226,7 +226,7 @@ export function MasterVisaoAtividadeTabela() {
         </div>
         <section className="mcard" style={{ "paddingBottom": "6px" }}>
           <div className="row between">
-            <h2 className="rv-title" style={{ "fontSize": "18px" }}>
+            <h2 className="rv-title" style={{ "fontSize": "1.125rem" }}>
               Atividade por dia
             </h2>
             <div className="row" style={{ "gap": "8px" }}>

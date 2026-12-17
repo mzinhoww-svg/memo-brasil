@@ -37,10 +37,10 @@ function TableCard({ name, date, copy, stamp, qr, square, withQr }: TableCardPro
     <div className="tablecard" style={square ? { "aspectRatio": "1 / 1" } : undefined}>
       <div className="tc-top">
         <div>
-          <div style={{ "font": "400 34px/36px var(--font-display)" }}>
+          <div style={{ "font": "400 2.125rem/2.25rem var(--font-display)" }}>
             {name}
           </div>
-          <div style={{ "font": "400 13px/18px var(--font-sans)", "color": "var(--k-5c5048)", "marginTop": "4px" }}>
+          <div style={{ "font": "400 0.8125rem/1.125rem var(--font-sans)", "color": "var(--k-5c5048)", "marginTop": "4px" }}>
             {date}
           </div>
         </div>
@@ -56,10 +56,10 @@ function TableCard({ name, date, copy, stamp, qr, square, withQr }: TableCardPro
           <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
           <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
         </svg>
-        <span style={{ "font": "400 14px/1 var(--font-display)" }}>
+        <span style={{ "font": "400 0.875rem/1 var(--font-display)" }}>
           revela
         </span>
-        <span className="rv-stamp" style={{ "marginLeft": "auto", "color": "var(--carimbo-on-paper)", "textShadow": "none", "fontSize": "12px" }}>
+        <span className="rv-stamp" style={{ "marginLeft": "auto", "color": "var(--carimbo-on-paper)", "textShadow": "none", "fontSize": "0.75rem" }}>
           {stamp}
         </span>
       </div>

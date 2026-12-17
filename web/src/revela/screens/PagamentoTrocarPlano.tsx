@@ -20,7 +20,7 @@ export function PagamentoTrocarPlano({ cta = "Trocar para Celebração · R$ 89"
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="rv-title" style={{ "fontSize": "18px" }}>
+          <span className="rv-title" style={{ "fontSize": "1.125rem" }}>
             Plano do evento
           </span>
           <span style={{ "width": "44px" }} />

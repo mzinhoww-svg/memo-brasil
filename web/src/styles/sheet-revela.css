@@ -9,7 +9,7 @@
 .app-dialog-panel[data-footer] { padding-bottom: 0; }
 .app-dialog-foot { position: sticky; bottom: 0; z-index: 1; margin: 0 calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
 /* linha de resultado dentro da folha (Salvo., erro): fica logo acima das ações */
-.app-dialog-status { margin: 0; font: 600 14px/20px var(--font-sans); color: var(--success); }
+.app-dialog-status { margin: 0; font: 600 0.875rem/1.25rem var(--font-sans); color: var(--success); }
 .app-dialog-status[data-tone="erro"] { color: var(--danger); }
 
 /* área visível curta (teclado em 360×640, paisagem): a folha usa tudo e o rodapé rola junto, para sobrar espaço ao campo */

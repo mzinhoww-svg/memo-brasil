@@ -79,7 +79,7 @@ export function MasterVisaoAtividadeView({
       <Tiles items={tiles} />
       <MCard style={mode === "tabela" ? { paddingBottom: "6px" } : undefined}>
         <div className="row between">
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Atividade por dia</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Atividade por dia</h2>
           <div className="row" style={{ gap: "8px" }}>
             <div style={{ width: "170px" }}>{seg([{ value: 7 as 7 | 30, label: "7 dias", href: periodHref?.(7) }, { value: 30 as 7 | 30, label: "30 dias", href: periodHref?.(30) }], d)}</div>
             <div style={{ width: "170px" }}>{seg([{ value: "barras" as const, label: "Barras", href: modeHref?.("barras") }, { value: "tabela" as const, label: "Tabela", href: modeHref?.("tabela") }], mode)}</div>

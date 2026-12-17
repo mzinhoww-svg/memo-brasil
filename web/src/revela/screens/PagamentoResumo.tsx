@@ -21,7 +21,7 @@ export function PagamentoResumo({
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="rv-title" style={{ "fontSize": "18px" }}>
+          <span className="rv-title" style={{ "fontSize": "1.125rem" }}>
             Pagamento
           </span>
           <span style={{ "width": "44px" }} />
@@ -63,7 +63,7 @@ export function PagamentoResumo({
                 Pagamento único, sem assinatura
               </span>
             </div>
-            <span className="rv-row__end" style={{ "font": "400 24px/1 var(--font-display)", "color": "var(--ink)" }}>
+            <span className="rv-row__end" style={{ "font": "400 1.5rem/1 var(--font-display)", "color": "var(--ink)" }}>
               {price}
             </span>
           </div>

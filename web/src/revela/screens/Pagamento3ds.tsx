@@ -12,7 +12,7 @@ export function Pagamento3ds({ amount = "R$ 189", onBack, onApproved, onPix, bus
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="rv-title" style={{ "fontSize": "18px" }}>
+          <span className="rv-title" style={{ "fontSize": "1.125rem" }}>
             Cartão de crédito
           </span>
           <span style={{ "width": "44px" }} />

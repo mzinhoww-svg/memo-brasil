@@ -44,7 +44,7 @@
 .mcard > .row, .mcard .row.between { flex-wrap: wrap; }
 .mtiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr)); }
 .mtiles .tile { min-width: 0; container-type: inline-size; }
-.mtiles .tile b { font-size: clamp(18px, 17cqi, 32px); line-height: 1.15; overflow-wrap: anywhere; }
+.mtiles .tile b { font-size: clamp(1.125rem, 17cqi, 2rem); line-height: 1.15; overflow-wrap: anywhere; }
 .mminis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 18px; }
 .mmods { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
 .mgrid2 > *, .mgrid3 > *, .mgrid-plans > * { min-width: 0; }

@@ -57,7 +57,7 @@ export function ReveladosGaleria({ caption = "Ana & Leo · 418 fotos de 32 convi
             </svg>
           </Link>
         </div>
-        <h1 className="rv-display" style={{ fontSize: "44px", lineHeight: "46px", marginTop: "14px" }}>Revelado.</h1>
+        <h1 className="rv-display" style={{ fontSize: "2.75rem", lineHeight: "46px", marginTop: "14px" }}>Revelado.</h1>
         <p className="rv-caption" style={{ marginTop: "6px" }}>{caption}</p>
         <div ref={table} className="table">
           {prints.slice(0, 5).map((p, i) => {

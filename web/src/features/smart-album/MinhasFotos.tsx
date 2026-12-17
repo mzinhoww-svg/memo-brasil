@@ -137,7 +137,7 @@ export function MinhasFotos() {
       <div className="scr">
         <div className="safe safe--tabs safe--scroll sa-hub">
           <div className="row between">
-            <h1 className="rv-title-lg" style={{ fontSize: "30px" }}>{COPY.title}</h1>
+            <h1 className="rv-title-lg" style={{ fontSize: "1.875rem" }}>{COPY.title}</h1>
             <span className="avatar" aria-hidden="true">{user.name.trim().charAt(0).toUpperCase() || "?"}</span>
           </div>
           <p className="rv-caption">{event.title} · {revealed ? "revelado" : event.revealAt ? revealLine(event.revealAt, event.timezone) : "Revela na hora"}</p>

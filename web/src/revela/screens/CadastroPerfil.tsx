@@ -47,7 +47,7 @@ export function CadastroPerfil() {
             <span className="rv-stamp" style={{ "color": "var(--carimbo)", "textShadow": "none" }}>
               {"'27 03 14"}
             </span>
-            <span style={{ "font": "500 13px/1 var(--font-sans)", "color": "var(--k-4a4039)" }}>
+            <span style={{ "font": "500 0.8125rem/1 var(--font-sans)", "color": "var(--k-4a4039)" }}>
               por Ana Ribeiro
             </span>
           </div>

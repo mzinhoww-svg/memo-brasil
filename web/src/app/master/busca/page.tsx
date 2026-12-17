@@ -15,19 +15,19 @@ export default async function Busca({ searchParams }: { searchParams: Promise<{ 
       {r?.state === "ok" && (
         <div className="stack" style={{ gap: "16px" }}>
           <MCard>
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Eventos</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Eventos</h2>
             <div className="stack" style={{ marginTop: "12px" }}>
               {r.data.events.length ? r.data.events.map((e) => <a key={e.id} className="link" href={`/master/eventos?q=${encodeURIComponent(e.title)}`}>{e.title}</a>) : <span className="rv-caption">Nenhum evento.</span>}
             </div>
           </MCard>
           <MCard>
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Pessoas</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Pessoas</h2>
             <div className="stack" style={{ marginTop: "12px" }}>
               {r.data.users.length ? r.data.users.map((u) => <span key={u.userId}>{u.email ?? `${u.userId.slice(0, 8)}…`}</span>) : <span className="rv-caption">Ninguém.</span>}
             </div>
           </MCard>
           <MCard>
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Pagamentos</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Pagamentos</h2>
             <div className="stack" style={{ marginTop: "12px" }}>
               {r.data.orders.length ? r.data.orders.map((o) => <a key={o.id} className="link" href={`/master/pagamentos/${o.id}`}>#{o.id.slice(0, 8)} · {o.status}</a>) : <span className="rv-caption">Nenhum pedido.</span>}
             </div>

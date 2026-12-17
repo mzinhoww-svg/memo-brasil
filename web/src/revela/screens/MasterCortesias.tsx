@@ -45,7 +45,7 @@ export function MasterCortesiasView({ caption = "Códigos que liberam um plano s
           <MTable cols={withAction ? "1.2fr 1fr .8fr 1fr .8fr .6fr" : "1.2fr 1fr .8fr 1fr .8fr"} head={["Código", "Plano", "Usos", "Validade", "Situação", ...(withAction ? [""] : [])]} rows={mrows} empty={empty ?? "Nenhum código gerado ainda."} />
         </MCard>
         <MCard>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Novo código</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Novo código</h2>
           {form}
         </MCard>
       </div>

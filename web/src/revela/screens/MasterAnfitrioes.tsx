@@ -193,7 +193,7 @@ export function MasterAnfitriaoView({ host = CRM_REF_DETAIL, live, now }: { host
       {host.deletionRequested && <MNote style={{ marginBottom: "14px" }}>Esta pessoa pediu a exclusão da conta (LGPD). Não ofereça nada até o pedido ser processado.</MNote>}
       <div className="mgrid3">
         <MCard>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>WhatsApp</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>WhatsApp</h2>
           <div className="kv">
             <div><span>Situação</span><b><Status tone={wa.tone}>{wa.label}</Status></b></div>
             <div><span>Número</span><b>{phoneBR(host.whatsapp.phone)}</b></div>
@@ -201,7 +201,7 @@ export function MasterAnfitriaoView({ host = CRM_REF_DETAIL, live, now }: { host
           </div>
         </MCard>
         <MCard index={1}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Ofertas</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Ofertas</h2>
           <div className="kv">
             <div><span>Caixa de ofertas</span><b>{host.offersOptin.on ? <Status tone="ok">Marcada</Status> : host.offersOptin.revokedAt ? <Status tone="bad">Desmarcou</Status> : <Status tone="mute">Não marcou</Status>}</b></div>
             <div><span>Número</span><b>{phoneBR(host.offersOptin.phone)}</b></div>
@@ -209,7 +209,7 @@ export function MasterAnfitriaoView({ host = CRM_REF_DETAIL, live, now }: { host
           </div>
         </MCard>
         <MCard index={2}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Resumo</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Resumo</h2>
           <div className="kv">
             <div><span>Eventos</span><b>{fmt(host.events.length)}</b></div>
             <div><span>Mensagens</span><b>{((n) => `${fmt(n)} enviada${n === 1 ? "" : "s"}`)(host.messages.filter((m) => m.status === "enviado").length)}</b></div>
@@ -218,15 +218,15 @@ export function MasterAnfitriaoView({ host = CRM_REF_DETAIL, live, now }: { host
         </MCard>
       </div>
       <MCard index={3} style={{ marginTop: "14px", paddingBottom: "8px" }}>
-        <h2 className="rv-title" style={{ fontSize: "18px" }}>Eventos, plano e desconto</h2>
+        <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Eventos, plano e desconto</h2>
         <MTable cols="1.6fr 1fr .5fr 1.2fr" head={["Evento", "Plano", "Convidados", "Desconto"]} rows={events} empty="Nenhum evento." />
       </MCard>
       <MCard index={4} style={{ marginTop: "14px", paddingBottom: "8px" }}>
-        <h2 className="rv-title" style={{ fontSize: "18px" }}>Mensagens da régua</h2>
+        <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Mensagens da régua</h2>
         <MTable cols="1.3fr 1.3fr .7fr .9fr 1fr" head={["Mensagem", "Evento", "Situação", "Quando", "Erro"]} rows={messages} empty="Nenhuma mensagem para esta pessoa." />
       </MCard>
       <MCard index={5} style={{ marginTop: "14px", paddingBottom: "8px" }}>
-        <h2 className="rv-title" style={{ fontSize: "18px" }}>Pagamentos</h2>
+        <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Pagamentos</h2>
         <MTable cols=".9fr .8fr .9fr 1fr .7fr" head={["Quando", "Evento", "Plano", "Valor", "Situação"]} rows={payments} empty="Nenhum pagamento." />
       </MCard>
     </>

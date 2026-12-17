@@ -56,7 +56,7 @@ export function MasterImpressaoDetalheView({ data = DETALHE_FIXTURE, actions = <
       <div className="mgrid2" style={{ gridTemplateColumns: "1.2fr 1fr" }}>
         <div className="stack" style={{ gap: "14px" }}>
           <section className="mcard">
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Contato e entrega</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Contato e entrega</h2>
             <div className="kv">
               <div><span>Nome</span><b>{data.contact.name}</b></div>
               <div><span>Telefone</span><b>{data.contact.phone}</b></div>
@@ -66,7 +66,7 @@ export function MasterImpressaoDetalheView({ data = DETALHE_FIXTURE, actions = <
             </div>
           </section>
           <section className="mcard">
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Fotos escolhidas</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Fotos escolhidas</h2>
             <p className="rv-caption" style={{ marginTop: "8px" }}>{photosText(data.photos.count)} Só os números aparecem aqui; as imagens ficam no evento.</p>
             <div className="nums">
               {data.photos.nums.map((n) => <span key={n}>{n}</span>)}
@@ -76,7 +76,7 @@ export function MasterImpressaoDetalheView({ data = DETALHE_FIXTURE, actions = <
         </div>
         <div className="stack" style={{ gap: "14px" }}>
           <section className="mcard">
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Status <em className={`st st--${STATUS_TONE[data.status]}`}>{STATUS_LABEL[data.status]}</em></h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Status <em className={`st st--${STATUS_TONE[data.status]}`}>{STATUS_LABEL[data.status]}</em></h2>
             <div className="tls">
               {data.timeline.map((s) => (
                 <div className={`tl tl--${s.tone}`} key={s.label}>
@@ -91,7 +91,7 @@ export function MasterImpressaoDetalheView({ data = DETALHE_FIXTURE, actions = <
             </div>
           </section>
           <section className="mcard">
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Nota interna</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Nota interna</h2>
             <p className="rv-caption" style={{ margin: "6px 0 10px" }}>Só o master vê. Até 500 caracteres.</p>
             <label className="rv-field area" style={{ height: "84px" }}>
               <textarea aria-label="Nota interna" maxLength={500} disabled={note.disabled}

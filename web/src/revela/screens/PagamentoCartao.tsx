@@ -23,7 +23,7 @@ export function PagamentoCartao({ amount = "R$ 189", values = CARD_REF, busy, er
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="rv-title" style={{ "fontSize": "18px" }}>
+          <span className="rv-title" style={{ "fontSize": "1.125rem" }}>
             Cartão de crédito
           </span>
           <span style={{ "width": "44px" }} />
@@ -31,7 +31,7 @@ export function PagamentoCartao({ amount = "R$ 189", values = CARD_REF, busy, er
         <div className="ccard">
           <div className="row between">
             <span className="ccard-chip" />
-            <span className="rv-stamp" style={{ "color": "var(--carimbo)", "textShadow": "none", "fontSize": "12px" }}>
+            <span className="rv-stamp" style={{ "color": "var(--carimbo)", "textShadow": "none", "fontSize": "0.75rem" }}>
               {amount}
             </span>
           </div>
