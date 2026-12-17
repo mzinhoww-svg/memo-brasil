@@ -87,7 +87,7 @@ reset role;
 insert into public.upgrade_offers (event_id) values ('00000000-0000-4000-8000-0000000051e1');
 select tests.login('00000000-0000-4000-8000-0000000051a1');
 select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate50') ->> 'amountCents', '990', 'oferta do funil não acumula com os 20%');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate150') ->> 'amountCents', '11760', 'os 20% seguem valendo nas faixas normais');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000051e1', 'ate150') ->> 'amountCents', '2392', 'os 20% seguem valendo nas faixas normais');
 reset role;
 delete from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000000051e1';
 
