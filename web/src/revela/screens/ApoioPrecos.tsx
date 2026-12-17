@@ -3,8 +3,8 @@
 export interface PrecoView { code: string; name: string; line: string; price: string; on?: boolean }
 export const PRECOS_REF: PrecoView[] = [
   { code: "gratis", name: "Até 10 convidados", line: "10 poses por convidado", price: "Grátis" },
-  { code: "ate150", name: "Até 150 convidados", line: "36 poses por convidado", price: "R$ 147", on: true },
-  { code: "ate300", name: "Até 300 convidados", line: "36 poses por convidado", price: "R$ 297" },
+  { code: "ate150", name: "Até 150 convidados", line: "36 poses por convidado", price: "R$ 29,90", on: true },
+  { code: "ate300", name: "Até 300 convidados", line: "36 poses por convidado", price: "R$ 53,90" },
 ];
 
 export interface ApoioPrecosProps { plans?: PrecoView[]; /** Catálogo ainda chegando: esqueleto no lugar dos planos, para a página não parecer vazia. */ loading?: boolean; payNote?: string; payProvider?: string; salesHref?: string; onBack?: () => void; onNext?: () => void }

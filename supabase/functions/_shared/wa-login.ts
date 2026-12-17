@@ -30,7 +30,9 @@ export const LOGIN_TEMPLATE = "Quero entrar no Revela e receber os avisos do meu
 
 /** Resposta do bot (sai pela fila do gateway; o login não espera por ela). Avisa a pessoa do acesso e dá a saída. */
 export function loginReplyText(origin: string): string {
-  return `Pronto, você entrou no Revela ✅ Pode voltar para a tela do app. Seus eventos: ${origin}/eventos\n\nNão foi você? Responda SAIR e fale com a gente.`;
+  // sem link de propósito: a tela que pediu o login já entra sozinha (e mensagem sem link não ganha prévia)
+  void origin;
+  return `Pronto, você entrou no Revela ✅\n\nPode voltar para a tela do app: ela já abriu sozinha.\n\nNão foi você? Responda SAIR.`;
 }
 
 export type StartDeps = {

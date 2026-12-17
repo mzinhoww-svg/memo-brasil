@@ -20,9 +20,14 @@ describe("buildHostMessageLogged", () => {
     const mint = vi.fn(async () => true);
     const token = newLinkToken();
     const text = await buildHostMessageLogged(item("ativ_limite"), ORIGIN, mint, token);
-    expect(text).toContain(`${ORIGIN}/entrar/link/${token}`);
+    expect(text).toContain(`${ORIGIN}/entrar/link/${token}?v=plano\n`);
     expect(text).not.toContain("/painel/");
     expect(mint).toHaveBeenCalledWith(42, await sha256Hex(token), `/painel/${EV}/plano?utm_source=whatsapp&utm_medium=ativacao&utm_campaign=ativ_limite`);
+  });
+  it("a prévia do link segue o que a mensagem abre (?v=)", async () => {
+    const t = "A".repeat(43);
+    expect(await buildHostMessageLogged(item("ativ_criado"), ORIGIN, async () => true, t)).toContain(`/entrar/link/${t}?v=qr`);
+    expect(await buildHostMessageLogged(item("pedido_24h"), ORIGIN, async () => true, t)).toContain(`/entrar/link/${t}?v=pagamento`);
   });
   it("chave recusada ou erro: mesmo texto com o link comum", async () => {
     const comum = buildHostMessage(item("pedido_1h"), ORIGIN);

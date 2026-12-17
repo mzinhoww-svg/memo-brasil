@@ -29,7 +29,7 @@ describe("mensagens de recuperação de pedido", () => {
   it("1 h: nome, link e saída; sem promessa de atendimento por resposta", () => {
     const t = buildHostMessage(item(), O)!;
     expect(t).toMatch(/^Oi, Ana!/);
-    expect(t).toContain("pagamento da câmera do seu evento não foi concluído");
+    expect(t).toContain("não foi concluído. Quer tentar de novo? É um toque:\n");
     expect(t).toContain(recoveryLink(O, item()));
     expect(t).toContain("responda SAIR");
     expect(t).not.toMatch(/responde esta mensagem/);
@@ -37,8 +37,8 @@ describe("mensagens de recuperação de pedido", () => {
   });
   it("24 h: nome do evento e a opção de seguir no grátis", () => {
     const t = buildHostMessage(item({ kind: "pedido_24h" }), O)!;
-    expect(t).toContain('a câmera de "Casamento Ana e Beto" continua pronta');
-    expect(t).toContain("seguir no plano grátis");
+    expect(t).toContain('a câmera "Casamento Ana e Beto" continua pronta');
+    expect(t).toContain("siga no plano grátis");
     expect(t).toContain("utm_campaign=pedido_24h");
     expect(t).toContain(SALES_WA);
     expect(t).toContain("responda SAIR");
@@ -73,16 +73,16 @@ describe("ativação do evento grátis", () => {
     expect(t).toContain("responda SAIR");
   });
   it("3 dias antes e véspera falam do QR", () => {
-    expect(buildHostMessage(ev("ativ_3d"), O)).toMatch(/^Faltam 3 dias para o Casamento Ana e Beto! Já espalhou o QR\?/);
+    expect(buildHostMessage(ev("ativ_3d"), O)).toMatch(/^Faltam 3 dias para "Casamento Ana e Beto"! 📸 Já espalhou o QR\?/);
     const v = buildHostMessage(ev("ativ_vespera"), O)!;
     expect(v).toMatch(/^Amanhã é o grande dia: Casamento Ana e Beto!/);
-    expect(v).toContain("sem baixar nada. Ver o QR: ");
+    expect(v).toContain("sem baixar nada.\n\nVer o QR:\n");
     expect(v).toContain("/qr?");
   });
   it("limite atingido: oferta de 20% por 48 h e link do plano", () => {
     const t = buildHostMessage(ev("ativ_limite"), O)!;
-    expect(t).toMatch(/^Sua festa está bombando! 🎉 O plano grátis de "Casamento Ana e Beto" chegou ao limite\./);
-    expect(t).toContain("20% de desconto nas próximas 48 horas");
+    expect(t).toMatch(/^Sua festa está bombando! 🎉 O plano grátis de "Casamento Ana e Beto" chegou ao limite de 10 convidados\./);
+    expect(t).toContain("com desconto nas próximas 48 horas:\n");
     expect(t).toContain(eventLink(O, ev("ativ_limite"), "plano"));
   });
   it("o antigo aviso do dia seguinte não gera mais texto", () => {

@@ -3,7 +3,7 @@ import { HomeHero } from "@/features/home/HomeHero";
 import { Landing } from "@/features/marketing/Landing";
 import { loadPublicTiers } from "@/features/marketing/pricing";
 
-const DESCRIPTION = "Os convidados fotografam pelo celular, sem app, e as fotos se revelam juntas na hora marcada. Grátis até 10 convidados; R$ 147 até 150.";
+const DESCRIPTION = "Os convidados fotografam pelo celular, sem app, e as fotos se revelam juntas na hora marcada. Grátis até 10 convidados; até 150 por R$ 29,90.";
 
 export const metadata: Metadata = {
   title: { absolute: "Fotos do casamento tiradas pelos convidados | Revela" },

@@ -15,7 +15,7 @@ describe("Landing (seções de texto da home para o Google)", () => {
   it("três faixas com preço, destaque na de 150 e o WhatsApp acima de 300", () => {
     render(<Landing tiers={PRICING_FALLBACK} />);
     const precos = screen.getByRole("region", { name: "Quantos convidados vão à festa?" });
-    for (const p of ["Grátis", "R$ 147", "R$ 297"]) expect(within(precos).getByText(p)).toBeInTheDocument();
+    for (const p of ["Grátis", "R$ 29,90", "R$ 53,90"]) expect(within(precos).getByText(p)).toBeInTheDocument();
     expect(within(precos).getByText("Até 150 convidados").closest("[data-highlighted]")).not.toBeNull();
     expect(screen.getByText(/Mais de 300 convidados\?/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Falar no WhatsApp/ })).toHaveAttribute("href", salesContactHref());
@@ -31,6 +31,6 @@ describe("Landing (seções de texto da home para o Google)", () => {
     expect(faq.mainEntity).toHaveLength(FAQ.length);
     expect(FAQ).toHaveLength(5);
     const product = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "Product");
-    expect(product.offers.map((o: { price: string; priceCurrency: string }) => [o.price, o.priceCurrency])).toEqual([["147.00", "BRL"], ["297.00", "BRL"]]);
+    expect(product.offers.map((o: { price: string; priceCurrency: string }) => [o.price, o.priceCurrency])).toEqual([["29.90", "BRL"], ["53.90", "BRL"]]);
   });
 });

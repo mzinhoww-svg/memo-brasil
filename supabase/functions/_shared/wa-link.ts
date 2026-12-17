@@ -1,7 +1,7 @@
 // Link que entra já logado nas mensagens ao anfitrião (puro, sem Deno). Aprovado pelo operador em 16/12/2026.
 // A chave nasce na hora do envio (uso único, 24 h, só para quem confirmou o número; o banco decide em host_link_mint).
 // Na mensagem vai /entrar/link/<chave>; no banco só o hash. Se a chave não sair, a mensagem vai com o link comum.
-import { buildHostMessage, hostTarget, type HostItem } from "./wa-host.ts";
+import { buildHostMessage, hostLinkVariant, hostTarget, type HostItem } from "./wa-host.ts";
 import { sha256Hex } from "./wa-optin.ts";
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
@@ -20,7 +20,7 @@ export async function buildHostMessageLogged(i: HostItem, origin: string, mint: 
   if (path === null) return null;
   let link: string | undefined;
   try {
-    if (await mint(i.id, await sha256Hex(token), path)) link = `${origin}/entrar/link/${token}`;
+    if (await mint(i.id, await sha256Hex(token), path)) link = `${origin}/entrar/link/${token}${hostLinkVariant(i.kind) ? `?v=${hostLinkVariant(i.kind)}` : ""}`;
   } catch { /* sem link logado */ }
   return buildHostMessage(i, origin, link);
 }

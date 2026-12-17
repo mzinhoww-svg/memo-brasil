@@ -22,7 +22,7 @@ const gloock = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
   title: { default: "Revela", template: "%s · Revela" },
-  description: "Os convidados fotografam pelo celular, sem app, e as fotos se revelam juntas na hora marcada. Grátis até 10 convidados; R$ 147 até 150.",
+  description: "Os convidados fotografam pelo celular, sem app, e as fotos se revelam juntas na hora marcada. Grátis até 10 convidados; até 150 por R$ 29,90.",
   openGraph: { type: "website", locale: "pt_BR", siteName: "Revela", url: "/" },
   twitter: { card: "summary_large_image" },
   applicationName: "Revela",

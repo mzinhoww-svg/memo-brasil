@@ -232,7 +232,7 @@ export async function upgradeOffer(eventId: string): Promise<UpgradeOffer | null
   return toOffer(await rpc<Json | null>("event_upgrade_offer", { p_event: eventId }));
 }
 
-/** Presente de boas-vindas de quem ficou no grátis (20% por 72 h). Idempotente; null quando não cabe (pago, antigo, encerrado). */
+/** Presente de boas-vindas de quem ficou no grátis (preço fixo por 72 h). Idempotente; null quando não cabe (pago, antigo, encerrado). */
 export async function claimWelcomeOffer(eventId: string): Promise<UpgradeOffer | null> {
   return toOffer(await rpc<Json | null>("claim_welcome_offer", { p_event: eventId }));
 }

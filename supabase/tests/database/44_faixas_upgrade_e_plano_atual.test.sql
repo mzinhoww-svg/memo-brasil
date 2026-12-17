@@ -33,7 +33,7 @@ insert into public.event_entitlements (event_id, plan_code, max_guests, max_shot
   ('00000000-0000-4000-8000-0000000044e1', 'ate150', 150, 36, 'pago', 'sandbox');
 select is((select plan_code from public.effective_entitlement('00000000-0000-4000-8000-0000000044e1')), 'ate150', 'depois do upgrade, o plano efetivo é a faixa nova');
 select tests.login('00000000-0000-4000-8000-0000000044a1');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000044e1', 'ate300') ->> 'amountCents', '15000', 'Até 150 → Até 300 cobra só a diferença (R$ 150)');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000044e1', 'ate300') ->> 'amountCents', '2400', 'Até 150 → Até 300 cobra só a diferença (R$ 24)');
 select is(public.payments_quote('00000000-0000-4000-8000-0000000044e1', 'ate150') ->> 'reason', 'ja_incluido', 'Até 150 já incluído');
 reset role;
 

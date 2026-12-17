@@ -19,7 +19,7 @@ export type HostItem = {
   event_title: string; event_code: string; plan_code: string | null; attempts: number;
 };
 
-const SAIR = "Para não receber mais avisos, responda SAIR.";
+const SAIR = "Para parar os avisos, responda SAIR.";
 /** WhatsApp de vendas: dúvida sobre plano/pagamento vai para uma pessoa (este número só envia avisos). */
 export const SALES_WA = "https://wa.me/5565996227110";
 const DUVIDAS = `Dúvidas? Fale com a gente: ${SALES_WA}`;
@@ -50,6 +50,16 @@ export function hostTarget(i: Pick<HostItem, "event_id" | "plan_code" | "kind">)
   }
 }
 
+/** Qual prévia o link logado mostra no WhatsApp (/entrar/link/<chave>?v=...): o que a mensagem abre. */
+export function hostLinkVariant(kind: string): "qr" | "plano" | "pagamento" | null {
+  switch (kind) {
+    case "pedido_1h": case "pedido_24h": return "pagamento";
+    case "ativ_criado": case "ativ_3d": case "ativ_vespera": return "qr";
+    case "ativ_limite": return "plano";
+    default: return null;
+  }
+}
+
 /** Textos da Coordenação (textos-app-conversao.md, seções 2 e 3), com o contato de vendas e a saída por SAIR. null = tipo sem texto.
  *  `link`: link que entra já logado (/entrar/link/<chave>) no lugar do link comum; sem ele vai o link comum da mesma tela. */
 export function buildHostMessage(i: HostItem, origin: string, link?: string): string | null {
@@ -57,21 +67,24 @@ export function buildHostMessage(i: HostItem, origin: string, link?: string): st
   if (target === null) return null;
   const url = link ?? `${origin}${target}`;
   const title = cleanTitle(i.event_title);
+  // link sozinho na linha (o toque fica fácil e a prévia mostra a tela certa); rodapé igual em todas
+  const foot = `\n\n${DUVIDAS}\n${SAIR}`;
+  const nome = title ? `"${title}"` : "do seu evento";
   switch (i.kind) {
     case "pedido_1h":
-      return `${greet(i.host_name)} Vi que o pagamento da câmera do seu evento não foi concluído. Quer tentar de novo? É só tocar aqui: ${url}\n\n${DUVIDAS}\n${SAIR}`;
+      return `${greet(i.host_name)} O pagamento da câmera ${nome} não foi concluído. Quer tentar de novo? É um toque:\n${url}${foot}`;
     case "pedido_24h":
-      return `${firstName(i.host_name) ? `${firstName(i.host_name)}, a` : "A"} câmera ${title ? `de "${title}"` : "do seu evento"} continua pronta te esperando. Se preferir, dá para seguir no plano grátis e mudar depois. Retomar: ${url}\n\n${DUVIDAS}\n${SAIR}`;
-    // ---- ativação do evento grátis (seção 3); texto da véspera aprovado pela Coordenação
+      return `${firstName(i.host_name) ? `${firstName(i.host_name)}, a` : "A"} câmera ${nome} continua pronta te esperando. Se preferir, siga no plano grátis e mude depois.\n\nRetomar o pagamento:\n${url}${foot}`;
+    // ---- ativação do evento grátis (seção 3)
     case "ativ_criado":
-      return `Sua câmera ${title ? `"${title}"` : "do evento"} está pronta! 🎉 Próximo passo: imprima o QR e coloque nas mesas. Seus convidados fotografam pelo celular, sem baixar aplicativo. Ver o QR: ${url}\n\n${DUVIDAS}\n${SAIR}`;
+      return `Sua câmera ${nome} está pronta! 🎉\n\nPróximo passo: imprima o QR e coloque nas mesas. Os convidados fotografam pelo celular, sem baixar nada.\n\nVer o QR:\n${url}${foot}`;
     case "ativ_3d":
-      return `Faltam 3 dias para ${title ? `o ${title}` : "o seu evento"}! Já espalhou o QR? Dica: coloque um em cada mesa e um na entrada. ${url}\n\n${DUVIDAS}\n${SAIR}`;
+      return `Faltam 3 dias para ${title ? `"${title}"` : "o seu evento"}! 📸 Já espalhou o QR? Dica: um em cada mesa e um na entrada.\n\nVer o QR:\n${url}${foot}`;
     case "ativ_vespera":
-      return `Amanhã é o grande dia${title ? `: ${title}` : ""}! 🎉 Já imprimiu o QR e colocou nas mesas? Na hora, os convidados apontam a câmera do celular e fotografam, sem baixar nada. Ver o QR: ${url}\n\n${DUVIDAS}\n${SAIR}`;
-    // limite do grátis atingido durante o evento (a oferta de 20% por 48 h nasce no banco no mesmo instante)
+      return `Amanhã é o grande dia${title ? `: ${title}` : ""}! 🎉 Já colocou o QR nas mesas? Na hora, os convidados apontam a câmera do celular e fotografam, sem baixar nada.\n\nVer o QR:\n${url}${foot}`;
+    // limite do grátis atingido durante o evento (a oferta nasce no banco no mesmo instante e vale pelo menos 48 h)
     case "ativ_limite":
-      return `Sua festa está bombando! 🎉 O plano grátis ${title ? `de "${title}" ` : ""}chegou ao limite. Libere mais convidados e mais poses com 20% de desconto nas próximas 48 horas: ${url}\n\n${DUVIDAS}\n${SAIR}`;
+      return `Sua festa está bombando! 🎉 O plano grátis ${title ? `de "${title}" ` : ""}chegou ao limite de 10 convidados.\n\nLibere mais convidados e mais poses com desconto nas próximas 48 horas:\n${url}${foot}`;
     default:
       return null;
   }
