@@ -36,7 +36,7 @@ function Sair() {
   const { email, title, code } = view;
   return (
     <FeedEmailSair
-      message={`${email ?? "Este e-mail"} não recebe mais avisos de ${title}. As fotos continuam no feed.${failed ? " Não deu para reativar agora. Tente de novo." : ""}`}
+      message={`${email ?? "Este e-mail"} não recebe mais avisos de ${title}. As fotos continuam no evento.${failed ? " Não deu para reativar agora. Tente de novo." : ""}`}
       feedHref={`/e/${code}`}
       onResubscribe={email && isToken(token) ? async () => {
         if (busy || !token) return;

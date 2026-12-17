@@ -11,6 +11,9 @@ import { useGuest } from "@/features/events/guest-context";
 import { revealLine } from "@/features/guest/format";
 import { canDownloadOriginal, DOWNLOAD_DENIED_TEXT, downloadPhoto, DownloadNotAllowedError } from "@/features/photos/share";
 import { GuestTabs } from "@/revela/GuestTabs";
+import { CvTabBar } from "@/revela/convidado/CvShell";
+import { useDirecaoConvidado } from "@/revela/convidado/flag";
+import { useCvTabs } from "@/features/convidado/tabs";
 import { countBucket, track } from "./analytics";
 import { COPY, failureText, jobErrorText } from "./copy";
 import { Onboarding, type OnboardingResult } from "./Onboarding";
@@ -27,6 +30,8 @@ function writeOnb(k: string, v: string) { try { localStorage.setItem(k, v); } ca
 export function MinhasFotos() {
   const { event, user, viewer, now, photos, counts } = useGuest();
   const sa = useSmartAlbum();
+  const direcao = useDirecaoConvidado();
+  const cvTabs = useCvTabs("fotos");
   const { state, items, matches, loading, error } = sa;
   const revealed = isRevealed(event, now);
   const visible = useMemo(() => visiblePhotos(event, photos, viewer, now), [event, photos, viewer, now]);
@@ -182,7 +187,7 @@ export function MinhasFotos() {
             </>
           )}
         </div>
-        <GuestTabs code={event.code} current="fotos" />
+        {direcao ? <div className="cv-fixedbar"><CvTabBar {...cvTabs} /></div> : <GuestTabs code={event.code} current="fotos" />}
         <div className="home-ind" />
       </div>
 

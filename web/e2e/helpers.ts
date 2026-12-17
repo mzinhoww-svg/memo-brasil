@@ -14,7 +14,7 @@ export async function openDemo(page: Page): Promise<string> {
   await page.goto("/dev/seed");
   await page.waitForURL(/\/e\/[A-Z0-9]{8}\/agora/);
   const code = page.url().match(/\/e\/([A-Z0-9]{8})\//)![1];
-  await expect(page.getByRole("heading", { name: "Agora" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Navegação do evento" }).getByRole("link", { name: "Festa" })).toHaveAttribute("aria-current", "page");
   return code;
 }
 

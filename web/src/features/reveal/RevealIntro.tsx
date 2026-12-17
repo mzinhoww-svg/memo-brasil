@@ -13,7 +13,7 @@ import { FeedRevelou } from "@/revela/screens/FeedRevelou";
 export function revealText(title: string, total: number, mine: number, where: "prontas" | "no feed"): string {
   const head = where === "prontas"
     ? `${total === 1 ? "A foto" : `As ${total.toLocaleString("pt-BR")} fotos`} de ${title} ${total === 1 ? "está pronta" : "estão prontas"}.`
-    : `${total === 1 ? "A foto" : `As ${total.toLocaleString("pt-BR")} fotos`} de ${title} ${total === 1 ? "está" : "estão"} no feed.`;
+    : `${total === 1 ? "A foto" : `As ${total.toLocaleString("pt-BR")} fotos`} de ${title} ${total === 1 ? "está" : "estão"} na Festa.`;
   const own = mine === 0 ? "" : ` ${mine === 1 ? "1 é sua" : `${mine.toLocaleString("pt-BR")} são suas`}.`;
   return head + own;
 }

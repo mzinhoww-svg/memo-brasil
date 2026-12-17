@@ -48,3 +48,14 @@ export function momentStates(e: Pick<MemoEvent, "startAt" | "timezone" | "moment
   const cur = rows.reduce((acc, m, i) => (m.at <= now ? i : acc), -1);
   return rows.map((m, i) => ({ time: m.time, name: m.name, state: i < cur ? "done" : i === cur ? "on" : "next" }));
 }
+
+/**
+ * P2: a hora da revelação sempre à vista, curta ("Revela dom, 12:00"; depois, "Revelou dom, 12:00").
+ * Evento sem revelação marcada: as fotos aparecem na hora.
+ */
+export function revealShort(e: Pick<MemoEvent, "revealEnabled" | "revealAt" | "timezone">, revealed: boolean): string {
+  if (!e.revealEnabled || !e.revealAt) return "Fotos aparecem na hora";
+  const tz = tzOf(e);
+  const wd = part(e.revealAt, tz, { weekday: "short" }).replace(".", "");
+  return `${revealed ? "Revelou" : "Revela"} ${wd}, ${hhmm(e.revealAt, tz)}`;
+}

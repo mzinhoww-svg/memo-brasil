@@ -160,14 +160,14 @@ test("virada do feed: 'Revelou.' com confete e fotos na mesa; ao abrir o feed as
   await page.waitForTimeout(2800);
 
   const viradaFrom = Date.now();
-  await page.getByRole("button", { name: "Abrir o feed" }).click();
+  await page.getByRole("button", { name: "Ver as fotos" }).click();
   await expect(page.getByText("NO LABORATÓRIO")).toHaveCount(0);
   // a foto chega borrada e com cadeado, e a virada troca pela real
-  const post = page.locator("article.post").first();
+  const post = page.locator("article.cv-post").first();
   await expect(post).toBeVisible();
-  await expect(page.locator("article.post .rv-print img.rv-blurred, article.post .rvm-lock")).toHaveCount(0, { timeout: 8000 });
-  await expect(post.locator(".rv-print img")).toBeVisible();
-  await expect.poll(() => post.locator(".rv-print img").evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(1);
+  await expect(page.locator("article.cv-post .cv-print img.rv-blurred, article.cv-post .rvm-lock")).toHaveCount(0, { timeout: 8000 });
+  await expect(post.locator(".cv-print img")).toBeVisible();
+  await expect.poll(() => post.locator(".cv-print img").evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(1);
   await page.waitForTimeout(1200);
   await saveCuts(page, startedAt, [
     { name: "revelou", from: revelouFrom, to: viradaFrom + 600 },
@@ -188,9 +188,9 @@ test("virada do feed com reduzir movimento: já abre com a foto real, sem cadead
   await expect(page.getByText("NO LABORATÓRIO")).toBeVisible();
   await page.clock.fastForward("04:00");
   await expect(page.getByRole("heading", { name: "Revelou." })).toBeVisible({ timeout: 6000 });
-  await page.getByRole("button", { name: "Abrir o feed" }).click();
-  await expect(page.locator("article.post")).toHaveCount(1);
-  await expect(page.locator("article.post .rv-blurred, article.post .rvm-lock")).toHaveCount(0, { timeout: 5000 });
+  await page.getByRole("button", { name: "Ver as fotos" }).click();
+  await expect(page.locator("article.cv-post")).toHaveCount(1);
+  await expect(page.locator("article.cv-post .rv-blurred, article.cv-post .rvm-lock")).toHaveCount(0, { timeout: 5000 });
   await ctx.close();
 });
 
@@ -199,7 +199,7 @@ test("curtir e reagir: o coração estoura e a curtida vale", async ({ page }) =
   await switchPerson(page, code, "Ana");
   await postViaFile(page, code);
   await page.goto(`/e/${code}/agora`);
-  const post = page.locator("article.post").first();
+  const post = page.locator("article.cv-post").first();
   const like = post.getByRole("button", { name: "Curtir" });
   await like.click();
   const anim = await like.evaluate((b) => b.getAnimations({ subtree: true }).length);
@@ -208,8 +208,8 @@ test("curtir e reagir: o coração estoura e a curtida vale", async ({ page }) =
   await expect(post.getByText("1 curtida")).toBeVisible();
   // 24f: foto aberta revela (rv-develop) na primeira vez e a reação também estoura
   await post.getByRole("button", { name: /Abrir a foto de Ana/ }).click();
-  await expect(page.locator(".reacbar")).toBeVisible();
-  await expect(page.locator(".rv-print img.rv-develop")).toHaveCount(1);
+  await expect(page.locator(".cv-reacts")).toBeVisible();
+  await expect(page.locator(".cv-viewer .cv-print img.rv-develop")).toHaveCount(1);
   const uau = page.getByRole("button", { name: /^Uau/ });
   await uau.click();
   expect(await uau.evaluate((b) => b.getAnimations({ subtree: true }).length)).toBeGreaterThan(0);

@@ -41,7 +41,7 @@ describe("voce (UX-01)", () => {
     app.canSwitchIdentity = true; mode = "local";
     render(<Voce />);
     expect(screen.queryByRole("button", { name: "Entrar como outra pessoa" })).toBeNull();
-    expect(screen.getByRole("heading", { name: "Você" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Você." })).toBeInTheDocument();
     expect(screen.getByText("Apagar meus dados")).toBeInTheDocument();
   });
 });

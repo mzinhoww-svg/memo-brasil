@@ -32,6 +32,17 @@ describe("cache de URLs de foto", () => {
     expect(peekPhotoUrls(repo, ps(2), "full")).toEqual({ p0: a.urls.p0, p1: a.urls.p1 });
   });
 
+  it("URL local pedida ao mesmo tempo por dois chamadores: cada um recebe a sua (antes o segundo ficava sem foto)", async () => {
+    let n = 0;
+    const getUrls = vi.fn(async (photos: { id: string }[]) => Object.fromEntries(photos.map((p) => [p.id, { url: `blob:${p.id}#${++n}`, release: () => undefined } as PhotoUrl])));
+    const repo = { getUrls, getUrl: vi.fn() } as unknown as PhotoRepository;
+    const [a, b] = await Promise.all([loadPhotoUrls(repo, ps(2), "full"), loadPhotoUrls(repo, ps(2), "full")]);
+    expect(Object.keys(a.urls)).toEqual(["p0", "p1"]);
+    expect(Object.keys(b.urls)).toEqual(["p0", "p1"]);
+    expect(Object.keys(b.owned)).toEqual(["p0", "p1"]);
+    expect(b.urls.p0).not.toBe(a.urls.p0);
+  });
+
   it("pedidos simultâneos da mesma foto se juntam; só as que faltam vão no próximo lote", async () => {
     const { repo, batches } = signer();
     await Promise.all([loadPhotoUrls(repo, ps(3), "full"), loadPhotoUrls(repo, ps(3), "full")]);

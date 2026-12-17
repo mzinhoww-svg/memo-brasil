@@ -51,8 +51,8 @@ for (const vp of [{ n: "390", w: 390, h: 844 }, { n: "1440", w: 1440, h: 900 }])
       await expect(page.getByRole("heading", { name: "Revelou." })).toBeVisible({ timeout: 6000 });
       await shot(page, `${key}-transicao`);
       await axe(page, `transição ${key}`);
-      await page.getByRole("button", { name: "Abrir o feed" }).click();
-      await expect(page.locator("article.post")).toHaveCount(1);
+      await page.getByRole("button", { name: "Ver as fotos" }).click();
+      await expect(page.locator("article.cv-post")).toHaveCount(1);
       await page.waitForTimeout(0);
       await shot(page, `${key}-galeria`);
     });
@@ -67,7 +67,7 @@ test("modo sem revelação em 390px, temas dia e noite", async ({ page }) => {
     await switchPerson(page, code, "Ana");
     await postViaFile(page, code);
     await page.goto(`/e/${code}/agora`);
-    await expect(page.locator("article.post b", { hasText: /^Ana$/ }).first()).toBeVisible();
+    await expect(page.locator("article.cv-post b", { hasText: /^Ana$/ }).first()).toBeVisible();
     await shot(page, `390-${theme}-sem-revelacao`);
     await axe(page, `sem revelação ${theme}`);
   }

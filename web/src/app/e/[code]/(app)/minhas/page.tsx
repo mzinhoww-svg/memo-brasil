@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { usePhotoUrls } from "@/features/app/hooks";
 import { shotsLeft } from "@/domain/event";
@@ -7,11 +8,19 @@ import { useGuest } from "@/features/events/guest-context";
 import { hhmm } from "@/features/guest/format";
 import { myPoseTimes } from "@/features/photos/pose-times";
 import { useRollPicker } from "@/features/photos/roll-picker";
-import { ConvidadoMinhas } from "@/revela/screens/ConvidadoMinhas";
 import { WhatsappOptIn } from "@/features/whatsapp/WhatsappOptIn";
+import { FotosAba } from "@/features/convidado/FotosAba";
+import { useDirecaoConvidado } from "@/revela/convidado/flag";
+// tela antiga: só abre em dev com ?direcao=atual, fora do pacote inicial
+const ConvidadoMinhas = dynamic(() => import("@/revela/screens/ConvidadoMinhas").then((m) => m.ConvidadoMinhas));
 
-/** 23c · Minhas poses */
+/** Fotos (P3) na direção nova; 23c · Minhas poses na atual. */
 export default function Minhas() {
+  const direcao = useDirecaoConvidado();
+  return direcao ? <FotosAba /> : <MinhasAtual />;
+}
+
+function MinhasAtual() {
   const { event, user, photos, counts, revealStatus } = useGuest();
   const roll = useRollPicker();
   const [times, setTimes] = useState<number[]>([]);

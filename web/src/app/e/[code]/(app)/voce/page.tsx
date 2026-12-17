@@ -1,17 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { notificationPlan } from "@/domain/notifications";
 import { useApp } from "@/features/app/provider";
 import { useGuest } from "@/features/events/guest-context";
 import { browserSupabase } from "@/lib/supabase/client";
 import { backendMode } from "@/lib/supabase/env";
-import { ConvidadoVoce } from "@/revela/screens/ConvidadoVoce";
 import { ContactPhoneRows } from "@/features/whatsapp/ContactPhoneRows";
 import { createCloudSmartAlbum } from "@/features/smart-album/service";
 import { isRevealed } from "@/domain/event";
 import { WhatsappOptIn } from "@/features/whatsapp/WhatsappOptIn";
+import { useHostNav } from "@/features/events/guest-context";
+import { useCvTabs } from "@/features/convidado/tabs";
+import { revealShort } from "@/features/guest/format";
+import { useQueuedUsed, useUploadQueue } from "@/features/photos/upload-queue-provider";
+import { CvVoce } from "@/revela/convidado/CvVoce";
+import { useDirecaoConvidado } from "@/revela/convidado/flag";
+import { podeVibrar, setVibrarLigado, vibrarLigado } from "@/revela/convidado/vibrar";
+// tela antiga: só abre em dev com ?direcao=atual, fora do pacote inicial
+const ConvidadoVoce = dynamic(() => import("@/revela/screens/ConvidadoVoce").then((m) => m.ConvidadoVoce));
+
+const noop = () => () => undefined;
 
 /** 23g · Você */
 export default function Voce() {
@@ -78,14 +89,37 @@ export default function Voce() {
     await signOut();
     router.push("/");
   }
+  const direcao = useDirecaoConvidado();
+  const tabs = useCvTabs("voce");
+  const hostNav = useHostNav();
+  const { entries } = useUploadQueue(event.id, user.id);
+  const used = useQueuedUsed(counts.mine, entries);
+  const canVib = useSyncExternalStore(noop, podeVibrar, () => false);
+  const [vib, setVib] = useState(() => (typeof window === "undefined" ? false : vibrarLigado()));
   const total = event.shotsPerPerson;
   const sub = `${event.hostName ? `Convidado de ${event.title}` : "Convidado"}${participant?.tableLabel ? ` · ${participant.tableLabel}` : ""}`;
+  const toast = msg && <p className="rv-field-erro rv-toast-in" role="status" style={{ position: "fixed", left: 20, right: 20, bottom: "calc(var(--tabs-h) + 8px)", textAlign: "center", zIndex: 40 }} onClick={() => setMsg(undefined)}>{msg}</p>;
+  if (direcao) {
+    return (
+      <>
+        <CvVoce
+          tabs={tabs} revealLine={revealShort(event, isRevealed(event, now))} name={user.name} avatar={user.name.trim().charAt(0).toUpperCase() || "?"} sub={sub}
+          used={used} total={total} notifyOn={notify} onNotify={() => void toggleNotify()} emailLabel={email ?? "Adicionar e-mail"} onEmail={() => void editEmail()}
+          whatsapp={<WhatsappOptIn variant="linha" eventId={event.id} revealed={isRevealed(event, now)} />} contact={<ContactPhoneRows />}
+          face={face} onFace={() => router.push(`/e/${event.code}/minhas-fotos`)} host={hostNav}
+          vibrar={canVib ? { on: vib, onToggle: () => { setVibrarLigado(!vib); setVib(!vib); } } : null}
+          onDownload={() => void downloadMine()} onLeave={() => void leave()} onDelete={() => void wipe()}
+        />
+        {toast}
+      </>
+    );
+  }
   return (
     <>
       <ConvidadoVoce contact={<ContactPhoneRows />} code={event.code} name={user.name} sub={sub} used={counts.mine} total={total} notify={notify} email={email ?? "Adicionar e-mail"}
         onNotify={() => void toggleNotify()} onEmail={() => void editEmail()} onDownload={() => void downloadMine()} onLeave={() => void leave()} onDelete={() => void wipe()} face={face}
         whatsapp={<WhatsappOptIn variant="linha" eventId={event.id} revealed={isRevealed(event, now)} />} />
-      {msg && <p className="rv-field-erro rv-toast-in" role="status" style={{ position: "fixed", left: 20, right: 20, bottom: "calc(var(--tabs-h) + 8px)", textAlign: "center", zIndex: 40 }} onClick={() => setMsg(undefined)}>{msg}</p>}
+      {toast}
       <span className="rv-sr-only" data-now={now} />
     </>
   );

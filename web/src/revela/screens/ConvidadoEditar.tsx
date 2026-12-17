@@ -78,7 +78,7 @@ export function ConvidadoEditar({ src = "/revela/ref/sc-brinde.jpg", alt = "Foto
           </button>
         </div>
         <p className="rv-caption center" style={{ "marginTop": "10px" }}>
-          A versão editada vai para o seu celular. A original fica no feed.
+          A versão editada vai para o seu celular. A original fica na Festa.
         </p>
       </div>
       <div className="home-ind" />

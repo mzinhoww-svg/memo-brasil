@@ -77,7 +77,7 @@ test("feed e Minhas: listas sem movimento", async ({ page }) => {
   await page.goto("/dev/seed");
   await page.waitForURL(/\/e\/[A-Z0-9]{8}\/agora/);
   const code = page.url().match(/\/e\/([A-Z0-9]{8})\//)![1];
-  await expect(page.getByRole("link", { name: "Notificações" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Navegação do evento" })).toBeVisible();
   await expectCalm(page, "feed");
   await page.goto(`/e/${code}/minhas`);
   await expect(page).toHaveURL(/\/minhas/);
