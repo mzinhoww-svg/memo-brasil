@@ -15,4 +15,6 @@ regexes = [
   '''GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ''',
   # SHA-256 do token do motor do Smart Album (o token fica só na Vertra; o hash é público por desenho)
   '''812095005a8f37cb3c64df9d7263e94c89c180e675a20ee96e50d7de4b82aa89''',
+  # chave de liga/desliga da régua em feature_flags ('regua.<kind>'), nome de configuração, não segredo
+  '''key = 'regua\.[a-z0-9_]+''',
 ]
