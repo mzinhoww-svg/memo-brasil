@@ -1,5 +1,6 @@
 "use client";
 import { useState, type ReactNode, type Ref, type UIEvent } from "react";
+import { popHeart } from "@/lib/motion/use-moments";
 import { Odo } from "../Odo";
 import { CvScreen, type CvTabBarProps } from "./CvShell";
 import { CvPrint, type CvPhoto } from "./CvPrint";
@@ -184,7 +185,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
             </div>
             <CvPrint id={x.id} src={x.thumb} alt={`Abrir a foto de ${x.author}`} capLeft={x.stamp} capRight={x.author} onOpen={() => p.onOpen(x.id)} eager={i < 2} veiled={x.veiled} />
             <div className="cv-post__acts">
-              <button type="button" className="cv-act rv-press" aria-pressed={x.liked} aria-label={x.liked ? "Tirar curtida" : "Curtir"} onClick={() => p.onLike(x.id)}><IcCoracao /></button>
+              <button type="button" className="cv-act rv-press" aria-pressed={x.liked} aria-label="Curtir" onClick={(e) => { if (!x.liked) popHeart(e); p.onLike(x.id); }}><IcCoracao /></button>
               <button type="button" className="cv-act rv-press" aria-label="Comentar" onClick={() => p.onComments(x.id)}><IcComentario /></button>
               <button type="button" className="cv-act rv-press" aria-label="Compartilhar o evento" onClick={() => p.onShare(x.id)}><IcCompartilhar /></button>
               <span className="grow" />

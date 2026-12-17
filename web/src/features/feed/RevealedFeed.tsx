@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { HostBar } from "./HostBar";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type UIEvent } from "react";
@@ -19,10 +20,9 @@ import { reportPhoto } from "@/features/photos/service";
 import { canDownloadOriginal, DOWNLOAD_DENIED_TEXT, downloadPhoto, DownloadNotAllowedError, reactorsOf } from "@/features/photos/share";
 import { stampDay } from "@/features/guest/format";
 import { DENUNCIA_MOTIVOS_FOTO, FeedDenunciar } from "@/revela/screens/FeedDenunciar";
-import { FeedEvento, type FeedPostData, type FeedStory, type FeedView } from "@/revela/screens/FeedEvento";
+import type { FeedPostData, FeedStory, FeedView } from "@/revela/screens/FeedEvento";
 import { revealFeed } from "@/lib/motion/revela-motion";
 import { useFirstOpen } from "@/lib/motion/use-moments";
-import { FeedReacoes } from "@/revela/screens/FeedReacoes";
 import { readFeedScroll, saveFeedScroll } from "./feed-scroll";
 import { useDirecaoConvidado } from "@/revela/convidado/flag";
 import { useSharedPhoto } from "@/revela/convidado/useSharedPhoto";
@@ -32,6 +32,10 @@ import type { CvPhoto } from "@/revela/convidado/CvPrint";
 import { useCvTabs } from "@/features/convidado/tabs";
 import { RetroRow, useAgenda, useNotice } from "@/features/convidado/FestaAgora";
 import { revealShort } from "@/features/guest/format";
+// tela antiga: só abre em dev com ?direcao=atual, fora do pacote inicial
+const FeedReacoes = dynamic(() => import("@/revela/screens/FeedReacoes").then((m) => m.FeedReacoes));
+// tela antiga: só abre em dev com ?direcao=atual, fora do pacote inicial
+const FeedEvento = dynamic(() => import("@/revela/screens/FeedEvento").then((m) => m.FeedEvento));
 
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const PAGE = 20;

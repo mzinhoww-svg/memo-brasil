@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useRef } from "react";
+import { popHeart } from "@/lib/motion/use-moments";
 import { CvPrint, type CvPhoto } from "./CvPrint";
 import { IcBaixar, IcComentario, IcFechar, IcMais, IcSeta, IcVoltar } from "./icons";
 import { SHARED_PHOTO, reducedMotion } from "./transition";
@@ -111,7 +112,7 @@ export function CvFotoAberta(p: CvFotoAbertaProps) {
         </div>
         <div className="cv-reacts" role="group" aria-label="Reagir">
           {p.reactions.map((r) => (
-            <button key={r.kind} type="button" className="cv-react rv-press" aria-pressed={r.mine} onClick={() => p.onReact(r.kind)} aria-label={`${r.label}, ${r.count}`}>
+            <button key={r.kind} type="button" className="cv-react rv-press" aria-pressed={r.mine} onClick={(e) => { if (!r.mine) popHeart(e); p.onReact(r.kind); }} aria-label={`${r.label}, ${r.count}`}>
               {r.label}<span aria-hidden="true">{r.count}</span>
             </button>
           ))}

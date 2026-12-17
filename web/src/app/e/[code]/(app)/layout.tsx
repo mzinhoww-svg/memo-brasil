@@ -21,7 +21,6 @@ import { backendMode } from "@/lib/supabase/env";
 import { useNavTracker } from "@/lib/smart-back";
 import { CvSkeleton, cvSkeletonFor } from "@/revela/convidado/CvSkeleton";
 import { useDirecaoConvidado, useDirecaoFromUrl } from "@/revela/convidado/flag";
-import { vibrar } from "@/revela/convidado/vibrar";
 
 /** Área do convidado: guarda de acesso, tema do evento e barra de navegação com "Postar daqui". */
 export default function GuestLayout({ children }: { children: ReactNode }) {
@@ -61,7 +60,6 @@ export default function GuestLayout({ children }: { children: ReactNode }) {
     if (prevStatus === "pendente" && status === "revelada") {
       setCelebrate(true);
       setDeveloped(true);
-      if (direcao) vibrar("revelacao");
     }
   }
 

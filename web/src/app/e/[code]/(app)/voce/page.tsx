@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { notificationPlan } from "@/domain/notifications";
@@ -7,7 +8,6 @@ import { useApp } from "@/features/app/provider";
 import { useGuest } from "@/features/events/guest-context";
 import { browserSupabase } from "@/lib/supabase/client";
 import { backendMode } from "@/lib/supabase/env";
-import { ConvidadoVoce } from "@/revela/screens/ConvidadoVoce";
 import { ContactPhoneRows } from "@/features/whatsapp/ContactPhoneRows";
 import { createCloudSmartAlbum } from "@/features/smart-album/service";
 import { isRevealed } from "@/domain/event";
@@ -19,6 +19,8 @@ import { useQueuedUsed, useUploadQueue } from "@/features/photos/upload-queue-pr
 import { CvVoce } from "@/revela/convidado/CvVoce";
 import { useDirecaoConvidado } from "@/revela/convidado/flag";
 import { podeVibrar, setVibrarLigado, vibrarLigado } from "@/revela/convidado/vibrar";
+// tela antiga: só abre em dev com ?direcao=atual, fora do pacote inicial
+const ConvidadoVoce = dynamic(() => import("@/revela/screens/ConvidadoVoce").then((m) => m.ConvidadoVoce));
 
 const noop = () => () => undefined;
 

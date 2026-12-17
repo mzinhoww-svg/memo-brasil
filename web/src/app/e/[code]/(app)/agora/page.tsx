@@ -1,17 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { eventStatus, isRevealed, shotsLeft } from "@/domain/event";
 import { useNow } from "@/features/app/hooks";
 import { countdown, revealLine, stampDay } from "@/features/guest/format";
-import { ConvidadoLaboratorio } from "@/revela/screens/ConvidadoLaboratorio";
 import { WhatsappOptIn } from "@/features/whatsapp/WhatsappOptIn";
 import { RevealedFeed } from "@/features/feed/RevealedFeed";
 import { RevealIntro } from "@/features/reveal/RevealIntro";
 import { useGuest } from "@/features/events/guest-context";
 import { FestaLab } from "@/features/convidado/FestaAgora";
 import { useDirecaoConvidado } from "@/revela/convidado/flag";
+// tela antiga: só abre em dev com ?direcao=atual, fora do pacote inicial
+const ConvidadoLaboratorio = dynamic(() => import("@/revela/screens/ConvidadoLaboratorio").then((m) => m.ConvidadoLaboratorio));
 
 /** 23b · Feed antes da revelação: o convidado vê só a contagem, a espera e o botão da câmera. */
 function Laboratorio() {

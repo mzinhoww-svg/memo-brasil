@@ -15,7 +15,6 @@ import { momentName } from "@/domain/moments";
 import { eventStatus, isRevealed, shotsLeft } from "@/domain/event";
 import { useApp } from "@/features/app/provider";
 import { useGuest } from "@/features/events/guest-context";
-import { vibrar } from "@/revela/convidado/vibrar";
 import { cameraFailure, photoAudienceCopy, cameraHelp, fileToImage, grabFrame, isEmbeddedBrowser, prewarmFilm, renderPhoto, renderPreview, stampText } from "@/features/photos/capture";
 import { clearPhotoDraft, loadPhotoDraft, savePhotoDraft, type PhotoDraft } from "@/features/photos/draft";
 import { postPhoto, retryDelayMs } from "@/features/photos/service";
@@ -234,7 +233,6 @@ function PostarSession() {
     if (!v || !v.videoWidth || ended || blocksShooting(queue.entries)) return;
     if (left !== null && left - tapping.current <= 0) return;
     tapping.current += 1;
-    vibrar("disparo");
     setError(undefined);
     uploadQueue.dismiss(event.id);
     const parts = fx.current;

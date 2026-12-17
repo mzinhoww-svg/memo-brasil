@@ -1,3 +1,4 @@
+import { vibrarLigado } from "@/revela/convidado/vibrar";
 /**
  * Revela · Movimento
  * Coreografias que o CSS sozinho não resolve. Tudo usa a Web Animations API,
@@ -16,7 +17,9 @@ export function reduced(): boolean {
 function done(a: Animation | undefined): Promise<void> {
   return a ? a.finished.then(() => undefined, () => undefined) : Promise.resolve();
 }
+/** Vibração curta só no disparo e na revelação, e só se a pessoa não desligou em Você (`rv-vibrar`). */
 function haptic(pattern: number | number[]): void {
+  if (!vibrarLigado()) return;
   try { navigator.vibrate?.(pattern); } catch { /* sem vibração neste aparelho */ }
 }
 
@@ -156,7 +159,6 @@ export function tilt(el: HTMLElement, max = 10): () => void {
 /* ------------------------------------------------------------------ curtir e carimbar */
 /** Coração da curtida: estoura, solta um anel e volta. */
 export function heartPop(btn: HTMLElement): Promise<void> {
-  haptic(8);
   if (reduced()) return Promise.resolve();
   const ring = document.createElement("span");
   ring.style.cssText = "position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;pointer-events:none";
@@ -172,7 +174,7 @@ export async function stampSlam(stamp: HTMLElement, paper?: HTMLElement): Promis
   stamp.style.visibility = "visible";
   if (reduced()) return;
   stamp.classList.remove("rv-stamp-slam"); void stamp.offsetWidth; stamp.classList.add("rv-stamp-slam");
-  setTimeout(() => { haptic(18); if (paper) { paper.classList.remove("rv-shake"); void paper.offsetWidth; paper.classList.add("rv-shake"); } }, 200);
+  setTimeout(() => { if (paper) { paper.classList.remove("rv-shake"); void paper.offsetWidth; paper.classList.add("rv-shake"); } }, 200);
   await new Promise((r) => setTimeout(r, 420));
 }
 
