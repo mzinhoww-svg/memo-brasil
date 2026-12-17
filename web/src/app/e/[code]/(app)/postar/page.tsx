@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button, Chip, Chips, EventTheme, Field, GuestShell, Progress } from "@/components/revela";
+import Link from "next/link";
+import { EventTheme } from "@/components/revela";
+import { CvModal } from "@/revela/convidado/CvShell";
 import { useRollPickerOptional } from "@/features/photos/roll-picker";
 import { DEFAULT_FILM, wrapOf } from "@/domain/options";
 import { ConvidadoCamera } from "@/revela/screens/ConvidadoCamera";
@@ -459,37 +461,47 @@ function PostarSession() {
     </>
   );
 
-  if (!draftReady) return <GuestShell closeHref={close}><p className="corpo app-muted" role="status">Buscando foto não enviada…</p></GuestShell>;
+  if (!draftReady) return <CvModal title="Câmera" closeHref={close}><p className="cv-help" role="status">Buscando foto não enviada…</p></CvModal>;
   if (savedDraft) return (
-    <GuestShell closeHref={close} action={<div className="app-stack-sm"><Button block disabled={discarding} onClick={resumeDraft}>Retomar foto</Button><Button block variant="secundario" disabled={discarding} onClick={() => void discardDraft()}>Descartar foto</Button></div>}>
-      <div className="rv-guest__center" style={{ marginTop: "auto", marginBottom: "auto" }}>
-        <h1 className="titulo-pagina app-h1">{savedDraft.attempted ? "Você tem uma pose sem confirmação" : "Você tem uma pose não enviada"}</h1>
-        <p className="corpo app-muted" style={{ margin: 0 }}>O rascunho fica neste aparelho por até 24 horas. Retomar não envia automaticamente.</p>
-        {savedDraft.attempted && <p className="corpo-sm app-muted" style={{ margin: 0 }}>{DISCARD_NOTICE}</p>}
-        {draftWarning && <p className="rv-field-erro" role="alert">Não foi possível apagar o rascunho. Tente novamente.</p>}
+    <CvModal title="Rascunho" closeHref={close} action={<>
+      <button type="button" className="cv-btn cv-btn--block cv-btn--primary rv-press" disabled={discarding} onClick={resumeDraft}>Retomar foto</button>
+      <button type="button" className="cv-btn cv-btn--block rv-press" disabled={discarding} onClick={() => void discardDraft()}>Descartar foto</button>
+    </>}>
+      <div className="cv-center">
+        <div className="cv-stack3" aria-hidden="true"><span /><span /><span /></div>
+        <h2>{savedDraft.attempted ? "Você tem uma pose sem confirmação" : "Você tem uma pose não enviada"}</h2>
+        <p>O rascunho fica neste aparelho por até 24 horas. Retomar não envia automaticamente.</p>
+        {savedDraft.attempted && <p>{DISCARD_NOTICE}</p>}
+        {draftWarning && <p className="cv-alert" role="alert">Não foi possível apagar o rascunho. Tente novamente.</p>}
       </div>
-    </GuestShell>
+    </CvModal>
   );
 
   if (phase === "publicada") return (
-    <GuestShell closeHref={close} action={<div className="app-stack-sm"><Button href={close} block>Ver a Festa</Button>{(left === null || left > 0) && <Button variant="secundario" block onClick={again}>Tirar outra</Button>}</div>}>
-      <div className="rv-stack" aria-hidden="true"><span className="rvl-print rvl-print--back" /><span className="rvl-print rvl-print--back" /><span className="rvl-print rvl-print--back" /></div>
-      <div className="rv-guest__center">
-        <h1 className="titulo-pagina app-h1">Foi para o laboratório</h1>
-        {draftWarning && <p role="alert" className="rv-field-erro">Foto enviada. Não foi possível apagar o rascunho local; ele pode reaparecer até expirar.</p>}
-        <p className="corpo app-muted" style={{ margin: 0 }} data-testid={isRevealed(event, now) ? undefined : "guardada-no-escuro"}>{audienceCopy}</p>
+    <CvModal title="Enviada" closeHref={close} action={<>
+      <Link href={close} className="cv-btn cv-btn--block cv-btn--primary rv-press">Ver a Festa</Link>
+      {(left === null || left > 0) && <button type="button" className="cv-btn cv-btn--block rv-press" onClick={again}>Tirar outra</button>}
+    </>}>
+      <div className="cv-center">
+        <div className="cv-stack3" aria-hidden="true"><span /><span /><span /></div>
+        <h2>Foi para o laboratório</h2>
+        {draftWarning && <p role="alert" className="cv-alert">Foto enviada. Não foi possível apagar o rascunho local; ele pode reaparecer até expirar.</p>}
+        <p data-testid={isRevealed(event, now) ? undefined : "guardada-no-escuro"}>{audienceCopy}</p>
       </div>
       {inputs}
-    </GuestShell>
+    </CvModal>
   );
 
   if (denial) return (
-    <GuestShell closeHref={close} action={<div className="app-stack-sm"><Button href={close} block>Voltar ao evento</Button>{shot && <Button variant="secundario" block disabled={discarding} onClick={() => void again()}>Descartar foto</Button>}</div>}>
-      <div className="rv-guest__center" style={{ marginTop: "auto", marginBottom: "auto" }}>
-        <p className="corpo" role="alert">{denial}</p>
-        {shot && hasAttempt && <p className="corpo-sm app-muted">{DISCARD_NOTICE}</p>}
+    <CvModal title="Câmera" closeHref={close} action={<>
+      <Link href={close} className="cv-btn cv-btn--block cv-btn--primary rv-press">Voltar ao evento</Link>
+      {shot && <button type="button" className="cv-btn cv-btn--block rv-press" disabled={discarding} onClick={() => void again()}>Descartar foto</button>}
+    </>}>
+      <div className="cv-center">
+        <p className="cv-alert" role="alert">{denial}</p>
+        {shot && hasAttempt && <p>{DISCARD_NOTICE}</p>}
       </div>
-    </GuestShell>
+    </CvModal>
   );
 
   // 24 · Seu filme acabou (e câmera fechada)
@@ -528,32 +540,41 @@ function PostarSession() {
   // foto do rolo (ou disparo que não foi confirmado): prévia, momento, legenda e envio
   if (phase === "capturada" || phase === "guardando" || phase === "sem-sinal") {
     return (
-      <GuestShell closeHref={close} action={<div className="app-stack-sm">
-        {phase === "sem-sinal" ? <Button block onClick={() => void send(true)}>Tentar agora</Button> : <Button icon="enviar" block disabled={inFlight} onClick={() => void send(false)}>{phase === "guardando" ? "Enviando…" : "Mandar para o laboratório"}</Button>}
-        <Button variant="texto" block onClick={() => void again()} disabled={phase === "guardando" || discarding}>{phase === "sem-sinal" ? "Descartar e tirar outra" : "Tirar outra"}</Button>
-      </div>}>
+      <CvModal title="Sua foto" closeHref={close} action={<>
+        {phase === "sem-sinal"
+          ? <button type="button" className="cv-btn cv-btn--block cv-btn--primary rv-press" onClick={() => void send(true)}>Tentar agora</button>
+          : <button type="button" className="cv-btn cv-btn--block cv-btn--primary rv-press" disabled={inFlight} onClick={() => void send(false)}>{phase === "guardando" ? "Enviando…" : "Mandar para o laboratório"}</button>}
+        <button type="button" className="cv-btn cv-btn--block cv-btn--text rv-press" onClick={() => void again()} disabled={phase === "guardando" || discarding}>{phase === "sem-sinal" ? "Descartar e tirar outra" : "Tirar outra"}</button>
+      </>}>
         {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob) */}
-        {shot && <figure className="rvl-print" style={{ margin: "0 auto", width: "78%", transform: "rotate(-2deg)" }}><img src={shot.url} alt="Prévia da sua foto" style={{ aspectRatio: "3 / 4" }} /></figure>}
+        {shot && <figure className="cv-print cv-preview" style={{ margin: "0 auto" }}><span className="cv-print__img"><img src={shot.url} alt="Prévia da sua foto" /></span></figure>}
         {phase === "sem-sinal" && (
-          <div className="rv-guest__center" role="status" aria-live="polite" data-testid="sem-sinal">
-            <h2 className="titulo-card app-h1">Sem sinal</h2>
-            <p className="corpo-sm app-muted" style={{ margin: 0 }}>Sua pose ainda não foi confirmada. Tente de novo com a mesma foto ou descarte.</p>
-            <p className="corpo-sm app-muted" style={{ margin: 0 }}>{retry === "esgotado" ? "Ainda sem conexão. Toque em Tentar agora quando a internet voltar." : retry ? `Tentativa ${retry.n} de 3 · próxima em ${secsLeft} s` : null}</p>
+          <div className="cv-block" role="status" aria-live="polite" data-testid="sem-sinal">
+            <h2 className="cv-section__h" style={{ margin: 0, font: "700 1.0625rem/1.3 var(--font-sans)" }}>Sem sinal</h2>
+            <p className="cv-help" style={{ marginTop: "var(--space-1)" }}>Sua pose ainda não foi confirmada. Tente de novo com a mesma foto ou descarte.</p>
+            <p className="cv-help">{retry === "esgotado" ? "Ainda sem conexão. Toque em Tentar agora quando a internet voltar." : retry ? `Tentativa ${retry.n} de 3 · próxima em ${secsLeft} s` : null}</p>
           </div>
         )}
-        {phase === "guardando" && <div role="status"><Progress label="Foto" status="Enviando…" /></div>}
-        <div className="app-stack-sm">
-          <span className="rv-group-label" id="mom">Momento</span>
-          <Chips label="Momento">{event.moments.map(momentName).map((m) => <Chip key={m} variant="filtro" pressed={moment === m} onClick={() => { if (!inFlight) setMoment(m); }}>{m}</Chip>)}</Chips>
+        {phase === "guardando" && <div role="status" aria-label="Foto: Enviando…" className="cv-progress"><i /></div>}
+        <div className="cv-field">
+          <span className="cv-label" id="mom">Momento</span>
+          <div className="cv-chips" role="group" aria-label="Momento">
+            {event.moments.map(momentName).map((m) => <button key={m} type="button" className="cv-chip rv-press" aria-pressed={moment === m} onClick={() => { if (!inFlight) setMoment(m); }}>{m}</button>)}
+          </div>
         </div>
-        <Field label="Legenda (opcional)" value={caption} maxLength={140} placeholder="Ex.: Ninguém segurou a emoção." onChange={(e) => setCaption(e.target.value)} disabled={inFlight} />
-        <Chips label="Sugestões de legenda">{SUGGESTIONS.map((x) => <Chip key={x} variant="sugestao" onClick={() => { if (!inFlight) setCaption(x); }}>{x}</Chip>)}</Chips>
-        {draftWarning && <p className="corpo-sm" role="alert">Não foi possível salvar o rascunho neste aparelho. Mantenha esta tela aberta até enviar; sair pode perder a foto.</p>}
-        {error && <p className="rv-field-erro" role="alert">{error}</p>}
-        {shot && hasAttempt && <p className="corpo-sm app-muted">{DISCARD_NOTICE}</p>}
-        <p className="corpo-sm app-muted" style={{ margin: 0 }}>Ao mandar, você declara ter o direito de compartilhar a foto com as pessoas autorizadas neste evento.</p>
+        <label className="cv-field">
+          <span className="cv-label">Legenda (opcional)</span>
+          <input value={caption} maxLength={140} placeholder="Ex.: Ninguém segurou a emoção." onChange={(e) => setCaption(e.target.value)} disabled={inFlight} />
+        </label>
+        <div className="cv-chips" role="group" aria-label="Sugestões de legenda">
+          {SUGGESTIONS.map((x) => <button key={x} type="button" className="cv-chip cv-chip--soft rv-press" onClick={() => { if (!inFlight) setCaption(x); }}>{x}</button>)}
+        </div>
+        {draftWarning && <p className="cv-alert" role="alert">Não foi possível salvar o rascunho neste aparelho. Mantenha esta tela aberta até enviar; sair pode perder a foto.</p>}
+        {error && <p className="cv-alert" role="alert">{error}</p>}
+        {shot && hasAttempt && <p className="cv-help">{DISCARD_NOTICE}</p>}
+        <p className="cv-help">Ao mandar, você declara ter o direito de compartilhar a foto com as pessoas autorizadas neste evento.</p>
         {inputs}
-      </GuestShell>
+      </CvModal>
     );
   }
 

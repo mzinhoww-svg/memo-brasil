@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Button, ConfirmSheet, Sheet, Tabs, panelId } from "@/components/revela";
+import { Button, ConfirmSheet, Tabs, panelId } from "@/components/revela";
 import { isRevealed } from "@/domain/event";
 import { visiblePhotos, type Photo } from "@/domain/photo";
 import { useApp } from "@/features/app/provider";
@@ -11,7 +11,9 @@ import { useGuest } from "@/features/events/guest-context";
 import { revealLine } from "@/features/guest/format";
 import { canDownloadOriginal, DOWNLOAD_DENIED_TEXT, downloadPhoto, DownloadNotAllowedError } from "@/features/photos/share";
 import { GuestTabs } from "@/revela/GuestTabs";
-import { CvTabBar } from "@/revela/convidado/CvShell";
+import { CvScreen } from "@/revela/convidado/CvShell";
+import { CvSheet } from "@/revela/convidado/CvSheet";
+import { useSmartBack } from "@/lib/smart-back";
 import { useDirecaoConvidado } from "@/revela/convidado/flag";
 import { useCvTabs } from "@/features/convidado/tabs";
 import { countBucket, track } from "./analytics";
@@ -32,6 +34,7 @@ export function MinhasFotos() {
   const sa = useSmartAlbum();
   const direcao = useDirecaoConvidado();
   const cvTabs = useCvTabs("fotos");
+  const back = useSmartBack(`/e/${event.code}/minhas`);
   const { state, items, matches, loading, error } = sa;
   const revealed = isRevealed(event, now);
   const visible = useMemo(() => visiblePhotos(event, photos, viewer, now), [event, photos, viewer, now]);
@@ -132,23 +135,16 @@ export function MinhasFotos() {
     { id: "favorites", label: "Favoritas", count: favorites.length },
   ];
 
-  return (
+  const sub = `${event.title} · ${revealed ? "revelado" : event.revealAt ? revealLine(event.revealAt, event.timezone) : "Revela na hora"}`;
+  const content = (
     <>
-      <div className="scr">
-        <div className="safe safe--tabs safe--scroll sa-hub">
-          <div className="row between">
-            <h1 className="rv-title-lg" style={{ fontSize: "1.875rem" }}>{COPY.title}</h1>
-            <span className="avatar" aria-hidden="true">{user.name.trim().charAt(0).toUpperCase() || "?"}</span>
-          </div>
-          <p className="rv-caption">{event.title} · {revealed ? "revelado" : event.revealAt ? revealLine(event.revealAt, event.timezone) : "Revela na hora"}</p>
-
           {note && <p className="sa-note" role="status">{note}</p>}
           {error && <div className="sa-note" role="alert">{failureText(error.code)} <Button variant="texto" onClick={() => void sa.reload()}>Tentar de novo</Button></div>}
 
           {!loading && state && !state.ui ? (
             <div className="sa-empty" role="status">
               <p className="rv-body">Minhas Fotos ainda não está disponível neste evento.</p>
-              <Button variant="secundario" href={`/e/${event.code}/agora`}>Voltar ao feed</Button>
+              <Button variant="secundario" href={`/e/${event.code}/agora`}>Voltar à Festa</Button>
             </div>
           ) : loading ? (
             <div className="sa-grid" aria-busy="true" aria-label="Carregando suas fotos">{Array.from({ length: 6 }, (_, i) => <span key={i} className="sa-tile sa-tile--skeleton" />)}</div>
@@ -186,10 +182,31 @@ export function MinhasFotos() {
               </section>
             </>
           )}
+    </>
+  );
+
+  return (
+    <>
+      {direcao ? (
+        <div className="cv-sa">
+          <CvScreen title={COPY.title} sub={sub} back={{ href: `/e/${event.code}/minhas`, onBack: back, label: "Voltar a Fotos" }} tabs={cvTabs} id="sa-titulo">
+            {content}
+          </CvScreen>
         </div>
-        {direcao ? <div className="cv-fixedbar"><CvTabBar {...cvTabs} /></div> : <GuestTabs code={event.code} current="fotos" />}
-        <div className="home-ind" />
-      </div>
+      ) : (
+        <div className="scr">
+          <div className="safe safe--tabs safe--scroll sa-hub">
+            <div className="row between">
+              <h1 className="rv-title-lg" style={{ fontSize: "1.875rem" }}>{COPY.title}</h1>
+              <span className="avatar" aria-hidden="true">{user.name.trim().charAt(0).toUpperCase() || "?"}</span>
+            </div>
+            <p className="rv-caption">{sub}</p>
+            {content}
+          </div>
+          <GuestTabs code={event.code} current="fotos" />
+          <div className="home-ind" />
+        </div>
+      )}
 
       {open && <Viewer photo={open} found={current === "found"} favorite={favSet.has(open.id)} onClose={() => setOpenId(null)} onFavorite={() => void toggleFavorite(open)} onHide={() => void hide(open)} />}
       {onboarding && state && <Onboarding sa={sa} eventId={event.id} state={state} startAt={onboarding} onDone={finishOnboarding} />}
@@ -291,7 +308,7 @@ function Viewer({ photo, found, favorite, onClose, onFavorite, onHide }: { photo
   const [msg, setMsg] = useState<string | null>(null);
   const canDownload = canDownloadOriginal(event, { host: viewer.host, userId: user.id }, photo);
   return (
-    <Sheet title={found ? COPY.results : "Foto"} onClose={onClose} history>
+    <CvSheet title={found ? COPY.results : "Foto"} onClose={onClose}>
       <div className="sa-stack">
         <img className="sa-full" src={urls[photo.id] ?? BLANK} alt={`Foto de ${photo.authorName}`} />
         {found && <p className="rv-caption">Sugestão automática: pode não ser você.</p>}
@@ -304,6 +321,6 @@ function Viewer({ photo, found, favorite, onClose, onFavorite, onHide }: { photo
         )}
         {found && <Button block variant="texto" onClick={onHide}>Não sou eu · ocultar</Button>}
       </div>
-    </Sheet>
+    </CvSheet>
   );
 }
