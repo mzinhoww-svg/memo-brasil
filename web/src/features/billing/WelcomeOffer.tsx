@@ -18,7 +18,7 @@ export function WelcomeOfferCard({ eventId, offer }: { eventId: string; offer: U
   const href = `/painel/${encodeURIComponent(eventId)}/plano?plano=ate150&utm_source=app&utm_medium=presente&utm_campaign=boas_vindas`;
   return (
     <section className="app-card app-card--borda stack presente-card" aria-labelledby="presente-titulo" data-testid="presente-boas-vindas">
-      <p className="presente-over">Presente de boas-vindas</p>
+      <p className="presente-over">{offer.kind === "proximo" ? "Desconto de quem voltou" : "Presente de boas-vindas"}</p>
       <h2 id="presente-titulo" className="titulo-card">
         {offer.listCents && offer.amountCents
           ? <>Até 150 convidados por {brl(offer.amountCents)}<span className="presente-de"> em vez de {brl(offer.listCents)}</span></>

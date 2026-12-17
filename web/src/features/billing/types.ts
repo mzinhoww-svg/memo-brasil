@@ -73,8 +73,8 @@ export type Quote = {
 export type UpgradeOffer = {
   percent: number;
   expiresAt: string;
-  /** boas_vindas = presente de quem ficou no grátis; limite = o grátis encheu */
-  kind?: "boas_vindas" | "limite";
+  /** boas_vindas = presente de quem ficou no grátis; limite = o grátis encheu; proximo = desconto de quem voltou para outro evento */
+  kind?: "boas_vindas" | "limite" | "proximo";
   /** preço de tabela e com desconto do plano até 150 (para o texto do cartão) */
   listCents?: number;
   amountCents?: number;

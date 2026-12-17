@@ -241,7 +241,7 @@ function toOffer(r: Json | null): UpgradeOffer | null {
   if (!r || typeof r.percent !== "number" || typeof r.expiresAt !== "string") return null;
   return {
     percent: r.percent, expiresAt: r.expiresAt,
-    ...(r.kind === "boas_vindas" || r.kind === "limite" ? { kind: r.kind } : {}),
+    ...(r.kind === "boas_vindas" || r.kind === "limite" || r.kind === "proximo" ? { kind: r.kind } : {}),
     ...(typeof r.listCents === "number" && typeof r.amountCents === "number" ? { listCents: r.listCents, amountCents: r.amountCents } : {}),
   };
 }

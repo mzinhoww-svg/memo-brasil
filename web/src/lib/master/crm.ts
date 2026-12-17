@@ -15,7 +15,7 @@ export type CrmSummary = Record<"total" | CrmFilter, number>;
 
 type WaState = "confirmado" | "saiu" | "nao";
 type OfferState = "ativa" | "usada" | "vencida";
-export interface CrmOffer { kind: "boas_vindas" | "limite"; percent: number; expiresAt: string; state: OfferState; eventCode?: string; createdAt?: string; redeemedAt?: string | null }
+export interface CrmOffer { kind: "boas_vindas" | "limite" | "proximo"; percent: number; expiresAt: string; state: OfferState; eventCode?: string; createdAt?: string; redeemedAt?: string | null }
 export interface CrmHostItem {
   userId: string; name: string | null; email: string | null; provider: string; accountAt: string | null; lastSignInAt: string | null;
   eventsCount: number; activeEvents: number;
@@ -50,7 +50,7 @@ export const WA_TEXT: Record<WaState, { label: string; tone: Tone }> = {
   confirmado: { label: "Confirmado", tone: "ok" }, saiu: { label: "Pediu SAIR", tone: "bad" }, nao: { label: "Não confirmou", tone: "mute" },
 };
 export const OFFER_TONE: Record<OfferState, Tone> = { ativa: "ok", usada: "info", vencida: "mute" };
-const OFFER_KIND: Record<CrmOffer["kind"], string> = { boas_vindas: "Presente de boas-vindas (72 h)", limite: "Limite do grátis" };
+const OFFER_KIND: Record<CrmOffer["kind"], string> = { boas_vindas: "Presente de boas-vindas (72 h)", limite: "Limite do grátis", proximo: "Desconto do próximo evento" };
 export const offerKind = (k: string): string => OFFER_KIND[k as CrmOffer["kind"]] ?? k;
 export function offerText(o: CrmOffer | null, now?: Date): string {
   if (!o) return "—";
@@ -61,7 +61,8 @@ export function offerText(o: CrmOffer | null, now?: Date): string {
 export const MESSAGE_KIND: Record<string, string> = {
   pedido_1h: "Pagamento não concluído (1 h)", pedido_24h: "Pagamento não concluído (24 h)", ativ_criado: "Câmera pronta",
   ativ_3d: "Faltam 3 dias", ativ_vespera: "Véspera da festa", ativ_limite: "Limite do grátis (20%)",
-  oferta_presente: "Oferta: presente do grátis (R$ 19,90)",
+  oferta_presente: "Oferta: presente do grátis (R$ 19,90)", revelou: "Álbum revelou",
+  oferta_proximo: "Oferta: 15% no próximo evento",
 };
 export const messageKind = (k: string | null | undefined): string => (k ? MESSAGE_KIND[k] ?? k : "—");
 export const MESSAGE_STATUS: Record<string, { label: string; tone: Tone }> = {
