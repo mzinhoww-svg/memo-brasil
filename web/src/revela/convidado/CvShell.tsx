@@ -2,7 +2,7 @@
 import "./convidado.css";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode, type Ref, type UIEvent } from "react";
-import { IcCamera, IcFesta, IcFotos, IcVoce } from "./icons";
+import { IcCamera, IcFechar, IcFesta, IcFotos, IcVoce, IcVoltar } from "./icons";
 
 export type CvTab = "festa" | "fotos" | "voce";
 
@@ -59,7 +59,10 @@ export interface CvScreenProps {
   sub?: ReactNode;
   /** Ação à direita do título grande (44px). */
   trailing?: ReactNode;
-  tabs: CvTabBarProps;
+  /** Abas flutuantes. Ausentes em telas de tarefa (modal) que tomam a tela toda. */
+  tabs?: CvTabBarProps;
+  /** Tela empilhada (Programação, Retrospectiva, Minhas Fotos): seta de voltar de 44px no canto, sempre à vista. */
+  back?: CvBack;
   children: ReactNode;
   scrollRef?: Ref<HTMLDivElement>;
   onScroll?: (e: UIEvent<HTMLDivElement>) => void;
@@ -68,7 +71,19 @@ export interface CvScreenProps {
 }
 
 /** Moldura de toda tela de aba do convidado: título grande que encolhe, conteúdo que rola, abas flutuantes. */
-export function CvScreen({ title, kicker, sub, trailing, tabs, children, scrollRef, onScroll, id = "cv-titulo" }: CvScreenProps) {
+export interface CvBack { href: string; onBack?: () => void; label?: string }
+
+/** Seta de voltar: link de verdade (abre em outra aba, funciona sem JavaScript) que volta pelo histórico no toque simples. */
+export function CvBackButton({ href, onBack, label = "Voltar" }: CvBack) {
+  return (
+    <Link href={href} className="cv-iconbtn cv-back rv-press" aria-label={label}
+      onClick={onBack && ((e) => { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); onBack(); } })}>
+      <IcVoltar />
+    </Link>
+  );
+}
+
+export function CvScreen({ title, kicker, sub, trailing, tabs, back, children, scrollRef, onScroll, id = "cv-titulo" }: CvScreenProps) {
   const [collapsed, setCollapsed] = useState(false);
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -80,7 +95,8 @@ export function CvScreen({ title, kicker, sub, trailing, tabs, children, scrollR
     return () => io.disconnect();
   }, []);
   return (
-    <div className="cv" data-collapsed={collapsed} aria-labelledby={id} role="region">
+    <div className="cv" data-collapsed={collapsed} data-tabs={tabs ? undefined : "none"} aria-labelledby={id} role="region">
+      {back && <CvBackButton {...back} />}
       <div className="cv-nav" aria-hidden={!collapsed}>
         <span />
         <span className="cv-nav__title">{title}</span>
@@ -97,7 +113,7 @@ export function CvScreen({ title, kicker, sub, trailing, tabs, children, scrollR
         </header>
         {children}
       </div>
-      <CvTabBar {...tabs} />
+      {tabs && <CvTabBar {...tabs} />}
     </div>
   );
 }
@@ -121,5 +137,30 @@ export function CvSegmented<T extends string>({ label, items, value, onChange }:
         ))}
       </div>
     </div>
+  );
+}
+
+export interface CvModalProps {
+  /** Título curto, centrado na barra de cima (tarefa em andamento: prévia da foto, enviada, rascunho). */
+  title: string;
+  closeHref?: string;
+  closeLabel?: string;
+  children: ReactNode;
+  /** Ações presas ao pé, acima da área segura. */
+  action?: ReactNode;
+}
+
+/** Tela de tarefa (modal de tela cheia, como no iOS): Fechar de 44px à esquerda, título no centro, ações no pé. */
+export function CvModal({ title, closeHref, closeLabel = "Fechar", children, action }: CvModalProps) {
+  return (
+    <main className="cv cv-modal" aria-labelledby="cv-modal-title">
+      <header className="cv-modal__top">
+        {closeHref ? <Link href={closeHref} className="cv-iconbtn rv-press" aria-label={closeLabel}><IcFechar /></Link> : <span />}
+        <h1 id="cv-modal-title" className="cv-modal__title">{title}</h1>
+        <span />
+      </header>
+      <div className="cv-modal__body">{children}</div>
+      {action && <div className="cv-modal__action">{action}</div>}
+    </main>
   );
 }

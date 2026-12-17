@@ -190,8 +190,9 @@ test("retrospectiva: com 2 fotos a barra fica estreita (â‰¤ 32 px) e mostra o nÃ
   await postViaFile(page, code);
   const after = Date.now() + 7 * 3_600_000; // evento dura 6 h
   await page.goto(`/e/${code}/retrospectiva?agora=${after}`);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("em 2 fotos");
-  const full = page.locator(".bars--retro > div").filter({ has: page.locator("b") });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Retrospectiva");
+  await expect(page.locator(".cv-retro-h")).toContainText("em 2 fotos");
+  const full = page.locator(".cv-bars > div").filter({ has: page.locator("b") });
   await expect(full).toHaveCount(1);
   await expect(full.locator("b")).toHaveText("2");
   await expect(full).toHaveAttribute("aria-label", /^\d+h: 2 fotos$/);

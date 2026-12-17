@@ -316,3 +316,88 @@
   position: fixed; z-index: 40; bottom: 0; left: 50%; transform: translateX(-50%);
   width: min(100%, 480px); height: 0;
 }
+
+/* ---------- telas empilhadas: seta de voltar sempre à vista, por cima da barra compacta ---------- */
+.cv-back { position: absolute; z-index: 35; top: var(--cv-top); left: var(--space-3); }
+.cv-back:not(:hover) { background: var(--surface-2); }
+.cv[data-tabs="none"] { --cv-bottom: calc(var(--space-8) + env(safe-area-inset-bottom)); }
+
+/* ---------- tela de tarefa (modal de tela cheia) ---------- */
+.cv-modal { height: 100dvh; }
+.cv-modal__top { flex: none; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: var(--space-2); padding: var(--cv-top) var(--space-3) var(--space-2); }
+.cv-modal__title { margin: 0; text-align: center; font: 600 1.0625rem/1.2 var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-modal__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4) var(--cv-pad) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+.cv-modal__action { flex: none; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--cv-pad) max(var(--space-4), env(safe-area-inset-bottom)); box-shadow: inset 0 1px 0 var(--line); background: var(--bg); }
+.cv-btn--primary { background: var(--revela); color: var(--on-revela); }
+.cv-btn--text { background: transparent; color: var(--ink-muted); min-height: 44px; }
+.cv-btn:disabled { opacity: .5; cursor: default; }
+.cv-center { margin: auto 0; display: flex; flex-direction: column; gap: var(--space-2); text-align: center; align-items: center; }
+.cv-center h2 { margin: 0; font: 400 1.9375rem/1.1 var(--font-display); text-wrap: balance; }
+.cv-center p { margin: 0; max-width: 34ch; font: 400 0.9375rem/1.45 var(--font-sans); color: var(--ink-muted); }
+.cv-help { margin: 0; font: 400 0.8125rem/1.4 var(--font-sans); color: var(--ink-muted); }
+.cv-alert { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-2); font: 500 0.9375rem/1.4 var(--font-sans); }
+
+/* prévia da foto (papel inclinado, como saiu da câmera) */
+.cv-preview { width: min(72%, 300px); margin: 0 auto; transform: rotate(-2deg); cursor: default; }
+.cv-preview .cv-print__img img { opacity: 1; }
+.cv-stack3 { position: relative; width: 150px; height: 180px; margin: 0 auto; }
+.cv-stack3 span { position: absolute; inset: 0; border-radius: var(--radius-print); background: var(--paper); box-shadow: var(--shadow-print); }
+.cv-stack3 span::after { content: ""; position: absolute; inset: 8px 8px 30px; background: repeating-linear-gradient(135deg, var(--paper-hatch-a) 0 2px, var(--paper-hatch-b) 2px 9px); }
+.cv-stack3 span:nth-child(1) { transform: rotate(-7deg) translateX(-14px); }
+.cv-stack3 span:nth-child(2) { transform: rotate(5deg) translateX(14px); }
+.cv-stack3 span:nth-child(3) { transform: rotate(-1deg); }
+
+/* fichas (momento, sugestões de legenda): 44px de alvo */
+.cv-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cv-chip { min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: 999px; background: var(--surface-2); color: var(--ink); font: 500 0.9375rem/1 var(--font-sans); cursor: pointer; }
+.cv-chip[aria-pressed="true"] { background: var(--revela-soft); color: var(--revela-text); box-shadow: inset 0 0 0 1.5px var(--revela); }
+.cv-chip--soft { background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-muted); }
+.cv-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.cv-field input { min-height: 52px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-md); background: var(--surface-1); color: var(--ink); font: 400 1rem/1.3 var(--font-sans); box-shadow: inset 0 0 0 1px var(--line); }
+.cv-field input:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); outline: none; }
+.cv-progress { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.cv-progress i { display: block; height: 100%; width: 40%; border-radius: 2px; background: var(--revela); animation: cv-indet 1.1s var(--rv-ease-out) infinite; }
+@keyframes cv-indet { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+@media (prefers-reduced-motion: reduce) { .cv-progress i { animation: none; width: 100%; opacity: .6; } }
+
+/* ---------- programação ---------- */
+.cv-place { display: flex; align-items: center; gap: var(--space-3); }
+.cv-place > svg { flex: none; width: 22px; height: 22px; color: var(--revela-text); }
+.cv-place div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cv-place b { font: 600 1rem/1.3 var(--font-sans); }
+.cv-place small { font: 400 0.8125rem/1.3 var(--font-sans); color: var(--ink-muted); }
+.cv-place .cv-btn { min-height: 44px; padding: 0 var(--space-4); font-size: 0.9375rem; }
+.cv-block .cv-timeline { margin: 0; }
+
+/* ---------- retrospectiva ---------- */
+.cv-retro-h { margin: 0; font: 400 2.4375rem/1.05 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+.cv-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-5); }
+.cv-tile { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--surface-1); }
+.cv-tile span { font: 600 0.75rem/1.2 var(--font-sans); color: var(--ink-muted); }
+.cv-tile b { font: 400 1.75rem/1.05 var(--font-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cv-tile--range b { font: 400 1rem/1.25 var(--font-stamp); color: var(--carimbo); }
+.cv-tile small { font: 400 0.75rem/1.3 var(--font-sans); color: var(--ink-muted); }
+.cv-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 32px); justify-content: start; align-items: end; gap: 6px; height: 150px; }
+.cv-bars > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+.cv-bars b { font: 400 0.75rem/1 var(--font-stamp); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.cv-bars i { display: block; width: 100%; min-height: 3px; border-radius: 4px 4px 1px 1px; background: var(--surface-3); }
+.cv-bars i.on { background: var(--revela); }
+.cv-bars span, .cv-bars small { font: 400 0.75rem/1 var(--font-sans); color: var(--ink-muted); white-space: nowrap; }
+.cv-bars small { min-height: 0.75rem; }
+.cv-rank { margin-left: auto; font: 400 1rem/1 var(--font-stamp); color: var(--carimbo); font-variant-numeric: tabular-nums; }
+.cv-rank small { color: var(--ink-muted); font-size: 0.8125rem; }
+
+/* ---------- Minhas Fotos (hub da busca por rosto) no visual novo ---------- */
+.cv-sa .sa-card { border: 0; box-shadow: none; border-radius: var(--radius-lg); background: var(--surface-1); padding: var(--space-4); }
+.cv-sa .sa-note { border-radius: var(--radius-md); }
+.cv-sa .sa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.cv-sa .sa-tile { border: 0; border-radius: var(--radius-print); background: var(--paper); padding: 4px 4px 14px; box-shadow: 0 6px 14px var(--shade); aspect-ratio: auto; }
+.cv-sa .sa-tile img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1px; }
+.cv-sa .sa-tile--skeleton { aspect-ratio: 3 / 4; background: var(--surface-2); box-shadow: none; }
+.cv-sa [role="tablist"] { margin: var(--space-5) 0 var(--space-4); }
+.cv-sa .sa-empty { padding: var(--space-8) var(--space-4); text-align: center; }
+.cv-back ~ .cv-scroll .cv-head { padding-top: calc(var(--cv-top) + 56px); }
+/* Minhas Fotos: as abas do kit viram controle segmentado (mesmo desenho de Fotos › Que eu tirei / Em que apareço) */
+.cv-sa .rv-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; padding: 3px; border: 0; border-radius: var(--radius-md); background: var(--surface-2); box-shadow: none; }
+.cv-sa .rv-tabs .rvl-tab { min-height: 38px; margin: 0; padding: 0 var(--space-2); border: 0; border-radius: calc(var(--radius-md) - 3px); background: transparent; box-shadow: none; color: var(--ink-muted); font: 600 0.875rem/1.2 var(--font-sans); }
+.cv-sa .rv-tabs .rvl-tab[aria-selected="true"] { background: var(--surface-3); color: var(--ink); box-shadow: 0 2px 6px var(--shade); }

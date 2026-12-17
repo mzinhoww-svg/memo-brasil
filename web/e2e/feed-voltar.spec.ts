@@ -101,7 +101,7 @@ test("link direto para a Retrospectiva: voltar cai no Feed, dentro do app, sem r
   const code = await seedDemo(page);
   const origin = new URL(page.url()).origin;
   await page.goto(`/e/${code}/retrospectiva?agora=${Date.now() + 9 * HOURS}`);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("em 12 fotos");
+  await expect(page.locator(".cv-retro-h")).toContainText("em 12 fotos");
   await page.getByRole("link", { name: "Voltar" }).click();
   await expect(page).toHaveURL(new RegExp(`/e/${code}/agora`));
   expect(page.url().startsWith(origin)).toBe(true);
