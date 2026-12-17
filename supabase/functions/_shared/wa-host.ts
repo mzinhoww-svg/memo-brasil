@@ -40,24 +40,38 @@ export function eventLink(origin: string, i: Pick<HostItem, "event_id" | "kind">
   return `${origin}/painel/${i.event_id}/${page}?${q.toString()}`;
 }
 
-/** Textos da Coordenação (textos-app-conversao.md, seções 2 e 3), com o contato de vendas e a saída por SAIR. null = tipo sem texto. */
-export function buildHostMessage(i: HostItem, origin: string): string | null {
+/** Caminho (sem o domínio) da tela que a mensagem abre. null = tipo sem texto. */
+export function hostTarget(i: Pick<HostItem, "event_id" | "plan_code" | "kind">): string | null {
+  switch (i.kind) {
+    case "pedido_1h": case "pedido_24h": return recoveryLink("", i);
+    case "ativ_criado": case "ativ_3d": case "ativ_vespera": return eventLink("", i, "qr");
+    case "ativ_limite": return eventLink("", i, "plano");
+    default: return null;
+  }
+}
+
+/** Textos da Coordenação (textos-app-conversao.md, seções 2 e 3), com o contato de vendas e a saída por SAIR. null = tipo sem texto.
+ *  `link`: link que entra já logado (/entrar/link/<chave>) no lugar do link comum; sem ele vai o link comum da mesma tela. */
+export function buildHostMessage(i: HostItem, origin: string, link?: string): string | null {
+  const target = hostTarget(i);
+  if (target === null) return null;
+  const url = link ?? `${origin}${target}`;
   const title = cleanTitle(i.event_title);
   switch (i.kind) {
     case "pedido_1h":
-      return `${greet(i.host_name)} Vi que o pagamento da câmera do seu evento não foi concluído. Quer tentar de novo? É só tocar aqui: ${recoveryLink(origin, i)}\n\n${DUVIDAS}\n${SAIR}`;
+      return `${greet(i.host_name)} Vi que o pagamento da câmera do seu evento não foi concluído. Quer tentar de novo? É só tocar aqui: ${url}\n\n${DUVIDAS}\n${SAIR}`;
     case "pedido_24h":
-      return `${firstName(i.host_name) ? `${firstName(i.host_name)}, a` : "A"} câmera ${title ? `de "${title}"` : "do seu evento"} continua pronta te esperando. Se preferir, dá para seguir no plano grátis e mudar depois. Retomar: ${recoveryLink(origin, i)}\n\n${DUVIDAS}\n${SAIR}`;
+      return `${firstName(i.host_name) ? `${firstName(i.host_name)}, a` : "A"} câmera ${title ? `de "${title}"` : "do seu evento"} continua pronta te esperando. Se preferir, dá para seguir no plano grátis e mudar depois. Retomar: ${url}\n\n${DUVIDAS}\n${SAIR}`;
     // ---- ativação do evento grátis (seção 3); texto da véspera aprovado pela Coordenação
     case "ativ_criado":
-      return `Sua câmera ${title ? `"${title}"` : "do evento"} está pronta! 🎉 Próximo passo: imprima o QR e coloque nas mesas. Seus convidados fotografam pelo celular, sem baixar aplicativo. Ver o QR: ${eventLink(origin, i, "qr")}\n\n${DUVIDAS}\n${SAIR}`;
+      return `Sua câmera ${title ? `"${title}"` : "do evento"} está pronta! 🎉 Próximo passo: imprima o QR e coloque nas mesas. Seus convidados fotografam pelo celular, sem baixar aplicativo. Ver o QR: ${url}\n\n${DUVIDAS}\n${SAIR}`;
     case "ativ_3d":
-      return `Faltam 3 dias para ${title ? `o ${title}` : "o seu evento"}! Já espalhou o QR? Dica: coloque um em cada mesa e um na entrada. ${eventLink(origin, i, "qr")}\n\n${DUVIDAS}\n${SAIR}`;
+      return `Faltam 3 dias para ${title ? `o ${title}` : "o seu evento"}! Já espalhou o QR? Dica: coloque um em cada mesa e um na entrada. ${url}\n\n${DUVIDAS}\n${SAIR}`;
     case "ativ_vespera":
-      return `Amanhã é o grande dia${title ? `: ${title}` : ""}! 🎉 Já imprimiu o QR e colocou nas mesas? Na hora, os convidados apontam a câmera do celular e fotografam, sem baixar nada. Ver o QR: ${eventLink(origin, i, "qr")}\n\n${DUVIDAS}\n${SAIR}`;
+      return `Amanhã é o grande dia${title ? `: ${title}` : ""}! 🎉 Já imprimiu o QR e colocou nas mesas? Na hora, os convidados apontam a câmera do celular e fotografam, sem baixar nada. Ver o QR: ${url}\n\n${DUVIDAS}\n${SAIR}`;
     // limite do grátis atingido durante o evento (a oferta de 20% por 48 h nasce no banco no mesmo instante)
     case "ativ_limite":
-      return `Sua festa está bombando! 🎉 O plano grátis ${title ? `de "${title}" ` : ""}chegou ao limite. Libere mais convidados e mais poses com 20% de desconto nas próximas 48 horas: ${eventLink(origin, i, "plano")}\n\n${DUVIDAS}\n${SAIR}`;
+      return `Sua festa está bombando! 🎉 O plano grátis ${title ? `de "${title}" ` : ""}chegou ao limite. Libere mais convidados e mais poses com 20% de desconto nas próximas 48 horas: ${url}\n\n${DUVIDAS}\n${SAIR}`;
     default:
       return null;
   }

@@ -117,3 +117,28 @@ describe("webhook: opt-in do anfitrião (subject host.<user_id>)", () => {
     expect(await handleWaWebhook({ raw, signature: sign(raw), secret, apply: vi.fn() })).toEqual({ status: 200, body: { ok: true, ignored: "subject" } });
   });
 });
+
+describe("webhook: login do anfitrião (subject login.<pedido>)", () => {
+  const RQ = "66666666-6666-4666-8666-666666666666";
+  const login = (type: "optin.confirmed" | "optin.revoked", phone: string | null = "5565999993333") =>
+    JSON.stringify({ type, instanceId: "revela", project: "revela", subjectId: `login.${RQ}`, phone, at: "2026-12-17T10:00:00.000Z" });
+  it("confirmado vai para o pedido de login", async () => {
+    const apply = vi.fn(); const applyHost = vi.fn(); const applyLogin = vi.fn(async () => "applied" as const);
+    const raw = login("optin.confirmed");
+    const r = await handleWaWebhook({ raw, signature: sign(raw), secret, apply, applyHost, applyLogin });
+    expect(r).toEqual({ status: 200, body: { ok: true, outcome: "applied" } });
+    expect(applyLogin).toHaveBeenCalledWith({ type: "optin.confirmed", requestId: RQ, phone: "5565999993333", at: "2026-12-17T10:00:00.000Z" });
+    expect(apply).not.toHaveBeenCalled();
+    expect(applyHost).not.toHaveBeenCalled();
+  });
+  it("assinatura errada nunca chega ao pedido", async () => {
+    const applyLogin = vi.fn();
+    const r = await handleWaWebhook({ raw: login("optin.confirmed"), signature: "sha256=00", secret, apply: vi.fn(), applyLogin });
+    expect(r.status).toBe(401);
+    expect(applyLogin).not.toHaveBeenCalled();
+  });
+  it("sem applyLogin configurado: ignora", async () => {
+    const raw = login("optin.confirmed");
+    expect(await handleWaWebhook({ raw, signature: sign(raw), secret, apply: vi.fn() })).toEqual({ status: 200, body: { ok: true, ignored: "subject" } });
+  });
+});

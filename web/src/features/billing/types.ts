@@ -70,7 +70,15 @@ export type Quote = {
 };
 
 /** Oferta de upgrade do evento grátis que chegou ao limite (vale por tempo limitado, uma vez). */
-export type UpgradeOffer = { percent: number; expiresAt: string };
+export type UpgradeOffer = {
+  percent: number;
+  expiresAt: string;
+  /** boas_vindas = presente de quem ficou no grátis; limite = o grátis encheu */
+  kind?: "boas_vindas" | "limite";
+  /** preço de tabela e com desconto do plano até 150 (para o texto do cartão) */
+  listCents?: number;
+  amountCents?: number;
+};
 
 export type PaymentsEnv = "desligado" | "sandbox" | "production";
 

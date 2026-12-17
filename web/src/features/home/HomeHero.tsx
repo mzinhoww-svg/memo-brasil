@@ -1,5 +1,6 @@
 "use client";
 
+import { useHostSignIn } from "@/features/auth/use-host-sign-in";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
@@ -83,14 +84,15 @@ function useSplash(): boolean {
 
 /** Topo da home (00/01): vídeo de fundo, a promessa em uma frase e a entrada do anfitrião. O convidado entra pelo QR, não por aqui. */
 export function HomeHero() {
-  const { ready, user, persistent, storageError, known, switchTo, canSwitchIdentity, backend, canCreate, signInWithGoogle } = useApp();
+  const { ready, user, persistent, storageError, known, switchTo, canSwitchIdentity, backend, canCreate } = useApp();
   const cloud = backend === "supabase";
   const host = ready && (cloud ? canCreate : true);
   const splash = useSplash();
   const heroEnd = useRef<HTMLDivElement>(null);
   const pastHero = usePastElement(heroEnd);
 
-  const go = () => void signInWithGoogle("/criar");
+  const { signIn: hostSignIn } = useHostSignIn();
+  const go = () => hostSignIn("/criar");
   // um botão só (item 6): leva a /criar; sem sessão na nuvem, o mesmo botão abre o login do Google e volta para /criar
   const cta = host && user || !cloud
     ? <Link href="/criar" className="rv-btn rv-btn--block rv-btn--paper" data-cta="principal"><Icon name="camera" decorative size={20} />{CTA}</Link>
