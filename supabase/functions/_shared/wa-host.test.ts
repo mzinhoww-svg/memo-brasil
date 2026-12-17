@@ -110,6 +110,15 @@ describe("régua de ofertas, texto 1: presente do grátis", () => {
     expect(hostLinkVariant("oferta_presente")).toBe("plano");
     expect(offerLink("", of())).toMatch(/^\/painel\/.+\/plano\?plano=ate150&/);
   });
+  it("texto 2: a véspera lembra do presente na mesma mensagem, com o link do plano", () => {
+    const v = buildHostMessage(of({ kind: "ativ_vespera" }), O, "https://x.test/entrar/link/abc?v=qr")!;
+    expect(v).toMatch(/^Amanhã é o grande dia: Casamento Ana e Beto!/);
+    expect(v).toContain("Ver o QR:\nhttps://x.test/entrar/link/abc?v=qr\n\nE o seu presente ainda vale: até 150 convidados por R$ 19,90 em vez de R$ 29,90, só até sábado, 19/12, às 14h.");
+    expect(v).toContain(`Ativar o presente:\n${O}/painel/11111111-1111-4111-8111-111111111111/plano?plano=ate150&utm_source=whatsapp&utm_medium=oferta&utm_campaign=ativ_vespera\n\nDúvidas?`);
+    const semOferta = buildHostMessage(item({ kind: "ativ_vespera", plan_code: null }), O)!;
+    expect(semOferta).not.toContain("presente");
+    expect(buildHostMessage(of({ kind: "ativ_vespera", offer_amount_cents: null }), O)).toBe(semOferta);
+  });
   it("sem valores ou sem desconto: não manda", () => {
     expect(buildHostMessage(of({ offer_amount_cents: null }), O)).toBeNull();
     expect(buildHostMessage(of({ offer_amount_cents: 2990 }), O)).toBeNull();
