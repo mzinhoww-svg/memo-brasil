@@ -61,6 +61,13 @@ export function brDeadline(iso: string): string | null {
   return `${WEEKDAYS[d.getUTCDay()]}, ${dd}/${mm}, às ${d.getUTCHours()}h${min ? String(min).padStart(2, "0") : ""}`;
 }
 
+/** Valores da oferta vindos do banco; null = sem oferta (ou dados incompletos: a oferta não entra). */
+function offerTerms(i: HostItem): { amount: number; list: number; until: string } | null {
+  const amount = i.offer_amount_cents, list = i.offer_list_cents;
+  const until = i.offer_expires_at ? brDeadline(i.offer_expires_at) : null;
+  return amount && list && amount < list && until ? { amount, list, until } : null;
+}
+
 /** Caminho (sem o domínio) da tela que a mensagem abre. null = tipo sem texto. */
 export function hostTarget(i: Pick<HostItem, "event_id" | "plan_code" | "kind">): string | null {
   switch (i.kind) {
@@ -102,17 +109,22 @@ export function buildHostMessage(i: HostItem, origin: string, link?: string): st
       return `Sua câmera ${nome} está pronta! 🎉\n\nPróximo passo: imprima o QR e coloque nas mesas. Os convidados fotografam pelo celular, sem baixar nada.\n\nVer o QR:\n${url}${foot}`;
     case "ativ_3d":
       return `Faltam 3 dias para ${title ? `"${title}"` : "o seu evento"}! 📸 Já espalhou o QR? Dica: um em cada mesa e um na entrada.\n\nVer o QR:\n${url}${foot}`;
-    case "ativ_vespera":
-      return `Amanhã é o grande dia${title ? `: ${title}` : ""}! 🎉 Já colocou o QR nas mesas? Na hora, os convidados apontam a câmera do celular e fotografam, sem baixar nada.\n\nVer o QR:\n${url}${foot}`;
+    case "ativ_vespera": {
+      // régua, texto 2: com o presente valendo (o banco decide e manda os valores), a véspera lembra dele na MESMA mensagem
+      const offer = offerTerms(i);
+      const gift = offer
+        ? `\n\nE o seu presente ainda vale: até 150 convidados por ${brl(offer.amount)} em vez de ${brl(offer.list)}, só até ${offer.until}.\n\nAtivar o presente:\n${origin}${offerLink("", i)}`
+        : "";
+      return `Amanhã é o grande dia${title ? `: ${title}` : ""}! 🎉 Já colocou o QR nas mesas? Na hora, os convidados apontam a câmera do celular e fotografam, sem baixar nada.\n\nVer o QR:\n${url}${gift}${foot}`;
+    }
     // limite do grátis atingido durante o evento (a oferta nasce no banco no mesmo instante e vale pelo menos 48 h)
     case "ativ_limite":
       return `Sua festa está bombando! 🎉 O plano grátis ${title ? `de "${title}" ` : ""}chegou ao limite de 10 convidados.\n\nLibere mais convidados e mais poses com desconto nas próximas 48 horas:\n${url}${foot}`;
     // régua de ofertas, texto 1: presente de boas-vindas (só para quem marcou "Quero receber ofertas"; o banco confere na retirada)
     case "oferta_presente": {
-      const amount = i.offer_amount_cents, list = i.offer_list_cents;
-      const until = i.offer_expires_at ? brDeadline(i.offer_expires_at) : null;
-      if (!amount || !list || amount >= list || !until) return null;
-      return `${greet(i.host_name)} A câmera ${nome} está no plano grátis, com até 10 convidados.\n\nSe a festa for maior, separei um presente: até 150 convidados por ${brl(amount)} em vez de ${brl(list)}. Vale até ${until}.\n\nAtivar o presente:\n${url}${foot}`;
+      const offer = offerTerms(i);
+      if (!offer) return null;
+      return `${greet(i.host_name)} A câmera ${nome} está no plano grátis, com até 10 convidados.\n\nSe a festa for maior, separei um presente: até 150 convidados por ${brl(offer.amount)} em vez de ${brl(offer.list)}. Vale até ${offer.until}.\n\nAtivar o presente:\n${url}${foot}`;
     }
     default:
       return null;
