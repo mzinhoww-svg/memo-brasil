@@ -136,9 +136,15 @@ export function Chips({ items }: { items: { label: string; href: string; on?: bo
   );
 }
 
+/** Linha que rola de lado no celular (.seg, .mchips) e não tem nada focável dentro: o próprio contêiner entra no Tab
+ *  para quem usa teclado conseguir rolar (WCAG 2.1.1, regra scrollable-region-focusable do axe). Com links dentro, nada muda. */
+export function rolagemFocavel(temFocavel: boolean, label: string) {
+  return temFocavel ? {} : { tabIndex: 0, role: "group" as const, "aria-label": label };
+}
+
 export function Seg({ items }: { items: { label: string; href?: string; on?: boolean }[] }) {
   return (
-    <div className="seg">
+    <div className="seg" {...rolagemFocavel(items.some((s) => s.href), "Abas")}>
       {items.map((s) => (s.href ? <a key={s.label} className={s.on ? "on" : ""} href={s.href} aria-current={s.on ? "page" : undefined}>{s.label}</a> : <span key={s.label} className={s.on ? "on" : ""}>{s.label}</span>))}
     </div>
   );

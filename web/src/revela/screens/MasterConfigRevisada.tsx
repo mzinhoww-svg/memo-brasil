@@ -133,7 +133,7 @@ export function MasterConfigRevisadaView({ env = REF.env, flags = REF.flags, val
   return (
     <>
       <MHead title="Configurações" caption={CONFIG_CAPTION} />
-      {dim ? <div className="mdim">{body}</div> : body}
+      {dim ? <div className="mdim" aria-hidden="true" inert>{body}</div> : body}
     </>
   );
 }

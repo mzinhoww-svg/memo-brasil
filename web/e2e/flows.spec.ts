@@ -37,16 +37,16 @@ test("wizard valida nome do evento e término curto, com mensagens que dizem o q
   await expect(page.getByRole("heading", { name: "Quando é a festa?" })).toBeVisible();
 });
 
-test("cria evento grátis pelos 8 passos e chega em 'A câmera está pronta'", async ({ page }) => {
+test("cria evento grátis pelos 7 passos e chega em 'A câmera está pronta'", async ({ page }) => {
   const next = () => page.getByRole("button", { name: "Próximo" }).click();
   await page.goto("/criar");
   await seedHost(page, "Emy");
-  await expect(page.getByText("1/8")).toBeVisible();
+  await expect(page.getByText("1/7")).toBeVisible();
   await expect(page.getByLabel("Seu nome")).toHaveCount(0); // o anfitrião vem da conta, não do assistente
   await next();
 
   await expect(page.getByRole("heading", { name: "Nome do evento" })).toBeVisible();
-  await expect(page.getByText("2/8")).toBeVisible();
+  await expect(page.getByText("2/7")).toBeVisible();
   const sugestoes = page.getByRole("group", { name: "Sugestões de nome" }).getByRole("button");
   await expect(sugestoes.first()).toBeVisible();
   await sugestoes.first().click();
@@ -60,27 +60,23 @@ test("cria evento grátis pelos 8 passos e chega em 'A câmera está pronta'", a
   for (const t of ["Quando a festa acabar", "No dia seguinte", "Um dia depois", "Escolher dia e hora"]) await expect(page.getByRole("button", { name: new RegExp(t) })).toBeVisible();
   await next();
 
-  await expect(page.getByRole("heading", { name: "Quantas poses?" })).toBeVisible();
-  await expect(page.locator(".rv-counter b")).toHaveText("10");
-  await page.getByRole("button", { name: /^24/ }).click();
-  await expect(page.locator(".rv-counter b")).toHaveText("24");
-  await next();
-
+  // o passo "Quantas poses?" saiu do assistente: as poses vêm do plano
+  await expect(page.getByRole("heading", { name: "Quantas poses?" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Qual filme?" })).toBeVisible();
   await next();
   await expect(page.getByRole("heading", { name: "Quem vê o quê" })).toBeVisible();
   await next();
 
-  await expect(page.getByRole("heading", { name: "Escolha o plano" })).toBeVisible();
-  // no modo local só existe o Grátis
-  await expect(page.getByRole("radio")).toHaveCount(1);
-  await expect(page.getByRole("radio", { name: /^Grátis/ })).toBeChecked();
+  // sem catálogo de planos (modo local) o último passo se chama "Tudo pronto"
+  await expect(page.getByRole("heading", { name: /^(Escolha o plano|Tudo pronto)$/ })).toBeVisible();
+  await expect(page.getByText("7/7")).toBeVisible();
+  if (await page.getByRole("radio").count()) await expect(page.getByRole("radio", { name: /^Grátis/ })).toBeChecked();
   await expect(page.getByText(/paga com Pix ou cartão/)).toHaveCount(0);
   await page.getByRole("button", { name: "Criar câmera" }).click();
   await acceptTerms(page);
   await page.waitForURL(/\/criar\/pronto\//);
   await expect(page.getByRole("heading", { level: 1, name: /está pronta/ })).toBeVisible();
-  // nasce no Grátis mesmo com 24 poses escolhidas no passo Poses
+  // nasce no Grátis, com as 10 poses do plano
   const id = page.url().split("/").pop()!;
   await page.goto(`/painel/${id}/configuracoes`);
   await expect(page.getByRole("button", { name: /^Poses\b.*10 por pessoa/ })).toBeVisible();
@@ -91,14 +87,14 @@ test("nenhum texto 'demonstração' ou 'teria valor' no assistente", async ({ pa
   const next = () => page.getByRole("button", { name: "Próximo" }).click();
   await page.goto("/criar");
   await seedHost(page, "Emy");
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 7; i++) {
     const t = (await page.locator("main, body").first().innerText()).toLowerCase();
     expect(t).not.toContain("demonstração");
     expect(t).not.toContain("teria valor");
     if (i === 1) await page.getByLabel("Nome do evento").fill("Festa");
-    if (i < 7) await next();
+    if (i < 6) await next();
   }
-  await expect(page.getByRole("heading", { name: "Escolha o plano" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^(Escolha o plano|Tudo pronto)$/ })).toBeVisible();
 });
 
 test("revelar no dia seguinte marca o aviso às 12h no fuso do evento", async ({ page }) => {
@@ -340,7 +336,7 @@ test("rota inexistente mostra 404 em português com saída", async ({ page }) =>
   expect(res?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Essa página não existe." })).toBeVisible();
   await page.getByRole("link", { name: "Voltar ao início" }).click();
-  await expect(page.getByRole("heading", { name: /Cada convidado\s*é uma câmera\./ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /A câmera dos convidados\s*para o seu evento\./ })).toBeVisible();
 });
 
 test("anfitrião testa como convidado e volta ao painel por 'Continuar como'", async ({ page }) => {

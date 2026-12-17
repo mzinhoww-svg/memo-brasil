@@ -295,15 +295,15 @@ html:not([data-mtheme="dark"]) :is(.dsk, .mmodal) {
   --surface-3:#E8E8E5;
   --line:#E6E6E3;
   --ink:#121212;
-  --ink-muted:#6B6B6B;
-  --ink-faint:#9E9E9E;
+  --ink-muted:#555555; /* AA em --surface-3 (5,9:1) */
+  --ink-faint:#666666; /* texto pequeno: AA em branco, --bg, --surface-3 e --revela-soft */
   --revela:#E23E12;
   --revela-text:#B3300C;
   --revela-soft:#FFE6DC;
   --on-revela:#FFFFFF;
   --carimbo:#9E5400;
   --champanhe:#7E5F22;
-  --success:#1E7F52;
+  --success:#186B45; /* AA sobre --success-soft */
   --success-soft:#1E7F521A;
   --danger:#C42B3E;
   --focus:#121212;
@@ -329,7 +329,7 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) {
   --line:#26262A;
   --ink:#F4F4F5;
   --ink-muted:#A1A1A8;
-  --ink-faint:#6B6B72;
+  --ink-faint:#939399; /* AA em --surface-3 */
   --revela:#FF4D1F;
   --revela-text:#FF8A5E;
   --revela-soft:#3D1A10;
