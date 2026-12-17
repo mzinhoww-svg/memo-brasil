@@ -88,6 +88,7 @@ import { MasterPessoasContasErro } from "./MasterPessoasContasErro";
 import { MasterPessoasContasSemPermissao } from "./MasterPessoasContasSemPermissao";
 import { MasterPessoasContasCarregando } from "./MasterPessoasContasCarregando";
 import { MasterPessoasOrganizadores } from "./MasterPessoasOrganizadores";
+import { MasterAnfitriao, MasterAnfitrioes } from "./MasterAnfitrioes";
 import { MasterPessoasOrganizadoresVazio } from "./MasterPessoasOrganizadoresVazio";
 import { MasterPessoasOrganizadoresErro } from "./MasterPessoasOrganizadoresErro";
 import { MasterPessoasOrganizadoresSemPermissao } from "./MasterPessoasOrganizadoresSemPermissao";
@@ -177,6 +178,8 @@ import { MasterConfigRevisadaFolhaAlterar } from "./MasterConfigRevisadaFolhaAlt
 import { MasterConfigRevisadaFolhaChave } from "./MasterConfigRevisadaFolhaChave";
 import { MasterSemAcesso } from "./MasterSemAcesso";
 export const COMPONENTS: Record<string, () => import("react").JSX.Element> = {
+  "Master-anfitrioes": MasterAnfitrioes,
+  "Master-anfitriao": MasterAnfitriao,
   "Abertura-splash": AberturaSplash,
   "Main": Main,
   "Cadastro-telefone": CadastroTelefone,
