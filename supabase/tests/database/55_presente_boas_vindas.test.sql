@@ -47,11 +47,11 @@ reset role;
 -- ===================================================== presente
 select tests.login('00000000-0000-4000-8000-0000000055a1');
 select is(public.claim_welcome_offer('00000000-0000-4000-8000-0000000055e1') - 'expiresAt',
-          '{"percent":20,"kind":"boas_vindas","planCode":"ate150","listCents":14700,"amountCents":11760}'::jsonb,
+          '{"percent":33,"kind":"boas_vindas","planCode":"ate150","listCents":2990,"amountCents":1990}'::jsonb,
           '20%: R$ 117,60 em vez de R$ 147');
 select is((public.event_upgrade_offer('00000000-0000-4000-8000-0000000055e1') ->> 'kind'), 'boas_vindas', 'painel vê o presente');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000055e1', 'ate150') ->> 'amountCents', '11760', 'cotação aplica o presente');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000055e1', 'ate300') ->> 'amountCents', '23760', 'vale em qualquer plano pago');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000055e1', 'ate150') ->> 'amountCents', '1990', 'cotação aplica o preço do presente (R$ 19,90)');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000055e1', 'ate300') ->> 'amountCents', '3590', 'no de 300 o presente é R$ 35,90');
 select is(public.claim_welcome_offer('00000000-0000-4000-8000-0000000055e2') ->> 'kind', 'boas_vindas', 'festa hoje também ganha');
 select is(public.claim_welcome_offer('00000000-0000-4000-8000-0000000055e3'), null, 'criado há mais de 24 h: sem presente');
 select is(public.claim_welcome_offer('00000000-0000-4000-8000-0000000055e4'), null, 'evento de teste: sem presente');
@@ -92,6 +92,11 @@ insert into public.participants (event_id, user_id, name)
 select '00000000-0000-4000-8000-0000000055e2', ('00000000-0000-4000-8000-0000000055' || lpad(g::text, 2, '0'))::uuid, 'C' || g from generate_series(10, 17) g;
 select ok((select limit_reached_at is not null and expires_at > now() + interval '47 hours' from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000000055e2'),
           'presente vencido: o limite dá 48 h novas');
+select is((select kind from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000000055e2'), 'limite', 'presente vencido vira oferta de limite');
+select tests.login('00000000-0000-4000-8000-0000000055a1');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000055e2', 'ate150') ->> 'amountCents', '2392', 'limite depois do presente: 20% (R$ 23,92)');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000055e1', 'ate150') ->> 'amountCents', '1990', 'limite com o presente valendo: segue o preço do presente');
+reset role;
 
 select * from finish();
 rollback;

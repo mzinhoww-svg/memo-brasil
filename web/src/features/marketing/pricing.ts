@@ -10,7 +10,7 @@ export type Tier = { code: string; label: string; price: string; priceCents: num
 
 const NOTES: Record<string, string> = {
   gratis: "Para testar ou para um encontro pequeno. 10 poses por convidado.",
-  ate150: "O tamanho da maioria dos casamentos. Menos de R$ 1 por convidado.",
+  ate150: "O tamanho da maioria dos casamentos. Menos de 20 centavos por convidado.",
   ate300: "Para festas grandes, com pista cheia até o fim.",
 };
 
@@ -29,8 +29,8 @@ export function tiersFromPlans(plans: PublicPlan[]): Tier[] {
 
 export const PRICING_FALLBACK: Tier[] = tiersFromPlans([
   { code: "gratis", name: "Grátis", maxGuests: 10, maxShots: 10, priceCents: 0, isFree: true, features: [] },
-  { code: "ate150", name: "Até 150 convidados", maxGuests: 150, maxShots: 36, priceCents: 14700, isFree: false, features: [], highlighted: true },
-  { code: "ate300", name: "Até 300 convidados", maxGuests: 300, maxShots: 36, priceCents: 29700, isFree: false, features: [] },
+  { code: "ate150", name: "Até 150 convidados", maxGuests: 150, maxShots: 36, priceCents: 2990, isFree: false, features: [], highlighted: true },
+  { code: "ate300", name: "Até 300 convidados", maxGuests: 300, maxShots: 36, priceCents: 5390, isFree: false, features: [] },
 ]);
 
 type RawPlan = { code?: unknown; name?: unknown; maxGuests?: unknown; maxShots?: unknown; priceCents?: unknown; isFree?: unknown; highlighted?: unknown };

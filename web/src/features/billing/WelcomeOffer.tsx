@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Presente de boas-vindas (régua de ofertas, item 1, aprovado em 16/12/2026): quem fica no grátis vê, na tela, 20% no plano pago
+ * Presente de boas-vindas (régua de ofertas, item 1, aprovado em 16/12/2026): quem fica no grátis vê, na tela, o preço de presente (R$ 19,90 no de 150, R$ 35,90 no de 300)
  * por 72 h. Sem WhatsApp. `claim` (tela "Câmera pronta") cria o presente; `show` (painel) só mostra enquanto vale.
  * Preço e prazo vêm do servidor; a cotação do checkout aplica o mesmo desconto.
  */

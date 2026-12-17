@@ -59,15 +59,15 @@ reset role;
 select tests.login('00000000-0000-4000-8000-0000000048a1');
 select is((public.event_upgrade_offer('00000000-0000-4000-8000-0000000048e1') ->> 'percent')::int, 20, 'anfitrião vê a oferta');
 select is(public.payments_quote('00000000-0000-4000-8000-0000000048e1', 'ate150') - 'offerExpiresAt',
-          '{"planCode":"ate150","fromPlanCode":"gratis","amountCents":11760,"payable":true,"reason":"ok","listCents":14700,"discountPct":20}'::jsonb,
+          '{"planCode":"ate150","fromPlanCode":"gratis","amountCents":2392,"payable":true,"reason":"ok","listCents":2990,"discountPct":20}'::jsonb,
           'cotação com 20%: R$ 117,60 em vez de R$ 147');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000048e2', 'ate150') ->> 'amountCents', '14700', 'evento sem oferta: preço de tabela');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000048e2', 'ate150') ->> 'amountCents', '2990', 'evento sem oferta: preço de tabela');
 
 -- pedido com desconto leva a marca da oferta
 select public.payments_open_order('00000000-0000-4000-8000-0000000048e1', 'ate150', gen_random_uuid()) ->> 'orderId' as o1 \gset
 reset role;
-select is((select amount_cents from public.payment_orders where id = :'o1'::uuid), 11760, 'pedido com o valor da cotação');
-select is((select price_cents from public.plans where code = 'ate150'), 14700, 'preço de tabela não muda');
+select is((select amount_cents from public.payment_orders where id = :'o1'::uuid), 2392, 'pedido com o valor da cotação');
+select is((select price_cents from public.plans where code = 'ate150'), 2990, 'preço de tabela não muda');
 select is((select offer_id from public.payment_orders where id = :'o1'::uuid), (select id from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000000048e1'), 'pedido marcado com a oferta');
 
 -- pago: oferta usada; nova cotação volta ao preço de tabela (uso único)
@@ -75,7 +75,7 @@ update public.payment_orders set status = 'pago', paid_at = now() where id = :'o
 select ok((select redeemed_at is not null and order_id = :'o1'::uuid from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000000048e1'), 'oferta usada no pagamento');
 select tests.login('00000000-0000-4000-8000-0000000048a1');
 select is(public.event_upgrade_offer('00000000-0000-4000-8000-0000000048e1'), null, 'usada: some do painel');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000048e1', 'ate300') ->> 'amountCents', '29700', 'usada: sem desconto de novo');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000048e1', 'ate300') ->> 'amountCents', '5390', 'usada: sem desconto de novo');
 reset role;
 
 -- ===================================================== prazo real: venceu, acabou o desconto
@@ -84,7 +84,7 @@ select '00000000-0000-4000-8000-0000000048e2', ('00000000-0000-4000-8000-0000000
 select is((select count(*)::int from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000000048e2'), 1, 'segundo evento ganha a própria oferta');
 update public.upgrade_offers set expires_at = now() - interval '1 second' where event_id = '00000000-0000-4000-8000-0000000048e2';
 select tests.login('00000000-0000-4000-8000-0000000048a1');
-select is(public.payments_quote('00000000-0000-4000-8000-0000000048e2', 'ate150') ->> 'amountCents', '14700', 'vencida: preço de tabela');
+select is(public.payments_quote('00000000-0000-4000-8000-0000000048e2', 'ate150') ->> 'amountCents', '2990', 'vencida: preço de tabela');
 select is(public.event_upgrade_offer('00000000-0000-4000-8000-0000000048e2'), null, 'vencida: some do painel');
 reset role;
 select is((select count(*)::int from public.host_claim_batch(10, 55)), 0, 'vencida: aviso não sai');
