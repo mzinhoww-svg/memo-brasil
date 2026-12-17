@@ -2,7 +2,7 @@
    Filtros por categoria (participante, consentimento, revelação, admin, pagamento) e por evento; linha com data, ator, ação, alvo e resumo do motivo. */
 import type { ReactNode } from "react";
 import { MasterStatePage } from "../master/MasterState";
-import { Ico, MHead, MTable, MasterFrame } from "../master-kit";
+import { Ico, MHead, MTable, MasterFrame, rolagemFocavel } from "../master-kit";
 import { AUDIT_CATEGORIES, type AuditCategory, type AuditRowText } from "@/lib/master/audit";
 
 export const AUDIT_CAPTION = "Toda ação sensível, só inserção";
@@ -67,7 +67,7 @@ export interface AuditoriaFiltrosProps {
 export function AuditFilters({ cat = "admin", catHref, eventField = REF_FIELD }: Pick<AuditoriaFiltrosProps, "cat" | "catHref" | "eventField">) {
   return (
     <div className="row between" style={{ marginBottom: "14px" }}>
-      <div className="row mchips" style={{ gap: "8px", margin: 0 }}>
+      <div className="row mchips" style={{ gap: "8px", margin: 0 }} {...rolagemFocavel(!!catHref, "Categorias")}>
         {AUDIT_CATEGORIES.map((c) => (catHref
           ? <a key={c.id} className={c.id === cat ? "chip on" : "chip"} href={catHref(c.id)}>{c.label}</a>
           : <span key={c.id} className={c.id === cat ? "chip on" : "chip"}>{c.label}</span>))}

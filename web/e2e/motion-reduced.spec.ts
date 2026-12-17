@@ -64,11 +64,11 @@ test("assistente: passos, traços e câmera 3D sem movimento", async ({ page }) 
   expect(await page.locator(".rv-float").count()).toBeGreaterThan(0);
 
   await wizardToSummary(page);
-  await expectCalm(page, "passo 8 (rv-step, rv-seg)", 3);
+  await expectCalm(page, "passo 7 (rv-step, rv-seg)", 3);
   expect(await page.locator(".rv-step, .rv-rise").count()).toBeGreaterThan(0);
-  expect(await page.locator(".rv-steps .rv-seg").count()).toBe(8);
+  expect(await page.locator(".rv-steps .rv-seg").count()).toBe(7);
 
-  // o passo 8 não abre mais folha de aceite: o aviso fica junto ao botão
+  // o último passo não abre mais folha de aceite: o aviso fica junto ao botão
   await expect(page.getByRole("dialog", { name: "Antes de criar" })).toHaveCount(0);
 });
 

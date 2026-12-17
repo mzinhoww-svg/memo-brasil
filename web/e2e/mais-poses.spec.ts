@@ -25,74 +25,29 @@ async function axe(page: Page): Promise<string[]> {
   return r.violations.map((v) => `[${v.impact}] ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
 }
 
-async function chegarEmPoses(page: Page, catalogo: unknown) {
+/** Vai até o último passo do assistente (plano). O passo "Quantas poses?" saiu (PR 61): as poses vêm do plano. */
+async function chegarNoPlano(page: Page, catalogo: unknown) {
   await page.addInitScript((c) => { (window as unknown as { __MM_DEV_CATALOG__: unknown }).__MM_DEV_CATALOG__ = c; }, catalogo);
   const next = () => page.getByRole("button", { name: "Próximo" }).click();
   await page.goto("/criar");
   await seedHost(page, "Emy");
   await next();
   await page.getByLabel("Nome do evento").fill("Festa da Ana");
-  await next();
-  await next();
-  await next();
-  await expect(page.getByRole("heading", { name: "Quantas poses?" })).toBeVisible();
-  return next;
+  await next(); await next(); await next(); await next(); await next(); // quando, revelar, filme, quem vê, plano
+  await expect(page.getByText("7/7")).toBeVisible();
 }
 
-test("assistente: cada opção de poses mostra o custo do catálogo, sem a de 27, e avisa a troca de plano", async ({ page }) => {
-  await chegarEmPoses(page, CATALOGO);
-  const grupo = page.getByRole("group", { name: "Poses por pessoa" });
-  await expect(grupo.getByRole("button")).toHaveCount(4);
-  await expect(grupo.getByRole("button", { name: "10 · Grátis" })).toBeVisible();
-  await expect(grupo.getByRole("button", { name: "24 · a partir de R$ 59,90" })).toBeVisible();
-  await expect(grupo.getByRole("button", { name: "36 · a partir de R$ 189" })).toBeVisible();
-  await expect(grupo.getByRole("button", { name: "Livre · a partir de R$ 349" })).toBeVisible();
-  await expect(page.getByText(/exige/)).toHaveCount(0);
-  await expect(page.getByTestId("aviso-plano-poses")).toHaveCount(0); // 10 poses = Grátis: nenhum aviso
-  await grupo.getByRole("button", { name: /^24/ }).click();
-  await expect(page.getByTestId("aviso-plano-poses")).toHaveText("Isso muda seu plano para Festa.");
-  await grupo.getByRole("button", { name: /^36/ }).click();
-  await expect(page.getByTestId("aviso-plano-poses")).toHaveText("Isso muda seu plano para Casamento.");
-  expect(await axe(page)).toEqual([]); // aviso e legendas com custo
-  await grupo.getByRole("button", { name: /^Livre/ }).click();
-  await expect(page.locator(".rv-counter b")).toHaveText("Livre");
-  await grupo.getByRole("button", { name: /^10/ }).click();
-  await expect(page.getByTestId("aviso-plano-poses")).toHaveCount(0);
-  // sem exceder a largura do celular
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
-});
-
-test("assistente: sem plano pago ativo as opções acima do Grátis dizem 'indisponível' (sem prometer troca de plano)", async ({ page }) => {
-  await chegarEmPoses(page, undefined);
-  await expect(page.getByRole("button", { name: "24 · indisponível" })).toBeVisible();
-  await page.getByRole("button", { name: /^24/ }).click();
-  await expect(page.getByTestId("aviso-plano-poses")).toHaveCount(0);
-});
-
-test("assistente, passo 8: interruptor Mais poses nos cartões Festa/Celebração soma ao total do botão", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 640 }); // tela baixa: a linha do interruptor não pode encolher a zero
-  const next = await chegarEmPoses(page, CATALOGO);
-  await page.getByRole("button", { name: /^24/ }).click();
-  await next(); await next(); await next(); // filme, quem vê, plano
-  await expect(page.getByRole("heading", { name: "Escolha o plano" })).toBeVisible();
-  await expect(page.getByRole("radio", { name: /^Festa/ })).toBeChecked();
-  const interruptor = page.getByRole("switch", { name: "Mais poses +R$ 19,90" });
-  await expect(interruptor).toHaveAttribute("aria-checked", "false");
-  expect((await page.getByTestId("mais-poses-opcao").boundingBox())?.height ?? 0).toBeGreaterThan(40);
-  await expect(page.getByTestId("mais-poses-opcao")).toContainText("+12 poses por pessoa (24 → 36)");
-  await expect(page.getByRole("button", { name: "Continuar · R$ 59,90" })).toBeVisible();
-  await interruptor.click();
-  await expect(interruptor).toHaveAttribute("aria-checked", "true");
-  await expect(page.getByRole("button", { name: "Continuar · R$ 79,80" })).toBeVisible();
-  await expect(page.locator(".summary")).toContainText("36 por pessoa");
-  expect(await axe(page)).toEqual([]);
-  await interruptor.press("Space"); // teclado também alterna
-  await expect(page.getByRole("button", { name: "Continuar · R$ 59,90" })).toBeVisible();
-  // Casamento não tem pacote
-  await page.getByRole("radio", { name: /^Casamento/ }).click();
+test("assistente: não há passo de poses nem escolha de plano; nasce no Grátis e o tamanho se escolhe no painel", async ({ page }) => {
+  await chegarNoPlano(page, CATALOGO);
+  await expect(page.getByRole("heading", { name: "Quantas poses?" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1, name: "Tudo pronto" })).toBeVisible();
+  await expect(page.getByText("Grátis até 10 convidados. Para mais gente, escolha o tamanho no painel.")).toBeVisible();
+  await expect(page.getByText("10 por pessoa")).toBeVisible();
+  // nem com catálogo pago o assistente oferece plano ou o interruptor Mais poses: isso mora no painel (cartão abaixo)
+  await expect(page.getByRole("radio")).toHaveCount(0);
   await expect(page.getByRole("switch", { name: /Mais poses/ })).toHaveCount(0);
-  await page.getByRole("radio", { name: /^Celebração/ }).click();
-  await expect(page.getByRole("switch", { name: "Mais poses +R$ 19,90" })).toHaveAttribute("aria-checked", "false");
+  await expect(page.getByRole("button", { name: "Criar câmera" })).toBeVisible();
+  expect(await axe(page)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 });
 
@@ -127,17 +82,16 @@ test.describe("painel · Plano: cartão Mais poses (bancada /dev/plano-painel)",
   });
 });
 
-test("plano pago: continuar vai direto ao checkout, sem popup e sem parar no painel", async ({ page }) => {
-  test.skip(!NATIVO, "o destino direto ao checkout nativo só existe no build com NEXT_PUBLIC_VALIDAPAY_CHECKOUT=1");
-  const next = await chegarEmPoses(page, CATALOGO);
-  await page.getByRole("group", { name: "Poses por pessoa" }).getByRole("button", { name: /^24/ }).click();
-  await next(); // filme
-  await next(); // quem vê
-  await next(); // plano
-  const continuar = page.getByRole("button", { name: /^Continuar · R\$ 59,90$/ });
-  await expect(continuar).toBeVisible();
+test("link com ?plano=festa: criar no Grátis e seguir direto para o plano escolhido no painel, sem popup", async ({ page }) => {
+  await page.addInitScript((c) => { (window as unknown as { __MM_DEV_CATALOG__: unknown }).__MM_DEV_CATALOG__ = c; }, CATALOGO);
+  const next = () => page.getByRole("button", { name: "Próximo" }).click();
+  await page.goto("/criar?plano=festa");
+  await seedHost(page, "Emy");
+  await next();
+  await page.getByLabel("Nome do evento").fill("Festa da Ana");
+  await next(); await next(); await next(); await next(); await next();
   await expect(page.getByTestId("aviso-aceite")).toContainText("Ao continuar, você aceita os Termos de Uso");
-  await continuar.click();
+  await page.getByRole("button", { name: "Criar câmera" }).click();
   await expect(page.getByRole("dialog", { name: "Antes de criar" })).toHaveCount(0);
-  await page.waitForURL(/\/painel\/[^/]+\/checkout-validapay\?plano=festa$/);
+  await page.waitForURL(/\/painel\/[^/]+\/plano\?plano=festa$/);
 });

@@ -3,7 +3,7 @@
    com `live` (rota real) as abas, os filtros e a paginação viram links e a busca vira um formulário GET. Tudo serializável (sem funções). */
 import type { ReactNode } from "react";
 import { MasterStatePage } from "../master";
-import { Ico, MHead, MTable, Seg, type MRow } from "../master-kit";
+import { Ico, MHead, MTable, Seg, type MRow, rolagemFocavel } from "../master-kit";
 import { ABAS, PER_PAGE, type PessoasAba, type Tone } from "@/lib/master/people";
 
 const nf = new Intl.NumberFormat("pt-BR");
@@ -51,7 +51,7 @@ export function FilterBar({ chips, caption, placeholder, q, live, aba, f }: {
   return (
     <div className="row between mfilters" style={{ marginBottom: "14px" }}>
       {chips ? (
-        <div className="row mchips" style={{ gap: "8px", margin: "0" }}>
+        <div className="row mchips" style={{ gap: "8px", margin: "0" }} {...rolagemFocavel(chips.some((c) => live && c.href), "Filtros")}>
           {chips.map((c) => (live && c.href
             ? <a key={c.label} className={c.on ? "chip on" : "chip"} href={c.href}>{c.label} {fmt(c.n)}</a>
             : <span key={c.label} className={c.on ? "chip on" : "chip"}>{c.label} {fmt(c.n)}</span>))}

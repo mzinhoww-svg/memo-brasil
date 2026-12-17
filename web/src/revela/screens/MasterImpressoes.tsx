@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { STATUS_LABEL, STATUS_TONE, type PrintStatus } from "@/lib/master/print-orders";
 import { MasterState } from "../master/MasterState";
-import { Ico, MasterFrame, MHead } from "../master-kit";
+import { Ico, MasterFrame, MHead, rolagemFocavel } from "../master-kit";
 
 export interface ImpressaoRow { id: string; code: string; event: string; who: string; product: string; qty: number; photos: string; status: PrintStatus; created: string; href?: string }
 export interface ImpressoesChip { label: string; on?: boolean; href?: string }
@@ -51,7 +51,7 @@ export function MasterImpressoesView({
     <>
       <MHead title="Impressões" caption={caption}>{exportButton}</MHead>
       <div className="row between mfilters" style={{ marginBottom: "14px" }}>
-        <div className="row mchips" style={{ gap: "8px", margin: "0" }}>
+        <div className="row mchips" style={{ gap: "8px", margin: "0" }} {...rolagemFocavel(chips.some((c) => c.href), "Filtros")}>
           {chips.map((c) => (c.href ? <a key={c.label} className={c.on ? "chip on" : "chip"} href={c.href}>{c.label}</a> : <span key={c.label} className={c.on ? "chip on" : "chip"}>{c.label}</span>))}
         </div>
         {(() => {

@@ -105,7 +105,7 @@ export function MasterImpressaoDetalheView({ data = DETALHE_FIXTURE, actions = <
   return (
     <>
       <MHead title={`Pedido ${data.code}`} caption={data.caption}>{actions}</MHead>
-      {dim ? <div className="mdim">{body}</div> : body}
+      {dim ? <div className="mdim" aria-hidden="true" inert>{body}</div> : body}
     </>
   );
 }

@@ -187,7 +187,7 @@ export function MasterExportarFolha() {
             </button>
           </div>
         </div>
-        <div className="mdim">
+        <div className="mdim" aria-hidden="true" inert>
           <div className="mtiles">
             <div className="tile">
               <span>

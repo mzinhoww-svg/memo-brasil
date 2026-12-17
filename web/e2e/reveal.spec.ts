@@ -32,8 +32,10 @@ test("organizador liga a revelação, escolhe data, hora e fuso e vê o resumo; 
   const t0 = Date.now();
   const { id } = await setup(page, t0, 120);
   await page.goto(`/painel/${id}`);
-  // o resumo do painel agora mostra o carimbo "REVELA <dia> <hora>" (pendente) no topo
-  await expect(page.locator(".rv-stamp").first()).toContainText(/^REVELA /);
+  // o painel por fases mostra a hora da revelação (pendente) no marco da fase "Revelado"
+  const revelado = page.getByRole("list", { name: "Fases do evento" }).getByRole("listitem").nth(3);
+  await expect(revelado).toContainText("Revelado");
+  await expect(revelado.locator(".dz-rail__m")).toHaveText(/\d{1,2}:\d{2}$/);
   const cfg = await openRevealSheet(page, id);
   await expect(cfg).toContainText("Ligada: revela em");
   await cfg.getByLabel("Fuso horário").selectOption("America/Cuiaba");

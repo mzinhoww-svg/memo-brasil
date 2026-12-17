@@ -53,7 +53,7 @@ export function MasterPessoasEquipeFolha({ children, ...props }: EquipeViewProps
   return (
     <MasterFrame current="pessoas">
       <MHead title="Pessoas" caption="Quem tem papel no console"><GrantButton /></MHead>
-      <div className="mdim"><EquipeBody {...props} /></div>
+      <div className="mdim" aria-hidden="true" inert><EquipeBody {...props} /></div>
       {children}
     </MasterFrame>
   );

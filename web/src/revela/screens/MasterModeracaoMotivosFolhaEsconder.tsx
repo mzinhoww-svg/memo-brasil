@@ -8,7 +8,7 @@ export function MasterModeracaoMotivosFolhaEsconder() {
   return (
     <MasterFrame current="moderacao">
       <MHead title="Moderação" caption={MOD_CAPTION}>{REF_EXPORT}</MHead>
-      <div className="mdim">
+      <div className="mdim" aria-hidden="true" inert>
         <ModTabs tab="fotos" />
         <MTable cols={COLS_FOTO} head={["Foto", "Evento", "Denúncias", "Motivos", "Situação", ""]} rows={REF_FOTOS.map((p) => ({
           key: p.key, cells: [<code key="c">{p.id}</code>, p.event, String(p.reports), <Chips key="m" items={p.chips} />, <St key="s" tone={p.hidden ? "bad" : "wait"}>{p.hidden ? "escondida" : "visível"}</St>, p.actions],

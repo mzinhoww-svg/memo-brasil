@@ -2,7 +2,7 @@
    Somente leitura: serviços, armazenamento (fotos, identidade visual, uploads, órfãos, crescimento por dia) e os jobs agendados com as últimas execuções. */
 import type { ReactNode } from "react";
 import { MasterStatePage } from "../master/MasterState";
-import { MCard, MHead, MTable, MasterFrame, St, type Tone } from "../master-kit";
+import { MCard, MHead, MTable, MasterFrame, St, type Tone, rolagemFocavel } from "../master-kit";
 import type { Bar, GaugeRow, JobRow } from "@/lib/master/health";
 
 export interface ServiceChip { key: string; label: string; tone: Tone; status: string }
@@ -53,7 +53,7 @@ export function MasterSaudeCompletaView({ caption = "Situação dos serviços ag
     <>
       <MHead title={SAUDE_AREA} caption={caption} />
       {alerts}
-      <div className="row" style={{ gap: "8px", marginBottom: "14px" }}>
+      <div className="row" style={{ gap: "8px", marginBottom: "14px" }} {...rolagemFocavel(false, "Situação dos serviços")}>
         {chips.map((c) => <span className="chip" key={c.key}>{c.label} <St tone={c.tone}>{c.status}</St></span>)}
       </div>
       <div className="mgrid2" style={{ gridTemplateColumns: "1fr 1.6fr" }}>

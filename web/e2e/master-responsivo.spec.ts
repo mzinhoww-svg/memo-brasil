@@ -20,6 +20,8 @@ test("há telas do Master para cobrir (uma por rota do console e por estado)", (
 async function ready(page: Page) {
   await page.locator(".dsk, .mmodal").first().waitFor({ state: "attached" });
   await page.evaluate(() => document.fonts.ready);
+  // espera as entradas (.rv-rise) terminarem: o axe mede o contraste com a opacidade do quadro atual
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
 }
 const noPageScroll = (page: Page) => page.evaluate(() => ({ sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), iw: window.innerWidth }));
 
@@ -66,7 +68,11 @@ test.describe("celular 390×844: menu em gaveta", () => {
     expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("hidden");
     expect(await page.evaluate(() => !!document.activeElement?.closest("aside.mside"))).toBe(true);
     const bg = await page.locator(".mscrim").evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(bg).toMatch(/rgba\(0, 0, 0, 0?\.\d+\)/);
+    // fundo escuro e translúcido (o tom vem do token do Master, não precisa ser preto puro)
+    const [r, g, b, a] = (bg.match(/[\d.]+/g) ?? []).map(Number);
+    expect(Math.max(r, g, b), bg).toBeLessThanOrEqual(40);
+    expect(a, bg).toBeGreaterThan(0);
+    expect(a, bg).toBeLessThan(1);
 
     await page.keyboard.press("Escape");
     await expect(aside).toBeHidden();
@@ -221,12 +227,14 @@ for (const tema of ["noite", "dia"] as const) {
   test(`axe: 0 violações nas telas principais do Master a 390 px (tema ${tema})`, async ({ page }) => {
     test.setTimeout(240_000);
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.addInitScript((t) => localStorage.setItem("mm-tema", t), tema);
+    // o tema do Master vem de html[data-mtheme] (chave mm.master.theme), não do tema do app
+    await page.addInitScript((t) => localStorage.setItem("mm.master.theme", t === "noite" ? "dark" : "light"), tema);
     const problems: string[] = [];
     for (const route of [MENU, ...AXE_SCREENS.map((n) => `/dev/revela/${n}`)]) {
       await page.goto(route);
       await ready(page);
-      await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t === "dia" ? "light" : "dark"), tema);
+      await page.evaluate((t) => { if (t === "noite") document.documentElement.setAttribute("data-mtheme", "dark"); else document.documentElement.removeAttribute("data-mtheme"); }, tema);
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined)))); // trocar o tema anima as cores
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       for (const v of r.violations) problems.push(`${route} [${v.impact}] ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
     }
@@ -240,6 +248,7 @@ test("axe com a gaveta aberta a 390 px", async ({ page }) => {
   await ready(page);
   await page.getByRole("button", { name: "Abrir menu" }).click();
   await expect(page.locator("aside.mside")).toBeVisible();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(r.violations.map((v) => `[${v.impact}] ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
 });

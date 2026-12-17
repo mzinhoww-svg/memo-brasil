@@ -2,7 +2,7 @@
    com uma chave liga/desliga. A chave só decide se a etapa entra na fila: nada aqui envia mensagem. Sem `live` (telas de /dev/revela)
    usa dados de exemplo e não tem links. */
 import type { CSSProperties } from "react";
-import { Ico, MHead, MNote, MasterFrame } from "../master-kit";
+import { Ico, MHead, MNote, MasterFrame, rolagemFocavel } from "../master-kit";
 import { MASTER_NAV_APP } from "../master-icons";
 import { fmt } from "./MasterPessoasKit";
 import { relWhen } from "@/app/master/format";
@@ -80,7 +80,7 @@ export function MasterReguaView({ data = REGUA_REF, period = "30", live, onToggl
     <>
       <MHead title="Régua" caption={CAPTION} />
       <div className="row between mfilters" style={{ alignItems: "center", gap: "12px", marginBottom: "14px" }}>
-        <div className="row mchips" style={{ gap: "8px", margin: 0 }}>
+        <div className="row mchips" style={{ gap: "8px", margin: 0 }} {...rolagemFocavel(!!live, "Período")}>
           {REGUA_PERIODS.map((p) => {
             const on = p.key === period;
             return live
