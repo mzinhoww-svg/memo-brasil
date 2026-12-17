@@ -23,6 +23,15 @@ describe("Landing (seções de texto da home para o Google)", () => {
     expect(screen.getByRole("link", { name: "Escolher até 150 convidados" })).toHaveAttribute("href", "/criar?plano=ate150");
     expect(screen.getByRole("link", { name: "Escolher até 300 convidados" })).toHaveAttribute("href", "/criar?plano=ate300");
   });
+  it("oferta de entrada: preço que vale no banco, prazo dito com clareza e link para a página da oferta", () => {
+    render(<Landing tiers={PRICING_FALLBACK} />);
+    const oferta = screen.getByRole("region", { name: "Festa de até 50 convidados? R$ 9,90 no Pix." });
+    expect(within(oferta).getByText(/vale 30 minutos a partir do momento em que você abre/)).toBeInTheDocument();
+    expect(within(oferta).getByRole("link", { name: "Ver a oferta de R$ 9,90" })).toHaveAttribute("href", "/oferta?utm_source=site&utm_medium=home&utm_campaign=oferta50");
+    // a oferta vem antes das faixas de preço
+    const precos = screen.getByRole("region", { name: "Quantos convidados vão à festa?" });
+    expect(oferta.compareDocumentPosition(precos) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
   it("dúvidas visíveis e JSON-LD com FAQPage e as ofertas em reais", () => {
     const { container } = render(<Landing tiers={PRICING_FALLBACK} />);
     for (const f of FAQ) expect(screen.getByText(f.q)).toBeInTheDocument();
