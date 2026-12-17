@@ -26,13 +26,13 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 
 /* ---- menu lateral flutuante ---- */
 .dsk .mside { background: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); gap: 3px; }
-.dsk .mtag { font: 600 10px/1 var(--font-sans); letter-spacing: .12em; color: var(--ink-faint); }
-.dsk .mnav { border-radius: 12px; font: 500 14px/1 var(--font-sans); color: var(--ink-muted); text-decoration: none; }
+.dsk .mtag { font: 600 0.75rem/1 var(--font-sans); letter-spacing: .12em; color: var(--ink-faint); }
+.dsk .mnav { border-radius: 12px; font: 500 0.875rem/1 var(--font-sans); color: var(--ink-muted); text-decoration: none; }
 .dsk .mnav:hover { background: var(--surface-2); color: var(--ink); }
 .dsk .mnav.on, .dsk .mnav.on:hover { background: var(--mg-active); color: var(--mg-on-active); font-weight: 600; }
 .dsk .mnav.on svg { color: inherit; }
 .dsk .muser { border-radius: 16px; background: var(--surface-2); }
-.dsk .mside .avatar--sm { background: var(--mg-active); color: var(--mg-on-active); font: 600 16px/1 var(--font-sans); box-shadow: none; }
+.dsk .mside .avatar--sm { background: var(--mg-active); color: var(--mg-on-active); font: 600 1rem/1 var(--font-sans); box-shadow: none; }
 .dsk .mside-close:hover { background: var(--surface-2); }
 @media (max-width: 1023.98px) {
   .dsk .mside { top: 8px; bottom: 8px; left: 8px; height: calc(100dvh - 16px); border-radius: 24px; }
@@ -59,30 +59,30 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 @media (max-width: 559.98px) { .dsk .mtop .envb { margin-left: 0; } .dsk .mtop .mtheme { margin-left: auto; } }
 
 /* ---- títulos e textos ---- */
-.dsk .rv-title-lg, .mmodal .rv-title-lg { font: 400 34px/40px var(--font-sans); letter-spacing: -.035em; }
+.dsk .rv-title-lg, .mmodal .rv-title-lg { font: 400 2.125rem/2.5rem var(--font-sans); letter-spacing: -.035em; }
 .dsk .rv-title, .mmodal .rv-title { font-family: var(--font-sans); font-weight: 500; letter-spacing: -.02em; }
 .dsk .rv-caption, .mmodal .rv-caption { color: var(--ink-muted); }
 .dsk .mcard h2, .dsk .mcard h3 { font-family: var(--font-sans); letter-spacing: -.015em; }
-@media (max-width: 1023.98px) { .dsk .rv-title-lg { font-size: 28px; line-height: 34px; } }
+@media (max-width: 1023.98px) { .dsk .rv-title-lg { font-size: 1.75rem; line-height: 34px; } }
 
 /* ---- cartões: brancos, borda fina, sombra larga e suave ---- */
 .dsk :is(.mcard, .mtable, .mmod, .mtiles .tile) { border-radius: var(--radius-lg); background-color: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); }
 .dsk .mcard .mtable { box-shadow: none; background: transparent; border-radius: 0; }
 .dsk .mtiles { gap: 14px; }
 .dsk .mtiles .tile { padding: 18px 20px; gap: 6px; }
-.dsk .mtiles .tile span { font: 500 13px/18px var(--font-sans); color: var(--ink-muted); }
+.dsk .mtiles .tile span { font: 500 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
 .dsk .mtiles .tile b { font-family: var(--font-sans); font-weight: 400; letter-spacing: -.035em; color: var(--ink); }
-.dsk .mtiles .tile small { font: 400 12px/16px var(--font-sans); color: var(--ink-faint); }
+.dsk .mtiles .tile small { font: 400 0.75rem/1rem var(--font-sans); color: var(--ink-faint); }
 
 /* ---- tabelas: cabeçalho discreto, linhas finas ---- */
-.dsk .mth { background: transparent; color: var(--ink-faint); font: 600 11px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; }
+.dsk .mth { background: transparent; color: var(--ink-faint); font: 600 0.75rem/1rem var(--font-sans); letter-spacing: .06em; text-transform: uppercase; }
 .dsk .mtr:not(.mth):hover { background: var(--surface-2); }
 .dsk .mtable .mtr:not(.mth) { transition: background-color .12s; }
 .dsk .prow.changed { background: var(--revela-soft); }
 .dsk .prow b, .dsk .diff b, .dsk b.was, .dsk .pplan b, .dsk .pplan strong { font-family: var(--font-sans); letter-spacing: -.02em; }
 
 /* ---- status: pílulas com cor só de status ---- */
-:is(.dsk, .mmodal) .st { font: 600 12px/1 var(--font-sans); padding: 6px 10px; border-radius: var(--mg-pill); }
+:is(.dsk, .mmodal) .st { font: 600 0.75rem/1 var(--font-sans); padding: 6px 10px; border-radius: var(--mg-pill); }
 :is(.dsk, .mmodal) .st--ok { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); }
 :is(.dsk, .mmodal) .st--bad { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
 :is(.dsk, .mmodal) .st--wait { color: var(--carimbo); background: color-mix(in srgb, var(--carimbo) 13%, transparent); }
@@ -117,7 +117,7 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 .dsk .bars i { border-radius: 8px 8px 3px 3px; background: var(--surface-3); }
 .dsk .bars i.on { background: var(--revela); }
 .dsk .bars span, .dsk .bars--retro small { font-family: var(--font-sans); }
-.dsk .bars:not(.bars--retro) span { font-size: 10px; color: var(--ink-faint); overflow: visible; max-width: none; } /* a Jakarta é mais larga que a mono: o rótulo (a cada 5 dias) passa da largura da barra sem cortar */
+.dsk .bars:not(.bars--retro) span { font-size: 0.75rem; color: var(--ink-faint); overflow: visible; max-width: none; } /* a Jakarta é mais larga que a mono: o rótulo (a cada 5 dias) passa da largura da barra sem cortar */
 .dsk .hbar i { border-radius: var(--mg-pill); }
 .dsk .hbar i s { border-radius: var(--mg-pill); }
 .dsk .meter { border-radius: var(--mg-pill); }
@@ -144,4 +144,4 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 :is(.dsk, .mmodal) .rv-field--err { box-shadow: inset 0 0 0 1.5px var(--danger); }
 :is(.dsk, .mmodal) .rv-field-input:focus { box-shadow: inset 0 0 0 1.5px var(--ink); }
 :is(.dsk, .mmodal) .mfield i { white-space: nowrap; }
-:is(.dsk, .mmodal) :is(.mtr code, .kv code) { font: 500 13px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink-muted); }
+:is(.dsk, .mmodal) :is(.mtr code, .kv code) { font: 500 0.8125rem/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink-muted); }

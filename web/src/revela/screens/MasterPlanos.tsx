@@ -47,7 +47,7 @@ export function PhonePreview({ plans = REF_PREVIEW, cta = "Continuar · R$ 199",
     <div className="phonepv" role="group" aria-label="Prévia do paywall no celular">
       <div className="phonepv-in">
         <div className="rv-sheet__grab" />
-        <h3 className="rv-title" style={{ fontSize: "18px" }}>Escolha o plano</h3>
+        <h3 className="rv-title" style={{ fontSize: "1.125rem" }}>Escolha o plano</h3>
         <p className="rv-caption" style={{ margin: "2px 0 12px" }}>Pague uma vez por evento.</p>
         <div className="phonepv-janela">
           <div className="rv-plans phonepv-trilha" style={{ transform: `translateX(-${shift}px)` }}>

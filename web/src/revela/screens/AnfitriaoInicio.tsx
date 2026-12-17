@@ -23,7 +23,7 @@ export function AnfitriaoInicio({ hero = HOST_HOME_REF.hero, shelf = HOST_HOME_R
     <div className="scr">
       <div className="safe safe--tabs safe--scroll">
         <div className="row between">
-          <h1 className="rv-title-lg" style={{ fontSize: "30px" }}>Suas câmeras</h1>
+          <h1 className="rv-title-lg" style={{ fontSize: "1.875rem" }}>Suas câmeras</h1>
           <Link href="/criar" className="rv-icon-btn" aria-label="Montar câmera">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 5v14M5 12h14" />
@@ -34,7 +34,7 @@ export function AnfitriaoInicio({ hero = HOST_HOME_REF.hero, shelf = HOST_HOME_R
           <div className="hero-ev">
             <div className="row between">
               {hero.live ? <span className="live"><i className="rv-live-dot" />Rolando agora</span> : <span className="rv-caption">Encerrada</span>}
-              <span className="rv-stamp" style={{ fontSize: "12px" }}>{hero.stamp}</span>
+              <span className="rv-stamp" style={{ fontSize: "0.75rem" }}>{hero.stamp}</span>
             </div>
             <div style={{ margin: "4px -24px -10px" }}>
               <div className="rv-stagebox">

@@ -28,7 +28,7 @@ export function PainelExcluir({ name = "Ana & Leo", photos = 418, value = "Ana &
         <div className="safe" style={{ "opacity": ".35" }}>
           <div className="row between">
             <BackButton onBack={onBack} />
-            <span className="rv-title" style={{ "fontSize": "18px" }}>
+            <span className="rv-title" style={{ "fontSize": "1.125rem" }}>
               Ajustes
             </span>
             <span style={{ "width": "44px" }} />

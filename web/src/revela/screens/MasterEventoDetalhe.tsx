@@ -63,7 +63,7 @@ export function MasterEventoDetalheView({
       <div className="mgrid3">
         <div className="stack" style={{ gap: "14px" }}>
           <MCard>
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Evento</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Evento</h2>
             <div className="kv">
               <div><span>Plano</span><b>{plan}</b></div>
               <div><span>Fotos</span><b>{photos}</b></div>
@@ -73,13 +73,13 @@ export function MasterEventoDetalheView({
             {notice}
           </MCard>
           <MCard index={1}>
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Revelação</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Revelação</h2>
             <div className="kv">{reveal.map((r) => <div key={r.label}><span>{r.label}</span><b>{r.value}</b></div>)}</div>
           </MCard>
         </div>
         <div className="stack" style={{ gap: "14px" }}>
           <MCard index={2}>
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Denúncias por motivo</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Denúncias por motivo</h2>
             <div className="stack" style={{ marginTop: "14px", gap: "10px" }}>
               {reasons.map((r) => (
                 <div className="hbar" key={r.label}>
@@ -91,13 +91,13 @@ export function MasterEventoDetalheView({
           </MCard>
           {prints && (
             <MCard index={3} style={{ paddingBottom: "8px" }}>
-              <h2 className="rv-title" style={{ fontSize: "18px" }}>Pedidos de impressão</h2>
+              <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Pedidos de impressão</h2>
               <MTable cols=".9fr .8fr 1.3fr" head={["Pedido", "Produto", "Status"]} rows={prow} empty="Nenhum pedido de impressão." />
             </MCard>
           )}
         </div>
         <MCard index={4}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Auditoria do evento</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Auditoria do evento</h2>
           <div className="tls">
             {timeline.map((t) => (
               <div className={t.tone === "bad" ? "tl tl--bad" : "tl tl--ok"} key={t.key}>

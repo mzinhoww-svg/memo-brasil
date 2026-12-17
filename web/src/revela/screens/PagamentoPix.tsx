@@ -16,7 +16,7 @@ export function PagamentoPix({ amount = "R$ 189", expires = "14:52", code = "000
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
-          <span className="rv-stamp" style={{ "fontSize": "13px" }}>
+          <span className="rv-stamp" style={{ "fontSize": "0.8125rem" }}>
             {`EXPIRA EM ${expires}`}
           </span>
           <span style={{ "width": "44px" }} />

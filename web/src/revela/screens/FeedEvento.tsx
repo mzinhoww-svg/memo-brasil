@@ -159,8 +159,8 @@ export function FeedEvento({ code, stamp = "DOM 15 MAR", title = "Ana & Leo", st
       <div ref={scrollRef} onScroll={onScroll} className={scroll ? "safe safe--tabs" : "safe"} style={{ ...(scroll ? {} : { paddingBottom: "0" }), overflow: scroll ? "hidden auto" : "hidden" }}>
         <div className="row between">
           <div>
-            <div className="rv-stamp" style={{ fontSize: "12px" }}>{stamp}</div>
-            <h1 className="rv-display" style={{ fontSize: "34px", lineHeight: "36px", marginTop: "4px" }}>{title}</h1>
+            <div className="rv-stamp" style={{ fontSize: "0.75rem" }}>{stamp}</div>
+            <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "36px", marginTop: "4px" }}>{title}</h1>
           </div>
           <Link href={bellHref ?? "#"} className="rv-icon-btn" aria-label="Notificações">
             <svg {...svg}>

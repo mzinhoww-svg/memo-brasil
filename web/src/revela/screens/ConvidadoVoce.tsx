@@ -33,13 +33,13 @@ export function ConvidadoVoce({ code, name = "Bia Moraes", sub = "Convidada de A
     <>
     <div className="scr">
       <div className="safe safe--tabs">
-        <h1 className="rv-title-lg" style={{ "fontSize": "30px" }}>
+        <h1 className="rv-title-lg" style={{ "fontSize": "1.875rem" }}>
           Você
         </h1>
         <div className="row" style={{ "gap": "14px", "margin": "18px 0 6px" }}>
           <span className="avatar">{name.trim().charAt(0).toUpperCase()}</span>
           <div>
-            <b style={{ "font": "400 22px/26px var(--font-display)" }}>{name}</b>
+            <b style={{ "font": "400 1.375rem/1.625rem var(--font-display)" }}>{name}</b>
             <div className="rv-caption">{sub}</div>
           </div>
         </div>

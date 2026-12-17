@@ -46,7 +46,7 @@ function PickRow({ icon, meta, text, type, value, label, onChange, min, on }: { 
       </div>
       {CHEV}
       <input type={type} value={value} min={min} aria-label={label} onClick={(e) => openPicker(e.currentTarget)} onChange={(e) => onChange?.(e.target.value)}
-        style={{ position: "absolute", inset: 0, opacity: 0, width: "100%", height: "100%", cursor: "pointer", font: "inherit", fontSize: "16px" }} />
+        style={{ position: "absolute", inset: 0, opacity: 0, width: "100%", height: "100%", cursor: "pointer", font: "inherit", fontSize: "1rem" }} />
     </div>
   );
 }
@@ -65,8 +65,8 @@ export function CameraData({
         </div>
         <div className="openbar">
           <div className="row between">
-            <span className="rv-stamp" style={{ fontSize: "12px" }}>{start}</span>
-            <span className="rv-stamp" style={{ fontSize: "12px" }}>{end}</span>
+            <span className="rv-stamp" style={{ fontSize: "0.75rem" }}>{start}</span>
+            <span className="rv-stamp" style={{ fontSize: "0.75rem" }}>{end}</span>
           </div>
           <i><s /></i>
           <div className="row between">

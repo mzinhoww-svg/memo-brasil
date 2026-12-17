@@ -31,7 +31,7 @@ export function WizardSheet({ step, title, caption, children, next = "Próximo",
             <h1 className="rv-title">{title}</h1>
             <p className="rv-caption" style={{ marginTop: "4px", maxWidth: "290px" }}>{caption}</p>
           </div>
-          <span className="rv-stamp" style={{ fontSize: "12px", marginTop: "6px" }} aria-label={`Passo ${step} de 7`}>{step}/7</span>
+          <span className="rv-stamp" style={{ fontSize: "0.75rem", marginTop: "6px" }} aria-label={`Passo ${step} de 7`}>{step}/7</span>
         </div>
         <div className="rv-steps">
           {Array.from({ length: 7 }, (_, i) => <i key={i} className={`rv-seg${i < step ? " on" : ""}`} data-on={i < filled} />)}

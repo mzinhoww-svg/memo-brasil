@@ -1,8 +1,8 @@
 /* Momentos do Revela (telas). Só posiciona o que o kit de animações usa; as curvas e durações são do kit. */
 
 /* contador de poses e visores: o número de verdade fica em <b class="rv-sr-only">; estes são os dígitos que rolam */
-.rv-counter .rvm-odo { font: 400 40px/40px var(--font-stamp); color: var(--carimbo); text-shadow: 0 0 10px var(--glow-carimbo); min-width: 52px; justify-content: center; }
-.countdown .rvm-odo { font: 400 34px/38px var(--font-stamp); color: var(--carimbo); text-shadow: 0 0 10px var(--glow-carimbo); justify-content: center; }
+.rv-counter .rvm-odo { font: 400 2.5rem/2.5rem var(--font-stamp); color: var(--carimbo); text-shadow: 0 0 10px var(--glow-carimbo); min-width: 52px; justify-content: center; }
+.countdown .rvm-odo { font: 400 2.125rem/2.375rem var(--font-stamp); color: var(--carimbo); text-shadow: 0 0 10px var(--glow-carimbo); justify-content: center; }
 .countdown .rvm-odo.rv-odo > span { height: 38px; }
 .countdown .rvm-odo i { height: 38px; line-height: 38px; }
 .rv-odo > span > span { will-change: transform; }

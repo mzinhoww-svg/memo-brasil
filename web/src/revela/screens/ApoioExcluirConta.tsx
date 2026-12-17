@@ -16,7 +16,7 @@ export function ApoioExcluirConta({ eventsLabel = "2 eventos serão excluídos",
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="rv-title" style={{ "fontSize": "18px" }}>
+          <span className="rv-title" style={{ "fontSize": "1.125rem" }}>
             Você
           </span>
           <span style={{ "width": "44px" }} />

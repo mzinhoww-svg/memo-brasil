@@ -52,11 +52,11 @@ export function FeedRetrospectiva({ stamp = "SÁB 14 MAR 2027", headline = ["O c
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </Link>
-          <span className="rv-title" style={{ fontSize: "18px" }}>Retrospectiva</span>
+          <span className="rv-title" style={{ fontSize: "1.125rem" }}>Retrospectiva</span>
           <span style={{ width: "44px" }} />
         </div>
         <p className="rv-stamp" style={{ marginTop: "18px" }}>{stamp}</p>
-        <h1 className="rv-display" style={{ fontSize: "40px", lineHeight: "44px", marginTop: "6px" }}>
+        <h1 className="rv-display" style={{ fontSize: "2.5rem", lineHeight: "44px", marginTop: "6px" }}>
           {headline[0]}
           <br />
           {headline[1]}

@@ -73,7 +73,7 @@ export function ConvidadoConsentimento({ checked = [true, true], onCheck, error,
                   </label>
                 </div>
               )}
-              <p style={{ fontSize: "13px" }}>
+              <p style={{ fontSize: "0.8125rem" }}>
                 {"Leia os "}
                 <Link href="/termos" className="link" target="_blank" rel="noopener">Termos</Link>
                 {" e a "}

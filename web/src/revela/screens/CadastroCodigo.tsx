@@ -37,7 +37,7 @@ export function CadastroCodigo() {
         </div>
         <p className="rv-caption" style={{ "marginTop": "18px" }}>
           {"Reenviar em "}
-          <span className="rv-stamp" style={{ "fontSize": "13px" }}>
+          <span className="rv-stamp" style={{ "fontSize": "0.8125rem" }}>
             00:41
           </span>
         </p>

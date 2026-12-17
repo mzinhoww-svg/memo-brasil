@@ -37,7 +37,7 @@ export function FeedEmail({ subject = "Revelou: as fotos de Ana & Leo", from = "
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </Link>
-          <span style={{ font: "500 14px/1 var(--font-sans)", color: "var(--k-5c5048)" }}>Caixa de entrada</span>
+          <span style={{ font: "500 0.875rem/1 var(--font-sans)", color: "var(--k-5c5048)" }}>Caixa de entrada</span>
           <span style={{ width: "44px" }} />
         </div>
         <div className="mail-h">
@@ -51,7 +51,7 @@ export function FeedEmail({ subject = "Revelou: as fotos de Ana & Leo", from = "
               <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
               <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
             </svg>
-            <span style={{ font: "400 18px/1 var(--font-display)" }}>revela</span>
+            <span style={{ font: "400 1.125rem/1 var(--font-display)" }}>revela</span>
           </div>
           <div className="table" style={{ height: "230px", margin: "16px 0 6px" }}>
             {prints.slice(0, 3).map((p, i) => (
@@ -60,10 +60,10 @@ export function FeedEmail({ subject = "Revelou: as fotos de Ana & Leo", from = "
               </div>
             ))}
           </div>
-          <h2 style={{ font: "400 30px/34px var(--font-display)", margin: "0" }}>{greeting}</h2>
-          <p style={{ font: "400 15px/22px var(--font-sans)", color: "var(--k-4a4039)", margin: "8px 0 16px" }}>{body}</p>
+          <h2 style={{ font: "400 1.875rem/2.125rem var(--font-display)", margin: "0" }}>{greeting}</h2>
+          <p style={{ font: "400 0.9375rem/1.375rem var(--font-sans)", color: "var(--k-4a4039)", margin: "8px 0 16px" }}>{body}</p>
           {openHref ? <Link href={openHref} className="rv-btn rv-btn--primary rv-btn--block">Abrir o feed</Link> : <span className="rv-btn rv-btn--primary rv-btn--block">Abrir o feed</span>}
-          <p style={{ font: "400 12px/18px var(--font-sans)", color: "var(--ink-faint)", margin: "14px 0 0" }}>
+          <p style={{ font: "400 0.75rem/1.125rem var(--font-sans)", color: "var(--ink-faint)", margin: "14px 0 0" }}>
             {"Você recebeu este aviso porque deixou seu e-mail ao entrar no evento. "}
             <u {...(onOptOut ? { role: "button", tabIndex: 0, style: { cursor: "pointer" }, onClick: onOptOut, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOptOut(); } } } : {})}>Não quero mais avisos</u>
           </p>

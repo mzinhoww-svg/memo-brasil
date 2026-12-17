@@ -61,7 +61,7 @@ export function ConvidadoEntrar({
             <CameraStage wrap={wrap} size={640} priority print={{ name: title, poses, date: printDate }} />
           </div>
         </div>
-        <h1 className="rv-display" style={{ "fontSize": "44px", "lineHeight": "46px", "textAlign": "center", "marginTop": "4px", "overflowWrap": "anywhere", "position": "relative", "zIndex": "1" }}>
+        <h1 className="rv-display" style={{ "fontSize": "2.75rem", "lineHeight": "46px", "textAlign": "center", "marginTop": "4px", "overflowWrap": "anywhere", "position": "relative", "zIndex": "1" }}>
           {title}
         </h1>
         {welcome && <p className="rv-body muted" data-testid="mensagem-evento" style={{ "margin": "8px 0 0", "textAlign": "center" }}>{welcome}</p>}

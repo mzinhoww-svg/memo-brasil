@@ -55,7 +55,7 @@ export function ConvidadoPermissao({ estado = "pedir", left = 27, help, embedded
                   <p className="rv-caption">Passos para {help.browser}.</p>
                 </div>
               )}
-              {!pedir && embedded && <p style={{ fontSize: "13px" }}>Abriu pelo Instagram ou WhatsApp? Toque em ⋯ e escolha <strong>Abrir no navegador</strong>.</p>}
+              {!pedir && embedded && <p style={{ fontSize: "0.8125rem" }}>Abriu pelo Instagram ou WhatsApp? Toque em ⋯ e escolha <strong>Abrir no navegador</strong>.</p>}
             </div>
             {pedir ? (
               <div className="rv-notice__actions">

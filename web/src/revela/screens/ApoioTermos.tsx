@@ -25,7 +25,7 @@ export function ApoioTermos({ tab = "privacy", stamp = "ATUALIZADO EM 09 NOV 202
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <h1 className="rv-title" style={{ "fontSize": "18px" }}>
+          <h1 className="rv-title" style={{ "fontSize": "1.125rem" }}>
             {tab === "terms" ? "Termos" : "Privacidade"}
           </h1>
           <span style={{ "width": "44px" }} />
@@ -40,7 +40,7 @@ export function ApoioTermos({ tab = "privacy", stamp = "ATUALIZADO EM 09 NOV 202
             </span>
           </div>
         </div>
-        <p className="rv-stamp" style={{ "marginTop": "22px", "marginBottom": "12px", "fontSize": "12px" }}>
+        <p className="rv-stamp" style={{ "marginTop": "22px", "marginBottom": "12px", "fontSize": "0.75rem" }}>
           {stamp}
         </p>
         <div className="legal" tabIndex={0} role="region" aria-label="Texto do documento" style={{ overflowY: "auto", flex: 1, minHeight: 0 }}>
@@ -51,7 +51,7 @@ export function ApoioTermos({ tab = "privacy", stamp = "ATUALIZADO EM 09 NOV 202
                 {sec.title}
               </h2>
               {sec.blocks.map((blk, i) => Array.isArray(blk)
-                ? <ul key={i} style={{ margin: 0, paddingLeft: "20px", font: "400 16px/24px var(--font-sans)", color: "var(--ink-muted)" }}>{blk.map((li) => <li key={li}>{li}</li>)}</ul>
+                ? <ul key={i} style={{ margin: 0, paddingLeft: "20px", font: "400 1rem/1.5rem var(--font-sans)", color: "var(--ink-muted)" }}>{blk.map((li) => <li key={li}>{li}</li>)}</ul>
                 : <p key={i} style={i ? { marginTop: "10px" } : undefined}>
                   {blk}
                 </p>)}

@@ -70,7 +70,7 @@ export function CodeForm({ plans }: { plans: { code: string; name: string }[] })
       {code && (
         <div className="mnote" role="status" style={{ margin: 0, flexDirection: "column" }}>
           <span>Código gerado · copie agora. Por segurança ele aparece inteiro só agora; depois, só o começo.</span>
-          <strong style={{ font: "400 20px/26px var(--font-stamp)", letterSpacing: ".08em" }} aria-label="Código gerado">{code}</strong>
+          <strong style={{ font: "400 1.25rem/1.625rem var(--font-stamp)", letterSpacing: ".08em" }} aria-label="Código gerado">{code}</strong>
           <span className="row" style={{ gap: "8px" }}>
             <Copy text={code} label="Copiar código" />
             <Copy text={codeLink(window.location.origin, code)} label="Copiar link" />

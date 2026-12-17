@@ -48,7 +48,7 @@ export function PainelProgramacao({ place = PROGRAMACAO_REF.place, moments = PRO
         <div className="rv-group">
           {moments.map((m, i) => (
             <RowAction key={`${m.time}-${m.name}-${i}`} onClick={onEdit ? () => onEdit(i) : undefined}>
-              <span className="rv-stamp" style={{ "fontSize": "14px", "width": "48px" }}>
+              <span className="rv-stamp" style={{ "fontSize": "0.875rem", "width": "48px" }}>
                 {m.time || "--:--"}
               </span>
               <div className="rv-row__text">

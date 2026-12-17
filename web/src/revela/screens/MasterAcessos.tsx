@@ -24,7 +24,7 @@ const semana = (iso: string) => { const [, m, d] = iso.slice(0, 10).split("-"); 
 export function SemanaASemana({ data }: { data: WeeklyConversion }) {
   return (
     <MCard style={{ marginTop: "14px", paddingBottom: "8px" }}>
-      <h2 className="rv-title" style={{ fontSize: "18px" }}>Semana a semana</h2>
+      <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Semana a semana</h2>
       <p className="rv-caption">Por semana de criação do evento (segunda a domingo). Sem equipe e sem testes. Ofertas: criadas · abertas (pedido iniciado) · pagas.</p>
       <MTable cols=".7fr .6fr 1fr 1fr .7fr 1fr .8fr .9fr" head={["Semana", "Eventos", "Com convidado", "Avisos no WhatsApp", "No limite", "Ofertas", "Pagos", "Pedidos expirados"]}
         empty="Sem eventos no período."
@@ -39,7 +39,7 @@ function TabelaConversao({ title, caption, rows }: { title: string; caption: str
   const data = { rows };
   return (
     <MCard style={{ marginTop: "14px", paddingBottom: "8px" }}>
-      <h2 className="rv-title" style={{ fontSize: "18px" }}>{title}</h2>
+      <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>{title}</h2>
       <p className="rv-caption">{caption}</p>
       <MTable cols="1.3fr .9fr 1.1fr .6fr .8fr .6fr .8fr" head={["Origem", "Tipo", "Campanha", "Eventos", "Com convidado", "Pagos", "Receita"]}
         empty="Nenhum evento criado no período."
@@ -68,7 +68,7 @@ export function MasterAcessosView({ stats, period, conversion, weekly }: { stats
       ]} />
       <div className="mgrid2" style={{ gridTemplateColumns: "1.4fr 1fr" }}>
         <MCard>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Visitantes por dia</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Visitantes por dia</h2>
           <div className="mmini" style={{ marginTop: "12px" }}>
             <div className="row between"><span>Últimos {Math.min(period, 90)} {Math.min(period, 90) === 1 ? "dia" : "dias"}</span><b>{nf(totals.visitors)}</b></div>
             <div className="bars" role="img" aria-label={`Visitantes por dia nos últimos ${period} dias`}>
@@ -77,38 +77,38 @@ export function MasterAcessosView({ stats, period, conversion, weekly }: { stats
           </div>
         </MCard>
         <MCard style={{ paddingBottom: "8px" }}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Aparelhos</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Aparelhos</h2>
           <MTable cols="1.4fr .8fr .6fr" head={["Aparelho", "Visitantes", "%"]} empty="Sem visitas no período."
             rows={stats.devices.map((d) => ({ key: d.device, cells: [d.device[0].toUpperCase() + d.device.slice(1), nf(d.visitors), share(d.visitors, devTotal)] }))} />
         </MCard>
       </div>
       <div className="mgrid2" style={{ marginTop: "14px" }}>
         <MCard style={{ paddingBottom: "8px" }}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>De onde vêm as visitas</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>De onde vêm as visitas</h2>
           <MTable cols="1.5fr 1fr .7fr .6fr" head={["Origem", "Tipo", "Visitas", "%"]} empty="Sem visitas no período."
             rows={stats.sources.map((s) => ({ key: `${s.source}|${s.medium}`, cells: [s.source, mediumLabel(s.medium), nf(s.entries), share(s.entries, entriesTotal)] }))} />
         </MCard>
         <MCard style={{ paddingBottom: "8px" }}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Sites que enviaram gente</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Sites que enviaram gente</h2>
           <MTable cols="2fr .7fr" head={["Site", "Visitas"]} empty="Nenhum site de origem ainda."
             rows={stats.referrers.map((r) => ({ key: r.host, cells: [r.host, nf(r.entries)] }))} />
         </MCard>
       </div>
       <div className="mgrid2" style={{ marginTop: "14px" }}>
         <MCard style={{ paddingBottom: "8px" }}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Páginas mais vistas</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Páginas mais vistas</h2>
           <MTable cols="2fr .7fr .8fr" head={["Página", "Vistas", "Visitantes"]} empty="Sem páginas medidas ainda."
             rows={stats.pages.map((p) => ({ key: p.path, cells: [<code key="c">{p.path}</code>, nf(p.views), nf(p.visitors)] }))} />
         </MCard>
         <MCard style={{ paddingBottom: "8px" }}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Países</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Países</h2>
           <MTable cols="1.6fr .8fr .6fr" head={["País", "Visitantes", "%"]} empty="Sem visitas no período."
             rows={stats.countries.map((c) => ({ key: c.country, cells: [countryName(c.country), nf(c.visitors), share(c.visitors, ctyTotal)] }))} />
         </MCard>
       </div>
       {stats.campaigns.length > 0 && (
         <MCard style={{ marginTop: "14px", paddingBottom: "8px" }}>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Campanhas (UTM)</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Campanhas (UTM)</h2>
           <MTable cols="1.6fr 1.2fr .7fr" head={["Campanha", "Origem", "Visitas"]}
             rows={stats.campaigns.map((c) => ({ key: `${c.campaign}|${c.source}`, cells: [c.campaign, c.source, nf(c.entries)] }))} />
         </MCard>

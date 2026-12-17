@@ -27,7 +27,7 @@ export function MasterLgpdView({ caption = "Pedidos de exclusão e prazos de ret
           <MTable cols="0.7fr 1.6fr 1fr .7fr 1fr" head={["Pedido", "Quem", "Tipo", "Prazo", "Situação"]} rows={mrows} empty={empty ?? "Nenhum pedido."} />
         </MCard>
         <MCard>
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Retenção</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Retenção</h2>
           <div className="rv-group" style={{ marginTop: "14px" }}>
             {retention.map((r) => (
               <GroupRow key={r.key} icon={r.icon} end={editable ? <span className="rv-row__end"><Ico n="chevron" /></span> : undefined}

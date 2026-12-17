@@ -54,7 +54,7 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
     <div className="scr sheet-scr">
       <div className="safe" style={{ paddingBottom: "0", overflow: "hidden", opacity: ".35" }} onClick={onClose}>
         <div className="row between">
-          <h1 className="rv-display" style={{ fontSize: "34px" }}>{title}</h1>
+          <h1 className="rv-display" style={{ fontSize: "2.125rem" }}>{title}</h1>
         </div>
         <FeedPost post={post} />
       </div>
@@ -62,7 +62,7 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
         <div className="rv-sheet__grab" {...act(onClose)} />
         <div className="row between" style={{ margin: "8px 0 4px" }}>
           <h2 className="rv-title">Comentários</h2>
-          <span className="rv-stamp" style={{ fontSize: "13px" }}>{count}</span>
+          <span className="rv-stamp" style={{ fontSize: "0.8125rem" }}>{count}</span>
         </div>
         <div className="cmts" style={onChange ? { overflowY: "auto", flex: "1 1 auto", minHeight: 0 } : undefined}>
           {comments.map((c) => (

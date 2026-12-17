@@ -48,7 +48,7 @@ export function MasterState({ variant, title, text, onRetry, cols = 6, rows = 8,
   return (
     <div className="mstate" role={variant === "empty" ? undefined : "alert"} style={style}>
       <Ico n={icon} />
-      <h2 className="rv-title" style={{ fontSize: "20px" }}>{t}</h2>
+      <h2 className="rv-title" style={{ fontSize: "1.25rem" }}>{t}</h2>
       <p className="rv-caption">{d}</p>
       {variant === "error" && (
         <button type="button" className="rv-btn rv-btn--sm" onClick={onRetry ?? (() => window.location.reload())}><Ico n="refresh" />Tentar de novo</button>

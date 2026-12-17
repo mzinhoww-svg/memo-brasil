@@ -48,7 +48,7 @@ export function MasterConfigRevisadaView({ env = REF.env, flags = REF.flags, val
   const body = (
     <div className="mgrid2" style={{ gridTemplateColumns: "1.15fr 1fr" }}>
       <section className="mcard">
-        <h2 className="rv-title" style={{ fontSize: "18px" }}>Pagamento</h2>
+        <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Pagamento</h2>
         <div className="rv-group" style={{ marginTop: "14px" }}>
           <div className="rv-row">
             <Ico n="lock" />
@@ -80,7 +80,7 @@ export function MasterConfigRevisadaView({ env = REF.env, flags = REF.flags, val
       </section>
       <div className="stack" style={{ gap: "14px" }}>
         <section className="mcard">
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Suporte e empresa</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Suporte e empresa</h2>
           <div className="rv-group" style={{ marginTop: "14px" }}>
             <div className="rv-row">
               <Ico n="mail" />
@@ -105,7 +105,7 @@ export function MasterConfigRevisadaView({ env = REF.env, flags = REF.flags, val
           </div>
         </section>
         <section className="mcard">
-          <h2 className="rv-title" style={{ fontSize: "18px" }}>Capacidade</h2>
+          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Capacidade</h2>
           <div className="rv-group" style={{ marginTop: "14px" }}>
             <div className="rv-row">
               {PEOPLE}
@@ -117,7 +117,7 @@ export function MasterConfigRevisadaView({ env = REF.env, flags = REF.flags, val
         </section>
         {showPrinted && (
           <section className="mcard">
-            <h2 className="rv-title" style={{ fontSize: "18px" }}>Recursos</h2>
+            <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Recursos</h2>
             <div className="rv-group" style={{ marginTop: "14px" }}>
               <div className="rv-row">
                 <Ico n="photo" />

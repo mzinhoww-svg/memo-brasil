@@ -42,7 +42,7 @@ export function PainelConviteA5({ name = CONVITE_A5_REF.name, date = CONVITE_A5_
                 <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
                 <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
               </svg>
-              <span style={{ "font": "400 15px/1 var(--font-display)" }}>
+              <span style={{ "font": "400 0.9375rem/1 var(--font-display)" }}>
                 revela
               </span>
             </div>
