@@ -1,8 +1,9 @@
 "use client";
 
+import { HostSignInButtons } from "@/features/auth/HostSignInButtons";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Breadcrumbs, Button, GoogleButton, ScreenSkeleton } from "@/components/revela";
+import { Breadcrumbs, Button, ScreenSkeleton } from "@/components/revela";
 import { DEFAULT_FILM, DEFAULT_WRAP, WRAP_INFO, type EventCategory, type FilmLook, type Wrap } from "@/domain/options";
 import { useApp } from "@/features/app/provider";
 import { CONSENT_FAILED } from "@/features/consent/ConsentCheck";
@@ -52,7 +53,7 @@ type CreatedEvent = { eventId: string; title: string; paid: boolean; destination
 
 export function CreateWizard() {
   const router = useRouter();
-  const { repos, user, signIn, now, ready, backend, canCreate, signInWithGoogle } = useApp();
+  const { repos, user, signIn, now, ready, backend, canCreate } = useApp();
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState<"next" | "back">();
   const [wrap, setWrap] = useState<Wrap>(DEFAULT_WRAP);
@@ -255,8 +256,8 @@ export function CreateWizard() {
       <div className="app-screen">
         <Breadcrumbs items={[{ label: "Início", href: "/" }, { label: "Criar evento" }]} />
         <h1 className="titulo-tela app-h1">Entre para criar o seu evento.</h1>
-        <p className="corpo app-p app-muted">Quem organiza usa uma conta Google. Convidados entram só com o código, sem conta.</p>
-        <GoogleButton block onClick={() => void signInWithGoogle("/criar")} />
+        <p className="corpo app-p app-muted">Quem organiza entra com o WhatsApp ou o Google. Convidados entram só com o código, sem conta.</p>
+        <HostSignInButtons next="/criar" />
       </div>
     );
   }

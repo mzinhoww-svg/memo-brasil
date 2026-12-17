@@ -1,5 +1,6 @@
 "use client";
 
+import { HostSignInButtons } from "@/features/auth/HostSignInButtons";
 import { useParams, usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, type ReactNode } from "react";
 import { Button, GoogleButton, Icon, PainelFrame, ScreenSkeleton, type PainelTab } from "@/components/revela";
@@ -109,9 +110,9 @@ export function PainelShell({ children }: { children: ReactNode }) {
     if (backend === "supabase" && !canCreate && isUuid(id)) {
       return status(
         <div className="app-screen">
-          <h2 className="titulo-tela app-h1">Entre com a conta Google que criou este evento.</h2>
+          <h2 className="titulo-tela app-h1">Entre com a conta que criou este evento.</h2>
           <p className="app-p app-muted">O painel só abre para quem criou o evento.</p>
-          <GoogleButton block onClick={() => void signInWithGoogle(`/painel/${id}`)} />
+          <HostSignInButtons next={`/painel/${id}`} />
           <Button href="/" variant="texto">Voltar ao início</Button>
         </div>,
       );

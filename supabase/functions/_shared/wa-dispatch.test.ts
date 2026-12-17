@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { WaGatewayError } from "./wa-gateway";
-import { buildMessage, runDispatch, type ClaimedItem, type DispatchDeps } from "./wa-dispatch";
+import { buildMessage, jitterMs, PACE_MAX_WAIT_MS, runDispatch, type ClaimedItem, type DispatchDeps } from "./wa-dispatch";
 
 const item = (over: Partial<ClaimedItem> = {}): ClaimedItem => ({
   event_id: "11111111-1111-4111-8111-111111111111", user_id: "22222222-2222-4222-8222-222222222222",
@@ -103,11 +103,36 @@ describe("runDispatch", () => {
     expect(d.send).not.toHaveBeenCalled();
     expect(r).toMatchObject({ revoked: 1, failed: 1 });
   });
-  it("espaça os envios do lote (nunca em loop apertado)", async () => {
-    const d = mk([item(), item({ user_id: "33333333-3333-4333-8333-333333333333" }), item({ user_id: "44444444-4444-4444-8444-444444444444" })]);
+  it("regra 2: espera aleatória de 3 a 5,5 s antes de cada mensagem", async () => {
+    const d = mk([item(), item({ user_id: "33333333-3333-4333-8333-333333333333" })]);
     await runDispatch(d);
     expect(d.sleep).toHaveBeenCalledTimes(2);
-    expect(d.sleep).toHaveBeenCalledWith(1500);
+    for (const [ms] of (d.sleep as ReturnType<typeof vi.fn>).mock.calls) { expect(ms).toBeGreaterThanOrEqual(3000); expect(ms).toBeLessThanOrEqual(5500); }
+    expect(jitterMs(() => 0)).toBe(3000);
+    expect(jitterMs(() => 1)).toBe(5500);
+  });
+  it("regra 1: com ritmo, uma pessoa por rodada e só quando a vaga cabe", async () => {
+    const reserve = vi.fn(async () => 8000);
+    const d = mk([item()], { pace: { waitMs: async () => 8000, reserve }, jitterMs: () => 4000 });
+    const r = await runDispatch(d);
+    expect(d.claim).toHaveBeenCalledWith(1, 55);
+    expect(reserve).toHaveBeenCalledWith(PACE_MAX_WAIT_MS);
+    expect((d.sleep as ReturnType<typeof vi.fn>).mock.calls.map((c) => c[0])).toEqual([8000, 4000]);
+    expect(r.sent).toBe(1);
+  });
+  it("regra 1: vaga longe demais pula a rodada sem tirar ninguém da fila", async () => {
+    const d = mk([item()], { pace: { waitMs: async () => 70_000, reserve: vi.fn() } });
+    const r = await runDispatch(d);
+    expect(r.skipped).toBe("ritmo");
+    expect(d.claim).not.toHaveBeenCalled();
+    expect(d.send).not.toHaveBeenCalled();
+  });
+  it("regra 1: vaga tomada entre a consulta e a reserva devolve o item à fila", async () => {
+    const d = mk([item()], { pace: { waitMs: async () => 0, reserve: async () => null } });
+    const r = await runDispatch(d);
+    expect(d.send).not.toHaveBeenCalled();
+    expect(d.mark).toHaveBeenCalledWith(expect.anything(), "pendente", { error: "ritmo", retryInS: 60 });
+    expect(r.retried).toBe(1);
   });
   it("o relatório não carrega telefone", async () => {
     expect(JSON.stringify(await runDispatch(mk([item()])))).not.toContain("5565");

@@ -1,0 +1,17 @@
+/* Entrada do anfitrião pelo WhatsApp (AnfitriaoEntrar). Só tokens; sem hex solto. */
+.login-wa-over { margin: 0 0 8px; font: 400 13px/16px var(--font-stamp); letter-spacing: .1em; text-transform: uppercase; color: var(--carimbo); }
+.login-wa-wait { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink-muted); }
+.login-wa-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--carimbo); animation: login-wa-pulse 1.4s var(--rv-ease-out) infinite; }
+@keyframes login-wa-pulse { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1); } }
+.login-wa-manual { margin-top: 20px; padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line); }
+.login-wa-manual .rv-caption { margin: 0 0 8px; }
+.login-wa-manual__text { margin: 0; font: 400 15px/21px var(--font-sans); color: var(--ink); user-select: all; }
+.login-wa-links { display: grid; gap: 0; margin-top: 4px; }
+.login-wa-ou { margin: 14px 0; text-align: center; font: 600 13px/18px var(--font-sans); color: var(--ink-muted); }
+.login-wa-btn svg { width: 20px; height: 20px; margin-right: 8px; }
+@media (prefers-reduced-motion: reduce) { .login-wa-dot { animation: none; opacity: 1; } }
+
+/* Presente de boas-vindas (WelcomeOffer): sobrelinha em carimbo, preço em Gloock pelo .titulo-card */
+.presente-card { text-align: left; }
+.presente-over { margin: 0; font: 400 13px/16px var(--font-stamp); letter-spacing: .1em; text-transform: uppercase; color: var(--carimbo); }
+.presente-de { display: block; margin-top: 4px; font: 400 15px/20px var(--font-sans); color: var(--ink-muted); text-decoration: line-through; }

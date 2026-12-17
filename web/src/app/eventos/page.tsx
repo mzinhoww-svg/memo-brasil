@@ -1,7 +1,8 @@
 "use client";
 
+import { HostSignInButtons } from "@/features/auth/HostSignInButtons";
 import Link from "next/link";
-import { Button, GoogleButton, LiveIndicator, Logo, ScreenSkeleton } from "@/components/revela";
+import { Button, LiveIndicator, Logo, ScreenSkeleton } from "@/components/revela";
 import { HostTabs } from "@/revela/HostTabs";
 import { endAt, eventStatus, type MemoEvent } from "@/domain/event";
 import { hhmm } from "@/features/guest/format";
@@ -13,7 +14,7 @@ import { useApp } from "@/features/app/provider";
 
 /** Meus eventos: gestão separada da apresentação pública. Só os eventos da própria conta (criados ou em que entrou). */
 export default function MeusEventos() {
-  const { repos, ready, user, now, backend, canCreate, signInWithGoogle } = useApp();
+  const { repos, ready, user, now, backend, canCreate } = useApp();
   // cache de módulo: voltar do painel para cá mostra na hora o que já foi lido e atualiza por baixo
   const mine = useCachedQuery<MyEvents>("meus-eventos", ready && user ? user.id : undefined, () => loadMyEvents(repos, user!.id, now()));
   const data = mine.data;
@@ -57,8 +58,8 @@ export default function MeusEventos() {
   if (!user || (!organizer && !data?.joined.length)) {
     body = (
       <>
-        <p className="corpo app-p app-muted">Entre com a conta Google que você usou para criar seus eventos.</p>
-        <GoogleButton block onClick={() => void signInWithGoogle("/eventos")} />
+        <p className="corpo app-p app-muted">Entre para ver os eventos que você criou.</p>
+        <HostSignInButtons next="/eventos" />
         <Button href="/entrar" variant="texto">Entrar com código</Button>
       </>
     );

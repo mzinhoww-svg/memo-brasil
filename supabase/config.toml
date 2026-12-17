@@ -466,3 +466,8 @@ verify_jwt = false
 # Chamada pelo pg_cron com a service_role; a função compara o Bearer por conta própria.
 [functions.whatsapp-dispatch]
 verify_jwt = false
+
+# Login do anfitrião pelo WhatsApp: quem chama está sem sessão. A prova é a mensagem enviada do próprio número (webhook assinado)
+# + o segredo do pedido, que só o navegador que começou conhece.
+[functions.whatsapp-login]
+verify_jwt = false

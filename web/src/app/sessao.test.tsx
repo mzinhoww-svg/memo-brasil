@@ -56,11 +56,11 @@ describe("painel (UX-11, E5, UX-06)", () => {
     expect(screen.getByRole("link", { name: "Ir para meus eventos" })).toHaveAttribute("href", "/eventos");
     expect(document.body.textContent).not.toMatch(/neste aparelho/);
   });
-  it("sem sessão de organizador na nuvem pede o login do Google", async () => {
+  it("sem sessão de organizador na nuvem pede o login (Google continua como opção)", async () => {
     app.canCreate = false; paramId = UUID;
     const { default: Painel } = await import("./painel/[id]/layout");
     render(<Painel>x</Painel>);
-    expect(screen.getByText("Entre com a conta Google que criou este evento.")).toBeInTheDocument();
+    expect(screen.getByText("Entre com a conta que criou este evento.")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /Entrar com o Google/ }));
     expect(app.signInWithGoogle).toHaveBeenCalledWith(`/painel/${UUID}`);
   });
