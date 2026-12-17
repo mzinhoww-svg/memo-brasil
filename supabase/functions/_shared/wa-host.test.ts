@@ -153,3 +153,25 @@ describe("pedido de opt-in do anfitrião", () => {
     expect((await handleHostOptinRequest({ ...base, rateLimit: async () => false })).status).toBe(429);
   });
 });
+
+describe("régua, textos 3 e 4: álbum revelou e próximo evento", () => {
+  it("texto 3: revelou com fotos e convidados e o link dos downloads", () => {
+    const t = buildHostMessage(item({ kind: "revelou", plan_code: null, stat_photos: 1234, stat_guests: 1 }), O)!;
+    expect(t).toBe(
+      'Oi, Ana! O álbum "Casamento Ana e Beto" revelou! 🎉 São 1.234 fotos de 1 convidado.\n\n' +
+      `Baixe todas as fotos e compartilhe com quem estava lá:\n${O}/painel/11111111-1111-4111-8111-111111111111/downloads?utm_source=whatsapp&utm_medium=ativacao&utm_campaign=revelou\n\n` +
+      `Dúvidas? Fale com a gente: ${SALES_WA}\nPara parar os avisos, responda SAIR.`,
+    );
+    expect(buildHostMessage(item({ kind: "revelou", plan_code: null, stat_photos: 0, stat_guests: 0 }), O)).toMatch(/revelou! 🎉\n\nBaixe/);
+    expect(hostLinkVariant("revelou")).toBeNull();
+  });
+  it("texto 4: 15% no próximo evento, prazo em dia e link dos eventos", () => {
+    const t = buildHostMessage(item({ kind: "oferta_proximo", plan_code: null, offer_percent: 15, offer_expires_at: "2027-01-16T13:00:00Z" }), O)!;
+    expect(t).toBe(
+      "Ana, tem outra festa chegando? Seu próximo evento no Revela sai com 15% de desconto se você criar até sábado, 16/01. O desconto entra sozinho, sem código.\n\n" +
+      `Criar o próximo evento:\n${O}/eventos?utm_source=whatsapp&utm_medium=oferta&utm_campaign=oferta_proximo\n\n` +
+      `Dúvidas? Fale com a gente: ${SALES_WA}\nPara parar os avisos, responda SAIR.`,
+    );
+    expect(buildHostMessage(item({ kind: "oferta_proximo", plan_code: null }), O)).toBeNull();
+  });
+});

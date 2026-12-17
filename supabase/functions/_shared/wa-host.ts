@@ -19,6 +19,10 @@ export type HostItem = {
   event_title: string; event_code: string; plan_code: string | null; attempts: number;
   /** só nas ofertas (kind oferta_*): prazo e valores do plano de 150 com o desconto, vindos do banco na retirada */
   offer_expires_at?: string | null; offer_amount_cents?: number | null; offer_list_cents?: number | null;
+  /** oferta do próximo evento: percentual do desconto guardado na conta */
+  offer_percent?: number | null;
+  /** aviso "revelou": fotos do álbum e convidados que entraram */
+  stat_photos?: number | null; stat_guests?: number | null;
 };
 
 const SAIR = "Para parar os avisos, responda SAIR.";
@@ -42,12 +46,26 @@ export function eventLink(origin: string, i: Pick<HostItem, "event_id" | "kind">
   return `${origin}/painel/${i.event_id}/${page}?${q.toString()}`;
 }
 
+/** Lista de eventos do anfitrião (de onde se cria o próximo), com a origem marcada. */
+export function eventsLink(origin: string, i: Pick<HostItem, "kind">): string {
+  const q = new URLSearchParams({ utm_source: "whatsapp", utm_medium: "oferta", utm_campaign: i.kind });
+  return `${origin}/eventos?${q.toString()}`;
+}
+
+/** Downloads do álbum no painel, com a origem marcada (aviso "revelou"). */
+export function albumLink(origin: string, i: Pick<HostItem, "event_id" | "kind">): string {
+  const q = new URLSearchParams({ utm_source: "whatsapp", utm_medium: "ativacao", utm_campaign: i.kind });
+  return `${origin}/painel/${i.event_id}/downloads?${q.toString()}`;
+}
+
 /** Link do plano de 150 com a origem marcada (ofertas da régua). */
 export function offerLink(origin: string, i: Pick<HostItem, "event_id" | "kind">): string {
   const q = new URLSearchParams({ plano: "ate150", utm_source: "whatsapp", utm_medium: "oferta", utm_campaign: i.kind });
   return `${origin}/painel/${i.event_id}/plano?${q.toString()}`;
 }
 
+const nf = (n: number) => n.toLocaleString("pt-BR");
+const plural = (n: number, one: string, many: string) => `${nf(n)} ${n === 1 ? one : many}`;
 const brl = (cents: number) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
 const WEEKDAYS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 /** "sexta, 19/12, às 14h" (ou "às 14h30") no horário de Brasília (UTC-3, sem horário de verão desde 2019). */
@@ -68,6 +86,12 @@ function offerTerms(i: HostItem): { amount: number; list: number; until: string 
   return amount && list && amount < list && until ? { amount, list, until } : null;
 }
 
+/** "sábado, 16/01" no horário de Brasília (prazo em dia, sem hora). */
+export function brDay(iso: string): string | null {
+  const full = brDeadline(iso);
+  return full ? full.split(", às")[0] : null;
+}
+
 /** Caminho (sem o domínio) da tela que a mensagem abre. null = tipo sem texto. */
 export function hostTarget(i: Pick<HostItem, "event_id" | "plan_code" | "kind">): string | null {
   switch (i.kind) {
@@ -75,6 +99,8 @@ export function hostTarget(i: Pick<HostItem, "event_id" | "plan_code" | "kind">)
     case "ativ_criado": case "ativ_3d": case "ativ_vespera": return eventLink("", i, "qr");
     case "ativ_limite": return eventLink("", i, "plano");
     case "oferta_presente": return offerLink("", i);
+    case "revelou": return albumLink("", i);
+    case "oferta_proximo": return eventsLink("", i);
     default: return null;
   }
 }
@@ -85,7 +111,7 @@ export function hostLinkVariant(kind: string): "qr" | "plano" | "pagamento" | nu
     case "pedido_1h": case "pedido_24h": return "pagamento";
     case "ativ_criado": case "ativ_3d": case "ativ_vespera": return "qr";
     case "ativ_limite": case "oferta_presente": return "plano";
-    default: return null;
+    default: return null; // revelou e oferta_proximo: prévia comum
   }
 }
 
@@ -125,6 +151,20 @@ export function buildHostMessage(i: HostItem, origin: string, link?: string): st
       const offer = offerTerms(i);
       if (!offer) return null;
       return `${greet(i.host_name)} A câmera ${nome} está no plano grátis, com até 10 convidados.\n\nSe a festa for maior, separei um presente: até 150 convidados por ${brl(offer.amount)} em vez de ${brl(offer.list)}. Vale até ${offer.until}.\n\nAtivar o presente:\n${url}${foot}`;
+    }
+    // régua, texto 3 (serviço): o álbum revelou
+    case "revelou": {
+      const fotos = i.stat_photos ?? 0, convidados = i.stat_guests ?? 0;
+      const numeros = fotos > 0
+        ? ` São ${plural(fotos, "foto", "fotos")}${convidados > 0 ? ` de ${plural(convidados, "convidado", "convidados")}` : ""}.`
+        : "";
+      return `${greet(i.host_name)} O álbum ${nome} revelou! 🎉${numeros}\n\nBaixe todas as fotos e compartilhe com quem estava lá:\n${url}${foot}`;
+    }
+    // régua, texto 4 (oferta): 30 dias depois, desconto no próximo evento (guardado na conta, entra sozinho ao criar)
+    case "oferta_proximo": {
+      const pct = i.offer_percent, until = i.offer_expires_at ? brDay(i.offer_expires_at) : null;
+      if (!pct || !until) return null;
+      return `${firstName(i.host_name) ? `${firstName(i.host_name)}, tem` : "Tem"} outra festa chegando? Seu próximo evento no Revela sai com ${pct}% de desconto se você criar até ${until}. O desconto entra sozinho, sem código.\n\nCriar o próximo evento:\n${url}${foot}`;
     }
     default:
       return null;
