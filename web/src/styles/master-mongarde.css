@@ -202,3 +202,27 @@ html[data-mtheme="dark"] .dsk .mlogin-action .rv-google svg { background: var(--
   .dsk .mmain .seg::-webkit-scrollbar { display: none; }
   .dsk .mmain .seg > :is(a, span) { flex: 1 0 auto; white-space: nowrap; padding-inline: 14px; }
 }
+
+/* ---------------------------------------------------------------- Régua (cartões por etapa) */
+.dsk .mreg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; min-width: 0; }
+@media (max-width: 1599.98px) { .dsk .mreg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dsk .mreg-step { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.dsk .mreg-step--off { background: var(--surface-2); }
+.dsk .mreg-step--off .mreg-metrics { opacity: .6; }
+.dsk .mreg-step__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dsk .mreg-step__title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.dsk .mreg-step__title .rv-title { margin: 0; width: 100%; }
+.dsk .mreg-step__when { margin: 0; }
+.dsk .mreg-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.dsk .mreg-metric { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dsk .mreg-metric__label { font: 500 0.75rem/1.3 var(--font-sans); color: var(--ink-muted); }
+.dsk .mreg-metric__value { font: 600 1.5rem/1.15 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--ink); }
+.dsk .mreg-metric__value--ok { color: var(--success); }
+.dsk .mreg-metric__value--bad { color: var(--danger); }
+.dsk .mreg-metric__meta { font: 500 0.75rem/1.3 var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.dsk .mreg-step__foot { display: flex; align-items: center; gap: 6px; margin: 0; font: 500 0.8125rem/1.3 var(--font-sans); color: var(--ink-muted); }
+.dsk .mreg-step__foot svg { width: 15px; height: 15px; flex: none; }
+@media (max-width: 1023.98px) {
+  .dsk .mreg-grid { grid-template-columns: 1fr; }
+  .dsk .mreg-step .rv-toggle { transform: scale(1.1); }
+}

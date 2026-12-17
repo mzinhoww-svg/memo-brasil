@@ -89,6 +89,7 @@ import { MasterPessoasContasSemPermissao } from "./MasterPessoasContasSemPermiss
 import { MasterPessoasContasCarregando } from "./MasterPessoasContasCarregando";
 import { MasterPessoasOrganizadores } from "./MasterPessoasOrganizadores";
 import { MasterAnfitriao, MasterAnfitrioes } from "./MasterAnfitrioes";
+import { MasterRegua } from "./MasterRegua";
 import { MasterPessoasOrganizadoresVazio } from "./MasterPessoasOrganizadoresVazio";
 import { MasterPessoasOrganizadoresErro } from "./MasterPessoasOrganizadoresErro";
 import { MasterPessoasOrganizadoresSemPermissao } from "./MasterPessoasOrganizadoresSemPermissao";
@@ -181,6 +182,7 @@ export const COMPONENTS: Record<string, () => import("react").JSX.Element> = {
   "Master-anfitrioes": MasterAnfitrioes,
   "Master-entrar": MasterEntrar,
   "Master-anfitriao": MasterAnfitriao,
+  "Master-regua": MasterRegua,
   "Abertura-splash": AberturaSplash,
   "Main": Main,
   "Cadastro-telefone": CadastroTelefone,
