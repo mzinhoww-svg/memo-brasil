@@ -8,7 +8,7 @@ export const CRM_FILTERS = ["whatsapp", "sem_whatsapp", "saiu", "ofertas", "ofer
 export type CrmFilter = (typeof CRM_FILTERS)[number];
 export const validCrmFilter = (f: string | undefined): CrmFilter | undefined => (CRM_FILTERS as readonly string[]).includes(f ?? "") ? (f as CrmFilter) : undefined;
 export const CRM_FILTER_LABEL: Record<CrmFilter, string> = {
-  whatsapp: "WhatsApp confirmado", sem_whatsapp: "Sem WhatsApp", saiu: "Pediram SAIR", ofertas: "Aceitam ofertas",
+  whatsapp: "Com WhatsApp", sem_whatsapp: "Sem WhatsApp", saiu: "Pediram SAIR", ofertas: "Aceitam ofertas",
   oferta_ativa: "Desconto valendo", pagantes: "Pagantes", gratis: "Só grátis",
 };
 export type CrmSummary = Record<"total" | CrmFilter, number>;

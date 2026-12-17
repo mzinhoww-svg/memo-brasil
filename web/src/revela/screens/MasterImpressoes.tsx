@@ -50,15 +50,15 @@ export function MasterImpressoesView({
   return (
     <>
       <MHead title="Impressões" caption={caption}>{exportButton}</MHead>
-      <div className="row between" style={{ marginBottom: "14px" }}>
-        <div className="row" style={{ gap: "8px", margin: "0" }}>
+      <div className="row between mfilters" style={{ marginBottom: "14px" }}>
+        <div className="row mchips" style={{ gap: "8px", margin: "0" }}>
           {chips.map((c) => (c.href ? <a key={c.label} className={c.on ? "chip on" : "chip"} href={c.href}>{c.label}</a> : <span key={c.label} className={c.on ? "chip on" : "chip"}>{c.label}</span>))}
         </div>
         {(() => {
           const field = (
             <label className="msearch" style={{ width: "100%", maxWidth: "320px", height: "36px" }}>
               <Ico n="search" />
-              <input name="q" defaultValue={search.value ?? ""} placeholder="Buscar por pedido, evento ou pessoa" aria-label="Buscar por pedido, evento ou pessoa" maxLength={80} />
+              <input type="search" enterKeyHint="search" name="q" defaultValue={search.value ?? ""} placeholder="Buscar por pedido, evento ou pessoa" aria-label="Buscar por pedido, evento ou pessoa" maxLength={80} />
             </label>
           );
           // no app o campo é um formulário GET (Enter busca); no desenho é só o campo

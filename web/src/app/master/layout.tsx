@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic"; // a autorização é resolvida no servi
 function Gate({ titulo, texto, acao }: { titulo: string; texto: string; acao?: React.ReactNode }) {
   return (
     <main id="conteudo-admin">
-      <MasterLogin title={titulo} caption={texto} action={<>{acao}<p className="rv-caption" style={{ textAlign: "center", marginTop: "18px" }}><Link className="app-link" href="/">Voltar ao início</Link></p></>} />
+      <MasterLogin title={titulo} caption={texto} action={acao ?? <></>} footer={<Link className="mlogin-back" href="/">Voltar ao início</Link>} />
     </main>
   );
 }
@@ -25,7 +25,7 @@ function Gate({ titulo, texto, acao }: { titulo: string; texto: string; acao?: R
 export default async function MasterLayout({ children }: { children: React.ReactNode }) {
   const { access, role, sb, user } = await masterAccess();
   if (access === "local") return <Gate titulo="Console indisponível neste modo." texto="O console master só funciona com o servidor (Supabase) configurado; no modo local não há operadores nem dados de plataforma." />;
-  if (access === "anonymous") return <Gate titulo="Entrar no painel" texto="Acesso restrito a contas de operador. Toda ação fica registrada na auditoria." acao={<MasterLoginAction />} />;
+  if (access === "anonymous") return <Gate titulo="Entrar no painel" texto="Acesso restrito a contas de operador da plataforma." acao={<MasterLoginAction />} />;
   const name = user?.name ?? "Operador";
   if (access === "forbidden" || !role || !sb) {
     // M32: conta logada sem papel de plataforma. Moldura do desenho, sem links; nenhuma RPC do console é chamada.

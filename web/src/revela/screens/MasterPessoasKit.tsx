@@ -45,13 +45,13 @@ export function FilterBar({ chips, caption, placeholder, q, live, aba, f }: {
   const search = (
     <label className="msearch" style={{ width: "100%", maxWidth: "320px", height: "36px" }}>
       <Ico n="search" />
-      <input key={q ?? ""} name={live ? "q" : undefined} defaultValue={q ?? ""} placeholder={placeholder} aria-label={placeholder} maxLength={80} />
+      <input key={q ?? ""} type="search" enterKeyHint="search" name={live ? "q" : undefined} defaultValue={q ?? ""} placeholder={placeholder} aria-label={placeholder} maxLength={80} />
     </label>
   );
   return (
-    <div className="row between" style={{ marginBottom: "14px" }}>
+    <div className="row between mfilters" style={{ marginBottom: "14px" }}>
       {chips ? (
-        <div className="row" style={{ gap: "8px", margin: "0" }}>
+        <div className="row mchips" style={{ gap: "8px", margin: "0" }}>
           {chips.map((c) => (live && c.href
             ? <a key={c.label} className={c.on ? "chip on" : "chip"} href={c.href}>{c.label} {fmt(c.n)}</a>
             : <span key={c.label} className={c.on ? "chip on" : "chip"}>{c.label} {fmt(c.n)}</span>))}
@@ -65,6 +65,7 @@ export function FilterBar({ chips, caption, placeholder, q, live, aba, f }: {
             {search}
           </form>
         ) : search}
+        {live && (q || f) ? <a className="mclear" href={pessoasHref(aba)}>Limpar</a> : null}
       </div>
     </div>
   );

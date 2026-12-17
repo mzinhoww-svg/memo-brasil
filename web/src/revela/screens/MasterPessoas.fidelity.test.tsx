@@ -32,6 +32,7 @@ import { MasterPessoasOrganizadoresCarregando } from "./MasterPessoasOrganizador
 import { MasterPessoasOrganizadoresErro } from "./MasterPessoasOrganizadoresErro";
 import { MasterPessoasOrganizadoresSemPermissao } from "./MasterPessoasOrganizadoresSemPermissao";
 import { MasterPessoasOrganizadoresVazio } from "./MasterPessoasOrganizadoresVazio";
+const FILTER_UX = new Set(["mfilters", "mchips"]); // classes de comportamento dos filtros no celular (master-mongarde.css), não mudam o desenho
 
 afterEach(cleanup);
 const HTML = resolve(process.cwd(), "../design-system/revela/master/html");
@@ -40,7 +41,7 @@ const ref = (name: string) => new DOMParser().parseFromString(readFileSync(resol
 function sig(el: Element, out: string[] = [], depth = 0): string[] {
   const tag = el.tagName.toLowerCase();
   if (tag === "input" || tag === "style" || tag === "script" || el.hasAttribute("data-rsp")) return out; // data-rsp: peças só do app responsivo (botão de menu, fundo da gaveta)
-  const cls = [...el.classList].sort().join(".");
+  const cls = [...el.classList].filter((c) => !FILTER_UX.has(c)).sort().join(".");
   out.push(`${"  ".repeat(depth)}${tag}${cls ? "." + cls : ""}`);
   if (tag === "svg" || tag === "textarea") return out;
   let text = "";
