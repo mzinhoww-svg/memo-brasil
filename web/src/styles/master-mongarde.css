@@ -145,3 +145,34 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 :is(.dsk, .mmodal) .rv-field-input:focus { box-shadow: inset 0 0 0 1.5px var(--ink); }
 :is(.dsk, .mmodal) .mfield i { white-space: nowrap; }
 :is(.dsk, .mmodal) :is(.mtr code, .kv code) { font: 500 13px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink-muted); }
+
+/* Entrada do console (M00), redesenho de 17/12/2026: marca maior, ação principal em pílula de largura total, sombra leve.
+   No celular o cartão fica no terço de cima (onde o polegar e o olho estão); a partir de 768 px, centralizado. */
+.dsk .mlogin { flex-direction: column; justify-content: flex-start; gap: 18px; min-height: 100dvh; padding: max(14vh, 56px) 20px 32px;
+  background: radial-gradient(90% 45% at 50% 0%, var(--surface-1), var(--bg) 75%); }
+.dsk .mlogin-card { width: min(400px, 100%); padding: 36px 24px 22px; text-align: center; border-radius: var(--radius-xl);
+  background: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); }
+.dsk .mlogin-brand { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.dsk .mlogin-mark { border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line), var(--mg-shadow); }
+.dsk .mlogin-word { display: flex; align-items: center; gap: 10px; }
+.dsk .mlogin-tag { font: 600 10px/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted);
+  padding: 6px 9px; border-radius: var(--mg-pill); background: var(--surface-2); }
+.dsk .mlogin-title { font: 600 28px/1.15 var(--font-sans); letter-spacing: -.025em; margin: 26px 0 8px; text-wrap: balance; }
+.dsk .mlogin-caption { font: 400 15px/1.45 var(--font-sans); color: var(--ink-muted); margin: 0 auto 26px; max-width: 30ch; text-wrap: balance; }
+.dsk .mlogin-action { display: grid; gap: 10px; text-align: left; }
+.dsk .mlogin-action .rv-google { width: 100%; height: 54px; border-radius: var(--mg-pill); font: 600 16px/1 var(--font-sans); letter-spacing: -.01em;
+  background: var(--mg-action); color: var(--mg-on-action); box-shadow: 0 8px 20px color-mix(in srgb, var(--mg-action) 16%, transparent); }
+.dsk .mlogin-action .rv-google:hover { background: color-mix(in srgb, var(--mg-action) 86%, var(--bg)); }
+.dsk .mlogin-action .rv-google:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.dsk .mlogin-action .rv-google svg { box-sizing: content-box; width: 18px; height: 18px; padding: 5px; border-radius: 50%; background: var(--surface-1); }
+html[data-mtheme="dark"] .dsk .mlogin-action .rv-google svg { background: var(--mg-action); box-shadow: inset 0 0 0 1px var(--line); }
+.dsk .mlogin-audit { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 22px 0 0; padding-top: 18px;
+  border-top: 1px solid var(--line); font: 500 12.5px/1.3 var(--font-sans); color: var(--ink-faint); }
+.dsk .mlogin-audit svg { width: 15px; height: 15px; flex: none; }
+.dsk .mlogin-foot { font: 500 14px/1 var(--font-sans); }
+.dsk .mlogin-back { color: var(--ink-muted); text-decoration: none; padding: 10px 14px; border-radius: var(--mg-pill); }
+.dsk .mlogin-back:hover { color: var(--ink); background: var(--surface-1); }
+@media (min-width: 768px) {
+  .dsk .mlogin { justify-content: center; padding-top: 32px; }
+  .dsk .mlogin-card { padding: 44px 40px 26px; }
+}

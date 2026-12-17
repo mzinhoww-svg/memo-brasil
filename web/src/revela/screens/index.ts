@@ -73,7 +73,7 @@ import { ApoioExcluirConta } from "./ApoioExcluirConta";
 import { ApoioPrecos } from "./ApoioPrecos";
 import { ApoioTermos } from "./ApoioTermos";
 import { ApoioAjuda } from "./ApoioAjuda";
-import { MasterLogin } from "./MasterLogin";
+import { MasterEntrar, MasterLogin } from "./MasterLogin";
 import { MasterEventos } from "./MasterEventos";
 import { MasterPlanos } from "./MasterPlanos";
 import { MasterPlanoPublicar } from "./MasterPlanoPublicar";
@@ -179,6 +179,7 @@ import { MasterConfigRevisadaFolhaChave } from "./MasterConfigRevisadaFolhaChave
 import { MasterSemAcesso } from "./MasterSemAcesso";
 export const COMPONENTS: Record<string, () => import("react").JSX.Element> = {
   "Master-anfitrioes": MasterAnfitrioes,
+  "Master-entrar": MasterEntrar,
   "Master-anfitriao": MasterAnfitriao,
   "Abertura-splash": AberturaSplash,
   "Main": Main,
