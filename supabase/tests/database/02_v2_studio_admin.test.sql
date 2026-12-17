@@ -424,7 +424,9 @@ reset role;
 
 select tests.login('00000000-0000-4000-8000-0000000000c1', false, 'master');
 select is((select count(*)::int from public.photos), 0, 'master não lê fotos por padrão');
-select is((select count(*)::int from storage.objects where bucket_id = 'event-photos'), 0, 'master sem justificativa não consegue ler/assinar o objeto');
+-- 17/12/2026: o Mazinho pediu que o master veja as fotos de qualquer festa (migração master_fotos_evento): a policy
+-- event_photos_select_master libera a leitura no Storage só ao master, e a tela registra cada abertura na auditoria.
+select is((select count(*)::int from storage.objects where bucket_id = 'event-photos'), 1, 'master lê o objeto no Storage (policy própria do master)');
 select is(public.can_read_object('10000000-0000-4000-8000-00000000000a/30000000-0000-4000-8000-000000000001'), false, 'can_read_object nega ao master');
 select is(public.can_see_photo('30000000-0000-4000-8000-000000000001'), false, 'can_see_photo nega ao master');
 select throws_ok($$select public.admin_request_photo_access('30000000-0000-4000-8000-000000000001', 'curto')$$, 'MM011', 'reasonrequired', 'justificativa < 10 caracteres é recusada');
@@ -434,7 +436,7 @@ select is((select count(*)::int from public.audit_logs where action = 'photo.acc
 select is((public.admin_request_photo_access('30000000-0000-4000-8000-000000000001', 'denúncia #123 de conteúdo impróprio') ->> 'storagePath'),
   '10000000-0000-4000-8000-00000000000a/30000000-0000-4000-8000-000000000001', 'com justificativa devolve o caminho para assinatura');
 select is((public.admin_request_photo_access('30000000-0000-4000-8000-000000000001', 'denúncia #123 de conteúdo impróprio') ->> 'expiresInSeconds')::int, 60, 'validade de 60 s');
-select is((select count(*)::int from storage.objects where bucket_id = 'event-photos'), 0, 'mesmo após a RPC o master não tem policy de leitura no Storage');
+select is((select count(*)::int from storage.objects where bucket_id = 'event-photos'), 1, 'a RPC não muda o que o master lê no Storage');
 reset role;
 select is((select count(*)::int from public.audit_logs where action = 'photo.access_requested' and target_id = '30000000-0000-4000-8000-000000000001'
            and event_id = '10000000-0000-4000-8000-00000000000a' and actor_role = 'master' and reason like 'denúncia%'), 2, 'auditoria gravada com evento, alvo, papel e motivo');
