@@ -99,7 +99,7 @@ select is((select status || ':' || last_error from public.host_outbox where user
           'cancelado:etapa_desligada', 'a pendente da Carla foi cancelada, não enviada');
 select is((select count(*)::int from public.host_outbox where user_id::text like '00000000-0000-4000-8000-0000000059%' and status = 'enviado'), 4,
           'nada novo foi enviado');
-select ok(exists (select 1 from public.feature_flags where key = 'regua.ativ_3d' and not enabled), 'chave gravada em feature_flags');
+select ok(exists (select 1 from public.feature_flags where key = 'regua.' || 'ativ_3d' and not enabled), 'chave gravada em feature_flags');
 
 -- mensagem nova de etapa desligada já nasce cancelada
 insert into public.host_outbox (user_id, event_id, kind, send_after)
