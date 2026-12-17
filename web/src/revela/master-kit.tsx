@@ -130,8 +130,8 @@ export function BtnLink({ href, icon, children, primary }: { href: string; icon?
 
 export function Chips({ items }: { items: { label: string; href: string; on?: boolean }[] }) {
   return (
-    <div className="row" style={{ gap: "8px", marginBottom: "14px" }}>
-      {items.map((c) => <a key={c.label} className={c.on ? "chip on" : "chip"} href={c.href}>{c.label}</a>)}
+    <div className="row mchips" style={{ gap: "8px", marginBottom: "14px" }}>
+      {items.map((c) => <a key={c.label} className={c.on ? "chip on" : "chip"} href={c.href} aria-current={c.on ? "true" : undefined}>{c.label}</a>)}
     </div>
   );
 }
@@ -139,7 +139,7 @@ export function Chips({ items }: { items: { label: string; href: string; on?: bo
 export function Seg({ items }: { items: { label: string; href?: string; on?: boolean }[] }) {
   return (
     <div className="seg">
-      {items.map((s) => (s.href ? <a key={s.label} className={s.on ? "on" : ""} href={s.href}>{s.label}</a> : <span key={s.label} className={s.on ? "on" : ""}>{s.label}</span>))}
+      {items.map((s) => (s.href ? <a key={s.label} className={s.on ? "on" : ""} href={s.href} aria-current={s.on ? "page" : undefined}>{s.label}</a> : <span key={s.label} className={s.on ? "on" : ""}>{s.label}</span>))}
     </div>
   );
 }

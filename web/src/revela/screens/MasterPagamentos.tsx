@@ -50,7 +50,7 @@ export function MasterPagamentosView({
         )}
       </MHead>
       <Tiles items={tiles} />
-      <div className="row" style={{ gap: "8px", margin: "4px 0 14px" }}>
+      <div className="row mchips" style={{ gap: "8px", margin: "4px 0 14px" }}>
         {chips.map((c) => <a key={c.label} className={c.on ? "chip on" : "chip"} href={c.href}>{c.label}</a>)}
       </div>
       {alerts}

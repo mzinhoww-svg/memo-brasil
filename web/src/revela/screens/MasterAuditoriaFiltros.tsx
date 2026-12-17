@@ -67,7 +67,7 @@ export interface AuditoriaFiltrosProps {
 export function AuditFilters({ cat = "admin", catHref, eventField = REF_FIELD }: Pick<AuditoriaFiltrosProps, "cat" | "catHref" | "eventField">) {
   return (
     <div className="row between" style={{ marginBottom: "14px" }}>
-      <div className="row" style={{ gap: "8px", margin: 0 }}>
+      <div className="row mchips" style={{ gap: "8px", margin: 0 }}>
         {AUDIT_CATEGORIES.map((c) => (catHref
           ? <a key={c.id} className={c.id === cat ? "chip on" : "chip"} href={catHref(c.id)}>{c.label}</a>
           : <span key={c.id} className={c.id === cat ? "chip on" : "chip"}>{c.label}</span>))}

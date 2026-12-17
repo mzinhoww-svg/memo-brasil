@@ -51,12 +51,12 @@ export const CRM_REF_SUMMARY: CrmSummary = { total: 5, whatsapp: 3, sem_whatsapp
 function Filters({ summary, query, live }: { summary: CrmSummary; query?: CrmQuery; live?: boolean }) {
   const items: { label: string; n: number; key?: CrmFilter }[] = [{ label: "Todos", n: summary.total }, ...CRM_FILTERS.map((k) => ({ label: CRM_FILTER_LABEL[k], n: summary[k], key: k }))];
   return (
-    <div className="row" style={{ gap: "8px", margin: "0 0 14px", flexWrap: "wrap" }}>
+    <div className="row mchips" style={{ gap: "8px", margin: 0, flexWrap: "wrap" }}>
       {items.map((c) => {
         const on = (query?.f ?? undefined) === c.key;
         return live
-          ? <a key={c.label} className={on ? "chip on" : "chip"} href={crmHref({ f: c.key, q: query?.q })}>{c.label} {fmt(c.n)}</a>
-          : <span key={c.label} className={on ? "chip on" : "chip"}>{c.label} {fmt(c.n)}</span>;
+          ? <a key={c.label} className={on ? "chip on" : "chip"} href={crmHref({ f: c.key, q: query?.q })} aria-current={on ? "true" : undefined}>{c.label} <b className="chip-n">{fmt(c.n)}</b></a>
+          : <span key={c.label} className={on ? "chip on" : "chip"}>{c.label} <b className="chip-n">{fmt(c.n)}</b></span>;
       })}
     </div>
   );
@@ -66,7 +66,7 @@ function Search({ query, live }: { query?: CrmQuery; live?: boolean }) {
   const input = (
     <label className="msearch" style={{ width: "100%", maxWidth: "360px", height: "36px" }}>
       <Ico n="search" />
-      <input key={query?.q ?? ""} name={live ? "q" : undefined} defaultValue={query?.q ?? ""} placeholder="Nome, e-mail, telefone ou evento" aria-label="Buscar anfitrião" maxLength={80} />
+      <input key={query?.q ?? ""} type="search" enterKeyHint="search" name={live ? "q" : undefined} defaultValue={query?.q ?? ""} placeholder="Nome, e-mail, telefone ou evento" aria-label="Buscar anfitrião" maxLength={80} />
     </label>
   );
   return live ? (
@@ -114,9 +114,12 @@ export function MasterAnfitrioesView({ rows = CRM_REF_ROWS, summary = CRM_REF_SU
   return (
     <>
       <MHead title="Anfitriões" caption={CAPTION} />
-      <div className="row between" style={{ alignItems: "flex-start", gap: "12px" }}>
+      <div className="row between mfilters" style={{ alignItems: "flex-start", gap: "12px", marginBottom: "14px" }}>
         <Filters summary={summary} query={query} live={live} />
-        <div className="row" style={{ gap: "8px" }}><Search query={query} live={live} /></div>
+        <div className="row" style={{ gap: "8px" }}>
+          <Search query={query} live={live} />
+          {live && (query?.q || query?.f) ? <a className="mclear" href={crmHref()}>Limpar</a> : null}
+        </div>
       </div>
       {state === "error"
         ? <MNote>Não foi possível carregar os anfitriões agora. Nada foi alterado.</MNote>
