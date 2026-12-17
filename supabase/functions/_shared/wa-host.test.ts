@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildHostMessage, eventLink, handleHostOptinRequest, hostSubjectId, parseHostSubject, recoveryLink, SALES_WA, type HostItem } from "./wa-host";
+import { brDeadline, buildHostMessage, eventLink, handleHostOptinRequest, hostLinkVariant, offerLink, hostSubjectId, parseHostSubject, recoveryLink, SALES_WA, type HostItem } from "./wa-host";
 import { parseSubjectId } from "./wa-optin";
 import { runDispatch } from "./wa-dispatch";
 
@@ -93,6 +93,31 @@ describe("ativação do evento grátis", () => {
     for (const k of ["ativ_criado", "ativ_3d", "ativ_vespera", "ativ_limite"]) {
       expect(buildHostMessage(ev(k), O)).not.toContain("5565999990000");
     }
+  });
+});
+
+describe("régua de ofertas, texto 1: presente do grátis", () => {
+  const of = (over: Partial<HostItem> = {}) =>
+    item({ kind: "oferta_presente", plan_code: null, offer_amount_cents: 1990, offer_list_cents: 2990, offer_expires_at: "2026-12-19T17:00:00Z", ...over });
+  it("preço do presente, preço cheio, prazo em Brasília e link do plano de 150", () => {
+    const t = buildHostMessage(of(), O)!;
+    expect(t).toBe(
+      'Oi, Ana! A câmera "Casamento Ana e Beto" está no plano grátis, com até 10 convidados.\n\n' +
+      "Se a festa for maior, separei um presente: até 150 convidados por R$ 19,90 em vez de R$ 29,90. Vale até sábado, 19/12, às 14h.\n\n" +
+      `Ativar o presente:\n${O}/painel/11111111-1111-4111-8111-111111111111/plano?plano=ate150&utm_source=whatsapp&utm_medium=oferta&utm_campaign=oferta_presente\n\n` +
+      `Dúvidas? Fale com a gente: ${SALES_WA}\nPara parar os avisos, responda SAIR.`,
+    );
+    expect(hostLinkVariant("oferta_presente")).toBe("plano");
+    expect(offerLink("", of())).toMatch(/^\/painel\/.+\/plano\?plano=ate150&/);
+  });
+  it("sem valores ou sem desconto: não manda", () => {
+    expect(buildHostMessage(of({ offer_amount_cents: null }), O)).toBeNull();
+    expect(buildHostMessage(of({ offer_amount_cents: 2990 }), O)).toBeNull();
+    expect(buildHostMessage(of({ offer_expires_at: null }), O)).toBeNull();
+  });
+  it("prazo: minutos quando houver e virada do dia no fuso de Brasília", () => {
+    expect(brDeadline("2026-12-18T02:30:00Z")).toBe("quinta, 17/12, às 23h30");
+    expect(brDeadline("x")).toBeNull();
   });
 });
 

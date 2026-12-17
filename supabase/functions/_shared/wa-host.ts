@@ -17,6 +17,8 @@ export function parseHostSubject(s: unknown): { userId: string } | null {
 export type HostItem = {
   id: number; kind: string; phone: string | null; host_name: string | null; event_id: string;
   event_title: string; event_code: string; plan_code: string | null; attempts: number;
+  /** só nas ofertas (kind oferta_*): prazo e valores do plano de 150 com o desconto, vindos do banco na retirada */
+  offer_expires_at?: string | null; offer_amount_cents?: number | null; offer_list_cents?: number | null;
 };
 
 const SAIR = "Para parar os avisos, responda SAIR.";
@@ -40,12 +42,32 @@ export function eventLink(origin: string, i: Pick<HostItem, "event_id" | "kind">
   return `${origin}/painel/${i.event_id}/${page}?${q.toString()}`;
 }
 
+/** Link do plano de 150 com a origem marcada (ofertas da régua). */
+export function offerLink(origin: string, i: Pick<HostItem, "event_id" | "kind">): string {
+  const q = new URLSearchParams({ plano: "ate150", utm_source: "whatsapp", utm_medium: "oferta", utm_campaign: i.kind });
+  return `${origin}/painel/${i.event_id}/plano?${q.toString()}`;
+}
+
+const brl = (cents: number) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
+const WEEKDAYS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+/** "sexta, 19/12, às 14h" (ou "às 14h30") no horário de Brasília (UTC-3, sem horário de verão desde 2019). */
+export function brDeadline(iso: string): string | null {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return null;
+  const d = new Date(t - 3 * 3600_000);
+  const dd = String(d.getUTCDate()).padStart(2, "0");
+  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const min = d.getUTCMinutes();
+  return `${WEEKDAYS[d.getUTCDay()]}, ${dd}/${mm}, às ${d.getUTCHours()}h${min ? String(min).padStart(2, "0") : ""}`;
+}
+
 /** Caminho (sem o domínio) da tela que a mensagem abre. null = tipo sem texto. */
 export function hostTarget(i: Pick<HostItem, "event_id" | "plan_code" | "kind">): string | null {
   switch (i.kind) {
     case "pedido_1h": case "pedido_24h": return recoveryLink("", i);
     case "ativ_criado": case "ativ_3d": case "ativ_vespera": return eventLink("", i, "qr");
     case "ativ_limite": return eventLink("", i, "plano");
+    case "oferta_presente": return offerLink("", i);
     default: return null;
   }
 }
@@ -55,7 +77,7 @@ export function hostLinkVariant(kind: string): "qr" | "plano" | "pagamento" | nu
   switch (kind) {
     case "pedido_1h": case "pedido_24h": return "pagamento";
     case "ativ_criado": case "ativ_3d": case "ativ_vespera": return "qr";
-    case "ativ_limite": return "plano";
+    case "ativ_limite": case "oferta_presente": return "plano";
     default: return null;
   }
 }
@@ -85,6 +107,13 @@ export function buildHostMessage(i: HostItem, origin: string, link?: string): st
     // limite do grátis atingido durante o evento (a oferta nasce no banco no mesmo instante e vale pelo menos 48 h)
     case "ativ_limite":
       return `Sua festa está bombando! 🎉 O plano grátis ${title ? `de "${title}" ` : ""}chegou ao limite de 10 convidados.\n\nLibere mais convidados e mais poses com desconto nas próximas 48 horas:\n${url}${foot}`;
+    // régua de ofertas, texto 1: presente de boas-vindas (só para quem marcou "Quero receber ofertas"; o banco confere na retirada)
+    case "oferta_presente": {
+      const amount = i.offer_amount_cents, list = i.offer_list_cents;
+      const until = i.offer_expires_at ? brDeadline(i.offer_expires_at) : null;
+      if (!amount || !list || amount >= list || !until) return null;
+      return `${greet(i.host_name)} A câmera ${nome} está no plano grátis, com até 10 convidados.\n\nSe a festa for maior, separei um presente: até 150 convidados por ${brl(amount)} em vez de ${brl(list)}. Vale até ${until}.\n\nAtivar o presente:\n${url}${foot}`;
+    }
     default:
       return null;
   }
