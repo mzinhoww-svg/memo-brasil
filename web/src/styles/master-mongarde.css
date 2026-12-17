@@ -176,3 +176,29 @@ html[data-mtheme="dark"] .dsk .mlogin-action .rv-google svg { background: var(--
   .dsk .mlogin { justify-content: center; padding-top: 32px; }
   .dsk .mlogin-card { padding: 44px 40px 26px; }
 }
+
+/* Filtros e busca das listas (revisão de 17/12/2026). Contagem do filtro mais leve que o nome; "Limpar" volta à lista inteira. */
+.dsk .chip-n { font-weight: 600; opacity: .55; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.dsk .chip.on .chip-n { opacity: .75; }
+.dsk .chip[aria-current] { cursor: default; }
+.dsk .msearch input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; }
+.dsk .mclear { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: var(--mg-pill); font: 600 14px/1 var(--font-sans);
+  color: var(--ink-muted); text-decoration: none; white-space: nowrap; }
+.dsk .mclear:hover { color: var(--ink); background: var(--surface-2); }
+/* Celular e tablet: busca em cima, em largura total; filtros numa linha só que rola de lado (antes quebravam em até 4 linhas e
+   empurravam a lista para baixo); abas (.seg) também rolam de lado em vez de espremer rótulo e número. */
+@media (max-width: 1023.98px) {
+  .dsk .mmain .mfilters { flex-direction: column-reverse; flex-wrap: nowrap; align-items: stretch !important; gap: 10px; }
+  .dsk .mmain .mfilters > .row { flex-wrap: nowrap; }
+  .dsk .mmain .mfilters .msearch { max-width: none !important; flex: 1; height: 44px !important; }
+  .dsk .mmain .mfilters > :not(.mchips) { width: 100%; }
+  .dsk .mmain .mclear { height: 44px; }
+  .dsk .mmain :is(.mchips, .row:has(> .chip)) { flex-wrap: nowrap !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    scrollbar-width: none; margin-inline: -16px; padding: 2px 16px; scroll-padding-inline: 16px;
+    mask-image: linear-gradient(to right, transparent, black 14px, black calc(100% - 28px), transparent); }
+  .dsk .mmain :is(.mchips, .row:has(> .chip))::-webkit-scrollbar { display: none; }
+  .dsk .mmain :is(.mchips, .row:has(> .chip)) > .chip { scroll-snap-align: start; flex: none; }
+  .dsk .mmain .seg { overflow-x: auto; scrollbar-width: none; }
+  .dsk .mmain .seg::-webkit-scrollbar { display: none; }
+  .dsk .mmain .seg > :is(a, span) { flex: 1 0 auto; white-space: nowrap; padding-inline: 14px; }
+}

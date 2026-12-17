@@ -7,6 +7,7 @@ import { resolve } from "node:path";
 import type { ReactElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { COMPONENTS } from "./index";
+const FILTER_UX = new Set(["mfilters", "mchips"]); // classes de comportamento dos filtros no celular (master-mongarde.css), não mudam o desenho
 
 afterEach(cleanup);
 const HTML = resolve(process.cwd(), "../design-system/revela/master/html");
@@ -15,7 +16,7 @@ const ref = (name: string) => new DOMParser().parseFromString(readFileSync(resol
 function sig(el: Element, out: string[] = [], depth = 0): string[] {
   const tag = el.tagName.toLowerCase();
   if (tag === "input" || tag === "style" || tag === "script" || el.hasAttribute("data-rsp")) return out; // data-rsp: peças só do app responsivo (botão de menu, fundo da gaveta)
-  const cls = [...el.classList].filter((c) => c !== "rv-rise").sort().join("."); // rv-rise = entrada animada dos cartões (convenção do master-kit)
+  const cls = [...el.classList].filter((c) => !FILTER_UX.has(c)).filter((c) => c !== "rv-rise").sort().join("."); // rv-rise = entrada animada dos cartões (convenção do master-kit)
   out.push(`${"  ".repeat(depth)}${tag}${cls ? "." + cls : ""}`);
   if (tag === "svg" || tag === "textarea") return out;
   let text = "";
