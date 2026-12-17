@@ -33,9 +33,9 @@ describe("decideConsoleAccess: permissão por papel", () => {
 
 describe("papéis × áreas do menu", () => {
   it("master abre tudo; Impressões só com a chave ligada", () => {
-    expect(visibleNav("master", { printedAlbum: true })).toHaveLength(14);
+    expect(visibleNav("master", { printedAlbum: true })).toHaveLength(15);
     const off = visibleNav("master", { printedAlbum: false });
-    expect(off).toHaveLength(13);
+    expect(off).toHaveLength(14);
     expect(off).not.toContain("impressoes");
   });
   it("support não vê Planos, Pagamentos, Cortesias, Impressões, Auditoria nem Configurações", () => {
@@ -70,8 +70,13 @@ describe("papéis × áreas do menu", () => {
 describe("menu do app × desenho de referência", () => {
   it("o desenho segue com os 13 itens; o app encaixa Acessos logo depois de Visão geral", () => {
     expect(MASTER_NAV).toHaveLength(13);
-    expect(MASTER_NAV_APP).toHaveLength(14);
-    expect(MASTER_NAV_APP.slice(0, 3).map((n) => n.id)).toEqual(["visao", "acessos", "eventos"]);
+    expect(MASTER_NAV_APP).toHaveLength(15);
+    expect(MASTER_NAV_APP.slice(0, 5).map((n) => n.id)).toEqual(["visao", "acessos", "eventos", "pessoas", "anfitrioes"]);
+  });
+  it("Anfitriões (CRM, com telefone) é só do master", () => {
+    expect(canOpen("master", "anfitrioes")).toBe(true);
+    expect(canOpen("support", "anfitrioes")).toBe(false);
+    expect(canOpen("auditor", "anfitrioes")).toBe(false);
   });
   it("support e auditor abrem Acessos (só leitura, números agregados)", () => {
     for (const r of ["master", "support", "auditor"] as const) expect(canOpen(r, "acessos")).toBe(true);

@@ -23,13 +23,14 @@ export const MASTER_NAV = [
 /** Itens que o app tem além dos 13 do desenho (as telas de referência não os trazem): entram no menu real, logo depois de "Visão geral". */
 export const MASTER_NAV_EXTRA = [
   { id: "acessos", label: "Acessos", icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>) },
+  { id: "anfitrioes", label: "Anfitriões", icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z" /><path d="M9 11h.01M12 11h.01M15 11h.01" /></svg>) },
 ] as const;
 export type MasterNavId = (typeof MASTER_NAV)[number]["id"] | (typeof MASTER_NAV_EXTRA)[number]["id"];
-/** Menu do app: os 13 do desenho com os extras encaixados (Acessos logo depois de Visão geral). */
-export const MASTER_NAV_APP = [MASTER_NAV[0], ...MASTER_NAV_EXTRA, ...MASTER_NAV.slice(1)] as const;
+/** Menu do app: os 13 do desenho com os extras encaixados (Acessos logo depois de Visão geral; Anfitriões, o CRM, logo depois de Pessoas). */
+export const MASTER_NAV_APP = [MASTER_NAV[0], MASTER_NAV_EXTRA[0], MASTER_NAV[1], MASTER_NAV[2], MASTER_NAV_EXTRA[1], ...MASTER_NAV.slice(3)] as const;
 
 /** Rotas reais de cada item do menu (as mesmas do console). */
 export const MASTER_HREF: Record<MasterNavId, string> = {
-  visao: "/master", acessos: "/master/acessos", eventos: "/master/eventos", pessoas: "/master/pessoas", planos: "/master/planos", pagamentos: "/master/pagamentos", cortesias: "/master/codigos",
+  visao: "/master", acessos: "/master/acessos", eventos: "/master/eventos", pessoas: "/master/pessoas", anfitrioes: "/master/anfitrioes", planos: "/master/planos", pagamentos: "/master/pagamentos", cortesias: "/master/codigos",
   impressoes: "/master/impressoes", revelacoes: "/master/revelacoes", moderacao: "/master/moderacao", saude: "/master/saude", lgpd: "/master/lgpd", auditoria: "/master/auditoria", configuracoes: "/master/configuracoes",
 };
