@@ -29,6 +29,11 @@ Deno.serve(async (req) => {
       }
       return data as "applied" | "stale" | "unknown_subject";
     },
+    applyLead: async (i) => {
+      const { data, error } = await admin.rpc("funnel_lead_confirm", { p_lead: i.leadId, p_at: i.at });
+      if (error) throw new Error("apply_lead");
+      return data as "applied" | "stale" | "unknown_subject";
+    },
     applyLogin: async (i) => {
       const { data, error } = i.type === "optin.confirmed"
         ? await admin.rpc("login_wa_confirm", { p_id: i.requestId, p_phone: i.phone })
