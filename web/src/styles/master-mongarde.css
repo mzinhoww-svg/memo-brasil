@@ -226,3 +226,20 @@ html[data-mtheme="dark"] .dsk .mlogin-action .rv-google svg { background: var(--
   .dsk .mreg-grid { grid-template-columns: 1fr; }
   .dsk .mreg-step .rv-toggle { transform: scale(1.1); }
 }
+
+/* Master · fotos de uma festa (/master/eventos/[id]/fotos): grade de miniaturas e visualização ampliada. */
+.mfotos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.mfotos__item { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--radius-md, 10px); overflow: hidden; background: var(--surface-2); cursor: zoom-in; }
+.mfotos__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mfotos__item:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+.mfotos__tag { position: absolute; left: 6px; bottom: 6px; font: 600 0.75rem/1 var(--font-sans); font-style: normal; padding: 4px 6px; border-radius: 6px; background: rgba(0, 0, 0, .72); color: white; }
+.mfotos__falta { display: grid; place-items: center; width: 100%; height: 100%; font: 500 0.75rem/1.2 var(--font-sans); color: var(--ink-muted); }
+.mfotos-pag { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.mfotos-ver { margin: auto; inset: 0; width: min(1100px, 96vw); max-height: 96vh; padding: 0; border: 0; border-radius: var(--radius-lg, 14px); background: var(--surface-1); color: var(--ink); }
+.mfotos-ver::backdrop { background: rgba(0, 0, 0, .8); }
+.mfotos-ver__box { display: flex; flex-direction: column; max-height: 96vh; }
+.mfotos-ver__img { flex: 1; min-height: 0; display: grid; place-items: center; background: black; }
+.mfotos-ver__img img { max-width: 100%; max-height: calc(96vh - 96px); object-fit: contain; display: block; }
+.mfotos-ver__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+.mfotos-ver__meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+@media (max-width: 640px) { .mfotos { grid-template-columns: repeat(3, 1fr); gap: 4px; } .mfotos__item { border-radius: 6px; } }

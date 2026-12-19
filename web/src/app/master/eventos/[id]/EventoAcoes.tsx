@@ -34,6 +34,7 @@ export function EventoAcoes({ eventId, title, isTest, photos, master, canReveal,
   return (
     <>
       <Link className="rv-btn rv-btn--sm" href="/master/eventos"><Ico n="back" />Voltar</Link>
+      {master && <Link className="rv-btn rv-btn--sm" href={`/master/eventos/${eventId}/fotos`}><Ico n="photo" />Ver fotos</Link>}
       {master && !isTest && <button type="button" className="rv-btn rv-btn--sm" onClick={() => setSheet("mark")}><FlagIcon />Marcar como teste</button>}
       {master && isTest && <button type="button" className="rv-btn rv-btn--sm" onClick={() => setSheet("unmark")}><FlagIcon />Desmarcar teste</button>}
       {master && isTest && <button type="button" className="rv-btn rv-btn--sm" style={{ color: "var(--danger)" }} onClick={() => setSheet("delete")}><Ico n="trash" />Excluir evento de teste</button>}
