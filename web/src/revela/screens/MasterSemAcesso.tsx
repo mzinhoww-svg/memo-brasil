@@ -15,6 +15,8 @@ export interface SemAcessoProps {
   emailExample?: string;
   /** Linhas da matriz (padrão: a do desenho). */
   rows?: readonly MatrixRow[];
+  /** Linha extra no fim do grupo (no app: sair e entrar com outra conta). */
+  extraRow?: ReactNode;
 }
 
 /** A matriz do desenho (proposta). A do app é `ROLE_MATRIX`; a diferença está em DIVERGENCIAS.md. */
@@ -41,7 +43,7 @@ function CellView({ v }: { v: Cell }): ReactNode {
 export function MasterSemAcessoView({
   caption = "Esta área é só para master", title = "Seu papel é support",
   text = "Você entra no console para consultar e atender. E-mails aparecem mascarados e as ações sensíveis ficam com o master.",
-  emailExample = "a***@email.com", rows = REF_MATRIX,
+  emailExample = "a***@email.com", rows = REF_MATRIX, extraRow,
 }: SemAcessoProps) {
   return (
     <>
@@ -68,6 +70,7 @@ export function MasterSemAcessoView({
               <Ico n="user" />
               <div className="rv-row__text">Quem pode ampliar seu acesso<span className="rv-row__meta">Um master, em Pessoas › Equipe</span></div>
             </div>
+            {extraRow}
           </div>
         </MCard>
         <MCard style={{ paddingBottom: "8px" }}>
@@ -99,7 +102,7 @@ const COPY: Record<PlatformRole | "none", { title: string; text: string; email: 
 };
 
 /** M32 no app: conteúdo (o layout já traz a moldura). `role` null = conta sem papel de plataforma. */
-export function MasterAcessoLimitado({ role, caption }: { role: PlatformRole | null; caption?: string }) {
+export function MasterAcessoLimitado({ role, caption, extraRow }: { role: PlatformRole | null; caption?: string; extraRow?: ReactNode }) {
   const c = COPY[role ?? "none"];
-  return <MasterSemAcessoView caption={caption ?? (role ? "Esta área é só para master" : "Acesso restrito à equipe da plataforma")} title={c.title} text={c.text} emailExample={c.email} rows={ROLE_MATRIX} />;
+  return <MasterSemAcessoView caption={caption ?? (role ? "Esta área é só para master" : "Acesso restrito à equipe da plataforma")} title={c.title} text={c.text} emailExample={c.email} rows={ROLE_MATRIX} extraRow={extraRow} />;
 }

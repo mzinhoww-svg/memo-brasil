@@ -158,3 +158,17 @@
   .mmods { grid-template-columns: repeat(4, 1fr); }
   .kv > div { grid-template-columns: 150px 1fr; }
 }
+
+/* ---- sair da conta: botão de ícone no cartão do operador ---- */
+.muser > div { flex: 1; }
+.msair { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-left: auto; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink-muted); cursor: pointer; }
+.msair svg { width: 20px; height: 20px; }
+.msair:hover { background: var(--surface-1); color: var(--ink); }
+.msair:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.msair:disabled { opacity: .5; cursor: progress; }
+@media (min-width: 1024px) {
+  :is(.dsk[data-rail="1"], html[data-mrail="1"] .dsk:not([data-rail])) .muser { flex-direction: column; gap: 6px; }
+  :is(.dsk[data-rail="1"], html[data-mrail="1"] .dsk:not([data-rail])) .msair { margin-left: 0; }
+}
+.msair-linha { width: 100%; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.msair-linha:disabled { opacity: .5; cursor: progress; }

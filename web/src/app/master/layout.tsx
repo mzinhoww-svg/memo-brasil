@@ -9,6 +9,7 @@ import "@/styles/admin.css";
 import { MasterLogin } from "@/revela/screens/MasterLogin";
 import { MasterLoginAction } from "./MasterLogin";
 import { MasterShell } from "./MasterNav";
+import { MasterSair } from "./MasterSair";
 
 export const metadata: Metadata = { title: "Administração da plataforma", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic"; // a autorização é resolvida no servidor a cada requisição
@@ -32,7 +33,7 @@ export default async function MasterLayout({ children }: { children: React.React
     return (
       <div id="conteudo-admin">
         <script dangerouslySetInnerHTML={{ __html: MASTER_BOOT_SCRIPT }} />
-        <MasterFrame user={{ name, role: "Sem papel no console" }}><MasterAcessoLimitado role={null} /></MasterFrame>
+        <MasterFrame user={{ name, role: "Sem papel no console" }} userAction={<MasterSair />}><MasterAcessoLimitado role={null} extraRow={<MasterSair linha />} /></MasterFrame>
       </div>
     );
   }
@@ -41,7 +42,7 @@ export default async function MasterLayout({ children }: { children: React.React
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: MASTER_BOOT_SCRIPT }} />
-      <MasterShell user={{ name, role: ROLE_LABEL[role] }} env={env} visible={visibleNav(role, { printedAlbum: printed })}>
+      <MasterShell user={{ name, role: ROLE_LABEL[role] }} env={env} visible={visibleNav(role, { printedAlbum: printed })} userAction={<MasterSair />}>
         <div id="conteudo-admin">{children}</div>
       </MasterShell>
     </>
