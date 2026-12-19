@@ -17,7 +17,7 @@ export function currentOf(path: string): AppNavId {
 }
 
 /** Moldura do Master (menu lateral + barra de cima) em volta de cada página; o item atual vem da URL. */
-export function MasterShell({ user, env, visible, children }: { user: MasterUser; env: string; visible: readonly AppNavId[]; children: ReactNode }) {
+export function MasterShell({ user, env, visible, children, userAction }: { user: MasterUser; env: string; visible: readonly AppNavId[]; children: ReactNode; userAction?: ReactNode }) {
   const path = usePathname() ?? "/master";
-  return <MasterFrame links current={currentOf(path)} user={user} env={env} visible={visible}>{children}</MasterFrame>;
+  return <MasterFrame links current={currentOf(path)} user={user} env={env} visible={visible} userAction={userAction}>{children}</MasterFrame>;
 }

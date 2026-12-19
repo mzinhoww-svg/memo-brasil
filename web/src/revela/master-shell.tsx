@@ -153,7 +153,7 @@ export function ThemeToggle() {
 }
 
 /** Menu lateral do Master. `visible` (só no app) restringe os itens: o layout tira o que o papel não abre e "Impressões" quando a chave `printed_album` está desligada. */
-export function MasterAside({ current, links = false, user = { name: "Marcos", role: "Administrador · master" }, visible }: { current?: MasterNavId; links?: boolean; user?: MasterUser; visible?: readonly MasterNavId[] }) {
+export function MasterAside({ current, links = false, user = { name: "Marcos", role: "Administrador · master" }, visible, userAction }: { current?: MasterNavId; links?: boolean; user?: MasterUser; visible?: readonly MasterNavId[]; userAction?: ReactNode }) {
   const m = useMasterMenu();
   const items = visible ? MASTER_NAV_APP.filter((n) => visible.includes(n.id)) : [...MASTER_NAV]; // sem `visible` = desenho de referência (13 itens)
   const hidden = !m.desktop && !m.drawerOpen;
@@ -177,6 +177,7 @@ export function MasterAside({ current, links = false, user = { name: "Marcos", r
           <b>{user.name}</b>
           <span>{user.role}</span>
         </div>
+        {userAction}
       </div>
     </aside>
   );

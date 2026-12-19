@@ -1,3 +1,4 @@
+import { MasterSair } from "@/app/master/MasterSair";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { devToolsEnabled } from "@/lib/dev-tools";
@@ -16,7 +17,7 @@ export default function DevMasterMenu() {
   return (
     <>
     <script dangerouslySetInnerHTML={{ __html: RAIL_BOOT_SCRIPT }} />
-    <MasterFrame links current="eventos" env="sandbox" user={{ name: "Marcos", role: "Administrador · master" }}>
+    <MasterFrame links current="eventos" env="sandbox" user={{ name: "Marcos", role: "Administrador · master" }} userAction={<MasterSair />}>
       <MHead title="Eventos" caption="Moldura de teste do menu responsivo"><BtnLink href="#" icon="download">Exportar CSV</BtnLink></MHead>
       <Tiles items={[{ label: "Eventos", value: "263" }, { label: "Fotos", value: "12.480" }, { label: "Receita", value: "R$ 18.420,00" }, { label: "Pix abertos", value: "7" }]} />
       <MCard>

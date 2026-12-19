@@ -74,10 +74,10 @@ export function MasterTop({ env = "production", q, links = false }: { env?: stri
 }
 
 /** Moldura de uma tela do Master. Nas telas do desenho (`/dev/revela`) traz o menu e a barra; no app, o layout monta a moldura uma vez. */
-export function MasterFrame({ current, children, links = false, user, env, q, visible }: { current?: AppNavId; children: ReactNode; links?: boolean; user?: MasterUser; env?: string; q?: string; visible?: readonly AppNavId[] }) {
+export function MasterFrame({ current, children, links = false, user, env, q, visible, userAction }: { current?: AppNavId; children: ReactNode; links?: boolean; user?: MasterUser; env?: string; q?: string; visible?: readonly AppNavId[]; userAction?: ReactNode }) {
   return (
     <MasterChrome>
-      <MasterAside current={current} links={links} user={user} visible={visible} />
+      <MasterAside current={current} links={links} user={user} visible={visible} userAction={userAction} />
       <main className="mmain">
         <MasterTop env={env} q={q} links={links} />
         {children}

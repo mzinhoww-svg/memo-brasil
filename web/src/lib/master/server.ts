@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { backendStatus } from "@/lib/supabase/env";
 import { serverSupabase } from "@/lib/supabase/server";
+import { visibleEmail } from "@/features/whatsapp/technical-email";
 import { decideConsoleAccess, type MasterAccess, type PlatformRole } from "./access";
 
 type Sb = Awaited<ReturnType<typeof serverSupabase>>;
@@ -18,7 +19,9 @@ async function masterAccessUncached(): Promise<MasterSession> {
   const rpc = data.user && !data.user.is_anonymous ? await sb.rpc("current_platform_role") : null;
   const decided = decideConsoleAccess({ backend, user: data.user, rpcRole: rpc && !rpc.error && typeof rpc.data === "string" ? rpc.data : null });
   const meta = (data.user?.user_metadata ?? {}) as { full_name?: string; name?: string };
-  const name = meta.full_name || meta.name || data.user?.email?.split("@")[0] || "Operador";
+  // conta do login por WhatsApp tem e-mail técnico (tel-<uuid>@retorno.invalid): não mostrar o id no cartão do operador
+  const email = data.user?.email;
+  const name = meta.full_name || meta.name || visibleEmail(email)?.split("@")[0] || (email ? "Conta do WhatsApp" : "Operador");
   return { ...decided, sb: decided.access === "ok" ? sb : null, user: data.user ? { name } : null };
 }
 
