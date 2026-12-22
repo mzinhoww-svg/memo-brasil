@@ -26,8 +26,8 @@ function decodePng(bytes: Buffer, onWhite = false) {
 }
 
 const SCREENS: [string, string, string][] = [
-  ["convite", "Baixar QR code", "17k"],
-  ["qr", "Baixar QR code", "25"],
+  ["convite", "Só o QR code", "17k"],
+  ["qr", "Só o QR code", "25"],
   ["compartilhar", "Baixar QR code", "26"],
 ];
 
@@ -83,6 +83,18 @@ for (const [route, button, tela] of SCREENS) {
   });
 }
 
+test("placa de mesa: PNG A5 a 300 pontos, nas quatro cores, com o QR que lê a URL do evento", async ({ page }) => {
+  const { url } = await open(page, "qr");
+  for (const cor of ["Azul", "Laranja", "Branca", "Preta"]) {
+    await page.getByRole("radio", { name: cor }).check({ force: true });
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Baixar a placa" }).click()]);
+    expect(dl.suggestedFilename()).toBe("placa-ana-e-rui.png");
+    const { png, text } = decodePng(fs.readFileSync((await dl.path())!));
+    expect([png.width, png.height]).toEqual([1748, 2480]);
+    expect(text, cor).toBe(url);
+  }
+});
+
 test("iOS: usa o Web Share de arquivo (Salvar em Arquivos) em vez do link de download", async ({ browser }) => {
   const ctx = await browser.newContext({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1", viewport: { width: 390, height: 800 } });
   const page = await ctx.newPage();
@@ -93,7 +105,7 @@ test("iOS: usa o Web Share de arquivo (Salvar em Arquivos) em vez do link de dow
     Object.defineProperty(navigator, "share", { value: async (d: { files: File[] }) => { w.__shared.push(...d.files.map((f) => ({ name: f.name, type: f.type, size: f.size }))); }, configurable: true });
   });
   await open(page, "convite", "Festa da Júlia");
-  await page.getByRole("button", { name: "Baixar QR code", exact: true }).click();
+  await page.getByRole("button", { name: "Só o QR code", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "SVG (vetorial)" }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { __shared: unknown[] }).__shared.length)).toBe(1);
   const shared = await page.evaluate(() => (window as unknown as { __shared: { name: string; type: string }[] }).__shared[0]);

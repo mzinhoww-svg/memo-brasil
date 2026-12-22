@@ -112,15 +112,15 @@ for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 640 }]) {
     await page.getByRole("button", { name: "Voltar" }).click();
     await page.waitForURL(/\/eventos$/);
 
-    // QR para as mesas: título do quadro, seta para Convites, modelos, proporção e o botão principal no rodapé fixo, à vista sem rolar
+    // QR para as mesas: título do quadro, seta para Convites, prévia, texto e o botão principal no rodapé fixo, à vista sem rolar
     await page.goto(`${base}/qr`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("QR para as mesas");
     await expect(abas).toBeHidden();
-    await expect(page.getByRole("group", { name: "Modelos do cartão de mesa" })).toBeVisible();
+    await expect(page.getByLabel("Frase grande")).toBeVisible();
     await expect(page.getByRole("button", { name: "Fechar" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Voltar" })).toHaveCount(1);
-    const baixar = page.locator(".pf-foot").getByRole("button", { name: "Baixar QR code" });
+    const baixar = page.locator(".pf-foot").getByRole("button", { name: "Baixar a placa" });
     await expect(baixar).toBeInViewport({ ratio: 1 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
     await page.getByRole("button", { name: "Voltar" }).click();

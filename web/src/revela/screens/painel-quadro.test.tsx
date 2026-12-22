@@ -12,23 +12,19 @@ const frame = (title: string, ui: React.ReactNode) => <PainelFrame title={title}
 const foot = (c: HTMLElement) => c.querySelector<HTMLElement>(".pf-foot")!;
 
 describe("telas do desenho dentro do quadro do painel: título único e sem cabeçalho repetido", () => {
-  it("QRConvite: sem seta própria, 'Modelo X de N' e Proporção ficam, o botão vai para o rodapé fixo", () => {
-    const onDownload = vi.fn();
-    const { container } = render(frame("QR para as mesas", <QRConvite onDownload={onDownload} />));
+  it("QRConvite: sem seta própria e com o botão de baixar no rodapé fixo", () => {
+    const onBaixar = vi.fn();
+    const { container } = render(frame("QR para as mesas", <QRConvite onBaixar={onBaixar} />));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.queryByRole("button", { name: "Fechar" })).toBeNull();
-    expect(screen.getByText("Modelo 2 de 4")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Proporção/ })).toBeInTheDocument();
-    expect(screen.getByRole("group", { name: "Modelos do cartão de mesa" })).toBeInTheDocument();
-    const download = within(foot(container)).getByRole("button", { name: /Baixar QR code/ });
-    download.click();
-    expect(onDownload).toHaveBeenCalledWith(2);
+    within(foot(container)).getByRole("button", { name: "Baixar a placa" }).click();
+    expect(onBaixar).toHaveBeenCalled();
   });
 
-  it("QRConvite fora do quadro mantém o desenho: seta Fechar e o botão no fim da tela", () => {
+  it("QRConvite fora do quadro tem a saída própria e o botão no fim da tela", () => {
     const { container } = render(<QRConvite />);
     expect(screen.getByRole("button", { name: "Fechar" })).toBeInTheDocument();
-    expect(container.querySelector(".scr .safe")?.lastElementChild).toContainElement(screen.getByRole("button", { name: /Baixar QR code/ }));
+    expect(container.querySelector(".scr .safe")?.lastElementChild).toContainElement(screen.getByRole("button", { name: "Baixar a placa" }));
   });
 
   it("PainelResumo: a ação Ajustes sobe para o cabeçalho do quadro; o nome do evento é o h1 do quadro, sem h1 repetido", () => {

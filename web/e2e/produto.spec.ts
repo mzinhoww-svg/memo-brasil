@@ -61,11 +61,13 @@ test("excluir foto e remover momento pedem confirmação; só removem depois de 
   await expect(page.getByRole("button", { name: /O sim/ })).toHaveCount(0);
 });
 
-test("QR das mesas: cartão com a redação do modelo, 4 modelos e download por mesa", async ({ page }) => {
+test("QR das mesas: o texto da placa muda e continua lá depois de recarregar", async ({ page }) => {
   const { id } = await createViaWizard(page, { reveal: "desligada", title: "Cards", shots: "10" });
   await page.goto(`/painel/${id}/qr`);
-  await expect(page.getByText(/Aponte a câmera do celular para o código, pegue a câmera do .+ e fotografe a festa pelo seu olhar\. Você tem 10 poses\./)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Proporção" })).toBeVisible();
+  await page.getByLabel("Frase grande").fill("Mesa da Vó Nena");
+  await expect(page.getByRole("img", { name: /^Prévia: Mesa da Vó Nena/ })).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Frase grande")).toHaveValue("Mesa da Vó Nena");
 });
 
 test("painel mostra exatamente um h1 em cada tela", async ({ page }) => {

@@ -91,3 +91,34 @@
 .wz .rv-choice { min-height: 72px; font-size: 1rem; }
 .wz .rv-choice small { font-size: 0.875rem; }
 .entrar-camera { width: 200px; margin: 0 auto; }
+
+/* ---------- placa de mesa e convite ---------- */
+.placa-mesa { display: grid; gap: var(--space-5); padding-bottom: var(--space-4); }
+.placa-previa { display: grid; justify-items: center; padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-2); }
+.placa-previa canvas { width: min(270px, 78%); height: auto; border-radius: 6px; box-shadow: var(--shadow-print); }
+.placa-previa p { margin: var(--space-3) 0 0; }
+.placa-campos { display: grid; gap: var(--space-4); min-width: 0; align-content: start; }
+.placa-campo { display: grid; gap: var(--space-2); }
+.placa-campo label, .placa-cores legend { padding: 0; font: 700 1rem/1.25 var(--font-sans); }
+.placa-campo textarea, .placa-campo select { width: 100%; min-height: 52px; padding: var(--space-3) var(--space-4); border: 1.5px solid var(--line-strong, var(--ink-muted)); border-radius: var(--radius-md); background: var(--surface-1); color: var(--ink); font: 500 1rem/1.4 var(--font-sans); resize: vertical; }
+.placa-campo span, .placa-nota { margin: 0; font: 400 0.875rem/1.4 var(--font-sans); color: var(--ink-muted); }
+.placa-ideias { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.placa-ideias .rv-chip { height: auto; min-height: 44px; white-space: normal; text-align: left; line-height: 1.25; }
+.placa-cores { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.placa-cores legend { margin-bottom: var(--space-2); }
+.placa-cores label { position: relative; display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-1); border-radius: var(--radius-md); font: 600 0.875rem/1.2 var(--font-sans); cursor: pointer; }
+.placa-cores input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.placa-cores i { width: 44px; height: 44px; border-radius: 50%; background: var(--guardado); box-shadow: inset 0 0 0 1.5px var(--line-strong, var(--ink-muted)); }
+.placa-cores [data-cor="laranja"] i { background: var(--revelado); }
+.placa-cores [data-cor="branca"] i { background: var(--white-1); }
+.placa-cores [data-cor="preta"] i { background: var(--sobre-fase); }
+.placa-cores label:has(:checked) { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--ink); }
+.placa-cores label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.placa-acoes { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
+.placa-acoes .rv-btn { height: auto; min-height: 56px; white-space: normal; }
+@media (max-width: 359px) { .placa-acoes { grid-template-columns: 1fr; } }
+@media (min-width: 900px) {
+  .placa-mesa { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .placa-previa { position: sticky; top: calc(var(--pf-top, 112px) + var(--space-4)); }
+  .placa-previa canvas { width: min(400px, 86%); }
+}
