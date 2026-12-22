@@ -66,10 +66,10 @@ export function Topo({ inviteHref = "/entrar#codigo", banner, actions, gratisAte
             {/* O h1 não muda (especificação). A frase grande troca com a demonstração, então fica fora da leitura de tela. */}
             <h1 className="rv-sr-only">A câmera dos convidados para o seu evento.</h1>
             <div className="nv-titulo" aria-hidden="true" data-testid="frase-do-topo">
-              <p data-on={!revelada || undefined}>Todo mundo fotografa. Ninguém espia.</p>
+              <p data-on={!revelada || undefined}>Todos fotografam. Ninguém espia.</p>
               <p data-on={revelada || undefined}>Pronto. Agora todo mundo vê.</p>
             </div>
-            <p className="nv-sub">A câmera descartável <span>{evento.frase}</span>, no celular de cada convidado e sem app. As fotos só aparecem na hora que você marcar, todas juntas.</p>
+            <p className="nv-sub">A câmera descartável <span>{evento.frase}</span>, no celular de cada convidado, sem app.</p>
             <div className="nv-acoes">{actions}</div>
             {gratisAte ? <p className="nv-nota">Grátis até {gratisAte} convidados.</p> : null}
             {!hideLegal && <p className="nv-nota">Ao continuar, você aceita os <Link href="/termos">Termos</Link> e a <Link href="/privacidade">Privacidade</Link>.</p>}

@@ -12,6 +12,7 @@ import { isUuid, useClock, useEventData } from "@/features/app/hooks";
 import { copyFor } from "@/features/app/copy";
 import { useApp } from "@/features/app/provider";
 import { AdminProvider } from "@/features/admin/context";
+import { nomeDaRota } from "@/revela/linha-titulo";
 
 export const SECTIONS = [
   { slug: "", label: "Visão geral", short: "Geral" },
@@ -95,7 +96,7 @@ export function PainelShell({ children }: { children: ReactNode }) {
   if (!ready || data.loading) {
     if (FULLSCREEN.test(path)) return <main className="painel-scope"><ScreenSkeleton variant="lista" label="Abrindo pagamento…" /></main>;
     // toda rota abre no quadro (cabeçalho e abas já na tela) com o esqueleto do corpo
-    return <PainelFrame title={route.title} backHref={backHref} tabs={frameTabs(base, path)}><PainelBodySkeleton variant={slug === "conteudo" ? "grade" : "lista"} /></PainelFrame>;
+    return <PainelFrame title={route.title} nome={nomeDaRota(path)} backHref={backHref} tabs={frameTabs(base, path)}><PainelBodySkeleton variant={slug === "conteudo" ? "grade" : "lista"} /></PainelFrame>;
   }
   if (data.error) return status(<div className="app-screen">
     <h2 className="titulo-tela app-h1">{data.error === "forbidden" || data.error === "unauthorized" ? "Não foi possível confirmar seu acesso." : "Não deu para carregar o evento."}</h2>
@@ -136,5 +137,5 @@ export function PainelShell({ children }: { children: ReactNode }) {
   const fase = faseDe(computeRevealStatus(event, now));
   if (FULLSCREEN.test(path)) return <AdminProvider value={ctx}><main className="painel-scope" data-fase={fase}>{children}</main></AdminProvider>;
   const title = slug ? route.title : event.title; // a visão geral leva o nome do evento no lugar do título
-  return <AdminProvider value={ctx}><PainelFrame title={title} eventName={slug ? event.title : undefined} backHref={backHref} tabs={frameTabs(base, path, pending)} fase={fase}>{children}</PainelFrame></AdminProvider>;
+  return <AdminProvider value={ctx}><PainelFrame title={title} nome={nomeDaRota(path)} eventName={slug ? event.title : undefined} backHref={backHref} tabs={frameTabs(base, path, pending)} fase={fase}>{children}</PainelFrame></AdminProvider>;
 }

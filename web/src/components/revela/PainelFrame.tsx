@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BackButton, PainelEmbedContext, PainelSlotsContext, type PainelSlots } from "@/revela/painel-ui";
+import { LinhaTitulo, voltarParaLista } from "@/revela/linha-titulo";
 import type { Fase } from "@/domain/reveal";
 import { CountBadge } from "./CountBadge";
 
@@ -12,6 +13,8 @@ export interface PainelTab { href: string; label: string; current: boolean; coun
 export interface PainelFrameProps {
   /** Título único da tela (o único `h1`). */
   title: string;
+  /** Liga o título à linha que abriu a tela (ver revela/linha-titulo.tsx). */
+  nome?: string;
   /** Nome do evento, em letra pequena sob o título. */
   eventName?: string;
   /** Rota pai: a seta leva para lá (nunca o histórico do navegador). */
@@ -28,8 +31,13 @@ export interface PainelFrameProps {
  * Quadro mobile único das telas do painel: cabeçalho e abas fixos no topo (com a área segura), corpo com respiro
  * para a barra do navegador e rodapé fixo opcional (`PainelFoot`). Coluna de 480 px em qualquer largura.
  */
-export function PainelFrame({ title, eventName, backHref, backLabel = "Voltar", tabs, fase, children }: PainelFrameProps) {
+export function PainelFrame({ title, nome, eventName, backHref, backLabel = "Voltar", tabs, fase, children }: PainelFrameProps) {
   const router = useRouter();
+  const voltar = () => {
+    // a lista se recoloca na linha tocada; sem ela, a rota abre do alto como sempre
+    if (voltarParaLista(backHref, window.location.pathname)) router.push(backHref, { scroll: false });
+    else router.push(backHref);
+  };
   const topRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
   const [foot, setFoot] = useState<HTMLElement | null>(null);
@@ -78,9 +86,9 @@ export function PainelFrame({ title, eventName, backHref, backLabel = "Voltar", 
     <main className="pf" data-fase={fase}>
       <div ref={topRef} className="pf-top no-print">
         <header className="pf-head">
-          <BackButton label={backLabel} onBack={() => router.push(backHref)} />
+          <BackButton label={backLabel} onBack={voltar} />
           <div className="pf-heading">
-            <h1 className="pf-title">{title}</h1>
+            <LinhaTitulo nome={nome}><h1 className="pf-title">{title}</h1></LinhaTitulo>
             {eventName && <p className="pf-sub">{eventName}</p>}
           </div>
           <div className="pf-action" ref={setAction} />

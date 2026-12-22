@@ -14,7 +14,7 @@ export function CameraPronta({ name = "Ana & Leo", cam = "/revela/ref/camera-cas
   useMomentOnce(true, () => { if (canvas.current) void confetti(canvas.current, { mode: "burst", origin: { x: 0.5, y: 0.5 } }); });
   return (
     <>
-    <div className="scr">
+    <div className="scr scr--festa">
       <canvas ref={canvas} className="rvm-fx" aria-hidden="true" data-testid="confete" />
       <div className="safe" style={{ "textAlign": "center", "alignItems": "center", "position": "relative" }}>
         <div className="grow" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center", "margin": "0 -30px" }}>

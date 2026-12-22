@@ -1,5 +1,6 @@
 import { MasterState, MasterStatePage } from "@/revela/master";
 import { MasterVisaoAtividadeView, type AtividadeRow } from "@/revela/screens/MasterVisaoAtividade";
+import { AtividadePeriodo } from "@/revela/master/atividade";
 import { ExportSheetButton } from "./ExportSheetButton";
 import { brl } from "./billing";
 import { requireRole, rpc, type Load } from "./data";
@@ -47,7 +48,7 @@ export async function VisaoGeralConteudo({ searchParams }: { searchParams: Searc
   const series = m.state === "ok" ? m.data.series.slice(-dias) : [];
   const totals = { ev: sum(series.map((d) => d.eventsCreated)), jo: sum(series.map((d) => d.participantsJoined)), ph: sum(series.map((d) => d.photosUploaded)), fa: sum(series.map((d) => d.uploadsFailed)) };
   if (m.state === "ok" && totals.ev + totals.jo + totals.ph + totals.fa === 0) {
-    return <MasterStatePage area="Visão geral" variant="empty" caption={caption} title="Sem atividade neste período" text="Nenhum evento, entrada ou foto nos dias escolhidos." actions={exportAction} />;
+    return <MasterStatePage area="Visão geral" variant="empty" caption={caption} title="Sem atividade neste período" text="Nenhum evento, entrada ou foto nos dias escolhidos." actions={exportAction} tabs={<AtividadePeriodo days={dias} mode={mode} />} />;
   }
 
   const k = o.data.kpis;
@@ -67,7 +68,6 @@ export async function VisaoGeralConteudo({ searchParams }: { searchParams: Searc
       ? { label: "Pedidos pendentes", value: nf(pend?.count ?? 0), note: pend?.count ? "Pix aguardando" : "nada aguardando" }
       : { label: "Pedidos pendentes", value: "—", note: s.state === "denied" ? "só para master" : "não carregou" },
   ];
-  const href = (d: number, v: string) => `/master?dias=${d}${v === "tabela" ? "&vista=tabela" : ""}`;
   const falhas = series.map((d) => d.uploadsFailed);
   const rows: AtividadeRow[] = [...series].reverse().map((d) => ({
     key: d.day, cells: [weekdayDay(d.day), nf(d.eventsCreated), nf(d.participantsJoined), nf(d.photosUploaded), nf(d.uploadsFailed)], failuresBad: failureSpike(d.uploadsFailed, falhas),
@@ -75,7 +75,7 @@ export async function VisaoGeralConteudo({ searchParams }: { searchParams: Searc
   return (
     <MasterVisaoAtividadeView
       caption={caption}
-      tiles={tiles} days={dias} mode={mode} periodHref={(d) => href(d, mode)} modeHref={(v) => href(dias, v)} exportAction={exportAction}
+      tiles={tiles} days={dias} mode={mode} live exportAction={exportAction}
       activityState={m.state === "ok" ? undefined : BLOCK_STATE(m)}
       series={[
         { label: "Eventos criados", total: nf(totals.ev), bars: barsOf(series.map((d) => d.eventsCreated)) },

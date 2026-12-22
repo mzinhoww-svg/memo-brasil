@@ -1,0 +1,41 @@
+/* Movimento entre telas: o que é a mesma coisa em outro lugar anda até lá, em vez de sumir e aparecer.
+   As curvas e durações são as do kit (revela-motion.css). Com "reduzir movimento" nada daqui anima: a tela troca na hora. */
+
+/* a camada da transição não segura o toque: a tela nova já responde */
+::view-transition { pointer-events: none; }
+
+/* ---------- assistente: a câmera aproxima até o rótulo, e o rótulo volta a ser câmera ---------- */
+.wz-camera .rv-cam3d img, .namepreview { view-transition-name: rv-rotulo; }
+[data-dir="rotulo"] .rv-cam-in { animation: none; }
+::view-transition-group(rv-rotulo) { animation-duration: var(--rv-t-slow); animation-timing-function: var(--rv-ease-inout); z-index: 1; }
+::view-transition-image-pair(rv-rotulo) { overflow: clip; border-radius: 10px; }
+::view-transition-old(rv-rotulo), ::view-transition-new(rv-rotulo) { width: 100%; height: 100%; object-fit: cover; animation-duration: var(--rv-t-slow); }
+/* campos de texto começam no alto e usam a largura toda; o centralizado do corpo é para as câmeras */
+.sheet-body--campos { align-items: stretch; justify-content: flex-start; gap: 12px; padding-top: 14px; }
+.sheet-body--campos .namepreview { margin-top: 0; }
+
+/* ---------- a linha tocada vira o título da tela ---------- */
+::view-transition-group(.rv-titulo) { animation-duration: var(--rv-t-base); animation-timing-function: var(--rv-ease-out); z-index: 2; }
+::view-transition-old(.rv-titulo), ::view-transition-new(.rv-titulo) { width: auto; height: 100%; animation-duration: var(--rv-t-base); }
+
+/* Master: o nome na tabela e no alto da ficha é uma peça só */
+.mnome { display: inline-block; max-width: 100%; }
+
+/* ---------- Master: a barra vai do valor antigo ao novo quando o período muda ---------- */
+.mminis .bars i { transition: height var(--rv-t-slow) var(--rv-ease-out); }
+.mminis { transition: opacity var(--rv-t-fast) linear; }
+.mminis[aria-busy="true"] { opacity: .6; }
+@starting-style { .mminis .bars i { height: 0; } }
+
+/* ---------- o confete da festa cai atrás do texto e dos botões (o .safe fica em 1) ---------- */
+.scr--festa > .rvm-fx { z-index: 0; }
+
+/* ---------- da revelação às fotos: as três da mesa andam até a lista ---------- */
+::view-transition-group(rv-foto-0), ::view-transition-group(rv-foto-1), ::view-transition-group(rv-foto-2) { animation-duration: var(--rv-t-slow); animation-timing-function: var(--rv-ease-out); z-index: 1; }
+::view-transition-group(rv-foto-0) { z-index: 2; }
+::view-transition-old(rv-foto-0), ::view-transition-old(rv-foto-1), ::view-transition-old(rv-foto-2),
+::view-transition-new(rv-foto-0), ::view-transition-new(rv-foto-1), ::view-transition-new(rv-foto-2) { width: 100%; height: 100%; object-fit: cover; animation-duration: var(--rv-t-slow); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.rv-titulo), ::view-transition-old(.rv-titulo), ::view-transition-new(.rv-titulo) { animation-duration: 1ms; }
+}

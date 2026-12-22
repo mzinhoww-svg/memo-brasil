@@ -6,7 +6,7 @@ import { reduced, revealMoment } from "@/lib/motion/revela-motion";
 import { useMomentOnce } from "@/lib/motion/use-moments";
 import { Mascote } from "../Mascote";
 
-export interface RevelouPrint { src: string; stampLeft: string; stampRight: string }
+export interface RevelouPrint { /** foto do evento: liga a cópia da mesa à miniatura da lista */ id?: string; src: string; stampLeft: string; stampRight: string }
 export const REVELOU_REF_PRINTS: RevelouPrint[] = [
   { src: "/revela/ref/sc-pista.jpg", stampLeft: "'27 03 14", stampRight: "você" },
   { src: "/revela/ref/sc-bolo.jpg", stampLeft: "'27 03 14", stampRight: "Rafa" },
@@ -26,6 +26,8 @@ export interface FeedRevelouProps {
   /** a animação acabou: a fase do evento pode trocar de cor */
   onTurn?: () => void;
   onOpen?: () => void;
+  /** "Pular", com a capa ainda por cima (padrão: o mesmo que `onOpen`) */
+  onSkip?: () => void;
 }
 
 /** Cada foto surge por opacidade quando a mesa abre e a imagem já chegou, o que vier por último. */
@@ -37,7 +39,7 @@ function Foto({ foto, ordem, aberta }: { foto: RevelouPrint; ordem: number; aber
     if (!reduced()) el.current?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 700 - ordem * 120, delay: ordem * 120, easing: "ease-out", fill: "backwards" });
   });
   return (
-    <div ref={el} className="rv-print" style={visivel ? undefined : { opacity: 0 }}>
+    <div ref={el} className="rv-print" data-revelou={foto.id} style={visivel ? undefined : { opacity: 0 }}>
       <img src={foto.src} alt="Foto de convidado" onLoad={() => setPronta(true)} onError={() => setPronta(true)} ref={(i) => { if (i?.complete && !pronta) setPronta(true); }} />
       <div className="rv-print__cap">
         <span>{foto.stampLeft}</span>
@@ -47,7 +49,7 @@ function Foto({ foto, ordem, aberta }: { foto: RevelouPrint; ordem: number; aber
   );
 }
 
-export function FeedRevelou({ stamp = "Dom, 15 mar · 12:00", text = "As 418 fotos de Ana & Leo estão prontas. 27 são suas.", prints = REVELOU_REF_PRINTS, vazia = false, onTurn, onOpen }: FeedRevelouProps = {}) {
+export function FeedRevelou({ stamp = "Dom, 15 mar · 12:00", text = "As 418 fotos de Ana & Leo estão prontas. 27 são suas.", prints = REVELOU_REF_PRINTS, vazia = false, onTurn, onOpen, onSkip = onOpen }: FeedRevelouProps = {}) {
   const capa = useRef<HTMLDivElement>(null);
   const cor = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -95,7 +97,7 @@ export function FeedRevelou({ stamp = "Dom, 15 mar · 12:00", text = "As 418 fot
         <div ref={capa} className="revelou__capa" data-testid="revelacao-capa">
           <div ref={cor} className="revelou__cor" />
           <Simbolo tamanho={132} cor="tinta" />
-          <button type="button" className="rv-btn revelou__pular" onClick={onOpen}>Pular</button>
+          <button type="button" className="rv-btn revelou__pular" onClick={onSkip}>Pular</button>
         </div>
       )}
       <div className="home-ind" />

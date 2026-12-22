@@ -7,6 +7,11 @@ export function reducedMotion(): boolean {
   return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/** O navegador troca de tela com View Transitions e a pessoa não pediu menos movimento. */
+export function podeTransitar(): boolean {
+  return typeof document !== "undefined" && typeof (document as Doc).startViewTransition === "function" && !reducedMotion();
+}
+
 /**
  * Troca de estado com View Transitions onde o navegador tem a API (e o sistema não pede menos movimento).
  * Sem a API: a troca acontece na hora, sem animação nenhuma (queda limpa). `before`/`after` marcam e desmarcam o

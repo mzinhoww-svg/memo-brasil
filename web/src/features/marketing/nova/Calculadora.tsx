@@ -1,14 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { EASE, reduced } from "@/lib/motion/revela-motion";
+import { rolarDigitos } from "@/lib/motion/rolar-digitos";
 import { convidadosEm, faixaDe, posicaoDe, type Faixa } from "./faixas";
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Preço pelo número de convidados. Os cartões ficam empilhados no mesmo lugar: a altura é a do maior e todo preço está no HTML. */
 export function Calculadora({ faixas, inicial }: { faixas: Faixa[]; inicial: number }) {
   const [pos, setPos] = useState(() => Math.round(posicaoDe(faixas, inicial)));
   const gente = convidadosEm(faixas, pos), atual = faixaDe(faixas, gente), maior = faixas.findLast((f) => f.ate !== null)?.ate ?? 0;
   const numero = gente === null ? `${maior}+` : String(gente);
+  const cartoes = useRef<HTMLDivElement>(null), anterior = useRef(atual);
+  // o cartão novo entra do lado para onde a régua andou, e o preço conta a partir do que estava ali
+  useIsoLayoutEffect(() => {
+    const de = anterior.current, cartao = cartoes.current?.children[atual], preco = cartao?.querySelector("strong");
+    anterior.current = atual;
+    if (de === atual || !faixas[de] || !cartao || !preco || reduced() || typeof cartao.animate !== "function") return;
+    const parar = rolarDigitos(preco, faixas[de].preco, faixas[atual].preco);
+    cartao.animate([{ opacity: 0.4, transform: `translateX(${atual > de ? 28 : -28}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: EASE.out });
+    return parar;
+  }, [atual, faixas]);
   return (
     <div className="nv-calc">
       <div>
@@ -23,7 +37,7 @@ export function Calculadora({ faixas, inicial }: { faixas: Faixa[]; inicial: num
           ))}
         </ul>
       </div>
-      <div className="nv-cartoes" aria-live="polite">
+      <div ref={cartoes} className="nv-cartoes" aria-live="polite">
         {faixas.map((f, i) => (
           <div key={f.id} className="nv-valor" data-on={i === atual || undefined} aria-hidden={i !== atual} inert={i !== atual} data-testid={`cartao-${f.id}`}>
             <h3>{f.rotulo}</h3>

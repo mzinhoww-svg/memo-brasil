@@ -59,7 +59,7 @@ export function MasterState({ variant, title, text, onRetry, cols = 6, rows = 8,
 
 export interface MasterStatePageProps extends MasterStateProps {
   /** Nome da ÁREA ("Eventos", "Pessoas"…): é o título da página nos estados sem permissão, erro e carregando; nunca o nome do evento ou da pessoa. */
-  area: string;
+  area: ReactNode;
   /** Legenda do cabeçalho; nos estados de erro, sem permissão e carregando o desenho usa "—". */
   caption?: string;
   /** Botões do cabeçalho (ex.: Exportar): o desenho os mostra no vazio e no carregando, não no erro nem no sem permissão. */

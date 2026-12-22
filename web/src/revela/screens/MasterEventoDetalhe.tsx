@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Gauge, Ico, MCard, MHead, MTable, MasterFrame, St, type MRow, type Tone } from "../master-kit";
 
 export interface EventoDetalheProps {
-  title?: string;
+  title?: ReactNode;
   caption?: string;
   actions?: ReactNode;
   plan?: string;

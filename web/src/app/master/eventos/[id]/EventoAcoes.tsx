@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ActionSheet } from "@/revela/master/ActionSheet";
+import { VoltarLista } from "@/revela/master/ficha";
 import { RevealNowSheet } from "@/revela/master/RevealNowSheet";
 import { Ico } from "@/revela/master-kit";
 import { FlagIcon } from "@/revela/screens/MasterEventoDetalhe";
@@ -33,7 +34,7 @@ export function EventoAcoes({ eventId, title, isTest, photos, master, canReveal,
   }
   return (
     <>
-      <Link className="rv-btn rv-btn--sm" href="/master/eventos"><Ico n="back" />Voltar</Link>
+      <VoltarLista href="/master/eventos"><Ico n="back" />Voltar</VoltarLista>
       {master && <Link className="rv-btn rv-btn--sm" href={`/master/eventos/${eventId}/fotos`}><Ico n="photo" />Ver fotos</Link>}
       {master && !isTest && <button type="button" className="rv-btn rv-btn--sm" onClick={() => setSheet("mark")}><FlagIcon />Marcar como teste</button>}
       {master && isTest && <button type="button" className="rv-btn rv-btn--sm" onClick={() => setSheet("unmark")}><FlagIcon />Desmarcar teste</button>}

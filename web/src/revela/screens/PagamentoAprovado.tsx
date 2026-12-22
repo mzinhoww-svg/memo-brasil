@@ -17,7 +17,7 @@ export function PagamentoAprovado({ cam = "/revela/ref/camera-casamento.webp", m
   });
   return (
     <>
-    <div className="scr">
+    <div className="scr scr--festa">
       <canvas ref={canvas} className="rvm-fx" aria-hidden="true" data-testid="confete" />
       <div className="safe" style={{ "alignItems": "center", "textAlign": "center" }}>
         <div style={{ "marginTop": "150px" }}>

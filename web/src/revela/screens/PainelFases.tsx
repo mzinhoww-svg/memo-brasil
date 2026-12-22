@@ -13,9 +13,11 @@ import { NextStep } from "@/components/revela/NextStep";
 import { FaseIcone } from "@/components/revela/FaseTag";
 import type { IconName } from "@/components/revela/Icon";
 import { PhaseRail } from "@/components/revela/PhaseRail";
-import type { ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { Fase } from "@/domain/reveal";
 import type { BlocoPrincipal, EtapaPainel } from "@/features/admin/bloco-principal";
+import { rolarDigitos } from "@/lib/motion/rolar-digitos";
+import { chegarNaLista, LinhaTitulo, nomeDaRota, sairDaLista } from "../linha-titulo";
 import { ScreenHeader, svgProps } from "../painel-ui";
 
 export interface PainelFasesProps {
@@ -60,6 +62,32 @@ const GRUPOS: { fase: EtapaPainel; titulo: string; itens: Atalho[] }[] = [
 ];
 const ORDEM: EtapaPainel[] = ["preparar", "festa", "laboratorio", "revelado"];
 
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const baseDe = (href: string) => href.replace(/\/[^/]*$/, "");
+
+/** Chegou foto: os dígitos rolam do número antigo até o novo. */
+function Numero({ n }: { n: string }) {
+  const el = useRef<HTMLElement>(null), antes = useRef(n);
+  useIsoLayoutEffect(() => {
+    const de = antes.current;
+    antes.current = n;
+    if (el.current) return rolarDigitos(el.current, de, n);
+  }, [n]);
+  return <b ref={el} className="pr-hero-n">{n}</b>;
+}
+
+/** Atalho de uma área: o nome tocado vira o título dela. */
+function Linha({ href, icone, nome, sub }: { href: string; icone: ReactNode; nome: string; sub: string }) {
+  return (
+    <Link href={href} className="pcard" onClick={() => sairDaLista(baseDe(href), href)}>
+      <svg {...svgProps} aria-hidden="true">{icone}</svg>
+      <LinhaTitulo nome={nomeDaRota(href)}><b>{nome}</b></LinhaTitulo>
+      <span className="pcard-sub">{sub}</span>
+      <i className="pcard-go" aria-hidden="true" />
+    </Link>
+  );
+}
+
 export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelacao || fase === "revelado" ? "revelada" : "guardada", hero, facts, proximo, links, settingsHref, onBack, extra }: PainelFasesProps) {
   const at = semRevelacao && fase === "revelado" ? 2 : ORDEM.indexOf(fase);
   const nomes = semRevelacao ? ["Preparar", "Festa", "Depois", ""] : ["Preparar", "Festa", "Filme", "Revelado"];
@@ -67,8 +95,16 @@ export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelac
   // o grupo da fase atual sobe; filme e revelado usam o mesmo grupo ("Depois da festa")
   const atual = fase === "revelado" ? "laboratorio" : fase;
   const grupos = [...GRUPOS.filter((g) => g.fase === atual), ...GRUPOS.filter((g) => g.fase !== atual)];
+  const lista = useRef<HTMLDivElement>(null), base = baseDe(settingsHref);
+  // antes da pintura: a volta mede as linhas já no lugar, e o nome desce até a que foi tocada
+  useIsoLayoutEffect(() => {
+    const volta = chegarNaLista(base);
+    if (!volta) return;
+    window.scrollTo(0, volta.y);
+    lista.current?.querySelector<HTMLElement>(`a[href="${CSS.escape(volta.destino)}"]`)?.focus({ preventScroll: true });
+  }, [base]);
   return (
-    <div className="scr dz">
+    <div className="scr dz" ref={lista}>
       <div className="safe">
         <ScreenHeader onBack={onBack} title={name} action={(
           <Link href={settingsHref} className="rv-icon-btn" aria-label="Ajustes do evento">
@@ -80,7 +116,7 @@ export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelac
         <div className="dz-main">
         <section className="pr-hero" data-fase={cor} aria-label={hero.k}>
           <span className="pr-hero-k"><FaseIcone fase={cor} />{hero.k}</span>
-          <b className="pr-hero-n">{hero.n}</b>
+          <Numero n={hero.n} />
           <small>{hero.note}</small>
           <PhaseRail fases={nomes.slice(0, fases.length)} marcos={marcos} atual={at} />
         </section>
@@ -102,24 +138,14 @@ export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelac
             </h2>
             <div className="pgrid">
               {g.itens.map((k) => (
-                <Link key={k} href={links[k].href} className="pcard">
-                  <svg {...svgProps} aria-hidden="true">{ICON[k]}</svg>
-                  <b>{k === "conteudo" && cor === "revelada" ? "Fotos" : LABEL[k]}</b>
-                  <span className="pcard-sub">{links[k].sub}</span>
-                  <i className="pcard-go" aria-hidden="true" />
-                </Link>
+                <Linha key={k} href={links[k].href} icone={ICON[k]} nome={k === "conteudo" && cor === "revelada" ? "Fotos" : LABEL[k]} sub={links[k].sub} />
               ))}
             </div>
           </section>
         ))}
         <h2 className="rv-group-h dz-group-h">Conta do evento</h2>
         <div className="pgrid">
-          <Link href={links.plano.href} className="pcard">
-            <svg {...svgProps} aria-hidden="true">{ICON.plano}</svg>
-            <b>Plano</b>
-            <span className="pcard-sub">{links.plano.sub}</span>
-            <i className="pcard-go" aria-hidden="true" />
-          </Link>
+          <Linha href={links.plano.href} icone={ICON.plano} nome={LABEL.plano} sub={links.plano.sub} />
         </div>
         </div>
         </div>
