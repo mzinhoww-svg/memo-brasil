@@ -8,7 +8,7 @@ const PRECOS: [string, string][] = [
   ["Pagamento-resumo", ".order-p"],
   ["Pagamento-resumo", ".rv-group .rv-row__end"],
   ["Pagamento-trocar-plano", ".rv-plan__price"],
-  ["Pagamento-trocar-plano", ".plano-atual .badge"],
+  ["Pagamento-trocar-plano", '[data-testid="plano-atual"] .topo__p'],
   ["Apoio-precos", ".pplan strong"],
 ];
 
@@ -18,7 +18,7 @@ const medir = (page: Page, seletor: string) => page.locator(seletor).evaluateAll
   const faixa = document.createRange();
   faixa.selectNodeContents(el);
   const linhas = new Set([...faixa.getClientRects()].map((r) => Math.round(r.top))).size;
-  const cartao = (el.closest(".rv-plan, .pplan, .order, .rv-row, .plano-atual") ?? document.body).getBoundingClientRect();
+  const cartao = (el.closest(".rv-plan, .pplan, .order, .rv-row, .topo") ?? document.body).getBoundingClientRect();
   return { linhas, sobra: Math.max(0, Math.round(faixa.getBoundingClientRect().right - cartao.right)) };
 }));
 

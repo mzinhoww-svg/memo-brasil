@@ -26,7 +26,7 @@ const base = "/dev/plano-painel";
 export function PlanoPainelHarness() {
   const q = useSearchParams();
   const [paid, setPaid] = useState("");
-  const tabs: PainelTab[] = SECTIONS.map((s) => ({ href: `${base}#${s.slug || "geral"}`, label: s.short, current: s.slug === "plano" }));
+  const tabs: PainelTab[] = SECTIONS.map((s) => ({ href: `${base}#${s.slug || "geral"}`, label: s.label, icon: s.icon, current: s.slug === "plano" }));
   const atual = q?.get("atual") ?? "gratis";
   const pack = PACKS.find((k) => k.code === atual);
   const packs = q?.get("pacotes") === "0" ? [] : PACKS;

@@ -54,10 +54,10 @@ it.each([GuestLayout, PainelLayout])('leitura inicial de rede oferece repetir se
 });
 it('falha ao preparar ZIP libera nova tentativa', async () => {
  m.zip.mockRejectedValueOnce(new Error('rede')).mockResolvedValueOnce({ saved: 1, missing: 0, blob: new Blob(), filename: 'a.zip' });
- render(<Downloads />); fireEvent.click(screen.getAllByRole('button', { name: 'Baixar' })[0]);
- await waitFor(() => expect(screen.getAllByRole('button', { name: 'Baixar' })[0]).toBeEnabled());
+ render(<Downloads />); fireEvent.click(screen.getByRole('button', { name: 'Baixar todas as fotos' }));
+ await waitFor(() => expect(screen.getByRole('button', { name: 'Baixar todas as fotos' })).toBeEnabled());
  expect(screen.getByRole('alert')).toHaveTextContent(/Tente de novo/);
- fireEvent.click(screen.getAllByRole('button', { name: 'Baixar' })[0]);
+ fireEvent.click(screen.getByRole('button', { name: 'Baixar todas as fotos' }));
  await waitFor(() => expect(m.download).toHaveBeenCalled());
 });
 
@@ -100,7 +100,7 @@ it('ausência confirmada no convidado leva à tela do código (20h)', async () =
 it('ZIP parcial informa incluídas e ausentes; todas ausentes não vira álbum vazio', async () => {
  m.zip.mockResolvedValueOnce({saved:0,missing:2});
  render(<Downloads />);
- fireEvent.click(screen.getAllByRole('button',{name:'Baixar'})[0]);
+ fireEvent.click(screen.getByRole('button', { name: 'Baixar todas as fotos' }));
  await screen.findByText(/Nenhuma foto pôde ser incluída; 2 ausentes/);
  expect(m.download).not.toHaveBeenCalled();
 });

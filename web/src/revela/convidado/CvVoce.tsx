@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { TopoAba } from "../TopoAba";
 import { CvScreen, type CvTabBarProps } from "./CvShell";
 import { IcAviso, IcBaixar, IcCamera, IcEmail, IcFesta, IcLixeira, IcRosto, IcSeta, IcVoltar } from "./icons";
 
@@ -77,12 +78,12 @@ export function CvVoce(p: CvVoceProps) {
         </div>
       </div>
       {p.total !== null && (
-        <div className="cv-block">
-          <div className="cv-section__h" style={{ marginBottom: "var(--space-2)" }}><span className="cv-label">Poses usadas</span><b className="cv-num">{p.used} de {p.total}</b></div>
-          <div role="progressbar" aria-label="Poses usadas" aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.used} style={{ height: 6, borderRadius: 3, background: "var(--surface-3)", overflow: "hidden" }}>
-            <span style={{ display: "block", height: "100%", width: `${pct}%`, background: "var(--selecao)" }} />
+        <TopoAba rotulo="Seu filme" icone="camera" numero={String(Math.max(0, p.total - p.used))} titulo={p.total - p.used === 1 ? "pose para usar" : "poses para usar"}>
+          <div className="topo__andamento">
+            <div role="progressbar" aria-label="Poses usadas" aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.used} className="meter"><i style={{ width: `${pct}%` }} /></div>
+            <span className="cv-num">{p.used} de {p.total} {p.total === 1 ? "usada" : "usadas"}</span>
           </div>
-        </div>
+        </TopoAba>
       )}
       {p.host && (
         <div className="cv-section">

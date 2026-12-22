@@ -48,6 +48,6 @@ describe.each([["nativo", true], ["Mercado Pago", false]] as const)("PlanPicker 
     render(<PlanPicker {...base} currentCode="casamento" currentPlan={CASAMENTO} />);
     expect(await screen.findByRole("radio", { name: /Até 300 convidados/ })).toBeChecked();
     expect(screen.queryByRole("radio", { name: /Até 150 convidados/, checked: true })).toBeNull();
-    if (native) expect(screen.getByText(/Casamento · R\$ 189/)).toBeInTheDocument();
+    if (native) expect(screen.getByTestId("plano-atual")).toHaveTextContent(/Casamento\s*R\$ 189/);
   });
 });

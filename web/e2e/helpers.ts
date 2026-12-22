@@ -152,7 +152,7 @@ export async function createViaWizard(page: Page, opts: { title?: string; reveal
 }
 
 /** Com revelação a foto vai para "o filme"; sem revelação, ou depois dela, para "a Festa". */
-export async function postViaFile(page: Page, code: string, moment = "O sim") {
+export async function postViaFile(page: Page, code: string, moment = "Brinde") {
   await page.goto(`/e/${code}/postar`);
   await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
   await page.getByRole("button", { name: moment, exact: true }).click();

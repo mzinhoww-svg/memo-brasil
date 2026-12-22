@@ -1,7 +1,7 @@
 "use client";
 /* Painel-excluir.html (17j): mesmo markup da referência; dados reais por props (padrão = desenho). */
 import { Icon } from "@/components/revela/Icon";
-import { BackButton, ScreenFoot, svgProps, useEmbedded } from "../painel-ui";
+import { BackButton, ScreenFoot, useEmbedded } from "../painel-ui";
 
 export interface PainelExcluirProps {
   name?: string;
@@ -27,20 +27,18 @@ export function PainelExcluir({ name = "Ana & Leo", photos = 418, value = "Ana &
     <div className="scr">
       <div className="safe">
         <BackButton onBack={onBack} />
-        <div className={`bankico${embedded ? "" : " tela-aviso"}`} style={{ "color": "var(--danger)" }}>
-          <svg {...svgProps}>
-            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-          </svg>
+        <div className="excluir">
+          <span className="excluir__ico"><Icon name="lixeira" decorative size={26} /></span>
+          <Title className="rv-title">{`Excluir ${name}?`}</Title>
+          <p>Some para todo mundo, na hora, e não dá para desfazer:</p>
+          <ul>
+            {photos > 0 && <li>{photos === 1 ? "a foto da festa" : `as ${photos.toLocaleString("pt-BR")} fotos`}</li>}
+            <li>os comentários</li>
+            <li>a lista de convidados e os convites</li>
+          </ul>
+          {photos > 0 && <p>Baixe as fotos antes, na aba Downloads.</p>}
         </div>
-        <Title className="rv-title" style={{ "marginTop": "14px" }}>
-          {`Excluir ${name}?`}
-        </Title>
-        <p className="rv-caption" style={{ "marginTop": "6px" }}>
-          {`${photos === 0 ? "Os convites" : photos === 1 ? "A foto" : `As ${photos.toLocaleString("pt-BR")} fotos`}, os comentários e a lista de convidados somem para todo mundo. Não dá para desfazer.${photos === 0 ? "" : " Baixe o ZIP antes."}`}
-        </p>
-        <p className="rv-caption" style={{ "margin": "18px 0 8px" }}>
-          Digite o nome do evento para confirmar
-        </p>
+        <p className="excluir__confirma">Digite o nome do evento para confirmar</p>
         <label className="rv-field">
           <input value={onValue ? value : undefined} defaultValue={onValue ? undefined : value} onChange={onValue ? (e) => onValue(e.target.value) : undefined} aria-label="Nome do evento" autoComplete="off" />
         </label>

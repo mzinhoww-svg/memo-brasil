@@ -64,8 +64,8 @@ export default function Downloads() {
   const pct = progress ? Math.round((progress.done / Math.max(1, progress.total)) * 100) : undefined;
   return (
     <PainelDownloads
-      zip={{ desc: `${count} ${plural(count, "foto", "fotos")} · originais com filme`, pct, progressText: progress ? `Preparando… ${pct}% (${progress.done} de ${progress.total})` : undefined, disabled: count === 0 }}
-      csv={{ desc: `${people} ${plural(people, "pessoa", "pessoas")} · nome, mesa, fotos tiradas`, disabled: csvBusy }}
+      zip={{ count: count.toLocaleString("pt-BR"), desc: "Vai tudo num arquivo ZIP, em alta e com o filme aplicado.", pct, progressText: progress ? `Preparando… ${pct}% (${progress.done} de ${progress.total})` : undefined, disabled: count === 0 }}
+      csv={{ desc: `${people} ${plural(people, "pessoa", "pessoas")}, com nome, mesa e fotos tiradas. Abre no Excel.`, disabled: csvBusy }}
       retro={retroTile}
       message={error ? { text: error, error: true } : result ? { text: result } : undefined}
       note={until !== null ? `As fotos ficam disponíveis até ${formatDate(until)}. ${copyFor(backendMode()).downloadsNote}` : copyFor(backendMode()).downloadsNote}

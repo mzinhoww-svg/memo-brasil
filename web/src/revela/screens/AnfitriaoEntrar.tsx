@@ -1,13 +1,14 @@
 "use client";
 /*
  * Entrada do anfitrião: WhatsApp primeiro, Google como segunda opção. Estrutura dominante: um campo só (o número) e um passo de espera.
- * Moldura de sempre (DESIGN.md 6.1): sobrelinha em carimbo, título em Dela com ponto final, uma linha de apoio.
+ * O bloco da marca abre cada passo com a pergunta e a câmera; o campo e os botões vêm logo abaixo, sem nada no meio.
  * O código vai DA pessoa para o Revela (mensagem pronta no WhatsApp), então a espera é só o tempo de ela tocar em enviar.
  */
 import type { FormEvent } from "react";
-import { CamVao } from "@/components/revela/CamRecorte";
 import { GoogleButton } from "@/components/revela/GoogleButton";
+import { pelucia } from "@/components/revela/pelucia";
 import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
+import { TopoAba } from "../TopoAba";
 
 const CHECK = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
@@ -58,9 +59,11 @@ export function AnfitriaoEntrar({ view = DEMO, whatsapp = true, onGoogle, onPhon
   if (view.step === "entrando") {
     return (
       <div className="scr"><div className="safe" role="status" aria-live="polite">
-        <p className="login-wa-over" style={{ marginTop: "36px" }}>WhatsApp confirmado</p>
-        <h1 className="rv-title-lg">Entrando.</h1>
-        <p className="rv-body muted" style={{ margin: "10px 0 0" }}>Abrindo suas câmeras.</p>
+        <div className="entrar-topo">
+          <TopoAba h1 rotulo="WhatsApp confirmado" icone="check" titulo="Entrando." texto="Abrindo suas câmeras." camera={pelucia("festa")}>
+            <span className="espera__filme" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</span>
+          </TopoAba>
+        </div>
       </div></div>
     );
   }
@@ -70,11 +73,10 @@ export function AnfitriaoEntrar({ view = DEMO, whatsapp = true, onGoogle, onPhon
       <div className="scr">
         <div className="safe" data-testid="login-wa-esperando">
           {back}
-          <p className="login-wa-over" style={{ marginTop: "36px" }}>Passo 2 de 2</p>
-          <h1 className="rv-title-lg">Agora é só enviar.</h1>
-          <p className="rv-body muted" style={{ margin: "10px 0 20px" }}>
-            O WhatsApp abre com a mensagem pronta. Envie do número {view.phone} e volte para cá: a gente entra sozinho.
-          </p>
+          <div className="entrar-topo">
+            <TopoAba h1 rotulo="Passo 2 de 2" titulo="Agora é só enviar." camera={pelucia("festa")}
+              texto={`O WhatsApp abre com a mensagem pronta. Envie do número ${view.phone} e volte para cá: a gente entra sozinho.`} />
+          </div>
           {view.problem ? (
             <p className="errline" role="alert">{PROBLEM[view.problem]}</p>
           ) : (
@@ -110,11 +112,10 @@ export function AnfitriaoEntrar({ view = DEMO, whatsapp = true, onGoogle, onPhon
     <div className="scr">
       <form className="safe" noValidate data-testid="login-wa-numero" onSubmit={(e: FormEvent) => { e.preventDefault(); if (!v.busy) onStart?.(); }}>
         {back}
-        <p className="login-wa-over" style={{ marginTop: "36px" }}>{whatsapp ? "Passo 1 de 2" : "Entrar"}</p>
-        <h1 className="rv-title-lg">{whatsapp ? "Qual é o seu WhatsApp." : "Entre na sua conta."}</h1>
-        <p className="rv-body muted" style={{ margin: "10px 0 24px" }}>
-          {whatsapp ? "Você manda uma mensagem pronta e entra. Sem senha, sem e-mail. Seu número não aparece para ninguém." : "Use a conta Google em que você criou seus eventos."}
-        </p>
+        <div className="entrar-topo">
+          <TopoAba h1 rotulo={whatsapp ? "Passo 1 de 2" : undefined} titulo={whatsapp ? "Qual é o seu WhatsApp?" : "Entre na sua conta."} camera={pelucia("festa")}
+            texto={whatsapp ? "Você manda uma mensagem pronta e entra. Sem senha, e seu número não aparece para ninguém." : "Use a conta Google em que você criou seus eventos."} />
+        </div>
         {whatsapp && (
           <>
             <div className="row" style={{ gap: "8px" }}>
@@ -137,7 +138,7 @@ export function AnfitriaoEntrar({ view = DEMO, whatsapp = true, onGoogle, onPhon
             </label>
           </>
         )}
-        <CamVao wrap="festa" />
+        <div className="entrar-vao" />
         {whatsapp && (
           <button type="submit" className="rv-btn rv-btn--block rv-btn--whatsapp" aria-disabled={v.busy || undefined} aria-busy={v.busy || undefined}>
             <WhatsappLogo />{v.busy ? "Preparando…" : "Continuar no WhatsApp"}

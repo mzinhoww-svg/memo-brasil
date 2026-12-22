@@ -2,6 +2,7 @@
 /* Miolo da tela Pagamento-trocar-plano.html (plano atual, medidores, aviso, "Aumentar para", cartões, nota de pagamento e erro), sem `.scr`,
    sem cabeçalho e sem o botão. Fragmento: dentro de `.scr > .safe` (PagamentoTrocarPlano) ou do quadro do painel (PlanPicker). Editado à mão. */
 import type { ReactNode } from "react";
+import { TopoAba } from "../TopoAba";
 import { PlanCards } from "../PlanCards";
 import { PLANS_REF, type PlanView } from "./CameraPublicar";
 
@@ -21,14 +22,11 @@ export function PlanoConteudo({
   current = "Festa · R$ 29", gauges = [{ label: "Convidados", text: "28 de 30", pct: 93, warn: true }, { label: "Poses por pessoa", text: "24 de 24", pct: 100 }],
   warning = 'Faltam 2 lugares. Quem chegar depois vê "câmera lotada".', plans = PLANS_REF, selected = "celebracao", payNote = "Pix ou cartão, sem sair do app", error, onSelect, extra, afterPlans, children,
 }: PlanoConteudoProps = {}) {
+  const [nome, preco] = current.split(" · ");
   return (
     <>
-      <div className="hero-ev plano-atual" style={{ marginTop: "14px" }}>
-        <div className="row between">
-          <span className="rv-caption">Plano atual</span>
-          <span className="badge">{current}</span>
-        </div>
-        <div style={{ marginTop: "14px" }} className="stack">
+      <TopoAba testId="plano-atual" rotulo="Plano atual" icone="estrela" titulo={nome} texto={preco && preco !== nome ? preco : undefined}>
+        <div className="topo__medidores">
           {gauges.map((g) => (
             <div key={g.label} className={`gauge${g.warn ? " gauge--warn" : ""}`}>
               <div className="row between">
@@ -41,8 +39,8 @@ export function PlanoConteudo({
             </div>
           ))}
         </div>
-        {warning && <p className="rv-caption" style={{ marginTop: "12px", color: "var(--ink)", fontWeight: 600 }}>{warning}</p>}
-      </div>
+        {warning && <p className="topo__aviso-texto">{warning}</p>}
+      </TopoAba>
       {extra}
       {plans.length > 0 && <h2 className="rv-group-h">Aumentar para</h2>}
       {plans.length > 0 && <PlanCards plans={plans} selected={selected} onSelect={onSelect} />}

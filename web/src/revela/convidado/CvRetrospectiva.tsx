@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { TopoAba } from "../TopoAba";
+import { Mascote } from "../Mascote";
 import { CvScreen, type CvBack, type CvTabBarProps } from "./CvShell";
 import type { RetroBar, RetroShooter, RetroTile } from "@/revela/screens/FeedRetrospectiva";
 
@@ -22,7 +24,7 @@ export function CvRetrospectiva({ stamp, headline, tiles, bars, shooters, back, 
   const max = Math.max(1, ...bars.map((b) => b.pct));
   return (
     <CvScreen title="Retrospectiva" kicker={stamp} back={back} tabs={tabs} id="cv-retro">
-      <p className="cv-retro-h">{headline[0]}<br />{headline[1]}</p>
+      <TopoAba titulo={headline.join(" ")} camera="/revela/turma/landing-festa.webp" />
       <div className="cv-tiles">
         {tiles.map((t) => (
           <div key={t.label} className={t.range ? "cv-tile cv-tile--range" : "cv-tile"}>
@@ -77,6 +79,7 @@ export function CvRetroFechada({ back, tabs, href }: { back: CvBack; tabs?: CvTa
   return (
     <CvScreen title="Retrospectiva" back={back} tabs={tabs} id="cv-retro">
       <div className="cv-empty">
+        <Mascote nome="guardada" largura={200} />
         <h3>A retrospectiva ainda não abriu.</h3>
         <p>Ela abre quando as fotos forem reveladas.</p>
         <Link href={href} className="cv-btn" onClick={back.onBack && ((e) => { e.preventDefault(); back.onBack?.(); })}>Voltar</Link>

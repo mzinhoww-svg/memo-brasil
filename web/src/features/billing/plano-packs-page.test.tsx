@@ -44,7 +44,7 @@ describe("painel · Plano com o pacote Mais poses (checkout ValidaPay)", () => {
   it("quem tem o pacote (direito festa_36) aparece como Festa + Mais poses, 36 poses, e não vê o cartão", async () => {
     ent.code = "festa_36";
     render(<PlanoPage />);
-    expect(await screen.findByText("Festa + Mais poses · R$ 79,80")).toBeInTheDocument();
+    expect(await screen.findByTestId("plano-atual")).toHaveTextContent(/Festa \+ Mais poses\s*R\$ 79,80/);
     expect(screen.getByText("36 de 36")).toBeInTheDocument(); // medidor de poses usa o limite do pacote
     expect(screen.queryByTestId("cartao-mais-poses")).toBeNull();
     // o direito é a variante, mas o seletor segue com os planos normais: Festa aparece como o plano atual

@@ -27,7 +27,7 @@ describe("Festa revelada", () => {
   it("sem fotos com a festa rolando: chama para fotografar", () => { festa([], true); expect(screen.getByText(/Fotografe/)).toBeTruthy(); });
 });
 
-it.each([[0, /^Os convites, os comentários/], [1, /^A foto, os comentários/], [6, /^As 6 fotos, os comentários/]])("excluir com %i foto(s)", (n, texto) => {
+it.each([[0, "a lista de convidados e os convites"], [1, "a foto da festa"], [6, "as 6 fotos"]])("excluir com %i foto(s)", (n, texto) => {
   render(<PainelExcluir photos={n} />);
   expect(screen.getByText(texto)).toBeTruthy();
 });
@@ -35,7 +35,7 @@ it.each([[0, /^Os convites, os comentários/], [1, /^A foto, os comentários/], 
 it("convidados: a lista vazia não deixa um título solto", () => {
   render(<AnfitriaoConvidados guests={[]} missing={10} />);
   expect(screen.queryByText("Fotografando agora")).toBeNull();
-  expect(screen.getByText("Ainda não entraram")).toBeTruthy();
+  expect(screen.getByText("Ninguém entrou ainda")).toBeTruthy();
 });
 
 it("comentários: a folha vazia convida a escrever, e não aparece enquanto carrega", () => {

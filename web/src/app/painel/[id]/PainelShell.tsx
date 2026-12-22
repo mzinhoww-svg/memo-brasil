@@ -3,7 +3,7 @@
 import { HostSignInButtons } from "@/features/auth/HostSignInButtons";
 import { useParams, usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, type ReactNode } from "react";
-import { Button, GoogleButton, Icon, PainelFrame, ScreenSkeleton, type PainelTab } from "@/components/revela";
+import { Button, GoogleButton, Icon, PainelFrame, ScreenSkeleton, type IconName, type PainelTab } from "@/components/revela";
 import { PainelBodySkeleton } from "@/components/revela/PainelBodySkeleton";
 import { LOCAL_ACTOR, can } from "@/domain/roles";
 import { computeRevealStatus, faseDe } from "@/domain/reveal";
@@ -14,17 +14,20 @@ import { useApp } from "@/features/app/provider";
 import { AdminProvider } from "@/features/admin/context";
 import { nomeDaRota } from "@/revela/linha-titulo";
 
+/** Menu lateral do painel (telas largas): a parte e as sub-telas que ficam sob ela. */
 export const SECTIONS = [
-  { slug: "", label: "Visão geral", short: "Geral" },
-  { slug: "plano", label: "Plano", short: "Plano" },
-  { slug: "conteudo", label: "Conteúdo", short: "Conteúdo" },
-  { slug: "convidados", label: "Convidados", short: "Convidados" },
-  { slug: "momentos", label: "Programação", short: "Programação" },
-  { slug: "qr", label: "QR Code Studio", short: "QR" },
-  { slug: "aparencia", label: "Aparência", short: "Aparência" },
-  { slug: "configuracoes", label: "Configurações", short: "Ajustes" },
-  { slug: "downloads", label: "Downloads", short: "Downloads" },
-] as const;
+  { slug: "", label: "Resumo", icon: "grafico", under: [] },
+  { slug: "convites", label: "Convites e QR", icon: "qr", under: ["qr", "convite", "compartilhar"] },
+  { slug: "momentos", label: "Programação", icon: "calendario", under: [] },
+  { slug: "aparencia", label: "Aparência", icon: "camera", under: [] },
+  { slug: "convidados", label: "Convidados", icon: "pessoas", under: [] },
+  { slug: "aviso", label: "Avisos", icon: "comentario", under: [] },
+  { slug: "moderacao", label: "Moderação", icon: "bandeira", under: [] },
+  { slug: "conteudo", label: "Fotos", icon: "imagem", under: [] },
+  { slug: "downloads", label: "Downloads", icon: "baixar", under: [] },
+  { slug: "plano", label: "Plano", icon: "estrela", under: [] },
+  { slug: "configuracoes", label: "Ajustes", icon: "config", under: ["excluir"] },
+] as const satisfies readonly { slug: string; label: string; icon: IconName; under: readonly string[] }[];
 
 /**
  * Rotas já migradas para o `PainelFrame` (quadro mobile único): título único da tela e rota pai da seta de voltar.
@@ -34,7 +37,7 @@ export const SECTIONS = [
 export const FRAME_ROUTES: Record<string, { title: string; parent: string }> = {
   plano: { title: "Plano", parent: "configuracoes" },
   qr: { title: "QR para as mesas", parent: "convites" },
-  conteudo: { title: "Conteúdo", parent: "" },
+  conteudo: { title: "Fotos", parent: "" },
   aparencia: { title: "Aparência", parent: "configuracoes" },
   configuracoes: { title: "Ajustes", parent: "" },
   convidados: { title: "Convidados", parent: "" },
@@ -56,13 +59,12 @@ const FALLBACK_ROUTE = { title: "Painel do evento", parent: "" };
 const FULLSCREEN = /^\/painel\/[^/]+\/checkout-validapay(\/|$)/;
 const SLUG = /^\/painel\/[^/]+\/([^/]+)/;
 
-/** Abas do quadro: rótulos curtos; a atual leva `aria-current`. */
-function frameTabs(base: string, path: string, pending?: number): PainelTab[] {
-  const at = path;
-  return SECTIONS.map((s) => {
-    const href = s.slug ? `${base}/${s.slug}` : base;
-    return { href, label: s.short, current: s.slug ? at === href || at.startsWith(`${href}/`) : at === base, count: s.slug === "conteudo" ? pending : undefined };
-  });
+/** Itens do menu lateral; o atual leva `aria-current`. */
+function frameTabs(base: string, slug: string, pending?: number): PainelTab[] {
+  return SECTIONS.map((s) => ({
+    href: s.slug ? `${base}/${s.slug}` : base, label: s.label, icon: s.icon, count: s.slug === "moderacao" ? pending : undefined,
+    current: s.slug === slug || (s.under as readonly string[]).includes(slug),
+  }));
 }
 
 /** Painel do anfitrião. Só abre para quem criou o evento (neste aparelho, no modo local). */
@@ -90,13 +92,13 @@ export function PainelShell({ children }: { children: ReactNode }) {
   const base = `/painel/${id}`;
   const route = slug ? (FRAME_ROUTES[slug] ?? FALLBACK_ROUTE) : { title: "Painel do evento", parent: ROOT_PARENT };
   const backHref = route.parent.startsWith("/") ? route.parent : route.parent ? `${base}/${route.parent}` : base;
-  // erros, falta de permissão e "não achamos" também ficam no quadro (só o cabeçalho, sem abas)
+  // erros, falta de permissão e "não achamos" também ficam no quadro (só o cabeçalho, sem menu)
   const status = (children: ReactNode) => <PainelFrame title="Painel do evento" backHref="/eventos" backLabel="Voltar">{children}</PainelFrame>;
 
   if (!ready || data.loading) {
     if (FULLSCREEN.test(path)) return <main className="painel-scope"><ScreenSkeleton label="Abrindo pagamento…" /></main>;
-    // toda rota abre no quadro (cabeçalho e abas já na tela) com o esqueleto do corpo
-    return <PainelFrame title={route.title} nome={nomeDaRota(path)} backHref={backHref} tabs={frameTabs(base, path)}><PainelBodySkeleton /></PainelFrame>;
+    // toda rota abre no quadro (cabeçalho e menu já na tela) com o esqueleto do corpo
+    return <PainelFrame title={route.title} nome={nomeDaRota(path)} backHref={backHref} tabs={frameTabs(base, slug ?? "")}><PainelBodySkeleton /></PainelFrame>;
   }
   if (data.error) return status(<div className="app-screen">
     <h2 className="titulo-tela app-h1">{data.error === "forbidden" || data.error === "unauthorized" ? "Não foi possível confirmar seu acesso." : "Não deu para carregar o evento."}</h2>
@@ -137,5 +139,5 @@ export function PainelShell({ children }: { children: ReactNode }) {
   const fase = faseDe(computeRevealStatus(event, now));
   if (FULLSCREEN.test(path)) return <AdminProvider value={ctx}><main className="painel-scope" data-fase={fase}>{children}</main></AdminProvider>;
   const title = slug ? route.title : event.title; // a visão geral leva o nome do evento no lugar do título
-  return <AdminProvider value={ctx}><PainelFrame title={title} nome={nomeDaRota(path)} eventName={slug ? event.title : undefined} backHref={backHref} tabs={frameTabs(base, path, pending)} fase={fase}>{children}</PainelFrame></AdminProvider>;
+  return <AdminProvider value={ctx}><PainelFrame title={title} nome={nomeDaRota(path)} eventName={slug ? event.title : undefined} backHref={backHref} tabs={frameTabs(base, slug ?? "", pending)} fase={fase}>{children}</PainelFrame></AdminProvider>;
 }

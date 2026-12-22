@@ -340,7 +340,6 @@
 .cv-block .cv-timeline { margin: 0; }
 
 /* ---------- retrospectiva ---------- */
-.cv-retro-h { margin: 0; font: 400 2.4375rem/1.05 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
 .cv-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-5); }
 .cv-tile { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--surface-1); }
 .cv-tile span { font: 600 0.75rem/1.2 var(--font-sans); color: var(--ink-muted); }

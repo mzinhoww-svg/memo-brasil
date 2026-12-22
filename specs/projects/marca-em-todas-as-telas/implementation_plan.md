@@ -9,10 +9,10 @@ Cada fase publica sozinha. A ordem é o que mais trava a pessoa primeiro.
 - [x] Fase 1: Destravar. Fim do cadastro com saída e oferta no alto; oferta abre o pagamento; cartão do plano com o preço da oferta
 - [x] Fase 2: Esperas. `Espera` e `EsperaBloco` em todos os carregamentos, com texto, demora e nova tentativa
 - [x] Fase 3: Câmeras de pelúcia no lugar da metálica em todas as telas
-- [ ] Fase 4: QR para as mesas e convite, com texto editável e placa para baixar
+- [x] Fase 4: QR para as mesas e convite, com texto editável e placa para baixar
 - [x] Fase 5: Entrada e assistente de criação, os sete passos
-- [ ] Fase 6: Abas do painel: Plano, Conteúdo, Convidados, Programação, Aparência, Ajustes, Downloads, Convites, Avisos, Moderação, Excluir
-- [ ] Fase 7: Convidado, pagamento, revelados, eventos e conta
+- [x] Fase 6: Abas do painel: Plano, Conteúdo, Convidados, Programação, Aparência, Ajustes, Downloads, Convites, Avisos, Moderação, Excluir
+- [x] Fase 7: Convidado, pagamento, revelados, eventos e conta
 - [ ] Fase 8: Master
 - [ ] Fase 9: Conferência de todas as telas no celular e no computador, antes e depois
 

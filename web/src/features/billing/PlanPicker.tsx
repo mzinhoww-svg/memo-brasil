@@ -15,6 +15,7 @@ import { TrustBlock } from "./TrustBlock";
 import type { PosePack, PublicPlan, PublicSettings, Quote } from "./types";
 import { PackSwitch } from "@/revela/PackSwitch";
 import { PlanoConteudo, type Gauge } from "@/revela/screens/PlanoConteudo";
+import { TopoAba } from "@/revela/TopoAba";
 import { PainelFoot, ScreenH1 } from "@/revela/painel-ui";
 import type { PlanView } from "@/revela/screens/CameraPublicar";
 
@@ -120,10 +121,12 @@ export function PlanPicker({ eventId, plans, currentCode, settings, busy, error,
   if (paidOff) {
     return (
       <div className="plano-escolha" data-testid="pagamentos-desligados">
+        {current0 && <TopoAba testId="plano-atual" rotulo="Seu plano" icone="estrela" titulo={current0.name}
+          texto={`${current0.isFree ? "" : `${money(current0.priceCents)}. `}${current0.maxGuests === null ? "Sem limite de convidados" : `Até ${current0.maxGuests} convidados`}${current0.maxShots === null ? "" : ` e ${current0.maxShots} fotos por pessoa`}.`} />}
         <ScreenH1 className="titulo-tela app-h1">{PLAN_TEXT.titulo}</ScreenH1>
-        <div className="plano-lista" role="radiogroup" aria-label="Planos">
+        {(plans.length > 1 || !current0) && <div className="plano-lista" role="radiogroup" aria-label="Planos">
           {plans.map((p) => <PlanCard key={p.code} plan={p} name="plano" selected={false} badge={p.code === currentCode ? "Seu plano" : undefined} onSelect={() => undefined} />)}
-        </div>
+        </div>}
         <section className="plano-cartao">
           <h2 className="titulo-card app-h1">Evento maior?</h2>
           <p className="app-p app-muted">Os planos pagos voltam em breve. Enquanto isso, fale com a gente e liberamos o seu evento.</p>

@@ -16,13 +16,13 @@ test("Conteúdo: 30 fotos rolam até o fim, 'Revelar agora' fica à vista e a fo
   await page.getByRole("button", { name: "Emy", exact: true }).click();
 
   await page.goto(`/painel/${id}/conteudo`);
-  await expect(page.getByTestId("conteudo-contagem")).toHaveText("30 fotos · 0 removidas");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Conteúdo");
+  await expect(page.getByTestId("conteudo-contagem")).toContainText(/30\s*fotos/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fotos");
   await expect(page.getByText("Toque numa foto para ver e tirar do álbum.")).toBeVisible();
   const tiles = page.locator(".cont-tile");
   await expect(tiles).toHaveCount(30);
   // legenda com autor e hora
-  await expect(tiles.first().locator(".cont-cap")).toContainText(/^(Emy|Ana|Beto) · \d{2}:\d{2}$/);
+  await expect(tiles.first().locator(".cont-cap")).toContainText(/^(Emy|Ana|Beto), \d{2}:\d{2}$/);
   // 2 colunas no celular
   const xs = await tiles.evaluateAll((els) => new Set(els.slice(0, 6).map((e) => Math.round(e.getBoundingClientRect().x))).size);
   expect(xs).toBe(2);
@@ -61,7 +61,7 @@ test("Conteúdo: 30 fotos rolam até o fim, 'Revelar agora' fica à vista e a fo
   // tirar do álbum atualiza a contagem e o filtro "Removidas" mostra a foto
   await primeira.click();
   await page.getByRole("dialog").getByRole("button", { name: "Tirar do álbum" }).click();
-  await expect(page.getByTestId("conteudo-contagem")).toHaveText("30 fotos · 1 removida");
+  await expect(page.getByRole("button", { name: /Removidas\s*1/ })).toBeVisible();
   await page.getByRole("group", { name: "Filtrar fotos" }).getByRole("button", { name: /Removidas/ }).click();
   await expect(tiles).toHaveCount(1);
   await expect(page.getByText("Removida", { exact: true })).toBeVisible();

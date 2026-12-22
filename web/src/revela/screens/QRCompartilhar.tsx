@@ -1,7 +1,8 @@
 "use client";
 /* QR-compartilhar.html (26): mesmo markup da referência; dados reais por props (padrão = desenho). */
 import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
-import { svgProps, useEmbedded } from "../painel-ui";
+import { svgProps } from "../painel-ui";
+import { TopoAba } from "../TopoAba";
 
 export interface QRCompartilharProps {
   cam?: string;
@@ -17,24 +18,17 @@ export interface QRCompartilharProps {
 }
 
 export function QRCompartilhar({ cam = "/revela/turma/landing-casamento.webp", link = "revela.app/e/ana-leo", copied = false, onClose, onCopy, onWhatsapp, onStories, onQr, onDownload }: QRCompartilharProps = {}) {
-  const embedded = useEmbedded();
-  const Title = embedded ? "h2" : "h1";
   return (
     <>
-    <div className="scr sheet-scr">
+    <div className="scr">
       <div className="safe">
-        <div className="rv-stagebox">
-          <img src={cam} alt="" style={{ "width": embedded ? "min(240px, 70%)" : "340px" }} />
-        </div>
-      </div>
-      <div className="sheet-full" style={{ "top": "auto", "height": "520px" }}>
-        <div className="rv-sheet__grab" />
-        <Title className="rv-title" style={{ "marginBottom": "4px" }}>
-          Chame os convidados
-        </Title>
-        <p className="rv-caption" style={{ "marginBottom": "16px" }}>
-          Quem escaneia o QR entra direto na câmera do evento.
-        </p>
+        <TopoAba titulo="Chame os convidados" texto="Quem toca no link ou aponta para o QR entra direto na câmera da festa." camera={cam}>
+          <button type="button" className="rv-btn rv-btn--block rv-btn--whatsapp" onClick={onWhatsapp}>
+            <WhatsappLogo className="wa-icon" />
+            Mandar no WhatsApp
+          </button>
+        </TopoAba>
+        <h2 className="rv-group-h">Link da festa</h2>
         <div className="linkbox">
           <span>
             {link}
@@ -43,13 +37,7 @@ export function QRCompartilhar({ cam = "/revela/turma/landing-casamento.webp", l
             {copied ? "Copiado" : "Copiar"}
           </button>
         </div>
-        <div className="sharegrid">
-          <button type="button" onClick={onWhatsapp}>
-            <WhatsappLogo className="wa-icon" />
-            <span>
-              WhatsApp
-            </span>
-          </button>
+        <div className="sharegrid sharegrid--3">
           <button type="button" onClick={onStories}>
             <svg {...svgProps}>
               <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -81,9 +69,7 @@ export function QRCompartilhar({ cam = "/revela/turma/landing-casamento.webp", l
           </button>
         </div>
         <div className="grow" />
-        <button type="button" className="rv-btn rv-btn--block" onClick={onClose}>
-          Fechar
-        </button>
+        <button type="button" className="rv-btn rv-btn--block" onClick={onClose}>Voltar ao painel</button>
       </div>
       <div className="home-ind" />
     </div>

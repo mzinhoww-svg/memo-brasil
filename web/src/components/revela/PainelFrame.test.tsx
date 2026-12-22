@@ -9,15 +9,15 @@ const nav = vi.hoisted(() => ({ push: vi.fn(), back: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: nav.push, back: nav.back }) }));
 
 const tabs: PainelTab[] = [
-  { href: "/painel/e1", label: "Geral", current: false },
-  { href: "/painel/e1/conteudo", label: "Conteúdo", current: true, count: 2 },
-  { href: "/painel/e1/qr", label: "QR", current: false },
+  { href: "/painel/e1", label: "Geral", icon: "imagem", current: false },
+  { href: "/painel/e1/conteudo", label: "Conteúdo", icon: "imagem", current: true, count: 2 },
+  { href: "/painel/e1/qr", label: "QR", icon: "imagem", current: false },
 ];
 const frame = (children: React.ReactNode = <p>corpo</p>) => (
   <PainelFrame title="Conteúdo" eventName="Nosso casamento" backHref="/painel/e1" tabs={tabs}>{children}</PainelFrame>
 );
 const css = readFileSync(join(process.cwd(), "src/styles/painel-frame.css"), "utf8");
-const rule = (sel: string) => new RegExp(`${sel.replace(/[.[\]]/g, "\\$&")}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+const rule = (sel: string) => new RegExp(`${sel.replace(/[.[\]]/g, "\\$&")}\\s*\\{([^}]*)\\}`).exec(css.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}/g, ""))?.[1] ?? "";
 
 beforeEach(() => nav.push.mockClear());
 
@@ -42,7 +42,7 @@ describe("PainelFrame", () => {
     expect(nav.back).not.toHaveBeenCalled();
   });
 
-  it("as abas marcam a atual com aria-current e mostram a contagem", () => {
+  it("o menu marca a parte atual com aria-current e mostram a contagem", () => {
     render(frame());
     const nav = screen.getByRole("navigation", { name: "Seções do painel" });
     const links = Array.from(nav.querySelectorAll("a"));
@@ -51,7 +51,7 @@ describe("PainelFrame", () => {
     expect(screen.getByLabelText("2 pendentes")).toBeInTheDocument();
   });
 
-  it("sem abas (erro, sem acesso) mostra só o cabeçalho", () => {
+  it("sem menu (erro, sem acesso) mostra só o cabeçalho", () => {
     render(<PainelFrame title="Painel do evento" backHref="/eventos"><p>x</p></PainelFrame>);
     expect(screen.queryByRole("navigation", { name: "Seções do painel" })).toBeNull();
   });
@@ -86,13 +86,6 @@ describe("PainelFrame", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Convidados" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Voltar" })).toBeInTheDocument();
   });
-
-  it("a aba atual entra na vista ao montar (inline: center, block: nearest)", () => {
-    const spy = vi.fn();
-    Element.prototype.scrollIntoView = spy;
-    render(frame());
-    expect(spy).toHaveBeenCalledWith({ inline: "center", block: "nearest" });
-  });
 });
 
 describe("painel-frame.css", () => {
@@ -108,11 +101,11 @@ describe("painel-frame.css", () => {
     expect(rule(".pf-foot")).toContain("padding: var(--space-3) var(--space-4) max(12px, env(safe-area-inset-bottom))");
     expect(css).toContain("var(--pf-foot");
   });
-  it("coluna de 480 px centralizada em qualquer largura e abas rolam com encaixe", () => {
+  it("no celular, coluna de 480 px sem menu; a partir de 768 px, menu lateral e conteúdo", () => {
     expect(rule(".pf")).toContain("max-width: 480px");
     expect(rule(".pf")).toContain("margin: 0 auto");
-    expect(rule(".pf-tabs")).toContain("overflow-x: auto");
-    expect(rule(".pf-tabs")).toContain("scroll-snap-type: x proximity");
+    expect(rule(".pf-lado")).toContain("display: none");
+    expect(css).toMatch(/@media \(min-width: 768px\) \{[\s\S]*grid-template-columns: 232px minmax\(0, 1fr\)/);
   });
   it("sem cores literais (só tokens)", () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);

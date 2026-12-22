@@ -56,22 +56,19 @@ for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 640 }]) {
   });
 }
 
-test("no computador, as abas do painel rolam para o lado, com sombra só do lado que ainda tem abas", async ({ page }) => {
+test("no computador, o menu lateral leva a cada parte e acompanha a rolagem", async ({ page }) => {
   test.setTimeout(180_000);
   await page.setViewportSize({ width: 1024, height: 768 });
   const { id } = await createViaWizard(page, {});
-  await page.goto(`/painel/${id}/downloads`); // a última aba: abre rolada para o fim
-  const tabs = page.locator(".pf-tabs");
-  await expect(tabs).toHaveAttribute("data-start", "true");
-  await expect(tabs).toHaveAttribute("data-end", "false");
-  expect(await tabs.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
-  await tabs.evaluate((el) => { el.scrollLeft = 0; });
-  await expect(tabs).toHaveAttribute("data-start", "false");
-  await expect(tabs).toHaveAttribute("data-end", "true");
-  // trocar de aba leva à tela e mantém um único h1
-  await page.getByRole("navigation", { name: "Seções do painel" }).getByRole("link", { name: "Conteúdo" }).click();
+  await page.goto(`/painel/${id}/configuracoes`);
+  const menu = page.getByRole("navigation", { name: "Seções do painel" });
+  await expect(menu.getByRole("link", { name: "Ajustes" })).toHaveAttribute("aria-current", "page");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(menu.getByRole("link", { name: "Resumo" })).toBeInViewport();
+  await menu.getByRole("link", { name: "Fotos" }).click();
   await page.waitForURL(/\/conteudo$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Conteúdo" })).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1, name: "Fotos" })).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 });
 
 test("seta de voltar leva ao pai: Aparência volta aos Ajustes, Ajustes volta ao painel", async ({ page }) => {
