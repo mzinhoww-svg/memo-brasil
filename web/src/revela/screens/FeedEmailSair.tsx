@@ -46,7 +46,6 @@ export function FeedEmailSair({ heading = ["Pronto, sem mais", "e-mails"], messa
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

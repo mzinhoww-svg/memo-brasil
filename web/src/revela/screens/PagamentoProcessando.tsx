@@ -20,7 +20,7 @@ export function PagamentoProcessando({ cam = "/revela/ref/cam-casamento.webp", o
           </div>
         </div>
         <p className="rv-stamp">
-          REVELANDO O PAGAMENTO
+          Confirmando o pagamento
         </p>
         <h1 className="rv-title-lg" style={{ "marginTop": "10px" }}>
           Confirmando com o banco
@@ -39,7 +39,6 @@ export function PagamentoProcessando({ cam = "/revela/ref/cam-casamento.webp", o
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

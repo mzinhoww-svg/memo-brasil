@@ -260,7 +260,6 @@ export function MasterRevelarAgoraFolhaErroJaRevelado() {
         </div>
         <RevealNowSheet eventId="e1" eventTitle="Ana &amp; Leo" plannedAt="dom, 15 mar 2027 12:00" notices="21 e-mails, de uma vez" initialReason={`Anfitriã pediu por chamado ${"#"}482: precisa das fotos para o telão do almoço de domingo.`} initialFailure="revealed" onClose={noop} inline />
       </main>
-      <div className="grain" />
     </div>
     </>
   );

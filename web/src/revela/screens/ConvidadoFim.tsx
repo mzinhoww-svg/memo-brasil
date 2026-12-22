@@ -104,7 +104,6 @@ export function ConvidadoFim({ taken = 27, ended, revealed, remainingMs = 13 * 3
           : <button type="button" className="rv-btn rv-btn--block" aria-disabled="true">Ver a Festa quando revelar</button>}
       </div>
       <div className="home-ind" />
-      <div className="grain" />
       {children}
     </div>
     </>

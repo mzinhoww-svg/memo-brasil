@@ -58,7 +58,6 @@ export function CadastroOcasiao() {
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

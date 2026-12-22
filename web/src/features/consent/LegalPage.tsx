@@ -15,7 +15,7 @@ export function LegalPage({ title, kind, sections, version }: { title: string; k
     <main aria-label={title}>
       <ApoioTermos
         tab={kind} sections={sections}
-        stamp={`ATUALIZADO EM ${(kind === "terms" ? LEGAL_UPDATED_AT : PRIVACY_UPDATED_AT).toUpperCase()} · VERSÃO ${v.toUpperCase()}`}
+        stamp={`Atualizado em ${kind === "terms" ? LEGAL_UPDATED_AT : PRIVACY_UPDATED_AT} · versão ${v}`}
         note={isDraftVersion(v) ? "Rascunho: este texto ainda não é a versão final." : undefined}
         onBack={() => router.back()} onTab={(t) => router.replace(t === "terms" ? "/termos" : "/privacidade")}
       />

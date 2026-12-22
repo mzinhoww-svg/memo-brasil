@@ -30,7 +30,7 @@ export function PagamentoResumo({
           <div className="order-cam">
             <img src={cam} alt="" style={{ "width": "96px" }} />
           </div>
-          <div style={{ "flex": "1" }}>
+          <div>
             <span className="rv-caption">
               Plano
             </span>
@@ -111,7 +111,6 @@ export function PagamentoResumo({
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

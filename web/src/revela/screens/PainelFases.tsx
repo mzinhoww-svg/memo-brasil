@@ -19,7 +19,7 @@ export type Fase = "preparar" | "festa" | "laboratorio" | "revelado";
 export interface PainelFasesProps {
   name: string;
   fase: Fase;
-  /** Carimbo curto de cada fase, na ordem da linha (ex.: "SÁB 14", "16:30", "DOM 12:00"). */
+  /** Carimbo curto de cada fase, na ordem da linha (ex.: "Sáb, 14", "16:30", "Dom, 12:00"). */
   marcos: [string, string, string, string];
   /** Evento sem revelação marcada (fotos aparecem na hora): a 3ª e a 4ª fase viram "Depois". */
   semRevelacao?: boolean;
@@ -65,7 +65,7 @@ export function PainelFases({ name, fase, marcos, semRevelacao, hero, facts, pro
   const grupos = [...GRUPOS.filter((g) => g.fase === atual), ...GRUPOS.filter((g) => g.fase !== atual)];
   return (
     <div className="scr dz">
-      <div className="safe safe--scroll">
+      <div className="safe">
         <ScreenHeader onBack={onBack} title={name} action={(
           <Link href={settingsHref} className="rv-icon-btn" aria-label="Ajustes do evento">
             <svg {...svgProps}><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>
@@ -120,7 +120,6 @@ export function PainelFases({ name, fase, marcos, semRevelacao, hero, facts, pro
         </div>
         </div>
       </div>
-      <div className="grain" />
     </div>
   );
 }
@@ -134,7 +133,7 @@ export function painelFasesExemplo(fase: Fase): PainelFasesProps {
   links.convidados.sub = fase === "preparar" ? "ninguém ainda" : "32 entraram"; links.avisos.sub = fase === "festa" ? "1 agendado" : "nenhum";
   links.moderacao.sub = fase === "festa" ? "2 denúncias" : "nada a revisar"; links.conteudo.sub = fase === "preparar" ? "nenhuma" : "418 fotos";
   links.downloads.sub = fase === "revelado" ? "ZIP pronto" : "depois da revelação";
-  const marcos: PainelFasesProps["marcos"] = ["HOJE", "SÁB 16:30", "DOM 02:00", "DOM 12:00"];
+  const marcos: PainelFasesProps["marcos"] = ["hoje", "sáb, 16:30", "dom, 02:00", "dom, 12:00"];
   const comum = { name: "Ana & Leo", marcos, links, settingsHref: base, onBack: () => undefined };
   if (fase === "preparar") return { ...comum, fase,
     hero: { k: "Faltam", n: "3 dias", note: "sábado, 14 de março, 16:30" },

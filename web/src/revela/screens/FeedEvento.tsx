@@ -122,7 +122,7 @@ export function FeedPost({ post, onOpen, onLike, onComments, onShare, onDownload
 
 export interface FeedEventoProps extends FeedPostHandlers {
   code?: string;
-  /** "DOM 15 MAR" */
+  /** "Dom, 15 mar" */
   stamp?: string;
   title?: string;
   stories?: FeedStory[];
@@ -152,7 +152,7 @@ const ICON_GRID = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1" /><rect x="13.5" y="3.5" width="7" height="7" rx="1" /><rect x="3.5" y="13.5" width="7" height="7" rx="1" /><rect x="13.5" y="13.5" width="7" height="7" rx="1" /></svg>
 );
 
-export function FeedEvento({ code, stamp = "DOM 15 MAR", title = "Ana & Leo", stories = FEED_REF_STORIES, posts = FEED_REF_POSTS, scroll, bellHref, onStory, after, notice, scrollRef, onScroll, view = "lista", onView, ...h }: FeedEventoProps = {}) {
+export function FeedEvento({ code, stamp = "Dom, 15 mar", title = "Ana & Leo", stories = FEED_REF_STORIES, posts = FEED_REF_POSTS, scroll, bellHref, onStory, after, notice, scrollRef, onScroll, view = "lista", onView, ...h }: FeedEventoProps = {}) {
   return (
     <>
     <div className="scr">
@@ -160,7 +160,7 @@ export function FeedEvento({ code, stamp = "DOM 15 MAR", title = "Ana & Leo", st
         <div className="row between">
           <div>
             <div className="rv-stamp" style={{ fontSize: "0.75rem" }}>{stamp}</div>
-            <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "36px", marginTop: "4px" }}>{title}</h1>
+            <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "1.06", marginTop: "4px" }}>{title}</h1>
           </div>
           <Link href={bellHref ?? "#"} className="rv-icon-btn" aria-label="Notificações">
             <svg {...svg}>
@@ -198,7 +198,6 @@ export function FeedEvento({ code, stamp = "DOM 15 MAR", title = "Ana & Leo", st
       </div>
       <GuestTabs code={code} current="feed" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

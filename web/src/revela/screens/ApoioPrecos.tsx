@@ -22,7 +22,7 @@ export function ApoioPrecos({ plans = PRECOS_REF, loading = false, payNote = "Pi
           </button>
           <span style={{ "width": "44px" }} />
         </div>
-        <h1 className="rv-display" style={{ "fontSize": "2.75rem", "lineHeight": "46px", "marginTop": "14px" }}>
+        <h1 className="rv-display" style={{ "fontSize": "2.75rem", "lineHeight": "1.06", "marginTop": "14px" }}>
           Quantos convidados vão à festa?
         </h1>
         <p className="rv-body muted" style={{ "margin": "10px 0 20px" }}>
@@ -72,7 +72,6 @@ export function ApoioPrecos({ plans = PRECOS_REF, loading = false, payNote = "Pi
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

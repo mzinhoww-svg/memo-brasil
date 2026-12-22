@@ -41,7 +41,7 @@ export function FeedReacoes({ position = "12 de 418", imageSrc = "/revela/ref/sc
   return (
     <>
     <div className="scr">
-      <div className="safe" style={{ background: "var(--k-070606)" }}>
+      <div className="safe">
         <div className="row between">
           <button type="button" className="rv-icon-btn" aria-label="Fechar" onClick={onClose}>
             <svg {...svg}>
@@ -58,7 +58,7 @@ export function FeedReacoes({ position = "12 de 418", imageSrc = "/revela/ref/sc
           </button>
         </div>
         <div className="grow" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <div className="rv-print" style={{ width: "330px", height: "420px", transform: "rotate(-1.5deg)", zIndex: "1" }}>
+          <div className="rv-print" style={{ width: "min(330px, 100%)", height: "420px", transform: "rotate(-1.5deg)", zIndex: "1" }}>
             <img src={imageSrc} alt="Foto de convidado" className={develop ? "rv-develop" : undefined} />
             <div className="rv-print__cap">
               <span>{stampLeft}</span>
@@ -103,7 +103,6 @@ export function FeedReacoes({ position = "12 de 418", imageSrc = "/revela/ref/sc
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

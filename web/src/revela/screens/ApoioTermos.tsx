@@ -13,7 +13,7 @@ export interface ApoioTermosProps {
   onBack?: () => void; onTab?: (tab: "terms" | "privacy") => void;
 }
 
-export function ApoioTermos({ tab = "privacy", stamp = "ATUALIZADO EM 09 NOV 2026", note, sections = TERMOS_REF, onBack, onTab }: ApoioTermosProps = {}) {
+export function ApoioTermos({ tab = "privacy", stamp = "Atualizado em 9 de novembro de 2026", note, sections = TERMOS_REF, onBack, onTab }: ApoioTermosProps = {}) {
   const seg = (k: "terms" | "privacy") => (onTab ? { role: "tab" as const, tabIndex: 0, "aria-selected": tab === k, style: { cursor: "pointer" }, onClick: () => onTab(k), onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTab(k); } } } : {});
   return (
     <>
@@ -60,7 +60,6 @@ export function ApoioTermos({ tab = "privacy", stamp = "ATUALIZADO EM 09 NOV 202
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

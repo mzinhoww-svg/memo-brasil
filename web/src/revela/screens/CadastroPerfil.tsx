@@ -32,7 +32,7 @@ export function CadastroPerfil() {
             </span>
           </div>
         </div>
-        <label className="rv-field rv-field--focus">
+        <label className="rv-field">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
@@ -44,10 +44,10 @@ export function CadastroPerfil() {
             Verso da foto
           </div>
           <div className="pv-card">
-            <span className="rv-stamp" style={{ "color": "var(--carimbo)", "textShadow": "none" }}>
+            <span className="rv-stamp" style={{ "color": "var(--paper-ink)" }}>
               {"'27 03 14"}
             </span>
-            <span style={{ "font": "500 0.8125rem/1 var(--font-sans)", "color": "var(--k-4a4039)" }}>
+            <span style={{ "font": "500 0.8125rem/1 var(--font-sans)", "color": "var(--paper-ink)" }}>
               por Ana Ribeiro
             </span>
           </div>
@@ -61,7 +61,6 @@ export function CadastroPerfil() {
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

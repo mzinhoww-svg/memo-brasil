@@ -66,7 +66,6 @@ export function ApoioAjuda({ faqs = FAQ_REF, openId = "app", query = "", support
         </a>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

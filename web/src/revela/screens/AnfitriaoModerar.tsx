@@ -150,7 +150,7 @@ export function AnfitriaoModerar({
         {filters && onFilter && !nothingAtAll && (
           <div className="cont-filters">
             <Chips label="Filtrar fotos">
-              {filters.map((f) => <Chip key={f.id} variant="filtro" pressed={filter === f.id} count={f.count} onClick={() => onFilter(f.id)}>{f.label}</Chip>)}
+              {filters.map((f) => <Chip key={f.id} pressed={filter === f.id} count={f.count} onClick={() => onFilter(f.id)}>{f.label}</Chip>)}
             </Chips>
             {people && people.length > 1 && onPerson && (
               <Select label="Por pessoa" value={person ?? ""} onChange={(e) => onPerson(e.target.value)} options={[{ value: "", label: "Todas as pessoas" }, ...people]} />

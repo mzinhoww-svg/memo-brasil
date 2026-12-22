@@ -19,7 +19,7 @@ export interface RetroBar {
 export interface RetroShooter { avatar: string; name: string; n: number; total?: number | null }
 
 export interface FeedRetrospectivaProps {
-  /** "SÁB 14 MAR 2027" */
+  /** "Sáb, 14 mar 2027" */
   stamp?: string;
   /** primeira e segunda linha do título */
   headline?: [string, string];
@@ -40,7 +40,7 @@ export const RETRO_REF = {
 /** abaixo disso o gráfico ganha um aviso de poucos dados */
 const FEW = 5;
 
-export function FeedRetrospectiva({ stamp = "SÁB 14 MAR 2027", headline = ["O casamento", "em 418 fotos"], tiles = RETRO_REF.tiles, bars = RETRO_REF.bars, shooters = RETRO_REF.shooters, backHref, onBack }: FeedRetrospectivaProps = {}) {
+export function FeedRetrospectiva({ stamp = "Sáb, 14 mar 2027", headline = ["O casamento", "em 418 fotos"], tiles = RETRO_REF.tiles, bars = RETRO_REF.bars, shooters = RETRO_REF.shooters, backHref, onBack }: FeedRetrospectivaProps = {}) {
   const total = bars.reduce((a, b) => a + b.n, 0);
   return (
     <>
@@ -56,7 +56,7 @@ export function FeedRetrospectiva({ stamp = "SÁB 14 MAR 2027", headline = ["O c
           <span style={{ width: "44px" }} />
         </div>
         <p className="rv-stamp" style={{ marginTop: "18px" }}>{stamp}</p>
-        <h1 className="rv-display" style={{ fontSize: "2.5rem", lineHeight: "44px", marginTop: "6px" }}>
+        <h1 className="rv-display" style={{ fontSize: "2.5rem", lineHeight: "1.06", marginTop: "6px" }}>
           {headline[0]}
           <br />
           {headline[1]}
@@ -103,7 +103,6 @@ export function FeedRetrospectiva({ stamp = "SÁB 14 MAR 2027", headline = ["O c
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

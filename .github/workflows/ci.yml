@@ -82,11 +82,15 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test --config playwright.layout.config.ts
+      # nova marca: contraste em pixel, cortes e o próprio medidor, em todas as telas de /dev/revela
+      - run: npx playwright test --config playwright.marca.config.ts marca-contraste marca-layout marca-medidor
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: layout-browser
-          path: web/test-results/layout/
+          path: |
+            web/test-results/layout/
+            web/test-results/marca/
           if-no-files-found: ignore
 
   payment-database:

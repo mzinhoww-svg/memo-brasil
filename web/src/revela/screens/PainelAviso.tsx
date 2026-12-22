@@ -49,7 +49,7 @@ export function PainelAviso({ text = AVISO_REF.text, max = AVISO_REF.max, mode =
             <button type="button" className="rv-btn rv-btn--text" onClick={onClear}>Apagar aviso</button>
           </p>
         )}
-        <label className="rv-field rv-field--focus area" style={{ "marginTop": "16px" }}>
+        <label className="rv-field area" style={{ "marginTop": "16px" }}>
           <textarea aria-label="Mensagem" value={onText ? text : undefined} defaultValue={onText ? undefined : text} maxLength={max} onChange={onText ? (e) => onText(e.target.value) : undefined} />
         </label>
         <p className="rv-caption" style={{ "textAlign": "right", "marginTop": "6px" }}>
@@ -100,7 +100,7 @@ export function PainelAviso({ text = AVISO_REF.text, max = AVISO_REF.max, mode =
         <h2 className="rv-group-h">
           Prévia
         </h2>
-        <div className="lk-note" style={{ "background": "var(--surface-2)" }}>
+        <div className="lk-note" style={{ "background": "var(--cartao)" }}>
           <Simbolo tamanho={40} />
           <div>
             <div className="lk-h">

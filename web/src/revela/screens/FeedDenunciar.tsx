@@ -26,7 +26,7 @@ export function FeedDenunciar({ title = "Ana & Leo", heading = "Denunciar esta f
   return (
     <>
     <div className="scr sheet-scr">
-      <div className="safe" style={{ opacity: ".35" }}>
+      <div className="safe">
         <div className="row between">
           <button type="button" className="rv-icon-btn" aria-label="Voltar" onClick={onBack}>
             <svg {...svg}>
@@ -37,7 +37,7 @@ export function FeedDenunciar({ title = "Ana & Leo", heading = "Denunciar esta f
           <span style={{ width: "44px" }} />
         </div>
       </div>
-      <div className="sheet-full" style={{ top: "auto", height: "560px" }} role={onBack ? "dialog" : undefined} aria-label={onBack ? heading : undefined}>
+      <div className="sheet-full" style={{ top: "auto", height: "min(560px, 100% - 120px)" }} role={onBack ? "dialog" : undefined} aria-label={onBack ? heading : undefined}>
         <div className="rv-sheet__grab" />
         <h1 className="rv-title">{heading}</h1>
         <p className="rv-caption" style={{ marginTop: "4px" }}>{caption}</p>
@@ -54,7 +54,6 @@ export function FeedDenunciar({ title = "Ana & Leo", heading = "Denunciar esta f
         <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onSubmit} disabled={disabled}>{cta}</button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

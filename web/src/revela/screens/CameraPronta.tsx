@@ -48,7 +48,6 @@ export function CameraPronta({ name = "Ana & Leo", cam = "/revela/ref/cam-casame
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

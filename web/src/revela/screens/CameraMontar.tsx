@@ -30,7 +30,6 @@ export function CameraMontar() {
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

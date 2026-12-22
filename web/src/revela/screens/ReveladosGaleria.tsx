@@ -14,12 +14,13 @@ export const GALERIA_REF_PRINTS: GaleriaPrint[] = [
   { src: "/revela/ref/sc-baloes.jpg", stampLeft: "'27 03 14", stampRight: "Ana" },
   { src: "/revela/ref/sc-camera.jpg", stampLeft: "'27 03 14", stampRight: "Lu" },
 ];
+/** Posições em % da mesa, para a pilha encolher com a tela; a última fica abaixo das outras e não faz sombra na legenda delas. */
 const SLOTS = [
-  { left: "0px", top: "0px", width: "146px", height: "184px", transform: "rotate(-6deg)", "--rv-rot": "-6deg", zIndex: "1" },
-  { left: "176px", top: "10px", width: "146px", height: "184px", transform: "rotate(5deg)", "--rv-rot": "5deg", zIndex: "2" },
-  { left: "14px", top: "190px", width: "146px", height: "184px", transform: "rotate(3deg)", "--rv-rot": "3deg", zIndex: "3" },
-  { left: "186px", top: "206px", width: "146px", height: "184px", transform: "rotate(-4deg)", "--rv-rot": "-4deg", zIndex: "4" },
-  { left: "112px", top: "318px", width: "120px", height: "150px", transform: "rotate(9deg)", "--rv-rot": "9deg", zIndex: "5" },
+  { left: "0%", top: "0px", width: "44%", aspectRatio: "146 / 184", transform: "rotate(-6deg)", "--rv-rot": "-6deg", zIndex: "1" },
+  { left: "53%", top: "10px", width: "44%", aspectRatio: "146 / 184", transform: "rotate(5deg)", "--rv-rot": "5deg", zIndex: "2" },
+  { left: "3%", top: "214px", width: "44%", aspectRatio: "146 / 184", transform: "rotate(3deg)", "--rv-rot": "3deg", zIndex: "3" },
+  { left: "54%", top: "230px", width: "44%", aspectRatio: "146 / 184", transform: "rotate(-4deg)", "--rv-rot": "-4deg", zIndex: "4" },
+  { left: "30%", top: "436px", width: "40%", aspectRatio: "4 / 5", transform: "rotate(9deg)", "--rv-rot": "9deg", zIndex: "5" },
 ] as const;
 
 const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -44,7 +45,7 @@ export function ReveladosGaleria({ caption = "Ana & Leo · 418 fotos de 32 convi
   return (
     <>
     <div className="scr">
-      <div className={`safe safe--scroll${backHref ? "" : " safe--tabs"}`} style={backHref ? { paddingBottom: "92px" } : undefined}>
+      <div className={`safe${backHref ? "" : " safe--tabs"}`} style={backHref ? { paddingBottom: "92px" } : undefined}>
         <div className="row between">
           <Link href={backHref ?? "#"} className="rv-icon-btn" aria-label="Voltar">
             <svg {...svg}>
@@ -57,9 +58,9 @@ export function ReveladosGaleria({ caption = "Ana & Leo · 418 fotos de 32 convi
             </svg>
           </Link>
         </div>
-        <h1 className="rv-display" style={{ fontSize: "2.75rem", lineHeight: "46px", marginTop: "14px" }}>Revelado.</h1>
+        <h1 className="rv-display" style={{ fontSize: "2.75rem", lineHeight: "1.06", marginTop: "14px" }}>Revelado.</h1>
         <p className="rv-caption" style={{ marginTop: "6px" }}>{caption}</p>
-        <div ref={table} className="table">
+        <div ref={table} className="table" style={{ flex: `1 0 ${prints.length > 4 ? 640 : prints.length > 2 ? 440 : 230}px` }}>
           {prints.slice(0, 5).map((p, i) => {
             const body = (
               <>
@@ -78,7 +79,7 @@ export function ReveladosGaleria({ caption = "Ana & Leo · 418 fotos de 32 convi
           {empty && <p className="rv-caption" style={{ textAlign: "center", marginTop: "24px" }}>{empty}</p>}
         </div>
         <div className="row" style={{ gap: "8px", position: "relative", zIndex: "6" }}>
-          {albumHref !== null && <Link href={albumHref ?? "#"} className="rv-btn rv-btn--block rv-btn--paper" style={{ flex: "1" }}>Ver como álbum</Link>}
+          {albumHref !== null && <Link href={albumHref ?? "#"} className="rv-btn rv-btn--block" style={{ flex: "1" }}>Ver como álbum</Link>}
           <button type="button" className="rv-icon-btn" style={{ width: "56px", height: "56px" }} aria-label="Filtrar" onClick={onFilter}>
             <svg {...svg}>
               <circle cx="9" cy="8" r="3.5" />
@@ -90,7 +91,6 @@ export function ReveladosGaleria({ caption = "Ana & Leo · 418 fotos de 32 convi
       </div>
       <HostTabs current="revelados" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

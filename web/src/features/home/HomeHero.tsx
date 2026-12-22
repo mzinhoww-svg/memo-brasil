@@ -95,8 +95,8 @@ export function HomeHero() {
   const go = () => hostSignIn("/criar");
   // um botão só (item 6): leva a /criar; sem sessão na nuvem, o mesmo botão abre o login do Google e volta para /criar
   const cta = host && user || !cloud
-    ? <Link href="/criar" className="rv-btn rv-btn--block rv-btn--paper" data-cta="principal"><Icon name="camera" decorative size={20} />{CTA}</Link>
-    : <button type="button" className="rv-btn rv-btn--block rv-btn--paper" data-cta="principal" onClick={go}><Icon name="camera" decorative size={20} />{CTA}</button>;
+    ? <Link href="/criar" className="rv-btn rv-btn--block rv-btn--primary" data-cta="principal"><Icon name="camera" decorative size={20} />{CTA}</Link>
+    : <button type="button" className="rv-btn rv-btn--block rv-btn--primary" data-cta="principal" onClick={go}><Icon name="camera" decorative size={20} />{CTA}</button>;
   const actions = (
     <>
       {cta}

@@ -26,7 +26,7 @@ export function ConvidadoEditar({ src = "/revela/ref/sc-brinde.jpg", alt = "Foto
   return (
     <>
     <div className="scr">
-      <div className="safe" style={{ "background": "var(--k-070606)" }}>
+      <div className="safe">
         <div className="row between">
           <button type="button" className="rv-icon-btn" aria-label="Fechar" onClick={onClose}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -41,7 +41,7 @@ export function ConvidadoEditar({ src = "/revela/ref/sc-brinde.jpg", alt = "Foto
           </button>
         </div>
         <div className="grow" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center" }}>
-          <div className="rv-print" style={{ "width": "320px", "height": "410px", "transform": "rotate(0deg)", "zIndex": "1" }}>
+          <div className="rv-print" style={{ "width": "min(320px, 100%)", "height": "410px", "transform": "rotate(0deg)", "zIndex": "1" }}>
             <img src={src} alt={alt} style={{ transform: rotate ? `rotate(${rotate}deg)` : undefined }} />
             <div className="rv-print__cap">
               <span>{capLeft}</span>
@@ -49,7 +49,7 @@ export function ConvidadoEditar({ src = "/revela/ref/sc-brinde.jpg", alt = "Foto
             </div>
           </div>
         </div>
-        <div className="row" style={{ "gap": "8px", "overflow": "hidden", "margin": "0 -20px 14px", "padding": "0 20px" }}>
+        <div className="row" style={{ "gap": "8px", "flexWrap": "wrap", "justifyContent": "center", "margin": "12px 0 14px" }}>
           {FILMS.map((f) => (
             <button key={f.id} type="button" className={`chip${film === f.id ? " on" : ""}`} aria-pressed={film === f.id} onClick={() => onFilm?.(f.id)}>{f.label}</button>
           ))}
@@ -82,7 +82,6 @@ export function ConvidadoEditar({ src = "/revela/ref/sc-brinde.jpg", alt = "Foto
         </p>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

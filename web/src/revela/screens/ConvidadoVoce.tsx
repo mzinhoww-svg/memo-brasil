@@ -170,7 +170,6 @@ export function ConvidadoVoce({ code, name = "Bia Moraes", sub = "Convidada de A
       </div>
       <GuestTabs code={code} current="voce" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

@@ -10,7 +10,7 @@ export interface AnfitriaoInicioProps {
 }
 
 export const HOST_HOME_REF: Required<AnfitriaoInicioProps> = {
-  hero: { name: "Ana & Leo", cam: "/revela/ref/cam-casamento.webp", live: true, stamp: "FECHA 23:59", caption: "32 convidados entraram · 418 poses tiradas", openHref: "#", qrHref: "#" },
+  hero: { name: "Ana & Leo", cam: "/revela/ref/cam-casamento.webp", live: true, stamp: "Fecha 23:59", caption: "32 convidados entraram · 418 poses tiradas", openHref: "#", qrHref: "#" },
   shelf: [
     { id: "a", name: "30 anos do Rafa", cam: "/revela/ref/cam-aniversario.webp", caption: "Revela em 2 dias" },
     { id: "b", name: "Happy hour", cam: "/revela/ref/cam-noite.webp", caption: "Revelada · 186 fotos" },
@@ -21,7 +21,7 @@ export function AnfitriaoInicio({ hero = HOST_HOME_REF.hero, shelf = HOST_HOME_R
   return (
     <>
     <div className="scr">
-      <div className="safe safe--tabs safe--scroll">
+      <div className="safe safe--tabs">
         <div className="row between">
           <h1 className="rv-title-lg" style={{ fontSize: "1.875rem" }}>Suas câmeras</h1>
           <Link href="/criar" className="rv-icon-btn" aria-label="Montar câmera">
@@ -91,7 +91,6 @@ export function AnfitriaoInicio({ hero = HOST_HOME_REF.hero, shelf = HOST_HOME_R
       </div>
       <HostTabs current="cameras" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

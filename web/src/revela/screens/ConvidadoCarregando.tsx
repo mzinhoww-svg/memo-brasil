@@ -14,7 +14,7 @@ export function ConvidadoCarregando({ name = "Ana & Leo", wrap = "casamento" }: 
           </div>
         </div>
         <p className="rv-stamp">
-          CARREGANDO O FILME
+          Carregando o filme
         </p>
         <h1 className="rv-title-lg" style={{ "marginTop": "10px" }}>
           Abrindo a câmera
@@ -27,7 +27,6 @@ export function ConvidadoCarregando({ name = "Ana & Leo", wrap = "casamento" }: 
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

@@ -87,7 +87,6 @@ export function MasterLogin({ title = "Entrar no painel", caption = "Acesso rest
         </div>
         {footer ? <div className="mlogin-foot">{footer}</div> : null}
       </div>
-      <div className="grain" />
     </div>
     </>
   );

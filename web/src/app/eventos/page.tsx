@@ -88,7 +88,7 @@ export default function MeusEventos() {
       <AnfitriaoInicio
         hero={{
           name: heroEv.title, cam: `/revela/3d/cam-${wrapOf(heroEv.cameraStyle)}-960.webp`, live: heroLive,
-          stamp: heroLive ? `FECHA ${hhmm(endAtMs, heroEv.timezone)}` : "ENCERRADA",
+          stamp: heroLive ? `Fecha ${hhmm(endAtMs, heroEv.timezone)}` : "Encerrada",
           caption: counts ? `${counts.guests} ${counts.guests === 1 ? "convidado entrou" : "convidados entraram"} · ${counts.photos} ${counts.photos === 1 ? "pose tirada" : "poses tiradas"}` : " ",
           openHref: `/e/${heroEv.code}/agora`, panelHref: `/painel/${heroEv.id}`, qrHref: `/painel/${heroEv.id}/qr`,
           onShare: () => { const url = `${window.location.origin}/e/${heroEv.code}`; if (navigator.share) void navigator.share({ title: heroEv.title, url }).catch(() => undefined); else void navigator.clipboard?.writeText(url); },
@@ -104,7 +104,7 @@ export default function MeusEventos() {
   return (
     <main className="app-col app-col--card app-fluid">
       <div className="app-topbar">
-        <Link href="/" aria-label="Início"><Logo tamanho={36} /></Link>
+        <Link href="/" aria-label="revela, início"><Logo tamanho={36} /></Link>
       </div>
       <div className="app-screen">
         <h1 className="titulo-tela app-h1">Meus eventos</h1>

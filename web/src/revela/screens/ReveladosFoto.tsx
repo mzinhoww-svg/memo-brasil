@@ -32,7 +32,7 @@ export function ReveladosFoto({ position = "12 de 418", imageSrc = "/revela/ref/
   return (
     <>
     <div className="scr">
-      <div className="safe" style={{ background: "var(--k-070606)" }}>
+      <div className="safe">
         <div className="row between">
           <Link href={closeHref ?? "#"} className="rv-icon-btn" aria-label="Fechar">
             <svg {...svg}>
@@ -92,7 +92,6 @@ export function ReveladosFoto({ position = "12 de 418", imageSrc = "/revela/ref/
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

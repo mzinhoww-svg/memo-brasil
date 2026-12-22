@@ -31,14 +31,14 @@ export function FeedEmail({ subject = "Revelou: as fotos de Ana & Leo", from = "
   return (
     <>
     <div className="scr">
-      <div className="safe" style={{ background: "var(--paper-back)", color: "var(--on-paper)" }}>
+      <div className="safe">
         <div className="row between">
-          <Link href={backHref ?? "#"} className="rv-icon-btn" style={{ background: "var(--k-00000012)", color: "var(--on-paper)" }} aria-label="Voltar" onClick={onBack && ((e) => { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); onBack(); } })}>
+          <Link href={backHref ?? "#"} className="rv-icon-btn" aria-label="Voltar" onClick={onBack && ((e) => { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); onBack(); } })}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </Link>
-          <span style={{ font: "500 0.875rem/1 var(--font-sans)", color: "var(--k-5c5048)" }}>Caixa de entrada</span>
+          <span style={{ font: "500 0.875rem/1 var(--font-sans)" }}>Caixa de entrada</span>
           <span style={{ width: "44px" }} />
         </div>
         <div className="mail-h">
@@ -58,16 +58,15 @@ export function FeedEmail({ subject = "Revelou: as fotos de Ana & Leo", from = "
             ))}
           </div>
           <h2 style={{ font: "400 1.875rem/2.125rem var(--font-display)", margin: "0" }}>{greeting}</h2>
-          <p style={{ font: "400 0.9375rem/1.375rem var(--font-sans)", color: "var(--k-4a4039)", margin: "8px 0 16px" }}>{body}</p>
+          <p style={{ font: "400 0.9375rem/1.375rem var(--font-sans)", color: "var(--paper-ink)", margin: "8px 0 16px" }}>{body}</p>
           {openHref ? <Link href={openHref} className="rv-btn rv-btn--primary rv-btn--block">Abrir o feed</Link> : <span className="rv-btn rv-btn--primary rv-btn--block">Abrir o feed</span>}
-          <p style={{ font: "400 0.75rem/1.125rem var(--font-sans)", color: "var(--ink-faint)", margin: "14px 0 0" }}>
+          <p style={{ font: "400 0.75rem/1.125rem var(--font-sans)", color: "var(--paper-ink)", margin: "14px 0 0" }}>
             {"Você recebeu este aviso porque deixou seu e-mail ao entrar no evento. "}
             <u {...(onOptOut ? { role: "button", tabIndex: 0, style: { cursor: "pointer" }, onClick: onOptOut, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOptOut(); } } } : {})}>Não quero mais avisos</u>
           </p>
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

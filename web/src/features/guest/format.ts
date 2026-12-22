@@ -4,12 +4,12 @@ import { splitMoment } from "@/domain/moments";
 const tzOf = (e: Pick<MemoEvent, "timezone">) => e.timezone || "America/Cuiaba";
 const part = (ts: number, tz: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("pt-BR", { timeZone: tz, ...o }).format(new Date(ts));
 
-/** "SÁB 14 MAR": carimbo de data do evento no fuso dele. */
+/** "Sáb, 14 mar": data curta do evento no fuso dele. */
 export function stampDay(ts: number, tz = "America/Cuiaba"): string {
-  const wd = part(ts, tz, { weekday: "short" }).replace(".", "").toUpperCase();
+  const wd = part(ts, tz, { weekday: "short" }).replace(".", "");
   const d = part(ts, tz, { day: "2-digit" });
-  const mo = part(ts, tz, { month: "short" }).replace(".", "").toUpperCase();
-  return `${wd} ${d} ${mo}`;
+  const mo = part(ts, tz, { month: "short" }).replace(".", "");
+  return `${wd[0].toUpperCase()}${wd.slice(1)}, ${d} ${mo}`;
 }
 export const hhmm = (ts: number, tz = "America/Cuiaba") => part(ts, tz, { hour: "2-digit", minute: "2-digit", hour12: false });
 

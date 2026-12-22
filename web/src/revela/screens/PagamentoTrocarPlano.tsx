@@ -32,7 +32,6 @@ export function PagamentoTrocarPlano({ cta = "Trocar para Celebração · R$ 89"
         </PlanoConteudo>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

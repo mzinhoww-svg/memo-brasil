@@ -76,7 +76,7 @@ function Apareco({ face, revealed, onOpen }: { face: NonNullable<CvFotosProps["f
         <span className="cv-note__icon" style={{ margin: "0 auto var(--space-3)", width: 44, height: 44 }}><IcRosto /></span>
         <h3>{face.state === "desligada" ? "Ache as fotos em que você aparece." : "Falta a sua selfie."}</h3>
         <p>{face.state === "desligada" ? "Com uma selfie, o Revela sugere as fotos dos outros em que você pode aparecer. Ninguém mais vê a sua selfie, e você desliga quando quiser." : "Escolha uma selfie e procuramos você neste e nos próximos eventos."}</p>
-        {face.onSetup && <button type="button" className="cv-btn cv-btn--paper rv-press" onClick={face.onSetup}>{face.state === "desligada" ? "Ligar a busca" : "Tirar selfie"}</button>}
+        {face.onSetup && <button type="button" className="cv-btn rv-press" onClick={face.onSetup}>{face.state === "desligada" ? "Ligar a busca" : "Tirar selfie"}</button>}
       </div>
     );
   }

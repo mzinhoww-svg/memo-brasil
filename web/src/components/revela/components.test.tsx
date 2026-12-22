@@ -1,4 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -19,6 +20,15 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "A" })).toHaveClass("rv-btn--primario", "rv-btn--pequeno");
     expect(screen.getByRole("button", { name: "B" })).toHaveClass("rv-btn--secundario", "rv-btn--pequeno");
     expect(screen.getByRole("button", { name: "C" })).toHaveClass("rv-btn--destrutivo", "rv-btn--pequeno");
+  });
+  it("destrutivo sempre leva ícone; o escolhido vence a lixeira", () => {
+    const { container, rerender } = render(<Button variant="destrutivo">Remover foto</Button>);
+    const lixeira = container.querySelector("svg")?.innerHTML;
+    expect(lixeira).toBeTruthy();
+    rerender(<Button variant="destrutivo-final">Remover foto</Button>);
+    expect(container.querySelector("svg")?.innerHTML).toBe(lixeira);
+    rerender(<Button variant="destrutivo" icon="cadeado">Encerrar</Button>);
+    expect(container.querySelector("svg")?.innerHTML).not.toBe(lixeira);
   });
   it("desabilitado usa o atributo disabled", () => {
     render(<Button disabled>Postar</Button>);
@@ -97,12 +107,10 @@ describe("Icon, Logo, CountBadge, Progress, Notice, DataList, PostCard", () => {
     expect(screen.getByRole("img", { name: "Sem sinal" })).toBeInTheDocument();
     expect(document.querySelectorAll("svg[aria-hidden='true']")).toHaveLength(1);
   });
-  it("Logo tem símbolo e nome, com o símbolo de no mínimo 24px", () => {
-    const { container } = render(<><Logo tamanho={40} /><Logo tamanho={8} /></>);
-    const simbolos = container.querySelectorAll("svg");
-    expect(simbolos[0]).toHaveAttribute("width", "40");
-    expect(simbolos[1]).toHaveAttribute("width", "24");
-    expect(screen.getAllByText("revela")).toHaveLength(2);
+  it("Logo tem símbolo e nome", () => {
+    const { container } = render(<Logo tamanho={40} />);
+    expect(container.querySelectorAll("svg")).toHaveLength(1);
+    expect(screen.getByText("revela")).toBeInTheDocument();
   });
   it("CountBadge some em zero", () => {
     const { container } = render(<CountBadge count={0} />);
@@ -152,5 +160,26 @@ describe("GoogleButton", () => {
     expect(b.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     await userEvent.click(b);
     expect(onClick).toHaveBeenCalledOnce();
+  });
+});
+
+describe("Logo", () => {
+  it("símbolo e palavra crescem juntos: o lado do símbolo é relativo à letra da palavra", () => {
+    // HTML do servidor: o jsdom descarta min() no estilo
+    const lado = (tamanho: number) => {
+      const html = renderToStaticMarkup(<Logo tamanho={tamanho} />);
+      return Number(/<svg width="([\d.]+)em"/.exec(html)![1]) * Number(/font-size:min\(([\d.]+)rem/.exec(html)![1]) * 16;
+    };
+    expect(lado(40)).toBeCloseTo(40, 1);
+    expect(lado(10)).toBeCloseTo(24, 1);
+  });
+});
+
+describe("Field", () => {
+  it("o erro vem com ícone e fica ligado ao campo", () => {
+    render(<Field label="E-mail" error="Confira o e-mail." />);
+    const erro = screen.getByText("Confira o e-mail.");
+    expect(erro.querySelector("svg")).not.toBeNull();
+    expect(screen.getByLabelText("E-mail")).toHaveAccessibleDescription("Confira o e-mail.");
   });
 });

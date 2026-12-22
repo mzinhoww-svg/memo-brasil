@@ -56,7 +56,7 @@ export function PainelDownloads({ zip = DOWNLOADS_REF.zip, csv = DOWNLOADS_REF.c
             )}
           </div>
           {!preparing && onZip && (
-            <button type="button" className="rv-btn rv-btn--sm" onClick={onZip} disabled={zip.disabled} aria-disabled={zip.disabled || undefined} style={zip.disabled ? { "opacity": ".4" } : undefined}>
+            <button type="button" className="rv-btn rv-btn--sm" onClick={onZip} disabled={zip.disabled} aria-disabled={zip.disabled || undefined}>
               Baixar
             </button>
           )}
@@ -100,7 +100,7 @@ export function PainelDownloads({ zip = DOWNLOADS_REF.zip, csv = DOWNLOADS_REF.c
               Abrir
             </Link>
           ) : (
-            <button type="button" className="rv-btn rv-btn--sm" aria-disabled="true" style={{ "opacity": ".4" }}>
+            <button type="button" className="rv-btn rv-btn--sm" aria-disabled="true">
               Baixar
             </button>
           )}

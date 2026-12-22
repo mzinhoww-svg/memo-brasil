@@ -31,10 +31,9 @@ describe("Você (anfitrião)", () => {
     expect(screen.getByText("Telefone")).toBeTruthy();
     expect(screen.getByText("Ícone do app")).toBeTruthy();
   });
-  it("a tela rola (a área .safe é rolável e deixa espaço para as abas)", () => {
+  it("a área .safe deixa espaço para as abas", () => {
     const { container } = render(<Voce actions={{ Sair: () => {} }} />);
     const safe = container.querySelector(".safe")!;
-    expect(safe.classList.contains("safe--scroll")).toBe(true);
     expect(safe.classList.contains("safe--tabs")).toBe(true);
   });
 });

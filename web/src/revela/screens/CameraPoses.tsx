@@ -5,7 +5,7 @@ import { WizardSheet } from "../WizardSheet";
 /** `n: null` = poses livres. `caption` já traz o custo ("Grátis", "a partir de R$ 59,90"). */
 export interface PoseChoice { n: number | null; caption: string }
 export const POSE_CHOICES_REF: PoseChoice[] = [
-  { n: 10, caption: "Grátis" }, { n: 24, caption: "a partir de R$ 59,90" }, { n: 36, caption: "a partir de R$ 189" },
+  { n: 10, caption: "Grátis" }, { n: 24, caption: "a partir de R$ 59,90" }, { n: 36, caption: "a partir de R$ 189" },
 ];
 
 export interface CameraPosesProps {
@@ -21,7 +21,7 @@ export function CameraPoses({ step = 4, value = 36, choices = POSE_CHOICES_REF, 
   return (
     <WizardSheet step={step} title="Quantas poses?" caption="Cada convidado tem um filme. O plano certo é sugerido no fim." onBack={onBack} onNext={onNext} busy={busy}>
       <div className="posesviz">
-        <div className="rv-counter" style={{ transform: "scale(1.35)" }}>
+        <div className="rv-counter">
           <b>{value ?? "Livre"}</b>
           <span>{value === null ? "poses por pessoa, sem limite" : "poses por pessoa"}</span>
         </div>

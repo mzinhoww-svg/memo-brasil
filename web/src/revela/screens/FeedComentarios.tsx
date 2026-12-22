@@ -51,8 +51,8 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
   const act = (fn?: () => void) => fn && { role: "button" as const, tabIndex: 0, style: { cursor: "pointer" }, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } };
   return (
     <>
-    <div className="scr sheet-scr">
-      <div className="safe" style={{ paddingBottom: "0", overflow: "hidden", opacity: ".35" }} onClick={onClose}>
+    <div className="scr sheet-scr" onClick={(e) => { if (e.target === e.currentTarget) onClose?.(); }}>
+      <div className="safe" style={{ paddingBottom: "0", overflow: "hidden" }} inert>
         <div className="row between">
           <h1 className="rv-display" style={{ fontSize: "2.125rem" }}>{title}</h1>
         </div>
@@ -91,7 +91,7 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
         {message && <p className="rv-caption" role="alert" style={{ margin: "0 0 8px" }}>{message}</p>}
         <form className="cmt-in" onSubmit={(e) => { e.preventDefault(); onSend?.(); }}>
           <span className="avatar avatar--sm">{meAvatar}</span>
-          <label className="rv-field rv-field--focus" style={{ flex: "1", height: "48px" }}>
+          <label className="rv-field" style={{ flex: "1", height: "48px" }}>
             {onChange ? <input value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label="Comentário" maxLength={280} autoComplete="off" /> : <input defaultValue={placeholder} aria-label="Comentário" />}
           </label>
           <button type="submit" className="rv-icon-btn" style={{ background: "var(--acao)", color: "var(--sobre-acao)" }} aria-label="Enviar" disabled={Boolean(onChange) && (sending || !(value ?? "").trim())}>
@@ -102,7 +102,6 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
         </form>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

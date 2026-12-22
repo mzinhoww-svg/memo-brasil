@@ -322,10 +322,10 @@ export default function Convite() {
   );
 }
 
-const WEEK = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
-const MONTH = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
-/** Carimbo de data da câmera: "SÁB 14 MAR 2027". */
+const WEEK = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const MONTH = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+/** Data curta da festa: "Sáb, 14 mar 2027". */
 function stampDate(ts: number): string {
   const d = new Date(ts);
-  return `${WEEK[d.getDay()]} ${String(d.getDate()).padStart(2, "0")} ${MONTH[d.getMonth()]} ${d.getFullYear()}`;
+  return `${WEEK[d.getDay()]}, ${String(d.getDate()).padStart(2, "0")} ${MONTH[d.getMonth()]} ${d.getFullYear()}`;
 }

@@ -39,7 +39,6 @@ export function HostNote({ title, text, action, tabs = true }: { title?: string;
       </div>
       {tabs && <HostTabs current="revelados" />}
       <div className="home-ind" />
-      <div className="grain" />
     </div>
   );
 }

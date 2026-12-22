@@ -43,8 +43,7 @@ export function ApoioOffline({
           {message}
         </span>
       </div>
-      <div className="body body--casamento">
-        <div className="body-shade" />
+      <div className="body">
         <div className="body-row">
           <div className="rv-counter">
             <b>
@@ -65,7 +64,7 @@ export function ApoioOffline({
             <i />
           </button>
           <span />
-          <button className="rv-icon-btn" style={{ "background": "var(--k-00000022)", "color": "var(--wrap-casamento-ink)" }} aria-label="Virar câmera">
+          <button className="rv-icon-btn" style={{ "background": "color-mix(in srgb, currentColor 14%, transparent)", "color": "var(--ink)" }} aria-label="Virar câmera">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
               <path d="M9 13a3 3 0 0 1 5-2l1 1M15 13a3 3 0 0 1-5 2l-1-1" />
@@ -73,7 +72,6 @@ export function ApoioOffline({
           </button>
         </div>
       </div>
-      <div className="grain" />
     </div>
     </>
   );

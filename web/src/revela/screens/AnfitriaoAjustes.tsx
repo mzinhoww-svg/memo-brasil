@@ -1,5 +1,6 @@
 "use client";
 /* Anfitriao-ajustes.html (17): mesmo markup da referência; dados reais por props (padrão = desenho). */
+import { Icon } from "@/components/revela/Icon";
 import { Chevron, RowAction, ScreenFoot, ScreenHeader, svgProps } from "../painel-ui";
 
 export interface AjustesProps {
@@ -45,9 +46,9 @@ export function AnfitriaoAjustes({ name = AJUSTES_REF.name, cam = AJUSTES_REF.ca
             </svg>
           </button>
         )} />
-        <div className="row" style={{ "gap": "12px", "margin": "14px 0 6px" }}>
+        <div className="row" style={{ "flexWrap": "wrap", "gap": "12px", "margin": "14px 0 6px" }}>
           <img src={cam} alt="" style={{ "width": "150px" }} />
-          <div className="stack" style={{ "flex": "1", "gap": "8px" }}>
+          <div className="stack" style={{ "flex": "1 1 160px", "gap": "8px" }}>
             <button type="button" className="rv-btn rv-btn--sm" onClick={onWrap}>
               <svg {...svgProps}>
                 <path d="M9.5 14.5L3 21M14 4l6 6-7 7-6-6z" />
@@ -141,7 +142,8 @@ export function AnfitriaoAjustes({ name = AJUSTES_REF.name, cam = AJUSTES_REF.ca
         </div>
         <div className="grow" />
         {canEnd && (
-          <button type="button" className="rv-btn rv-btn--block rv-btn--line" style={{ "color": "var(--danger)" }} onClick={onEnd}>
+          <button type="button" className="rv-btn rv-btn--block rv-btn--destrutivo" onClick={onEnd}>
+            <Icon name="cadeado" decorative size={20} />
             Encerrar o filme agora
           </button>
         )}

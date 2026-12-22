@@ -96,3 +96,50 @@ export function controlesCobertos(page: Page): Promise<string[]> {
     return achados;
   });
 }
+
+/**
+ * Alvos menores que 44 x 44 px, pela área que recebe o toque de verdade: anda do centro para os quatro lados enquanto o ponto ainda é do controle
+ * (ou do rótulo dele). Assim a área ampliada por ::before conta, e a parte coberta pelo vizinho não. Link no meio de uma frase é isento (WCAG 2.5.8).
+ */
+export function alvosPequenos(page: Page): Promise<string[]> {
+  return page.evaluate(async () => {
+    const MINIMO = 44, FOLGA = 0.5;
+    const achados = new Set<string>();
+    for (const e of document.querySelectorAll<HTMLElement>("button, a[href], input, select, textarea, summary, [role=button], [role=tab], [role=radio], [role=checkbox], [role=switch], .seg > *, .chip")) {
+      if (e.closest('.rv-skip, .rv-sr-only, [aria-hidden="true"], [inert], :disabled') || !e.checkVisibility({ opacityProperty: false, visibilityProperty: true })) continue;
+      const pai = e.parentElement!;
+      const naFrase = e.matches("a, button") && getComputedStyle(e).display === "inline" && [...pai.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && /[a-zà-ú]{2}/i.test(n.textContent ?? ""));
+      if (naFrase || getComputedStyle(e).pointerEvents === "none") continue;
+      e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+      const r = e.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) continue;
+      const cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+      const rotulos = [...((e as HTMLInputElement).labels ?? [])];
+      const meu = (x: number, y: number) => { const t = document.elementFromPoint(x, y); return !!t && (e.contains(t) || rotulos.some((l) => l.contains(t))); };
+      if (!meu(cx, cy)) continue; // coberto: quem acusa é controlesCobertos
+      const andar = (dx: number, dy: number) => { let n = 0; while (n < MINIMO && meu(cx + dx * (n + FOLGA), cy + dy * (n + FOLGA))) n += FOLGA; return n; };
+      const largura = andar(-1, 0) + andar(1, 0), altura = andar(0, -1) + andar(0, 1);
+      if (largura >= MINIMO - 2 * FOLGA && altura >= MINIMO - 2 * FOLGA) continue;
+      const nome = (e.getAttribute("aria-label") ?? e.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
+      achados.add(`alvo pequeno: "${nome || e.tagName.toLowerCase()}" (${e.tagName.toLowerCase()}${e.classList[0] ? `.${e.classList[0]}` : ""}) ${Math.round(largura)}x${Math.round(altura)}`);
+    }
+    for (const e of [document.scrollingElement!, ...document.querySelectorAll("body *")]) if (e.scrollTop || e.scrollLeft) e.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    return [...achados];
+  });
+}
+
+/** Obturador da câmera do convidado que deixou de ser redondo ou encosta no contador ou na roda. */
+export function obturadorApertado(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const FOLGA = 8;
+    return [...document.querySelectorAll(".body-row")].flatMap((linha) => {
+      const caixa = (s: string) => linha.querySelector(s)!.getBoundingClientRect();
+      const o = caixa(".shutter"), contador = caixa(".rv-counter"), roda = caixa(".wheel");
+      const achados: string[] = [];
+      if (Math.abs(o.width - o.height) > 0.5) achados.push(`obturador oval: ${o.width.toFixed(1)}x${o.height.toFixed(1)}`);
+      if (o.left - contador.right < FOLGA) achados.push(`obturador a ${(o.left - contador.right).toFixed(1)}px do contador`);
+      if (roda.left - o.right < FOLGA) achados.push(`obturador a ${(roda.left - o.right).toFixed(1)}px da roda`);
+      return achados;
+    });
+  });
+}

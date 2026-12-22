@@ -40,7 +40,6 @@ export function ConvidadoQr() {
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

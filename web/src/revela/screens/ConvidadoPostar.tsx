@@ -81,7 +81,6 @@ export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEM
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

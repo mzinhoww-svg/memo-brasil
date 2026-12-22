@@ -51,7 +51,7 @@ export function sampleReactions(photo: CvPhoto, mine?: string): CvReaction[] {
 }
 
 export const SAMPLE_EVENT = {
-  stamp: "SÁB 14 MAR",
+  stamp: "Sáb, 14 mar",
   title: "Ana & Leo",
   photos: 418,
   guests: 32,

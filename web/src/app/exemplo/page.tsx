@@ -122,7 +122,7 @@ export default function Exemplo() {
             <div className="row between">
               <div>
                 <div className="rv-stamp" style={{ fontSize: "0.75rem" }} data-testid="selo-exemplo">Exemplo · nada é salvo</div>
-                <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "36px", marginTop: "4px" }}>{title}</h1>
+                <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "1.06", marginTop: "4px" }}>{title}</h1>
               </div>
               <button className="rv-icon-btn" aria-label="Voltar para a câmera" onClick={() => setView("camera")}>
                 <svg {...svg}><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3" /></svg>
@@ -150,7 +150,6 @@ export default function Exemplo() {
               <p className="rv-caption center">Grátis até 10 convidados. Sem cartão.</p>
             </div>
           </div>
-          <div className="grain" />
         </div>
       </main>
     );
@@ -179,8 +178,7 @@ export default function Exemplo() {
           )}
           <div className="vf-corners"><i /><i /><i /><i /></div>
         </div>
-        <div className="body body--casamento">
-          <div className="body-shade" />
+        <div className="body">
           <div className="body-row">
             <div className="rv-counter" aria-live="polite">
               <b>{left}</b>
@@ -199,7 +197,6 @@ export default function Exemplo() {
             <Link href="/criar" className="rv-btn rv-btn--primary" style={{ minHeight: "44px" }}>Criar meu evento grátis</Link>
           </div>
         </div>
-        <div className="grain" />
       </div>
     </main>
   );

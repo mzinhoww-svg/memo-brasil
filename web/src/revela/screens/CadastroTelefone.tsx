@@ -21,7 +21,7 @@ export function CadastroTelefone() {
           <div className="rv-field" style={{ "width": "92px", "justifyContent": "center" }}>
             +55
           </div>
-          <label className="rv-field rv-field--focus" style={{ "flex": "1" }}>
+          <label className="rv-field" style={{ "flex": "1" }}>
             <input defaultValue="(65) 99812-40" aria-label="Telefone" />
           </label>
         </div>
@@ -34,7 +34,6 @@ export function CadastroTelefone() {
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

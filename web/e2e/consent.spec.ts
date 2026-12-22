@@ -4,7 +4,7 @@ import { createViaWizard, openInviteAsGuest, wizardToSummary } from "./helpers";
 const ALERTA = /Aceite os Termos de Uso e confirme a leitura da Política de Privacidade/;
 
 test("termos (v3) e privacidade (v5) são páginas públicas, sem aviso de rascunho", async ({ page }) => {
-  for (const [rota, titulo, aba, carimbo] of [["/termos", "Termos de uso", "Termos", "ATUALIZADO EM 9 DE DEZEMBRO DE 2026 · VERSÃO 2026-12-09-V3"], ["/privacidade", "Política de privacidade", "Privacidade", "ATUALIZADO EM 9 DE DEZEMBRO DE 2026 · VERSÃO 2026-12-09-V5"]] as const) {
+  for (const [rota, titulo, aba, carimbo] of [["/termos", "Termos de uso", "Termos", "Atualizado em 9 de dezembro de 2026 · versão 2026-12-09-v3"], ["/privacidade", "Política de privacidade", "Privacidade", "Atualizado em 9 de dezembro de 2026 · versão 2026-12-09-v5"]] as const) {
     const r = await page.goto(rota);
     expect(r?.status(), rota).toBe(200);
     await expect(page.getByRole("tab", { name: aba, selected: true })).toBeVisible();

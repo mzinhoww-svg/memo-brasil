@@ -10,7 +10,7 @@ Branch única, PR em rascunho, um commit revisado por bloco. A `main` entra na b
 
 - [x] Fase 0: Medição. Tipos, lint, build e e2e na base; matriz de capturas; medidor de contraste em pixel; medidas atuais da landing
 - [x] Fase 1: Fundação. Tokens, letras, superfície e fase, símbolo ([tokens](components/tokens.md))
-- [ ] Fase 2: Componentes compartilhados, sem grão e sem marrom ([componentes](components/componentes.md))
+- [x] Fase 2: Componentes compartilhados, sem grão e sem marrom ([componentes](components/componentes.md))
 - [ ] Fase 3: Convidado e momento da revelação ([convidado](components/convidado.md))
 - [ ] Fase 4: Anfitrião, claro e escuro ([anfitrião](components/anfitriao.md))
 - [ ] Fase 5: Landing e páginas do site ([landing](components/landing.md))

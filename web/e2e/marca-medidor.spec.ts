@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import { medirContraste, naoMedidas, reprovadas } from "./marca/contraste";
-import { controlesCobertos, rolagemHorizontal, textosCortados } from "./marca/corte";
+import { alvosPequenos, controlesCobertos, obturadorApertado, rolagemHorizontal, textosCortados } from "./marca/corte";
 import { assentar, test } from "./marca/pagina";
 
 /** Prova dos medidores: pares conhecidos, sem o app. Medidor que não acusa nada passaria em tudo. */
@@ -153,5 +153,24 @@ test.describe("layout", () => {
     await montar(tela, `<div style="height:2000px"></div><button>no rodapé</button><div class="barra" style="position:fixed;inset:auto 0 0;height:60px;visibility:hidden;background:#000"></div>`);
     await tela.evaluate(() => addEventListener("scroll", () => requestAnimationFrame(() => { document.querySelector<HTMLElement>(".barra")!.style.visibility = scrollY > 0 ? "visible" : "hidden"; })));
     expect(await controlesCobertos(tela)).toEqual([expect.stringMatching(/^"no rodapé" coberto por div\.barra/)]);
+  });
+
+  test("acusa alvo pequeno, também quando o vizinho cobre parte dele", async ({ tela }) => {
+    await montar(tela, `<button style="display:block;width:30px;height:60px;padding:0">fino</button><div style="position:relative;margin-top:80px"><button style="display:block;width:100px;height:44px">coberto embaixo</button><i style="position:absolute;left:0;top:34px;width:100px;height:20px"></i></div>`);
+    expect(await alvosPequenos(tela)).toEqual([expect.stringMatching(/"fino".* 30x60$/), expect.stringMatching(/"coberto embaixo".* \d+x34$/)]);
+  });
+
+  test("aceita alvo ampliado por ::before, por rótulo e link no meio da frase", async ({ tela }) => {
+    await montar(tela, `<style>.maior{position:relative;display:block;margin:40px;width:24px;height:24px;padding:0;border:0}.maior::before{content:"";position:absolute;inset:-10px}</style><button class="maior" aria-label="fechar"></button>
+      <label style="display:flex;align-items:center;justify-content:center;width:200px;height:48px"><input type="checkbox"></label><p>leia os <a href="#t">termos</a> antes</p>`);
+    expect(await alvosPequenos(tela)).toEqual([]);
+  });
+
+  test("acusa obturador oval ou encostado", async ({ tela }) => {
+    const linha = (largura: number, vao: number) => `<div class="body-row" style="display:flex;gap:${vao}px"><i class="rv-counter" style="width:50px"></i><i class="shutter" style="flex:none;width:${largura}px;height:96px"></i><i class="wheel" style="width:50px"></i></div>`;
+    await montar(tela, linha(75, 0));
+    expect(await obturadorApertado(tela)).toEqual(["obturador oval: 75.0x96.0", "obturador a 0.0px do contador", "obturador a 0.0px da roda"]);
+    await montar(tela, linha(96, 12));
+    expect(await obturadorApertado(tela)).toEqual([]);
   });
 });

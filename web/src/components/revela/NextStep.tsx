@@ -20,7 +20,7 @@ export function NextStep({ titulo, texto, acao, href, tom, kicker = "Próximo pa
       <span className="dz-next__k">{kicker}</span>
       <h2 id={id} className="dz-next__t">{titulo}</h2>
       <p className="dz-next__p">{texto}</p>
-      <Link href={href} className="rv-btn rv-btn--paper rv-btn--sm dz-next__a">{acao}</Link>
+      <Link href={href} className="rv-btn rv-btn--sm dz-next__a">{acao}</Link>
     </section>
   );
 }

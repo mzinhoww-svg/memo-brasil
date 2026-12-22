@@ -86,7 +86,6 @@ export function ConvidadoCodigo({ code = "TX5EV", error = false, busy = false, o
         )}
       </form>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

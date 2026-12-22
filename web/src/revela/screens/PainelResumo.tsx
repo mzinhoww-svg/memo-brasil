@@ -18,7 +18,7 @@ export interface PainelResumoProps {
   extra?: ReactNode;
 }
 export const PAINEL_RESUMO_REF: Required<PainelResumoProps> = {
-  name: "Ana & Leo", live: true, stamp: "REVELA DOM 12:00",
+  name: "Ana & Leo", live: true, stamp: "Revela dom, 12:00",
   tiles: { guests: "32", guestsOf: "de 250", photos: "418", photosNote: "+38 na última hora", reports: "2", reportsNote: "para revisar" },
   gauge: { label: "Lugares usados", text: "32 de 250", pct: 13 },
   cards: [
@@ -192,7 +192,6 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

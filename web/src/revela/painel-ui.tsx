@@ -69,12 +69,11 @@ export function Chevron() {
   );
 }
 
-/** Rodapé comum de toda tela do desenho (indicador de início e granulado). */
+/** Rodapé comum de toda tela do desenho (indicador de início). */
 export function ScreenFoot() {
   return (
     <>
       <div className="home-ind" />
-      <div className="grain" />
     </>
   );
 }

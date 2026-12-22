@@ -29,7 +29,7 @@ export function ConvidadoInvalido({ closeHref, actionHref, onClose, onAction }: 
         <div className="failviz">
           <div className="rv-print rv-print--back" style={{ "position": "absolute", "left": "70px", "top": "20px", "width": "180px", "height": "225px", "transform": "rotate(5deg)", "zIndex": "1" }} />
           <span className="rv-stamp failstamp" style={{ "transform": "rotate(-8deg)" }}>
-            VENCIDO
+            Vencido
           </span>
         </div>
         <h1 className="rv-title-lg">
@@ -46,7 +46,6 @@ export function ConvidadoInvalido({ closeHref, actionHref, onClose, onAction }: 
           : <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onAction}>Digitar outro código</button>}
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

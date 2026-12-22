@@ -1,5 +1,6 @@
 "use client";
 /* Gerado de design-system/revela/html/Apoio-excluir-conta.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
+import { Icon } from "@/components/revela/Icon";
 export interface ApoioExcluirContaProps {
   eventsLabel?: string; busy?: boolean; error?: string;
   onBack?: () => void; onDownload?: () => void; onDelete?: () => void; onCancel?: () => void;
@@ -9,7 +10,7 @@ export function ApoioExcluirConta({ eventsLabel = "2 eventos serão excluídos",
   return (
     <>
     <div className="scr sheet-scr">
-      <div className="safe" style={{ "opacity": ".35" }}>
+      <div className="safe">
         <div className="row between">
           <button className="rv-icon-btn" aria-label="Voltar" onClick={onBack}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -55,7 +56,8 @@ export function ApoioExcluirConta({ eventsLabel = "2 eventos serão excluídos",
         </div>
         {error && <p className="rv-caption center" role="alert" style={{ color: "var(--danger)", marginTop: "10px" }}>{error}</p>}
         <div className="grow" />
-        <button className="rv-btn rv-btn--block rv-btn--line" style={{ "color": "var(--danger)" }} disabled={busy} onClick={onDelete}>
+        <button className="rv-btn rv-btn--block rv-btn--destrutivo-final" disabled={busy} onClick={onDelete}>
+          <Icon name="lixeira" decorative size={20} />
           Excluir minha conta
         </button>
         <button className="rv-btn rv-btn--block" style={{ "marginTop": "10px" }} onClick={onCancel}>
@@ -63,7 +65,6 @@ export function ApoioExcluirConta({ eventsLabel = "2 eventos serão excluídos",
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

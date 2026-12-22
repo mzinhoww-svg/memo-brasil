@@ -348,7 +348,6 @@ export function MasterExportarFolha() {
         </div>
         <ExportSheet kind="pagamentos" filters={{}} screen="pagamentos" screenLabel="Pagamentos" period="01 nov 2026 a 11 nov 2026" filtersText="Método: Pix · Situação: todas" rowsEstimate={74} format="CSV (UTF-8, separador ;)" onClose={noop} inline />
       </main>
-      <div className="grain" />
     </div>
     </>
   );

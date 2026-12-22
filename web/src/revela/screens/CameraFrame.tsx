@@ -118,8 +118,7 @@ export function CameraFrame({
         {stamp && <span className="rv-cam__date" aria-hidden="true">{stamp}</span>}
       </div>
       {overlay}
-      <div className={`body body--${wrap}`}>
-        <div className="body-shade" />
+      <div className={`body${wrap === "casamento" ? "" : ` body--${wrap}`}`}>
         <div className="body-row">
           <div className="rv-counter" ref={counter}>
             <Odo value={left} minDigits={2} />
@@ -136,12 +135,11 @@ export function CameraFrame({
             <i>{lastShot && <img key={lastShot} className="filmstack-shot" src={lastShot} alt="" data-testid="ultima-pose" />}</i>
           </button>
           <span />
-          <button type="button" className="rv-icon-btn" style={{ background: "var(--k-00000022)", color: `var(--wrap-${wrap}-ink)` }} aria-label="Virar câmera" disabled={flipDisabled} onClick={onFlip}>{FLIP}</button>
+          <button type="button" className="rv-icon-btn" style={{ background: "color-mix(in srgb, currentColor 14%, transparent)", color: wrap === "casamento" ? "var(--ink)" : `var(--wrap-${wrap}-ink)` }} aria-label="Virar câmera" disabled={flipDisabled} onClick={onFlip}>{FLIP}</button>
         </div>
         {band && <div className="rv-cam__band body-band" aria-hidden="true">{band}</div>}
         {status && <p className="body-status" role={statusRole}>{status}</p>}
       </div>
-      <div className="grain" />
       {children}
     </div>
   );

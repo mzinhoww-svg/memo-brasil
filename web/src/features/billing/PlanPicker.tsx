@@ -43,10 +43,9 @@ type Props = {
 const GARANTIAS = ["As fotos já tiradas continuam no evento", "Sem app para os convidados", "Download de todas as fotos depois da revelação"];
 
 const money = (cents: number) => (cents % 100 === 0 ? `R$ ${cents / 100}` : formatBRL(cents));
-const planView = (p: PublicPlan, last: boolean, n: number): PlanView => ({
+const planView = (p: PublicPlan): PlanView => ({
   code: p.code, tier: p.name, price: p.isFree ? "Grátis" : money(p.priceCents),
   lines: [p.maxGuests === null ? "convidados sem limite" : `${p.maxGuests} convidados`, p.maxShots === null ? "poses livres" : `${p.maxShots} poses cada`],
-  gold: !p.isFree && last && n > 2,
 });
 
 /**
@@ -150,7 +149,7 @@ export function PlanPicker({ eventId, plans, currentCode, settings, busy, error,
           current={current ? `${current.name} · ${current.isFree ? "Grátis" : money(current.priceCents)}` : "Grátis"}
           gauges={gauges}
           warning={left !== null && left <= 5 ? `Faltam ${left} lugares. Quem chegar depois vê "câmera lotada".` : null}
-          plans={higher.map((p, i) => planView(p, i === higher.length - 1, higher.length + 1))}
+          plans={higher.map((p) => planView(p))}
           selected={chosen} error={blockedText ?? error ?? undefined}
           onSelect={(code) => { if (higher.some((p) => p.code === code)) { setSelected(code); setPackChoice(null); } }}
           extra={<>{offerLine}{packCard}</>} afterPlans={<>{packSwitch}{salesLink}{garantias}</>}

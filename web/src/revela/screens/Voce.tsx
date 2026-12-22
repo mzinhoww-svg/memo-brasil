@@ -21,7 +21,7 @@ export function Voce({ name = "Ana Ribeiro", initial = "A", caption = "3 câmera
   return (
     <>
     <div className="scr">
-      <div className="safe safe--tabs safe--scroll">
+      <div className="safe safe--tabs">
         <div className="row" style={{ "gap": "14px", "marginTop": "8px" }}>
           <span className="avatar avatar--photo">
             {avatarUrl ? (
@@ -200,7 +200,6 @@ export function Voce({ name = "Ana Ribeiro", initial = "A", caption = "3 câmera
       </div>
       <HostTabs current="voce" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

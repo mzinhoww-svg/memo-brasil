@@ -27,7 +27,7 @@ export interface CvPhoto {
 
 /**
  * Foto impressa: papel com borda, proporção 3:4 reservada (nada pula quando a imagem chega), entrada com fade.
- * Sem `src` mostra o verso do papel (hachura); `locked` põe o cadeado do laboratório.
+ * O quadro é neutro enquanto a imagem não chega; `locked` e `veiled` põem o azul de foto guardada e o cadeado.
  */
 export function CvPrint({ id, src, alt, capLeft, capRight, onOpen, locked, flat, eager, veiled, develop }: { id?: string; src?: string; alt: string; capLeft?: string; capRight?: string; onOpen?: () => void; locked?: boolean; flat?: boolean; eager?: boolean; veiled?: boolean; develop?: boolean }) {
   const [loaded, setLoaded] = useState(false);
@@ -41,7 +41,7 @@ export function CvPrint({ id, src, alt, capLeft, capRight, onOpen, locked, flat,
       {(capLeft || capRight) && <span className="cv-print__cap" aria-hidden="true"><span>{capLeft}</span>{capRight && <span>{capRight}</span>}</span>}
     </>
   );
-  const cls = `cv-print${flat ? " cv-print--flat" : ""}`;
+  const cls = `cv-print${flat ? " cv-print--flat" : ""}${locked || veiled ? " cv-print--guardada" : ""}`;
   return onOpen ? (
     <button type="button" className={`${cls} rv-press`} onClick={onOpen} aria-label={alt}>{body}</button>
   ) : (

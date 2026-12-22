@@ -22,7 +22,7 @@
   font-size: 1rem;
 }
 .cv button { font-family: inherit; }
-.cv :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cv :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .cv-num { font-variant-numeric: tabular-nums; }
 
 /* ---------- rolagem e título grande ---------- */
@@ -37,21 +37,19 @@
 }
 .cv-head { padding-top: calc(var(--cv-top) + 44px); padding-bottom: var(--space-4); }
 .cv-head__row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
-.cv-kicker { display: flex; align-items: center; gap: var(--space-2); font: 400 0.8125rem/1rem var(--font-stamp); letter-spacing: .1em; text-transform: uppercase; color: var(--carimbo); }
+.cv-kicker { display: flex; align-items: center; gap: var(--space-2); font: 600 0.875rem/1.25rem var(--font-sans); color: var(--ink-muted); }
 .cv-kicker .rv-live-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
 .cv-title { margin: var(--space-1) 0 0; font: 400 2.4375rem/1.05 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; transform-origin: left bottom; overflow-wrap: anywhere; }
 .cv-sub { margin: var(--space-2) 0 0; font: 500 0.9375rem/1.35 var(--font-sans); color: var(--ink-muted); }
 .cv-sub b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* barra compacta: aparece quando o título grande sai da tela (vidro --nav-glass, só na camada que flutua) */
+/* barra compacta: aparece quando o título grande sai da tela */
 .cv-nav {
   position: absolute; z-index: 30; top: 0; left: 0; right: 0;
   height: calc(var(--cv-top) + 44px);
   padding: var(--cv-top) var(--space-3) 0;
   display: grid; grid-template-columns: 44px 1fr 44px; align-items: center;
-  background: var(--nav-glass);
-  -webkit-backdrop-filter: saturate(1.4) blur(18px);
-  backdrop-filter: saturate(1.4) blur(18px);
+  background: var(--surface-1);
   box-shadow: inset 0 -1px 0 var(--line);
   opacity: 0; pointer-events: none;
   transition: opacity var(--rv-t-fast) linear;
@@ -72,9 +70,7 @@
   flex: 1; height: var(--cv-bar-h); padding: 6px;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px;
   border-radius: var(--radius-xl);
-  background: var(--nav-glass);
-  -webkit-backdrop-filter: saturate(1.4) blur(18px);
-  backdrop-filter: saturate(1.4) blur(18px);
+  background: var(--surface-1);
   box-shadow: 0 10px 30px var(--shade-mid);
 }
 .cv-tab {
@@ -140,16 +136,15 @@
 .cv-empty p { margin: var(--space-2) auto 0; max-width: 30ch; font: 400 0.9375rem/1.45 var(--font-sans); color: var(--ink-muted); }
 .cv-empty .cv-btn { margin-top: var(--space-5); }
 
-/* botões (controle, raio 12) */
+/* botões (pílula) */
 .cv-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  min-height: 52px; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-md);
-  background: var(--surface-3); color: var(--ink); text-decoration: none;
+  min-height: 56px; padding: 8px var(--space-5); border: 0; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1.5px var(--contorno);
+  background: transparent; color: var(--ink); text-decoration: none;
   font: 700 1rem/1 var(--font-sans); cursor: pointer;
 }
 .cv-btn svg { width: 20px; height: 20px; }
 .cv-btn--block { display: flex; width: 100%; }
-.cv-btn--paper { background: var(--paper); color: var(--on-paper); }
 .cv-iconbtn {
   flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%;
   background: var(--surface-2); color: var(--ink); cursor: pointer; text-decoration: none;
@@ -159,9 +154,10 @@
 
 /* controle segmentado */
 .cv-seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; border-radius: var(--radius-md); background: var(--surface-2); }
-.cv-seg__thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n, 2)); border-radius: calc(var(--radius-md) - 3px); background: var(--surface-3); box-shadow: 0 2px 6px var(--shade); transform: translateX(calc(100% * var(--i, 0))); transition: transform var(--rv-t-base) var(--rv-ease-out); }
-.cv-seg button { position: relative; z-index: 1; min-height: 38px; border: 0; background: transparent; color: var(--ink-muted); font: 600 0.875rem/1.2 var(--font-sans); cursor: pointer; border-radius: calc(var(--radius-md) - 3px); }
-.cv-seg button[aria-selected="true"] { color: var(--ink); }
+.cv-seg__thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n, 2)); border-radius: calc(var(--radius-md) - 3px); background: var(--selecao); transform: translateX(calc(100% * var(--i, 0))); transition: transform var(--rv-t-base) var(--rv-ease-out); }
+.cv-seg button { position: relative; z-index: 1; min-height: 44px; border: 0; background: transparent; color: var(--ink-muted); font: 600 0.875rem/1.2 var(--font-sans); cursor: pointer; border-radius: calc(var(--radius-md) - 3px); }
+.cv-seg button[aria-selected="true"] { color: var(--sobre-selecao); }
+:is(.cv-seg button[aria-selected="true"], .cv-chip[aria-pressed="true"])::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; background: currentColor; mask: var(--visto) center / contain no-repeat; }
 .cv-seg-wrap { min-height: 44px; display: grid; align-items: center; }
 
 /* ---------- Festa: laboratório ---------- */
@@ -169,21 +165,18 @@
 .cv-lab__stack { position: relative; width: 236px; height: 158px; margin: 0 auto; }
 .cv-lab__stack .rv-print { position: absolute; width: 104px; height: 132px; }
 .cv-lab__stack .rvm-lock svg { width: 32px; height: 32px; }
-.cv-lab__stamp { margin-top: var(--space-4); font: 400 0.8125rem/1 var(--font-stamp); letter-spacing: .12em; color: var(--carimbo); }
+.cv-lab__stamp { margin-top: var(--space-4); font: 600 0.875rem/1.25rem var(--font-sans); letter-spacing: 0; color: var(--ink-muted); }
 .cv-lab__n { margin: var(--space-2) 0 0; font: 400 1.5625rem/1.15 var(--font-display); }
 .cv-lab__p { margin: var(--space-1) 0 0; font: 400 0.9375rem/1.4 var(--font-sans); color: var(--ink-muted); }
 .cv-count { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
-.cv-count > div { padding: var(--space-3) 0 var(--space-2); border-radius: var(--radius-md); background: var(--viewfinder); display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.cv-count .rvm-odo { font: 400 1.875rem/2.125rem var(--font-stamp); color: var(--carimbo); text-shadow: 0 0 10px var(--glow-carimbo); justify-content: center; }
+.cv-count > div { padding: var(--space-3) 0 var(--space-2); border-radius: var(--radius-md); background: var(--surface-2); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.cv-count .rvm-odo { font: 800 1.875rem/2.125rem var(--font-sans); font-variant-numeric: tabular-nums; justify-content: center; }
 .cv-count .rvm-odo.rv-odo > span, .cv-count .rvm-odo i { height: 2.125rem; line-height: 2.125rem; }
 .cv-count span:not(.rvm-odo):not(.rvm-odo *) { font: 500 0.75rem/1rem var(--font-sans); color: var(--ink-muted); }
 
 /* visor de poses (estrutura dominante do laboratório: fica logo acima do obturador) */
-.cv-poses { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--viewfinder); }
-.cv-poses::before, .cv-poses::after { content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid var(--carimbo); opacity: .8; }
-.cv-poses::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; border-radius: 3px 0 0 0; }
-.cv-poses::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; border-radius: 0 0 3px 0; }
-.cv-poses b { font: 400 3.5rem/.9 var(--font-stamp); color: var(--carimbo); text-shadow: 0 0 20px var(--glow-carimbo); font-variant-numeric: tabular-nums; }
+.cv-poses { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--surface-2); }
+.cv-poses b { font: 400 3.5rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .cv-poses span { flex: 1; font: 700 1.0625rem/1.3 var(--font-sans); }
 .cv-poses small { display: block; font: 400 0.8125rem/1.3 var(--font-sans); color: var(--ink-muted); }
 
@@ -214,12 +207,13 @@
 /* ---------- foto impressa (papel: borda de papel, canto 3, só sombra) ---------- */
 .cv-print { position: relative; display: block; width: 100%; padding: 8px 8px 30px; border: 0; border-radius: var(--radius-print); background: var(--paper); box-shadow: var(--shadow-print); cursor: zoom-in; text-align: left; }
 .cv-print--flat { box-shadow: 0 6px 14px var(--shade); }
-.cv-print__img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 1px; background: var(--paper-back); }
+.cv-print__img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 1px; background: var(--surface-3); }
+/* azul só quando há cadeado: travada ou velada */
+.cv-print--guardada .cv-print__img { background: var(--guardado); }
 .cv-print__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--rv-t-base) linear; }
 .cv-print__img img[data-loaded="true"] { opacity: 1; }
-.cv-print__img::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, var(--paper-hatch-a) 0 2px, var(--paper-hatch-b) 2px 9px); }
 .cv-print__cap { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; justify-content: space-between; gap: var(--space-2); font: 400 0.75rem/1rem var(--font-stamp); color: var(--paper-ink); font-variant-numeric: tabular-nums; }
-.cv-print__lock { position: absolute; inset: 0; display: grid; place-items: center; color: var(--paper-ink); }
+.cv-print__lock { position: absolute; inset: 0; display: grid; place-items: center; color: var(--sobre-fase); }
 .cv-print__lock svg { width: 22px; height: 22px; }
 
 /* grade de fotos (3 colunas, proporção reservada) */
@@ -328,8 +322,8 @@
 .cv-modal__title { margin: 0; text-align: center; font: 600 1.0625rem/1.2 var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cv-modal__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4) var(--cv-pad) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
 .cv-modal__action { flex: none; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--cv-pad) max(var(--space-4), env(safe-area-inset-bottom)); box-shadow: inset 0 1px 0 var(--line); background: var(--bg); }
-.cv-btn--primary { background: var(--acao); color: var(--sobre-acao); }
-.cv-btn--text { background: transparent; color: var(--ink-muted); min-height: 44px; }
+.cv-btn--primary { background: var(--acao); color: var(--sobre-acao); box-shadow: none; }
+.cv-btn--text { background: transparent; box-shadow: none; color: var(--ink-muted); min-height: 44px; }
 .cv-btn:disabled { opacity: .5; cursor: default; }
 .cv-center { margin: auto 0; display: flex; flex-direction: column; gap: var(--space-2); text-align: center; align-items: center; }
 .cv-center h2 { margin: 0; font: 400 1.9375rem/1.1 var(--font-display); text-wrap: balance; }
@@ -342,7 +336,7 @@
 .cv-preview .cv-print__img img { opacity: 1; }
 .cv-stack3 { position: relative; width: 150px; height: 180px; margin: 0 auto; }
 .cv-stack3 span { position: absolute; inset: 0; border-radius: var(--radius-print); background: var(--paper); box-shadow: var(--shadow-print); }
-.cv-stack3 span::after { content: ""; position: absolute; inset: 8px 8px 30px; background: repeating-linear-gradient(135deg, var(--paper-hatch-a) 0 2px, var(--paper-hatch-b) 2px 9px); }
+.cv-stack3 span::after { content: ""; position: absolute; inset: 8px 8px 30px; background: var(--surface-3); }
 .cv-stack3 span:nth-child(1) { transform: rotate(-7deg) translateX(-14px); }
 .cv-stack3 span:nth-child(2) { transform: rotate(5deg) translateX(14px); }
 .cv-stack3 span:nth-child(3) { transform: rotate(-1deg); }

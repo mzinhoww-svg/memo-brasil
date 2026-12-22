@@ -8,7 +8,7 @@ export interface PlanoRow {
   code: string; name: string; price: string; was?: string; guests: string; shots: string; sandbox: boolean; production: boolean;
   highlighted: boolean; free?: boolean; changed?: boolean; isNew?: boolean;
 }
-export interface PreviewPlan { code: string; tier: string; price: string; note: [string, string]; on?: boolean; gold?: boolean }
+export interface PreviewPlan { code: string; tier: string; price: string; note: [string, string]; on?: boolean }
 export interface PlanosHandlers {
   /** Devolve `false` quando o texto não é um preço válido (o campo volta ao valor anterior). */
   onPrice?: (code: string, text: string) => boolean | void;
@@ -32,7 +32,7 @@ export const REF_PREVIEW: PreviewPlan[] = [
   { code: "festa", tier: "Festa", price: "R$ 29", note: ["30 convidados", "24 poses cada"] },
   { code: "celebracao", tier: "Celebração", price: "R$ 89", note: ["100 convidados", "24 poses cada"] },
   { code: "casamento", tier: "Casamento", price: "R$ 199", note: ["250 convidados", "36 poses cada"], on: true },
-  { code: "grande", tier: "Grande", price: "R$ 349", note: ["500 convidados", "poses livres"], gold: true },
+  { code: "grande", tier: "Grande", price: "R$ 349", note: ["500 convidados", "poses livres"] },
 ];
 
 function Toggle({ on, label, onClick, disabled }: { on: boolean; label: string; onClick?: () => void; disabled?: boolean }) {
@@ -52,7 +52,7 @@ export function PhonePreview({ plans = REF_PREVIEW, cta = "Continuar · R$ 199",
         <div className="phonepv-janela">
           <div className="rv-plans phonepv-trilha" style={{ transform: `translateX(-${shift}px)` }}>
             {plans.map((p) => (
-              <div key={p.code} className={`rv-plan${p.on ? " rv-plan--on" : ""}${p.gold ? " rv-plan--gold" : ""}`}>
+              <div key={p.code} className={`rv-plan${p.on ? " rv-plan--on" : ""}`}>
                 <span className="rv-plan__tier">{p.tier}</span>
                 <span className="rv-plan__price">{p.price}</span>
                 <span className="rv-plan__note">{p.note[0]}<br />{p.note[1]}</span>

@@ -17,7 +17,7 @@ export function PagamentoPix({ amount = "R$ 189", expires = "14:52", code = "000
             </svg>
           </button>
           <span className="rv-stamp" style={{ "fontSize": "0.8125rem" }}>
-            {`EXPIRA EM ${expires}`}
+            {`Expira em ${expires}`}
           </span>
           <span style={{ "width": "44px" }} />
         </div>
@@ -55,7 +55,6 @@ export function PagamentoPix({ amount = "R$ 189", expires = "14:52", code = "000
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

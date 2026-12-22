@@ -8,31 +8,20 @@ const PROIBIDOS = {
   "--k-": /--k-/g,
   "--champanhe": /--champanhe/g,
   "degradê": /(?:linear|radial|conic)-gradient\(/g,
+  "grão": /(?:^|[\s,}])\.(?:rv-)?grain(?=[\s,{:])|className="[^"]*\bgrain\b/gm, // a camada sobre a tela; o grão do filme na foto continua
+  "vidro": /backdrop-filter|backdropFilter/g,
+  "caixa alta": /text-transform:\s*uppercase|textTransform:\s*"uppercase"/g,
 };
 const RESTAM: Record<string, Partial<Record<keyof typeof PROIBIDOS, number>>> = {
   "app/globals.css": { "--champanhe": 1 },
-  "revela/convidado/CvVoce.tsx": { "--champanhe": 1 },
-  "revela/convidado/convidado.css": { "degradê": 2 },
-  "revela/screens/ApoioOffline.tsx": { "--k-": 1 },
-  "revela/screens/CadastroPerfil.tsx": { "--k-": 1 },
-  "revela/screens/CameraFrame.tsx": { "--k-": 1 },
-  "revela/screens/ConvidadoEditar.tsx": { "--k-": 1 },
-  "revela/screens/ConvidadoEntrar.tsx": { "--k-": 1 },
-  "revela/screens/FeedEmail.tsx": { "--k-": 3 },
-  "revela/screens/FeedReacoes.tsx": { "--k-": 1 },
-  "revela/screens/PainelExcluir.tsx": { "--k-": 1 },
-  "revela/screens/QRConvite.tsx": { "--k-": 1 },
-  "revela/screens/ReveladosFoto.tsx": { "--k-": 1 },
-  "styles/carousel.css": { "--k-": 1 },
-  "styles/landing.css": { "--champanhe": 2, "degradê": 2 },
-  "styles/master-mongarde.css": { "degradê": 2 },
+  "styles/master-base.css": { "caixa alta": 1 },
+  "styles/master-mongarde.css": { "degradê": 2, "vidro": 4, "caixa alta": 2 },
   "styles/master-responsivo.css": { "degradê": 4 },
-  "styles/painel-frame.css": { "degradê": 2 },
-  "styles/revela-motion.css": { "degradê": 2 },
-  "styles/revela.css": { "--champanhe": 1, "degradê": 13 },
-  "styles/revela2.css": { "--k-": 93, "--champanhe": 3, "degradê": 25 },
-  "styles/smart-album.css": { "--champanhe": 4, "degradê": 1 },
-  "styles/tokens.css": { "--revela": 8, "--k-": 68, "--champanhe": 5 },
+  "styles/painel-frame.css": { "degradê": 2 }, // máscara das bordas da barra que rola
+  "styles/revela-motion.css": { "degradê": 1 },
+  "styles/revela.css": { "caixa alta": 1 }, // o código do convite é digitado em maiúsculas
+  "styles/revela2.css": { "--champanhe": 3, "degradê": 3, "caixa alta": 2 }, // texto sobre o vídeo; letra impressa na câmera; etiqueta do Master
+  "styles/tokens.css": { "--revela": 8, "--champanhe": 5 },
 };
 
 const SRC = join(__dirname, "..");

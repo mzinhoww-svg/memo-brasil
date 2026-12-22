@@ -58,7 +58,6 @@ export function ConvidadoProgramacao({ place = "Espaço Vila Jardim", address = 
         </p>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

@@ -27,7 +27,7 @@ export function ConvidadoMinhas({ code, left = 18, total = 27, taken = DEFAULT_T
   return (
     <>
     <div className="scr">
-      <div className="safe safe--tabs safe--scroll">
+      <div className="safe safe--tabs">
         <div className="row between">
           <h1 className="rv-title-lg" style={{ "fontSize": "1.875rem" }}>
             Minhas poses
@@ -69,7 +69,6 @@ export function ConvidadoMinhas({ code, left = 18, total = 27, taken = DEFAULT_T
       </div>
       <GuestTabs code={code} current="minhas" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

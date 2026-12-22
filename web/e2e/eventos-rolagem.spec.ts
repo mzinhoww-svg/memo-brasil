@@ -7,7 +7,7 @@ test("Suas câmeras rola até o fim e o rodapé não fica sob as abas", async ({
   await page.setViewportSize({ width: 390, height: 520 });
   await createViaWizard(page, { title: "Rolagem", reveal: "desligada" });
   await page.goto("/eventos");
-  const safe = page.locator(".safe--scroll").first();
+  const safe = page.locator(".safe").first();
   await expect(safe).toBeVisible();
   await expect.poll(() => safe.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
   await safe.evaluate((el) => { el.scrollTop = el.scrollHeight; });

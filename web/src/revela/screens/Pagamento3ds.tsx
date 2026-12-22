@@ -5,7 +5,7 @@ export function Pagamento3ds({ amount = "R$ 189", onBack, onApproved, onPix, bus
   return (
     <>
     <div className="scr sheet-scr">
-      <div className="safe" style={{ "opacity": ".35" }}>
+      <div className="safe">
         <div className="row between">
           <button type="button" className="rv-icon-btn" aria-label="Voltar" onClick={onBack}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -42,7 +42,6 @@ export function Pagamento3ds({ amount = "R$ 189", onBack, onApproved, onPix, bus
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

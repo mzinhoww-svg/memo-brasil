@@ -35,7 +35,7 @@ export function OrdersPage() {
   }
 
   // sem a chave `printed_album` a página não existe para o anfitrião
-  if (printed === false) return <div className="scr"><div className="safe"><h1 className="rv-title-lg">Não achamos esta página.</h1><p className="rv-body muted" style={{ margin: "10px 0 16px" }}>Ela não existe ou não está disponível.</p><Link className="app-link" href="/eventos">Voltar aos eventos</Link></div><HostTabs current="voce" /><div className="home-ind" /><div className="grain" /></div>;
+  if (printed === false) return <div className="scr"><div className="safe"><h1 className="rv-title-lg">Não achamos esta página.</h1><p className="rv-body muted" style={{ margin: "10px 0 16px" }}>Ela não existe ou não está disponível.</p><Link className="app-link" href="/eventos">Voltar aos eventos</Link></div><HostTabs current="voce" /><div className="home-ind" /></div>;
   return (
     <div className="scr">
       <div className="safe" style={{ paddingBottom: "92px" }}>
@@ -67,7 +67,6 @@ export function OrdersPage() {
       </div>
       <HostTabs current="voce" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
   );
 }

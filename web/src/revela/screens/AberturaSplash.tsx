@@ -9,11 +9,10 @@ export function AberturaSplash() {
           <Logo tamanho={56} />
         </div>
         <p className="rv-stamp" style={{ "marginTop": "18px" }}>
-          FILME 400 · 27 POSES
+          Filme 400 · 27 poses
         </p>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

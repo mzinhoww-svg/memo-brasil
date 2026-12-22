@@ -27,7 +27,7 @@ export interface QRConviteProps {
 }
 
 export const QR_CONVITE_REF = {
-  name: "Ana & Leo", date: "14 de março de 2027", stamp: "REVELA DOM 12:00",
+  name: "Ana & Leo", date: "14 de março de 2027", stamp: "Revela dom, 12:00",
   copy: "Aponte a câmera do celular para o código, pegue a câmera do casamento e fotografe a festa pelo seu olhar. Você tem 27 poses.",
 };
 
@@ -41,7 +41,7 @@ function TableCard({ name, date, copy, stamp, qr, square, withQr }: TableCardPro
           <div style={{ "font": "400 2.125rem/2.25rem var(--font-display)" }}>
             {name}
           </div>
-          <div style={{ "font": "400 0.8125rem/1.125rem var(--font-sans)", "color": "var(--k-5c5048)", "marginTop": "4px" }}>
+          <div style={{ "font": "400 0.8125rem/1.125rem var(--font-sans)", "color": "var(--paper-ink)", "marginTop": "4px" }}>
             {date}
           </div>
         </div>
@@ -56,7 +56,7 @@ function TableCard({ name, date, copy, stamp, qr, square, withQr }: TableCardPro
         <span style={{ "font": "400 0.875rem/1 var(--font-display)" }}>
           revela
         </span>
-        <span className="rv-stamp" style={{ "marginLeft": "auto", "color": "var(--carimbo-on-paper)", "textShadow": "none", "fontSize": "0.75rem" }}>
+        <span className="rv-stamp" style={{ "marginLeft": "auto", "color": "var(--paper-ink)", "fontSize": "0.75rem" }}>
           {stamp}
         </span>
       </div>

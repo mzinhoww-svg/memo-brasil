@@ -80,7 +80,7 @@ export function CvVoce(p: CvVoceProps) {
         <div className="cv-block">
           <div className="cv-section__h" style={{ marginBottom: "var(--space-2)" }}><span className="cv-label">Poses usadas</span><b className="cv-num">{p.used} de {p.total}</b></div>
           <div role="progressbar" aria-label="Poses usadas" aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.used} style={{ height: 6, borderRadius: 3, background: "var(--surface-3)", overflow: "hidden" }}>
-            <span style={{ display: "block", height: "100%", width: `${pct}%`, background: "var(--champanhe)" }} />
+            <span style={{ display: "block", height: "100%", width: `${pct}%`, background: "var(--selecao)" }} />
           </div>
         </div>
       )}

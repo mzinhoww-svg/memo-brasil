@@ -74,7 +74,7 @@ export function AppearanceStudio({ event, onSave, onSaveLook, images }: { event:
           <span aria-hidden="true" className="studio-prev-chev" data-open={previewOpen} />
         </button>
         <div id="ap-previa" className="studio-previa" hidden={!previewOpen}>
-          <div className="studio-cartao-corpo rv-grain" style={{ background: "var(--surface-1)" }}>
+          <div className="studio-cartao-corpo" style={{ background: "var(--surface-1)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada do Storage, sem otimizador */}
             {images?.coverUrl && <img className="studio-capa" src={images.coverUrl} alt="" />}
             {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada do Storage, sem otimizador */}

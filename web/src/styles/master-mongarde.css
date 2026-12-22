@@ -21,7 +21,6 @@
 }
 html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 .dsk { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
-.dsk .grain { display: none; }
 .dsk :is(b, strong, .tile b, .mtr, .hbar b, .bars b) { font-variant-numeric: tabular-nums; }
 
 /* ---- menu lateral flutuante ---- */
@@ -106,7 +105,6 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 :is(.dsk, .mmodal) :is(.rv-btn--text, .rv-btn--texto) { background: transparent; box-shadow: none; color: var(--ink-muted); }
 :is(.dsk, .mmodal) :is(.rv-btn--text, .rv-btn--texto):hover { color: var(--ink); background: var(--surface-2); }
 :is(.dsk, .mmodal) .rv-btn--destrutivo { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 45%, transparent); }
-:is(.dsk, .mmodal) .rv-btn--paper { background: var(--surface-1); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 
 /* ---- campos, notas, barras ---- */
 :is(.dsk, .mmodal) .mfield { border-radius: 12px; background: var(--surface-1); }

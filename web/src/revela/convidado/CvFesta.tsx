@@ -7,7 +7,7 @@ import { CvPrint, type CvPhoto } from "./CvPrint";
 import { IcAgenda, IcAviso, IcBaixar, IcComentario, IcCompartilhar, IcCoracao, IcGrade, IcLista, IcMais, IcSeta } from "./icons";
 
 export interface CvFestaBase {
-  /** "SÁB 14 MAR" */
+  /** "Sáb, 14 mar" */
   stamp: string;
   title: string;
   live: boolean;
@@ -79,7 +79,7 @@ export function CvFestaLab(p: CvFestaLabProps) {
           <div className="rv-print rv-print--back" style={{ left: 62, top: 30, rotate: "-2deg", zIndex: 3 }}><i className="rvm-ph"><i className="rv-blurred" /></i></div>
           <div className="rvm-lock" style={{ zIndex: 9 }}><span className="rv-lock-nudge" style={{ display: "inline-flex" }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span></div>
         </div>
-        <p className="cv-lab__stamp">NO LABORATÓRIO</p>
+        <p className="cv-lab__stamp">No laboratório</p>
         <h2 id="cv-lab-n" className="cv-lab__n cv-num">{`${p.photos} ${p.photos === 1 ? "foto" : "fotos"} de ${p.guests} ${p.guests === 1 ? "convidado" : "convidados"}`}</h2>
         <p className="cv-lab__p">Ninguém vê antes. Nem quem tirou.</p>
         {p.countdown && (

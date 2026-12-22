@@ -6,7 +6,7 @@ import { useMomentOnce } from "@/lib/motion/use-moments";
 
 export interface PagamentoFalhouProps { title?: string; message?: string; stamp?: string; primary?: string; secondary?: string | null; onClose?: () => void; onPrimary?: () => void; onSecondary?: () => void }
 
-export function PagamentoFalhou({ title = "O banco recusou", message = "O cartão final 4417 não foi aprovado. Nada foi cobrado. Tente com Pix ou com outro cartão.", stamp = "RECUSADO", primary = "Pagar com Pix", secondary = "Usar outro cartão", onClose, onPrimary, onSecondary }: PagamentoFalhouProps = {}) {
+export function PagamentoFalhou({ title = "O banco recusou", message = "O cartão final 4417 não foi aprovado. Nada foi cobrado. Tente com Pix ou com outro cartão.", stamp = "Recusado", primary = "Pagar com Pix", secondary = "Usar outro cartão", onClose, onPrimary, onSecondary }: PagamentoFalhouProps = {}) {
   const mark = useRef<HTMLSpanElement>(null);
   const paper = useRef<HTMLDivElement>(null);
   // recusado ou expirado: o carimbo bate no papel (sem confete)
@@ -55,7 +55,6 @@ export function PagamentoFalhou({ title = "O banco recusou", message = "O cartã
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

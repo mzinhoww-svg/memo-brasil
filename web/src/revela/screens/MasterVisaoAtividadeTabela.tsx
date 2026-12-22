@@ -388,7 +388,6 @@ export function MasterVisaoAtividadeTabela() {
           </div>
         </section>
       </main>
-      <div className="grain" />
     </div>
     </>
   );

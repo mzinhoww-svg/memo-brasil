@@ -58,7 +58,6 @@ export function PagamentoAprovado({ cam = "/revela/ref/cam-casamento.webp", mess
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

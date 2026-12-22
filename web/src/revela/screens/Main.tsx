@@ -29,7 +29,7 @@ export interface MainProps {
 
 const DEFAULT_ACTIONS = (
   <>
-    <button type="button" className="rv-btn rv-btn--block rv-btn--paper">
+    <button type="button" className="rv-btn rv-btn--block rv-btn--primary">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20.5 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.6-1.6 2.6-3.8 2.6-6.5z" />
         <path d="M12 21c2.4 0 4.5-.8 5.9-2.2L15 16.5c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21z" />
@@ -51,12 +51,12 @@ const DEFAULT_ACTIONS = (
 export function Main({ inviteHref = "/entrar#codigo", title, lead, account, hideLegal = false, banner, actions = DEFAULT_ACTIONS, extra, termsHref = "/termos", privacyHref = "/privacidade" }: MainProps = {}) {
   return (
     <>
-    <div className="scr scr--scroll">
+    <div className="scr scr--scroll sobre-video">
       <Abertura />
       <div className="fade-top" />
       <div className="fade-bottom" />
       <div className="safe" style={{ "position": "relative", "zIndex": "2" }}>
-        <div className="row between">
+        <div className="row between" style={{ "flexWrap": "wrap" }}>
           <Link href="/" className="row" style={{ "gap": "10px", "minHeight": "44px" }} aria-label="Revela, início">
             <Logo tamanho={40} />
           </Link>
@@ -73,7 +73,7 @@ export function Main({ inviteHref = "/entrar#codigo", title, lead, account, hide
                 </svg>
               </Link>
             ) : (
-              <Link href={inviteHref} prefetch={false} className="rv-btn rv-btn--text" style={{ "color": "var(--ink)" }}>
+              <Link href={inviteHref} prefetch={false} className="rv-btn rv-btn--sm" style={{ "background": "var(--bg)" }}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3" y="3" width="7" height="7" rx="1" />
                   <rect x="14" y="3" width="7" height="7" rx="1" />
@@ -113,7 +113,6 @@ export function Main({ inviteHref = "/entrar#codigo", title, lead, account, hide
         )}
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );
