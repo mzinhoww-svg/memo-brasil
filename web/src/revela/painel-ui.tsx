@@ -115,7 +115,7 @@ export function useFlash(): [ReactNode, (text: string) => void] {
 export function QrSvg({ size, modules }: { size: number; modules?: boolean[][] }) {
   const lado = modules?.length ?? QR_DO_DESENHO.lado, n = lado + 2 * QR_QUIET, vao = vaoDoSimbolo(lado), canto = (n - vao) / 2;
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${n} ${n}`} role="img" aria-label="QR code do evento" shapeRendering="crispEdges">
+    <svg width={size} height={size} viewBox={`0 0 ${n} ${n}`} role="img" aria-label="QR code do evento" shapeRendering="crispEdges" style={{ flex: "none" }}>
       <rect width={n} height={n} fill="var(--white-1)" />
       <path fill="var(--on-paper)" d={modules ? qrTracado(modules) : QR_DO_DESENHO.d} />
       <rect x={canto} y={canto} width={vao} height={vao} fill="var(--white-1)" />

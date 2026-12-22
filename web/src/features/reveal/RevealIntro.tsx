@@ -11,10 +11,11 @@ import { FeedRevelou } from "@/revela/screens/FeedRevelou";
 
 /** "As 418 fotos de Ana & Leo estão prontas. 27 são suas." com singular e sem "0 são suas". */
 export function revealText(title: string, total: number, mine: number, where: "prontas" | "na festa"): string {
+  if (total === 0) return `Ninguém fotografou em ${title}.`;
   const head = where === "prontas"
     ? `${total === 1 ? "A foto" : `As ${total.toLocaleString("pt-BR")} fotos`} de ${title} ${total === 1 ? "está pronta" : "estão prontas"}.`
     : `${total === 1 ? "A foto" : `As ${total.toLocaleString("pt-BR")} fotos`} de ${title} ${total === 1 ? "está" : "estão"} na Festa.`;
-  const own = mine === 0 ? "" : ` ${mine === 1 ? "1 é sua" : `${mine.toLocaleString("pt-BR")} são suas`}.`;
+  const own = mine === 0 ? "" : mine === total ? (total === 1 ? " Ela é sua." : " Todas são suas.") : ` ${mine === 1 ? "1 é sua" : `${mine.toLocaleString("pt-BR")} são suas`}.`;
   return head + own;
 }
 

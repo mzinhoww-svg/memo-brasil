@@ -76,19 +76,18 @@ Enquanto não há fotos reais, o sistema usa **cenas 3D fotografadas com flash**
 Um momento autoral por tela, nunca efeito espalhado:
 
 - **Abertura do app:** o símbolo sobre azul, até 600 ms.
-- **Vídeo da câmera:** loop de 4 s. A câmera flutua girando de leve, o confete cai em loop contínuo e o flash dispara uma vez. Arquivo `revela-abertura.mp4`, em **Vídeo**.
 - **Disparo:** ao tocar no obturador, um clarão `flash` de 120 ms (opacidade 0 → 0,9 → 0, ease-out exponencial) e o contador gira um número.
-- **Revelação:** as fotos entram uma a uma como impressões caindo na mesa (rotação aleatória de −6° a 6°, sombra `shadow-print`), 70 ms entre cada.
-- Confete só em dois lugares: abertura e evento publicado.
-- Respeitar "reduzir movimento": troca vídeo por imagem estática e remove clarão.
+- **Revelação:** 1,6 s. A tela fica azul com o símbolo, o laranja cobre da esquerda para a direita, a primeira foto surge com confete. Uma vez por evento e aparelho, com "Pular".
+- Confete só em três lugares: revelação, câmera pronta e pagamento aprovado.
+- Respeitar "reduzir movimento": a revelação vira esmaecimento, sem clarão nem confete, e a turma fica em imagem parada.
 
 ## Componentes
 
 No app, estão em `web/src/components/`:
 
-- **Button**: principal `acao` com `sobre-acao`, discreto `acao-suave`. Canto 12px, altura 56px. Nunca azul ou laranja.
+- **Button**: principal `acao` com `sobre-acao`, discreto `acao-suave`. Pílula, altura 56px. Nunca azul ou laranja.
 - **Print**: foto impressa com borda de papel, carimbo e sombra.
-- **CameraStage**: render 3D sobre palco escuro, com sombra de chão e o nome da embalagem.
+- **CameraStage**: render 3D sobre a superfície 2, com sombra de chão e o nome da embalagem.
 - **WrapPicker**: seletor de embalagem (amostras de material, não bolinhas de cor).
 - **ShotCounter**: contador de poses em visor, como o da câmera física.
 - **Field**, **ListRow**, **Toggle**, **TabBar**, **Sheet**, **PlanCard**, **Notice**.
@@ -111,10 +110,10 @@ Mínimos: 24 px o símbolo, 88 px de largura a marca. Não girar, não trocar as
 
 ## Aplicando em outro projeto
 
-1. Copie as variáveis de `tokens.css` e aplique `data-theme="dark"`.
+1. Copie as variáveis de `codigo/tokens.css`. O escuro é o padrão; `data-theme="light"` liga o claro.
 2. Carregue as três fontes pelo `@fontsource`, sem buscar em outro domínio.
 3. Mapeie primeiro as cores (fundo → `bg`, cards → `surface-1`, botão → `acao`, estado da festa → `fase`), depois a tipografia, depois os componentes.
-4. Use os renders dos grupos **3D**, **Cenas**, **Efeitos** e **Vídeo**, ou siga as regras de luz e material para criar novos.
+4. Use os renders dos grupos **3D**, **Cenas** e **Efeitos**, ou siga as regras de luz e material para criar novos.
 
 ## Documentos de implementação
 - `TELAS.md`: mapa de todas as telas por jornada.

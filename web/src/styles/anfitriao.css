@@ -62,3 +62,8 @@
 /* Aviso ou confirmação em tela inteira (3DS, excluir): o texto fica junto do ícone e os botões descem para a base */
 .tela-aviso { margin-top: var(--space-8); }
 .tela-aviso--centro { align-items: center; text-align: center; display: flex; flex-direction: column; }
+
+/* Suas câmeras sem câmera: a mesma casa, com o convite para criar */
+.eventos-vazio { padding-top: var(--space-6); }
+.entrar-extra { display: flex; flex-direction: column; gap: var(--space-5); margin: var(--space-6) 0 var(--space-5); }
+.entrar-extra:empty { display: none; }

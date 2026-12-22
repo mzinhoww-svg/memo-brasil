@@ -106,7 +106,7 @@ export function CommentsOverlay({ api, photoId, post, title, me, now, onClose, o
         title={title} post={post} count={list?.length ?? 0} meAvatar={initialOf(me)} placeholder={`Comente como ${firstName(me)}`}
         comments={(list ?? []).map((c) => ({ id: c.id, avatar: initialOf(c.authorName), name: firstName(c.authorName), ago: commentAgo(c.createdAt, now), text: c.body, likes: c.likes, liked: c.likedByMe, mine: c.mine }))}
         value={text} onChange={setText} onSend={() => void send()} sending={sending} message={message ?? (text.length > COMMENT_MAX ? commentFailureText("invalid") : undefined)}
-        onClose={onClose} onLike={(id) => void like(id)}
+        empty={list?.length === 0 && !message} onClose={onClose} onLike={(id) => void like(id)}
         onReply={(id) => { const c = list?.find((x) => x.id === id); if (c) setText((t) => (t.startsWith(`@${firstName(c.authorName)} `) ? t : `@${firstName(c.authorName)} ${t}`)); }}
         onReport={(id) => setReport({ id, sent: false, busy: false, reason: 0 })} onDelete={(id) => void remove(id)}
       />

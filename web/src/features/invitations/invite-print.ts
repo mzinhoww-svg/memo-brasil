@@ -33,7 +33,8 @@ export function printInvite(e: MemoEvent, now: number, origin: string = siteOrig
   const status = computeRevealStatus(e, now);
   let reveal: string;
   if (!e.everyoneSeesAll) reveal = `As fotos ficam com ${e.hostName}.`;
-  else if (status === "desativada" || status === "revelada") reveal = "As fotos aparecem para todos na hora.";
+  else if (status === "desativada") reveal = "As fotos aparecem para todos na hora.";
+  else if (status === "revelada") reveal = "As fotos já foram reveladas.";
   else if (e.revealAt === null) reveal = "As fotos aparecem para todos quando a festa terminar.";
   else {
     const when = revealPhrase(e.revealAt, e.timezone);

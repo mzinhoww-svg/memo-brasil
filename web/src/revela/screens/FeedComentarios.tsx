@@ -41,6 +41,8 @@ export interface FeedComentariosProps {
   sending?: boolean;
   /** mensagem de erro/estado da folha (ex.: "As fotos ainda não foram rereveladas") */
   message?: string;
+  /** A lista já chegou: vazia de verdade, e não só carregando. */
+  empty?: boolean;
   onClose?: () => void;
   onLike?: (id: string) => void;
   onReply?: (id: string) => void;
@@ -48,7 +50,7 @@ export interface FeedComentariosProps {
   onDelete?: (id: string) => void;
 }
 
-export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0], count = 14, comments = COMMENTS_REF, meAvatar = "B", placeholder = "Comente como Bia", value, onChange, onSend, sending, message, onClose, onLike, onReply, onReport, onDelete }: FeedComentariosProps = {}) {
+export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0], count = 14, comments = COMMENTS_REF, meAvatar = "B", placeholder = "Comente como Bia", value, onChange, onSend, sending, message, empty, onClose, onLike, onReply, onReport, onDelete }: FeedComentariosProps = {}) {
   const folha = usePrendeFoco<HTMLDivElement>(onClose);
   const act = (fn?: () => void) => fn && { role: "button" as const, tabIndex: 0, style: { cursor: "pointer" }, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } };
   return (
@@ -67,6 +69,7 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
           <span className="rv-stamp" style={{ fontSize: "0.8125rem" }}>{count}</span>
         </div>
         <div className="cmts" style={onChange ? { overflowY: "auto", flex: "1 1 auto", minHeight: 0 } : undefined}>
+          {empty && comments.length === 0 && <p className="cmts-vazio">Nenhum comentário ainda.<br />Escreva o primeiro.</p>}
           {comments.map((c) => (
             <div key={c.id} className="cmt">
               <span className="avatar avatar--sm">{c.avatar}</span>

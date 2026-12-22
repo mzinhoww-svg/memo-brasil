@@ -28,7 +28,7 @@ describe("prévias de link", () => {
     expect(statSync(arquivo(url)).size).toBeLessThan(300 * 1024);
   });
   it("as imagens de links já enviados continuam no ar", () => {
-    for (const url of ["opengraph-image.jpg", "og/revela-quadrado.jpg", "pwa/icon-192.png", "pwa/apple-touch-icon.png"]) expect(existsSync(arquivo(url)), url).toBe(true);
+    for (const url of ["opengraph-image.jpg", "og/revela-quadrado.jpg", "pwa/icon-192.png", "pwa/icon-512.png", "pwa/icon-maskable-512.png", "pwa/apple-touch-icon.png", "revela/logos/revela-mark.svg"]) expect(existsSync(arquivo(url)), url).toBe(true);
   });
 });
 
@@ -75,5 +75,16 @@ describe("imagens da marca anterior", () => {
     const urls = new Set(codigo.flatMap(([, t]) => [...t.matchAll(/\/(?:revela|pwa|og)\/[\w./-]+\.(?:webp|avif|jpe?g|png|svg)/g)].map((m) => m[0])));
     expect([...urls].filter((u) => !existsSync(arquivo(u)))).toEqual([]);
     expect(urls.size).toBeGreaterThan(20);
+  });
+  it("todo arquivo de public/revela é citado por alguma tela", () => {
+    const FORA_DAS_TELAS = [
+      "/revela/logos/revela-mark.svg", // logo que os buscadores já leram no JSON-LD
+      "/revela/logos/revela-simbolo-sobre-cor.svg", // scripts/gen-previas.mjs
+      "/revela/ref/sc-brinde-natural.jpg", // scripts/film-before-after.mjs
+    ];
+    const padroes = [...new Set(codigo.flatMap(([, t]) => [...t.matchAll(/\/revela\/(?:[\w./-]|\$\{[^}]*\})+/g)].map((m) => m[0])))]
+      .map((u) => new RegExp(`^${u.split(/\$\{[^}]*\}/).map((p) => p.replace(/[.]/g, "\\.")).join("[\\w-]+")}${/\.\w+$/.test(u) ? "" : "[\\w.-]*"}$`)); // sem extensão: começo do nome, completado em outra linha
+    const soltos = [...arquivos(join(PUBLIC, "revela"))].map((f) => f.slice(PUBLIC.length)).filter((u) => !FORA_DAS_TELAS.includes(u) && !padroes.some((p) => p.test(u)));
+    expect(soltos).toEqual([]);
   });
 });

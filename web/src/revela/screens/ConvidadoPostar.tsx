@@ -35,7 +35,7 @@ export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEM
               Do rolo da câmera
             </h1>
             <p className="rv-caption" style={{ "marginTop": "4px" }}>
-              {perPerson === null ? "O anfitrião liberou fotos sem limite por pessoa." : `O anfitrião liberou até ${perPerson} fotos por pessoa.`}
+              {perPerson === null ? "O anfitrião liberou fotos sem limite por pessoa." : `O anfitrião liberou até ${perPerson} ${perPerson === 1 ? "foto" : "fotos"} por pessoa.`}
             </p>
           </div>
           <div className="row" style={{ gap: "8px", alignItems: "center" }}>

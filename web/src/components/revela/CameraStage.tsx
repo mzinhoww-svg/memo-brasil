@@ -20,7 +20,7 @@ export interface CameraPrint {
 
 type Txt = { x: number; y: number; size: number; family: "display" | "sans" | "stamp"; weight?: number; anchor?: "start" | "end"; ls?: number; color: string; text: string; maxWidth: number; blend?: boolean };
 
-const posesText = (p: number | null | undefined) => (p === null ? "poses livres" : `${p ?? 27} poses`);
+const posesText = (p: number | null | undefined) => (p === null ? "poses livres" : `${p ?? 27} ${p === 1 ? "pose" : "poses"}`);
 const upper = (s: string) => s.toLocaleUpperCase("pt-BR");
 
 function texts(wrap: Wrap, p: CameraPrint): Txt[] {

@@ -20,4 +20,3 @@
 .failstamp-pos { position: absolute; left: 50%; top: 64%; transform: translate(-50%, -50%); z-index: 2; }
 .failstamp-pos > .failstamp { position: relative; left: auto; top: auto; transform: rotate(var(--rv-rot, -12deg)); display: block; }
 .rvm-pago { --rv-rot: -3deg; visibility: hidden; transform: rotate(var(--rv-rot)); }
-.rvm-pago-paper { position: relative; align-self: stretch; }

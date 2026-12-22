@@ -33,7 +33,7 @@ export function ConvidadoPermissao({ estado = "pedir", left = 27, help, embedded
   useEffect(() => { panel.current?.focus({ preventScroll: true }); }, [estado]);
   const pedir = estado === "pedir";
   const body: ReactNode = pedir
-    ? (left === null ? "As poses que o anfitrião liberou ficam guardadas até a revelação. Ninguém vê antes, nem você." : `As ${left} poses que o anfitrião liberou ficam guardadas até a revelação. Ninguém vê antes, nem você.`)
+    ? (left === null ? "As poses que o anfitrião liberou ficam guardadas até a revelação. Ninguém vê antes, nem você." : left === 1 ? "A pose que o anfitrião liberou fica guardada até a revelação. Ninguém vê antes, nem você." : `As ${left} poses que o anfitrião liberou ficam guardadas até a revelação. Ninguém vê antes, nem você.`)
     : estado === "negada"
       ? "Escolha fotos que você tirou hoje na festa. Elas contam nas suas poses como as da câmera."
       : "Este aparelho ou navegador não abriu a câmera ao vivo. Use a câmera do aparelho ou escolha uma foto da galeria.";

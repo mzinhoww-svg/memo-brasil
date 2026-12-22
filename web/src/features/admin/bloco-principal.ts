@@ -28,5 +28,6 @@ export function blocoPrincipal({ event, fase, cor, now, photos, lastHour, guests
   }
   if (fase === "festa") return { k, n: nf(photos), note: lastHour > 0 ? `${nf(lastHour)} na última hora` : "nenhuma na última hora" };
   if (fase === "laboratorio") return { k, n: nf(photos), note: revealAt ? `Revelam ${shortWhen(revealAt, tz)}` : "Revelam no fim" };
+  if (photos === 0) return { k, n: "0", note: "ninguém fotografou" };
   return { k, n: nf(photos), note: `de ${nf(guests)} ${plural(guests, "convidado", "convidados")}` };
 }

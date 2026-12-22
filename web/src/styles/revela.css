@@ -5,7 +5,6 @@
 :where(.rv-btn, .rv-chip, .rv-opt, .rv-step-btn, .rvl-tab, .rv-tabbar-item, .rv-icon-btn, .rv-field-input, .rv-link, .rvl-wrap):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Escala tipográfica (Dela Gothic One nos títulos e números grandes, M PLUS 2 no resto, Share Tech Mono no carimbo) */
-.display-xl { font: 400 3.25rem/3.25rem var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
 .display { font: 400 2.5rem/2.625rem var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
 .titulo-pagina { font: 400 2rem/2.25rem var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
 .numero { font: 400 1.875rem/2.125rem var(--font-display); }
@@ -19,10 +18,7 @@
 .corpo-sm { font: 400 0.9375rem/1.375rem var(--font-sans); }
 .meta { font: 400 0.8125rem/1.125rem var(--font-sans); }
 .eyebrow { font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); } /* caixa de frase: o Revela não usa rótulo em caixa alta */
-.emocao-lg { font: 400 2.625rem/2.875rem var(--font-display); }
 .emocao { font: 400 2.125rem/2.375rem var(--font-display); }
-.emocao-sm { font: 400 1.375rem/1.75rem var(--font-display); }
-.nome-evento { font: 400 3rem/3.125rem var(--font-display); overflow-wrap: anywhere; }
 
 /* Tipografia utilitária */
 .rv-display { font: 400 3.25rem/3.25rem var(--font-display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
@@ -111,7 +107,6 @@
 .rv-stat { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: var(--radius-lg); background: var(--surface-1); }
 .rv-stat-num { font: 800 2.125rem/1.1 var(--font-sans); font-variant-numeric: tabular-nums; }
 .rv-stat-label { font: 400 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
-.rv-on-neutro { background: var(--surface-2); }
 
 /* DataRow */
 .rv-list { display: flex; flex-direction: column; max-width: 340px; }
@@ -130,7 +125,6 @@
 .rv-tabbar-item[aria-current="page"] { color: var(--ink); }
 .rv-tabbar-item[aria-current="page"] svg { color: var(--selecao); }
 .rv-tabbar-item svg { width: 24px; height: 24px; }
-
 
 /* Tabs */
 .rv-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-bottom: 12px; box-shadow: inset 0 -1px 0 var(--line); }
@@ -208,14 +202,6 @@
 .rvl-toggle--on::before { content: ""; position: absolute; z-index: 1; top: 8px; right: 8px; width: 16px; height: 16px; background: var(--selecao); mask: var(--visto) center / contain no-repeat; }
 
 /* Filme: Natural x Filme 35mm sobre o objeto 3D (nada de foto de convidado) */
-.rv-film { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-.rv-film__opt { display: flex; flex-direction: column; gap: var(--space-2); align-items: stretch; padding: 0; border: 0; background: none; color: var(--ink-muted); cursor: pointer; font: 600 0.9375rem/1.25rem var(--font-sans); text-align: center; }
-.rv-film__frame { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: var(--radius-lg); background: var(--surface-1); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
-.rv-film__frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.rv-film__frame--filme35 img { filter: sepia(.35) saturate(1.25) contrast(1.08) brightness(1.05); }
-.rv-film__frame--filme35::after { content: ""; position: absolute; inset: 0; background: url("/revela/fx/grain.webp") 0 0 / 200px; opacity: .35; mix-blend-mode: overlay; pointer-events: none; }
-.rv-film__opt--on { color: var(--ink); }
-.rv-film__opt--on .rv-film__frame { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--selecao); }
 
 /* Convidado (20a–24): moldura, campos com ícone e cartão da cota */
 .rv-guest { width: 100%; max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); box-sizing: border-box; }

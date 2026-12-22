@@ -22,10 +22,8 @@
   --success-soft: #5BD6A01F;
   --focus: #4CC4E8;
   --carimbo: #FFA23A;
-  --champanhe: #E8CF9E;
   --scrim: #000000B8;
   --shadow-print: 0 18px 36px #000000B3, 0 2px 6px #00000099;
-  --shadow-object: 0 40px 60px #000000A6;
   --sombra-objeto: #00000099;
   --shadow-sheet: 0 -16px 40px #00000099;
 }
@@ -52,10 +50,8 @@
   --success-soft: #0F6B451F;
   --focus: #00617D;
   --carimbo: #9E5400;
-  --champanhe: #7E5F22;
   --scrim: #0B0C0F80;
   --shadow-print: 0 14px 30px #0B0C0F33, 0 2px 4px #0B0C0F26;
-  --shadow-object: 0 30px 50px #0B0C0F40;
   --sombra-objeto: #0B0C0F40;
   --shadow-sheet: 0 -12px 32px #0B0C0F26;
 }
@@ -86,9 +82,6 @@
   --radius-lg: 18px;
   --radius-xl: 28px;
   --radius-pill: 999px;
-  --space-7: 28px;
-  --space-9: 64px;
-  --space-10: 80px;
   --fase: var(--guardado);
   --fase-texto: var(--guardado-texto);
   --font-display: "Dela Gothic One", "Arial Black", sans-serif;

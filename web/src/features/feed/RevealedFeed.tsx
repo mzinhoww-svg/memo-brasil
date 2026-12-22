@@ -217,7 +217,7 @@ export function RevealedFeed() {
               {revealStatus === "pendente" && <p className="cv-sub" role="status">Revelação pendente: os convidados ainda não veem as fotos. Você vê tudo como anfitrião.</p>}
             </div>
           ) : undefined}
-          retro={<RetroRow />}
+          retro={all.length > 0 ? <RetroRow /> : undefined}
           photos={page.map(toCv)} total={shown.length}
           people={authors.map((a) => ({ id: a.id, name: firstName(a.name), avatar: initialOf(a.name) }))}
           who={author} onWho={(id) => { setAuthor(id); setLimit(PAGE); }} view={view} onView={setView}

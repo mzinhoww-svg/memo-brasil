@@ -36,7 +36,7 @@ export function PainelExcluir({ name = "Ana & Leo", photos = 418, value = "Ana &
           {`Excluir ${name}?`}
         </Title>
         <p className="rv-caption" style={{ "marginTop": "6px" }}>
-          {`As ${photos} ${photos === 1 ? "foto" : "fotos"}, os comentários e a lista de convidados somem para todo mundo. Não dá para desfazer. Baixe o ZIP antes.`}
+          {`${photos === 0 ? "Os convites" : photos === 1 ? "A foto" : `As ${photos.toLocaleString("pt-BR")} fotos`}, os comentários e a lista de convidados somem para todo mundo. Não dá para desfazer.${photos === 0 ? "" : " Baixe o ZIP antes."}`}
         </p>
         <p className="rv-caption" style={{ "margin": "18px 0 8px" }}>
           Digite o nome do evento para confirmar

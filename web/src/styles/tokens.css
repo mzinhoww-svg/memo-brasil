@@ -25,10 +25,8 @@
   --success-soft: #5BD6A01F;
   --focus: #4CC4E8;
   --carimbo: #FFA23A;
-  --champanhe: #E8CF9E;
   --scrim: #000000B8;
   --shadow-print: 0 18px 36px #000000B3, 0 2px 6px #00000099;
-  --shadow-object: 0 40px 60px #000000A6;
   --sombra-objeto: #00000099;
   --shadow-sheet: 0 -16px 40px #00000099;
 }
@@ -55,10 +53,8 @@ html:has([data-superficie="site"]) {
   --success-soft: #0F6B451F;
   --focus: #00617D;
   --carimbo: #9E5400;
-  --champanhe: #7E5F22;
   --scrim: #0B0C0F80;
   --shadow-print: 0 14px 30px #0B0C0F33, 0 2px 4px #0B0C0F26;
-  --shadow-object: 0 30px 50px #0B0C0F40;
   --sombra-objeto: #0B0C0F40;
   --shadow-sheet: 0 -12px 32px #0B0C0F26;
 }
@@ -84,10 +80,8 @@ html:has([data-superficie="site"]) {
     --success-soft: #0F6B451F;
     --focus: #00617D;
     --carimbo: #9E5400;
-    --champanhe: #7E5F22;
     --scrim: #0B0C0F80;
     --shadow-print: 0 14px 30px #0B0C0F33, 0 2px 4px #0B0C0F26;
-    --shadow-object: 0 30px 50px #0B0C0F40;
     --sombra-objeto: #0B0C0F40;
     --shadow-sheet: 0 -12px 32px #0B0C0F26;
   }
@@ -124,22 +118,14 @@ html:has([data-superficie="site"]) {
   --cartao: var(--surface-1); /* grupo e cartão sobre o fundo; a folha, que já é superfície 1, troca para a 2 */
   --selecao: var(--acao);
   --sobre-selecao: var(--sobre-acao);
-  /* Apelidos do nome antigo, só enquanto a migração não termina (fase 7 apaga). */
-  --revela: var(--acao);
-  --on-revela: var(--sobre-acao);
-  --revela-text: var(--acao);
-  --revela-soft: var(--acao-suave);
 
   --paper: #FFFFFF;
   --on-paper: #0B0C0F;
   --paper-ink: #5B606B;
-  --carimbo-on-paper: #9E5400;
   --carimbo-foto: #FFA23A; /* data impressa na foto: a mesma nos dois temas */
   --flash: #FFF7EA;
-  --on-flash: #0B0C0F;
   --glow-carimbo: #ff8a2a99;
   --hl: #ffffff14;
-  --hl-strong: #ffffff40;
   --shade: #00000066;
   --shade-mid: #00000099;
   --shade-strong: #000000b3;
@@ -206,17 +192,9 @@ html:has([data-superficie="site"]) {
   --size-alvo: 44px;
   --size-opcao: 56px;
   --size-campo: 56px;
-  --size-cta: 56px;
   --size-cta-xl: 64px;
   --size-avatar: 40px;
   --size-nav: 64px;
-  --space-7: 28px;
-  --space-9: 64px;
-  --space-10: 80px;
-}
-
-/* --- valores literais da referência Revela (gerado por css-from-reference.py) --- */
-:root {
 }
 
 /* --- marca WhatsApp: só no botão e no ícone do aviso (cores oficiais). Texto em #075E54 sobre #25D366 = 4,2:1 em negrito grande (AA);
@@ -237,10 +215,6 @@ html:has([data-superficie="site"]) {
   --sobre-selecao:var(--sobre-acao);
   --fase:var(--revelado);
   --fase-texto:var(--revelado-texto);
-  --revela:var(--acao);
-  --on-revela:var(--sobre-acao);
-  --revela-text:var(--revelado-texto);
-  --revela-soft:var(--acao-suave);
 }
 html:not([data-mtheme="dark"]) :is(.dsk, .mmodal) {
   --bg:#F2F2F0;
@@ -256,7 +230,6 @@ html:not([data-mtheme="dark"]) :is(.dsk, .mmodal) {
   --guardado-texto:#00617D;
   --revelado-texto:#B2320C;
   --carimbo:#9E5400;
-  --champanhe:#7E5F22;
   --success:#186B45; /* AA sobre --success-soft */
   --success-soft:#1E7F521A;
   --danger:#C42B3E;
@@ -289,7 +262,6 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) {
   --guardado-texto:#4CC4E8;
   --revelado-texto:#FF8A66;
   --carimbo:#FFA23A;
-  --champanhe:#E8CF9E;
   --success:#5BC98F;
   --success-soft:#5BC98F1F;
   --danger:#FF6B6B;

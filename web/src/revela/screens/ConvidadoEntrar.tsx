@@ -103,7 +103,7 @@ export function ConvidadoEntrar({
             </>}
           </>
         )}
-        {extra}
+        {extra && <div className="entrar-extra">{extra}</div>}
         <div className="grow" />
         {inside !== undefined ? cta : (
           <button type="submit" className="rv-btn rv-btn--block rv-btn--primary" disabled={busy} aria-busy={busy || undefined}>

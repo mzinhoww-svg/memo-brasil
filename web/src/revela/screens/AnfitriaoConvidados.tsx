@@ -7,6 +7,8 @@ export interface AnfitriaoConvidadosProps {
   summary?: string;
   pct?: number;
   guests?: GuestRow[];
+  /** Título da lista: "Fotografando agora" só durante a festa. */
+  heading?: string;
   /** Quantos lugares ainda não foram usados; 0 ou ausente omite o grupo. */
   missing?: number;
   missingMeta?: string;
@@ -24,11 +26,11 @@ export const CONVIDADOS_REF: Required<AnfitriaoConvidadosProps> = {
     { id: "c", initial: "T", name: "Tia Lu", meta: "filme acabou", used: 27, shots: 27 },
     { id: "d", initial: "R", name: "Rafa Costa", meta: "entrou às 21:40", used: 11, shots: 27 },
   ],
-  missing: 18, missingMeta: "Mande o link de novo pelo WhatsApp",
+  heading: "Fotografando agora", missing: 18, missingMeta: "Mande o link de novo pelo WhatsApp",
   onBack: () => undefined, onInvite: () => undefined, onRemind: () => undefined, onGuest: () => undefined,
 };
 
-export function AnfitriaoConvidados({ summary = CONVIDADOS_REF.summary, pct = CONVIDADOS_REF.pct, guests = CONVIDADOS_REF.guests, missing = CONVIDADOS_REF.missing, missingMeta = CONVIDADOS_REF.missingMeta, onBack, onInvite, onRemind, onGuest }: AnfitriaoConvidadosProps = {}) {
+export function AnfitriaoConvidados({ summary = CONVIDADOS_REF.summary, pct = CONVIDADOS_REF.pct, guests = CONVIDADOS_REF.guests, heading = CONVIDADOS_REF.heading, missing = CONVIDADOS_REF.missing, missingMeta = CONVIDADOS_REF.missingMeta, onBack, onInvite, onRemind, onGuest }: AnfitriaoConvidadosProps = {}) {
   const embedded = useEmbedded();
   return (
     <>
@@ -52,10 +54,8 @@ export function AnfitriaoConvidados({ summary = CONVIDADOS_REF.summary, pct = CO
         <div className="meter">
           <i style={{ "width": `${pct}%` }} />
         </div>
-        <div className="rv-group-h">
-          Fotografando agora
-        </div>
-        <div className="rv-group rv-rise">
+        {guests.length > 0 && <div className="rv-group-h">{heading}</div>}
+        {guests.length > 0 && <div className="rv-group rv-rise">
           {guests.map((g) => (
             <RowAction key={g.id} onClick={onGuest ? () => onGuest(g.id) : undefined}>
               <span className="avatar avatar--sm">
@@ -75,7 +75,7 @@ export function AnfitriaoConvidados({ summary = CONVIDADOS_REF.summary, pct = CO
               </span>
             </RowAction>
           ))}
-        </div>
+        </div>}
         {missing > 0 && (
           <>
             <div className="rv-group-h">

@@ -1,5 +1,6 @@
 "use client";
 
+import { plural, suasFotos } from "@/lib/plural";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CvModal } from "@/revela/convidado/CvShell";
@@ -450,7 +451,7 @@ function PostarSession() {
   }
 
   const close = `${base}/agora`;
-  const shotsTxt = event.shotsPerPerson === null ? "poses livres" : `${event.shotsPerPerson} poses`;
+  const shotsTxt = event.shotsPerPerson === null ? "poses livres" : `${event.shotsPerPerson} ${plural(event.shotsPerPerson, "pose", "poses")}`;
   const d = new Date(event.startAt);
   const band = [event.title, shotsTxt, `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getFullYear() % 100).padStart(2, "0")}`].join(" · ");
   const inputs = (
@@ -511,8 +512,8 @@ function PostarSession() {
     const notify = typeof Notification !== "undefined" && Notification.permission === "granted";
     const text = ended
       ? (revealed ? "Não dá mais para fotografar. As fotos já estão na Festa." : "Não dá mais para fotografar. Suas fotos estão guardadas no filme até a revelação.")
-      : revealed ? `Suas ${used} fotos já estão na Festa.`
-      : notify ? undefined : `Suas ${used} fotos estão guardadas no filme. Quando todas forem reveladas, elas aparecem na Festa.`;
+      : revealed ? suasFotos(used, "já está na Festa.", "já estão na Festa.")
+      : notify ? undefined : suasFotos(used, "está guardada no filme. Ela aparece na Festa quando revelar.", "estão guardadas no filme. Quando todas forem reveladas, elas aparecem na Festa.");
     return (
       <ConvidadoFim taken={used} ended={ended} revealed={revealed} remainingMs={ms} notify={notify} body={text} closeHref={close} feedHref={close}
         extra={<WhatsappOptIn variant="compacta" eventId={event.id} revealed={revealed} />}>

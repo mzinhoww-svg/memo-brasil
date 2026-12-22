@@ -1,5 +1,5 @@
 """Gera os logos do Revela em design-system/revela/logos: símbolo, palavra "revela" (Dela, em curvas), marca completa e ícones do app.
-Os traços do símbolo são os de web/src/components/revela/Simbolo.tsx (web/src/app/pecas.test.ts confere que continuam iguais).
+Os traços do símbolo são os de web/src/components/revela/Simbolo.tsx (web/src/features/share/pecas.test.ts confere que continuam iguais).
 Uso: python logos.py   Requer: pip install cairosvg uharfbuzz fonttools brotli. Depois: cd web && npm run gen:revela
 """
 import os

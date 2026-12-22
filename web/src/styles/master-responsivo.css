@@ -44,7 +44,6 @@
 .mtiles .tile { min-width: 0; container-type: inline-size; }
 .mtiles .tile b { font-size: clamp(1.125rem, 17cqi, 2rem); line-height: 1.15; overflow-wrap: anywhere; }
 .mminis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 18px; }
-.mmods { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
 .mgrid2 > *, .mgrid3 > *, .mgrid-plans > * { min-width: 0; }
 .mcard .bars { min-width: 0; }
 .bars > div { min-width: 0; }
@@ -152,7 +151,6 @@
 @media (min-width: 1200px) {
   .mtiles { grid-template-columns: repeat(4, 1fr); }
   .mminis { grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .mmods { grid-template-columns: repeat(4, 1fr); }
   .kv > div { grid-template-columns: 150px 1fr; }
 }
 

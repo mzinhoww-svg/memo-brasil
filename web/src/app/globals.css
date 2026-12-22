@@ -23,32 +23,9 @@
 @import "../styles/login-wa.css";
 @import "../styles/anfitriao.css";
 
-/* Revela: tokens expostos ao Tailwind v4 (modo inline; tokens.css continua a fonte de verdade). */
+/* Nenhuma tela usa classe de cor do Tailwind: a cor vem de tokens.css. Só o que o preflight precisa fica. */
 @theme inline {
   --color-*: initial;
-  --color-bg: var(--bg);
-  --color-surface-1: var(--surface-1);
-  --color-surface-2: var(--surface-2);
-  --color-surface-3: var(--surface-3);
-  --color-line: var(--line);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
-  --color-contorno: var(--contorno);
-  --color-acao: var(--acao);
-  --color-sobre-acao: var(--sobre-acao);
-  --color-acao-suave: var(--acao-suave);
-  --color-guardado: var(--guardado);
-  --color-revelado: var(--revelado);
-  --color-fase: var(--fase);
-  --color-sobre-fase: var(--sobre-fase);
-  --color-fase-texto: var(--fase-texto);
-  --color-carimbo: var(--carimbo);
-  --color-champanhe: var(--champanhe);
-  --color-paper: var(--paper);
-  --color-on-paper: var(--on-paper);
-  --color-success: var(--success);
-  --color-danger: var(--danger);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -63,6 +40,7 @@ body { margin: 0; min-height: 100dvh; font-family: var(--font-sans); background:
 ::selection { background: var(--acao); color: var(--sobre-acao); }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+:where(p, li, dd, small) { text-wrap: pretty; } /* sem palavra sozinha na última linha */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .rv-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rv-skip { position: absolute; left: var(--space-4); top: -100px; padding: var(--space-3) var(--space-4); background: var(--acao); color: var(--sobre-acao); border-radius: var(--radius-md); z-index: 100; }

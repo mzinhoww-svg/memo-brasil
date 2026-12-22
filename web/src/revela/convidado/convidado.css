@@ -180,7 +180,7 @@
 .cv-avatar { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-3); font: 800 1rem/1 var(--font-sans); }
 .cv-post__who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .cv-post__who b { font: 600 0.9375rem/1.25 var(--font-sans); }
-.cv-post__who span { font: 400 0.75rem/1.3 var(--font-stamp); letter-spacing: .04em; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.cv-post__who span { font: 500 0.75rem/1.3 var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .cv-post__acts { display: flex; align-items: center; gap: var(--space-1); margin-top: var(--space-2); margin-left: calc(var(--space-2) * -1); }
 .cv-post__acts .grow { flex: 1; }
 .cv-post__meta { margin: var(--space-1) 0 0; font: 400 0.9375rem/1.4 var(--font-sans); }
@@ -203,7 +203,6 @@
 .cv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3) var(--space-2); }
 .cv-grid .cv-print { padding: 4px 4px 18px; }
 .cv-grid .cv-print__cap { left: 5px; right: 5px; bottom: 3px; font-size: 0.75rem; line-height: 0.875rem; justify-content: center; }
-.cv-grid--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
 
 /* ---------- foto aberta ---------- */
 .cv-viewer {
@@ -213,13 +212,13 @@
 }
 .cv-viewer__col { position: relative; width: 100%; max-width: 480px; height: 100%; display: flex; flex-direction: column; padding: calc(var(--cv-top, 16px) + var(--space-2)) var(--space-5) max(var(--space-4), env(safe-area-inset-bottom)); }
 .cv-viewer__top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
-.cv-viewer__pos { text-align: center; font: 400 0.875rem/1 var(--font-stamp); letter-spacing: .06em; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.cv-viewer__pos { text-align: center; font: 600 0.875rem/1 var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .cv-viewer__stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: var(--space-4) 0; touch-action: pan-x; }
 .cv-viewer__stage .cv-print { width: min(100%, calc((100dvh - 320px) * .72)); cursor: default; }
 .cv-viewer__nav { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; }
 .cv-reacts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
 .cv-react { min-height: 52px; padding: var(--space-1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: var(--radius-md); background: var(--surface-2); color: var(--ink); font: 600 0.8125rem/1.15 var(--font-sans); cursor: pointer; transition: background-color var(--rv-t-fast) linear, color var(--rv-t-fast) linear; }
-.cv-react span { font: 400 0.75rem/1 var(--font-stamp); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.cv-react span { font: 600 0.75rem/1 var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .cv-react[aria-pressed="true"] { background: var(--selecao); color: var(--sobre-selecao); }
 .cv-react[aria-pressed="true"] span { color: var(--sobre-selecao); }
 .cv-viewer__by { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
@@ -255,7 +254,7 @@
 
 /* fila de envio (fotos esperando sinal) */
 .cv-queue { display: flex; align-items: center; gap: var(--space-3); }
-.cv-queue__n { flex: none; min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--radius-md); background: var(--viewfinder); color: var(--carimbo); font: 400 1.25rem/1 var(--font-stamp); font-variant-numeric: tabular-nums; }
+.cv-queue__n { flex: none; min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--radius-md); background: var(--surface-2); color: var(--ink); font: 800 1.25rem/1 var(--font-sans); font-variant-numeric: tabular-nums; }
 .cv-queue p { margin: 0; font: 500 0.9375rem/1.35 var(--font-sans); }
 .cv-queue small { display: block; color: var(--ink-muted); font: 400 0.8125rem/1.3 var(--font-sans); }
 
@@ -278,7 +277,7 @@
 .cv-timeline li::before { content: ""; position: absolute; left: 66px; top: 0; bottom: 0; width: 2px; background: var(--line); }
 .cv-timeline li:first-child::before { top: 50%; }
 .cv-timeline li:last-child::before { bottom: 50%; }
-.cv-timeline time { font: 400 0.9375rem/1 var(--font-stamp); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.cv-timeline time { font: 600 0.9375rem/1 var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .cv-timeline li > span { position: relative; padding-left: var(--space-5); font: 500 1rem/1.3 var(--font-sans); }
 .cv-timeline li > span::before { content: ""; position: absolute; left: -2px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--surface-3); box-shadow: 0 0 0 3px var(--surface-1); }
 .cv-timeline li[data-state="done"] > span { color: var(--ink-muted); }
@@ -287,12 +286,6 @@
 .cv-timeline li[data-state="on"] > span::before { background: var(--fase); }
 
 /* abas da direção nova em telas que ainda não usam a moldura .cv (ex.: Minhas Fotos): presas ao pé da janela */
-.cv-fixedbar {
-  --cv-bar-h: 64px;
-  --cv-bar-gap: max(var(--space-3), env(safe-area-inset-bottom));
-  position: fixed; z-index: 40; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: min(100%, 480px); height: 0;
-}
 
 /* ---------- telas empilhadas: seta de voltar sempre à vista, por cima da barra compacta ---------- */
 .cv-back { position: absolute; z-index: 35; top: var(--cv-top); left: var(--space-3); }
@@ -352,16 +345,16 @@
 .cv-tile { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--surface-1); }
 .cv-tile span { font: 600 0.75rem/1.2 var(--font-sans); color: var(--ink-muted); }
 .cv-tile b { font: 800 1.75rem/1.05 var(--font-sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.cv-tile--range b { font: 400 1rem/1.25 var(--font-stamp); color: var(--carimbo); }
+.cv-tile--range b { font: 800 1rem/1.25 var(--font-sans); }
 .cv-tile small { font: 400 0.75rem/1.3 var(--font-sans); color: var(--ink-muted); }
 .cv-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 32px); justify-content: start; align-items: end; gap: 6px; height: 150px; }
 .cv-bars > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
-.cv-bars b { font: 400 0.75rem/1 var(--font-stamp); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.cv-bars b { font: 600 0.75rem/1 var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .cv-bars i { display: block; width: 100%; min-height: 3px; border-radius: 4px 4px 1px 1px; background: var(--surface-3); }
 .cv-bars i.on { background: var(--selecao); }
 .cv-bars span, .cv-bars small { font: 400 0.75rem/1 var(--font-sans); color: var(--ink-muted); white-space: nowrap; }
 .cv-bars small { min-height: 0.75rem; }
-.cv-rank { margin-left: auto; font: 400 1rem/1 var(--font-stamp); color: var(--carimbo); font-variant-numeric: tabular-nums; }
+.cv-rank { margin-left: auto; font: 800 1rem/1 var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
 .cv-rank small { color: var(--ink-muted); font-size: 0.8125rem; }
 
 /* ---------- Minhas Fotos (hub da busca por rosto) no visual novo ---------- */

@@ -65,7 +65,7 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 @media (max-width: 1023.98px) { .dsk .rv-title-lg { font-size: 1.75rem; line-height: 34px; } }
 
 /* ---- cartões: brancos, borda fina, sombra larga e suave ---- */
-.dsk :is(.mcard, .mtable, .mmod, .mtiles .tile) { border-radius: var(--radius-lg); background-color: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); }
+.dsk :is(.mcard, .mtable, .mtiles .tile) { border-radius: var(--radius-lg); background-color: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); }
 .dsk .mcard .mtable { box-shadow: none; background: transparent; border-radius: 0; }
 .dsk .mtiles { gap: 14px; }
 .dsk .mtiles .tile { padding: 18px 20px; gap: 6px; }
@@ -243,7 +243,7 @@ html[data-mtheme="dark"] .dsk .mlogin-action .rv-google svg { background: var(--
 :is(.dsk, .mmodal) .rv-toggle--on::after { background: var(--white-1); }
 :is(.dsk, .mmodal) .pplan.on b { color: var(--revelado-texto); }
 /* O Master mantém o desenho de antes: números leves e campo do código em laranja. */
-:is(.dsk, .mmodal) :is(.otp span, .rv-plan__price, .rvl-plan__price, .pplan b, .pplan strong) { font-weight: 400; }
+:is(.dsk, .mmodal) :is(.otp span, .rv-plan__price, .pplan b, .pplan strong) { font-weight: 400; }
 :is(.dsk, .mmodal) .pplan b { font-size: 1.25rem; }
 :is(.dsk, .mmodal) .otp span.on { box-shadow: inset 0 0 0 2px var(--revelado); }
 :is(.dsk, .mmodal) .rv-plan--on .rv-plan__tier { color: var(--revelado-texto); }

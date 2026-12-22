@@ -9,7 +9,7 @@ import { HostTabs } from "../HostTabs";
 export interface ShelfItem { id: string; name: string; wrap: Wrap; fase: Fase; /** Palavra da etiqueta: "Revela em 2 dias", "Revelada". */ faseTexto: string; href?: string }
 export interface AnfitriaoInicioProps {
   /** Câmera em destaque; ausente = estado vazio (só a prateleira e o botão de montar). */
-  hero?: { name: string; wrap: Wrap; fase: Fase; faseTexto: string; live: boolean; /** "Fecha 23:59", data da festa ou "Encerrada". */ stamp: string; caption: string; openHref: string; qrHref: string; panelHref?: string; onShare?: () => void } | null;
+  hero?: { name: string; wrap: Wrap; fase: Fase; faseTexto: string; live: boolean; /** "Fecha 23:59", data da festa ou "Encerrada". */ stamp: string; caption: string; openHref: string; /** Ausente: "Abrir câmera". Depois da festa não há mais câmera para abrir. */ openLabel?: string; qrHref: string; panelHref?: string; onShare?: () => void } | null;
   shelf?: ShelfItem[];
 }
 
@@ -46,11 +46,11 @@ export function AnfitriaoInicio({ hero = HOST_HOME_REF.hero, shelf = HOST_HOME_R
             <p className="rv-caption">{hero.caption}</p>
             <div className="row" style={{ gap: "8px", marginTop: "14px" }}>
               <Link href={hero.openHref} className="rv-btn rv-btn--block rv-btn--primary" style={{ flex: "1" }}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                {!hero.openLabel && (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
                   <circle cx="12" cy="13" r="4" />
-                </svg>
-                Abrir câmera
+                </svg>)}
+                {hero.openLabel ?? "Abrir câmera"}
               </Link>
               <Link href={hero.qrHref} className="rv-icon-btn" style={{ width: "56px", height: "56px" }} aria-label="QR code">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">

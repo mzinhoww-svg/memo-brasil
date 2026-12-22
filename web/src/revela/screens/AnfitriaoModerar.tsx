@@ -146,7 +146,7 @@ export function AnfitriaoModerar({
           <p className="cont-count" data-testid="conteudo-contagem">{count}</p>
           <FaseTag fase={canReveal ? "guardada" : "revelada"}>{status}</FaseTag>
         </div>
-        <p className="rv-caption cont-intro">{intro}</p>
+        {intro && <p className="rv-caption cont-intro">{intro}</p>}
         {!nothingAtAll && <p className="rv-caption cont-intro">{hint}</p>}
         {filters && onFilter && !nothingAtAll && (
           <div className="cont-filters">

@@ -41,6 +41,8 @@ export function CameraNome({ wrap = "casamento", name = "Ana & Leo", suggestions
         </div>
         <div className="namepreview">
           <img src={`/revela/ref/rotulo-${wrap}.jpg`} alt="Embalagem com o nome do evento" />
+          {/* o rótulo de casamento traz um casal de exemplo impresso: o nome digitado entra no lugar dele */}
+          {wrap === "casamento" && <span className="namepreview__casal" aria-hidden="true"><b>{name.trim() || "Nome do evento"}</b></span>}
           <span className="namepreview__band" aria-hidden="true" style={{ background: BAND[wrap].bg, color: BAND[wrap].ink }}>{name.trim() || "Nome do evento"}</span>
         </div>
         <label className="rv-field" style={{ marginTop: "14px" }}>

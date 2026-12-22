@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CascaSite } from "@/components/revela/CascaSite";
 
 export interface FeedEmailSairProps {
-  /** duas linhas do título */
+  /** título da página */
   heading?: string;
   message?: string;
   /** "Ver as fotos" (ausente = botão sem destino) */

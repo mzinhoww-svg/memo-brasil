@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, ConfirmSheet, Sheet } from "@/components/revela";
 import { computeRevealStatus } from "@/domain/reveal";
+import { eventStatus } from "@/domain/event";
 import type { Photo } from "@/domain/photo";
 import { moderate, type ModerationAction } from "@/features/admin/service";
 import { useAdmin } from "@/features/admin/context";
@@ -79,13 +80,16 @@ export default function Conteudo() {
   } else if (status === "pendente") { state = "Revela ao fim do evento"; intro = "O resto revela para todos quando o evento terminar."; }
   else if (status === "desativada") { state = "Fotos na hora"; intro = "As fotos aparecem para todos assim que são tiradas."; }
 
+  if (list.length === 0) intro = ""; // sem foto não há "o resto"
+  const over = eventStatus(event, now) === "encerrado";
+
   return (
     <>
       <AnfitriaoModerar
         status={state} intro={intro} canReveal={status === "pendente"}
         count={`${list.length} ${plural(list.length, "foto", "fotos")} · ${removedCount} ${plural(removedCount, "removida", "removidas")}`}
         hint="Toque numa foto para ver e tirar do álbum."
-        empty="Ainda sem fotos. Elas aparecem aqui conforme os convidados fotografam." emptyActionLabel="Compartilhar o QR" onEmptyAction={() => router.push(`/painel/${event.id}/compartilhar`)}
+        empty={over ? "Ninguém fotografou nesta festa." : "Ainda sem fotos. Elas aparecem aqui conforme os convidados fotografam."} emptyActionLabel="Compartilhar o QR" onEmptyAction={over ? undefined : () => router.push(`/painel/${event.id}/compartilhar`)}
         filters={filters} filter={filter} onFilter={(f) => { setFilter(f as FilterId); setShown(PAGE); }}
         people={people} person={person} onPerson={(v) => { setPerson(v); setShown(PAGE); }}
         items={page.map((p) => ({ id: p.id, src: urls[p.id], name: firstName(p.authorName), when: hhmm(p.createdAt, event.timezone), off: p.status === "oculta", reported: isReported(p), alt: `Foto de ${p.authorName}` }))}

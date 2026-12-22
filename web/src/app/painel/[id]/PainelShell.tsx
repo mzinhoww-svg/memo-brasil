@@ -104,7 +104,7 @@ export function PainelShell({ children }: { children: ReactNode }) {
     {(data.error === "forbidden" || data.error === "unauthorized") && backend === "supabase" && <GoogleButton block label="Entrar com a conta do evento" onClick={() => void signInWithGoogle(`/painel/${id}`)} />}
     <Button href="/eventos" variant="texto">Meus eventos</Button>
   </div>);
-  if (data.access === "convite" && data.preview) return status(<div className="app-screen"><h2 className="titulo-tela app-h1">Só o anfitrião abre o painel.</h2><Button href={`/e/${data.preview.code}`} block>Entrar na festa</Button></div>);
+  if (data.access === "convite" && data.preview) return status(<div className="app-screen"><h2 className="titulo-tela app-h1">Só o anfitrião abre o painel.</h2><p className="corpo app-p app-muted">A festa continua aberta para você: entre para fotografar e ver as fotos.</p><Button href={`/e/${data.preview.code}`} block>Entrar na festa</Button></div>);
   if (!data.event) {
     // na nuvem, sem a conta do organizador o servidor não devolve o evento: pedir o login é mais útil que "não existe"
     if (backend === "supabase" && !canCreate && isUuid(id)) {
@@ -129,7 +129,7 @@ export function PainelShell({ children }: { children: ReactNode }) {
       </div>,
     );
   }
-  if (!can(LOCAL_ACTOR(user?.id ?? null), "event.configure", data.event)) return status(<div className="app-screen"><h2 className="titulo-tela app-h1">Só o anfitrião abre o painel.</h2><Button href={`/e/${data.event.code}`} block>Entrar na festa</Button></div>);
+  if (!can(LOCAL_ACTOR(user?.id ?? null), "event.configure", data.event)) return status(<div className="app-screen"><h2 className="titulo-tela app-h1">Só o anfitrião abre o painel.</h2><p className="corpo app-p app-muted">A festa continua aberta para você: entre para fotografar e ver as fotos.</p><Button href={`/e/${data.event.code}`} block>Entrar na festa</Button></div>);
 
   const event = data.event;
   const ctx = { event, now, photos: data.photos, reactions: data.reactions, participants: data.participants, refresh };

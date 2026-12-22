@@ -45,7 +45,6 @@ a.glass { text-decoration: none; }
 .consent .link { color: var(--acao); }
 
 /* convite vencido / câmera lotada: ações e textos de apoio */
-.rv-body--center { text-align: center; }
 
 a.rv-btn { text-decoration: none; }
 .scr a.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

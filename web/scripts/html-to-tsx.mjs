@@ -23,11 +23,10 @@ const tokText = readFileSync(TOK, "utf8");
 const norm = (h) => { h = h.toLowerCase().replace("#", ""); if (h.length === 3 || h.length === 4) h = [...h].map((c) => c + c).join(""); return "#" + h; };
 const byVal = new Map();
 for (const [, n, v] of tokText.matchAll(/--([a-z0-9-]+)\s*:\s*(#[0-9A-Fa-f]{3,8})\s*;/g)) if (!byVal.has(norm(v))) byVal.set(norm(v), n);
-const created = new Map();
 const tokenize = (v) => v.replace(/#[0-9A-Fa-f]{8}\b|#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3,4}\b/g, (m) => {
   const h = norm(m);
   if (byVal.has(h)) return `var(--${byVal.get(h)})`;
-  const name = "k-" + h.slice(1); created.set(name, h); byVal.set(h, name); return `var(--${name})`;
+  throw new Error(`${h} não está em tokens.css: escolha o token pelo significado (DESIGN.md, seção 2).`);
 });
 const assetUrl = (v) => tokenize(v.replace(/assets\//g, "/revela/ref/"));
 
@@ -109,11 +108,4 @@ ${body}
   }
   index.push({ file: f.replace(/\.html$/, ""), name, title });
 }
-if (created.size) {
-  const add = [...created].map(([n, v]) => `  --${n}: ${v};`).join("\n");
-  const marker = "/* --- valores literais da referência Revela (gerado por css-from-reference.py) --- */";
-  const i = tokText.indexOf(marker);
-  const head = tokText.slice(0, i + marker.length), tail = tokText.slice(i + marker.length);
-  writeFileSync(TOK, head + tail.replace(/\n\}\s*$/, "\n" + add + "\n}\n"));
-}
-console.log(`${index.length} telas convertidas em ${OUT}; ${created.size} tokens novos`);
+console.log(`${index.length} telas convertidas em ${OUT}`);

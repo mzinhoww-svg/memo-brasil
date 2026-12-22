@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { Button, Sheet } from "@/components/revela";
 import { guestRanking, removeGuest, unblockGuest } from "@/features/admin/service";
 import { useAdmin } from "@/features/admin/context";
+import { eventStatus } from "@/domain/event";
+import { computeRevealStatus } from "@/domain/reveal";
 import { hhmm } from "@/features/guest/format";
 import { relativeTime } from "@/features/app/hooks";
 import { useApp } from "@/features/app/provider";
@@ -55,13 +57,14 @@ export default function Convidados() {
   });
   const joined = people.length;
   const missing = event.capacity === null ? 0 : Math.max(0, event.capacity - joined);
-  const summary = `${joined}${event.capacity === null ? "" : ` de ${event.capacity}`} ${joined === 1 ? "entrou" : "entraram"} · ${live.length} ${live.length === 1 ? "pose" : "poses"} no filme`;
+  const revealed = computeRevealStatus(event, now) !== "pendente";
+  const summary = `${joined}${event.capacity === null ? "" : ` de ${event.capacity}`} ${joined === 1 ? "entrou" : "entraram"} · ${live.length} ${live.length === 1 ? "pose" : "poses"} ${revealed ? "reveladas" : "no filme"}`;
 
   return (
     <>
       <AnfitriaoConvidados
         summary={summary} pct={event.capacity ? Math.min(100, Math.round((joined / event.capacity) * 100)) : 0}
-        guests={guests} missing={missing}
+        guests={guests} missing={missing} heading={eventStatus(event, now) === "ativo" && now >= event.startAt ? "Fotografando agora" : "Quem entrou"}
         onBack={() => router.push(`/painel/${event.id}`)} onInvite={() => router.push(`/painel/${event.id}/compartilhar`)} onRemind={() => void invite()}
         onGuest={(id) => setTarget(people.find((r) => r.participant.userId === id)?.participant)}
       />

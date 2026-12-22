@@ -53,7 +53,7 @@ export default function MeusEventos() {
       <span className="titulo-card">{e.title}</span>
       <FaseTag fase={faseDe(computeRevealStatus(e, nowMs))}>{revealText(e)}</FaseTag>
       <div className="app-row">
-        <Button variant="pequeno" href={`/e/${e.code}/agora`}>Ver no Agora</Button>
+        <Button variant="pequeno" href={`/e/${e.code}/agora`}>Ver a festa</Button>
         {host && <Button variant="pequeno" href={`/painel/${e.id}`}>Painel</Button>}
       </div>
     </li>
@@ -101,7 +101,7 @@ export default function MeusEventos() {
           name: heroEv.title, wrap: wrapOf(heroEv.cameraStyle), fase: faseDe(computeRevealStatus(heroEv, nowMs)), faseTexto: revealText(heroEv), live: heroLive && started,
           stamp: heroLive && !started ? shortWhen(heroEv.startAt, heroEv.timezone) : heroLive ? `Fecha ${hhmm(endAtMs, heroEv.timezone)}` : "Encerrada",
           caption: counts ? `${counts.guests} ${counts.guests === 1 ? "convidado entrou" : "convidados entraram"} · ${counts.photos} ${counts.photos === 1 ? "pose tirada" : "poses tiradas"}` : " ",
-          openHref: `/e/${heroEv.code}/agora`, panelHref: `/painel/${heroEv.id}`, qrHref: `/painel/${heroEv.id}/qr`,
+          openHref: `/e/${heroEv.code}/agora`, openLabel: heroLive ? undefined : "Ver a festa", panelHref: `/painel/${heroEv.id}`, qrHref: `/painel/${heroEv.id}/qr`,
           onShare: () => { const url = `${window.location.origin}/e/${heroEv.code}`; if (navigator.share) void navigator.share({ title: heroEv.title, url }).catch(() => undefined); else void navigator.clipboard?.writeText(url); },
         }}
         shelf={[...mine.slice(1), ...data.joined].map((e) => ({ id: e.id, name: e.title, wrap: wrapOf(e.cameraStyle), fase: faseDe(computeRevealStatus(e, nowMs)), faseTexto: revealText(e), href: e.hostId === user?.id ? `/painel/${e.id}` : `/e/${e.code}/agora` }))}
@@ -110,6 +110,20 @@ export default function MeusEventos() {
   }
   if (data && data.joined.length) {
     body = <section className="app-stack-sm"><h2 className="titulo-card app-h1">Festas em que você entrou</h2><ul className="app-stack" style={{ padding: 0, margin: 0 }}>{data.joined.map((e) => row(e, false))}</ul>{organizer && <Button href="/criar" block>Criar meu evento</Button>}</section>;
+  }
+
+  // com conta, a casa é a mesma nos três estados (vazia, só convidado, com câmeras): título e abas no lugar de sempre
+  if (user && !failed && organizer) {
+    return (
+      <div className="scr">
+        <div className="safe safe--tabs">
+          <h1 className="rv-title-lg" style={{ fontSize: "1.875rem" }}>Suas câmeras</h1>
+          <div className="app-stack eventos-vazio">{body}</div>
+        </div>
+        <HostTabs current="cameras" />
+        <div className="home-ind" />
+      </div>
+    );
   }
 
   return (

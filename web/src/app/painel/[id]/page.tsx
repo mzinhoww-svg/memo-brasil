@@ -75,6 +75,7 @@ export default function VisaoGeral() {
     : fase === "preparar" ? { titulo: "Tudo pronto para a festa", texto: `${nf(guests)} ${plural(guests, "convidado já entrou", "convidados já entraram")}. Compartilhe de novo perto do dia.`, acao: "Compartilhar convite", href: `${base}/compartilhar`, icone: "enviar" }
     : fase === "festa" && guests === 0 ? { titulo: "Mostre o QR", texto: "A festa começou e ninguém entrou na câmera. Deixe o QR nas mesas e na entrada.", acao: "Ver o QR", href: `${base}/qr`, icone: "qr" }
     : fase === "festa" ? { titulo: "Fale com os convidados", texto: "Um aviso curto aparece na tela de todo mundo. Bom para o bolo ou a primeira dança.", acao: "Escrever aviso", href: `${base}/aviso`, icone: "comentario" }
+    : live.length === 0 ? { titulo: "Nenhuma foto no filme", texto: "A festa acabou e ninguém fotografou. Se a data mudou, ajuste o dia da festa.", acao: "Abrir ajustes", href: `${base}/configuracoes`, icone: "calendario" }
     : fase === "laboratorio" ? { titulo: "Revise antes de revelar", texto: "O filme fechou. Até a revelação, só você vê as fotos: esconda o que não deve aparecer.", acao: `Ver ${plural(live.length, "a foto", `as ${nf(live.length)} fotos`)}`, href: `${base}/conteudo`, icone: "olho" }
     : { titulo: "Baixe o álbum", texto: "Todas as fotos em alta, num ZIP, e a lista de quem fotografou.", acao: "Abrir downloads", href: `${base}/downloads`, icone: "baixar" };
   const marcos: PainelFasesProps["marcos"] = [

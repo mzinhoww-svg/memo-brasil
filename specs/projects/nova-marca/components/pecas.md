@@ -25,3 +25,5 @@ Depois da troca: atualizar `DESIGN.md` e `design-system/revela/` (cores, letras,
 
 - `qr-download`, `qr-layout`, `print-order`, `pwa`, testes de `invitations` e o leitor `jsqr` continuam lendo o QR com o símbolo novo.
 - Conferência manual: imprimir um A5 em preto e branco e ler o QR com dois celulares.
+
+Imagens que a versão anterior do app pede em uso (`3d/cam-*`, `embalagens/wrap-*`, `label-*`, `fx/*`, `exemplo/*`, `video/*`) ficam em `public/` por 90 dias depois da publicação: quem estiver com o app aberto na hora da troca ainda roda o código antigo.

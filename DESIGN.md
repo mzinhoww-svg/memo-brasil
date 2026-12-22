@@ -66,6 +66,8 @@ Tema por superfície (`components/revela/Superficie.tsx`):
 ## 2. Cores e papéis
 
 Use sempre o token, nunca o hex solto. Hex só em `tokens.css` (teste `no-hex.test.ts`).
+Token sem uso, nome da marca antiga e degradê fora da lista reprovam (`tokens-uso.test.ts`,
+`tokens-proibidos.test.ts`).
 
 | Token | Escuro | Claro | Papel |
 |---|---|---|---|
@@ -132,8 +134,8 @@ Títulos, botões e etiquetas em caixa de frase. E-mail usa a letra do sistema.
   até 24% do lado, e só com H. Teste: `qr-marca.test.ts`.
 - **Prévia de link:** `npm run gen:previas`. Azul e laranja meio a meio, turma, título em Dela, sem preço.
 - **Ícones:** `npm run gen:revela`. O mascarável tem as cores até a borda e o desenho no círculo de 80%.
-- **Imagem que muda ganha nome novo** e a antiga fica em `web/public/`: navegador e WhatsApp
-  guardam pelo endereço.
+- **Imagem que muda ganha nome novo**: navegador e WhatsApp guardam pelo endereço. A antiga só
+  fica em `web/public/` se um link, aviso ou busca já a citou (`og/`, `pwa/`, `revela-mark.svg`).
 - **Câmeras 3D:** receita em `design-system/revela/README.md`.
 
 ## 5. Layout
@@ -141,7 +143,7 @@ Títulos, botões e etiquetas em caixa de frase. E-mail usa a letra do sistema.
 - Coluna de celular de 480 px centralizada (`.pf`, `.scr`); margem lateral 16–20 px.
 - Espaço: base 8 px (`--space-*`; 4 px só dentro de componente pequeno).
 - Raios: foto 3 px, controle pequeno 12 px, cartão 18 px, folha 28 px, botão em pílula.
-- Sombras: `--shadow-print` (foto), `--shadow-object` (câmera 3D), `--shadow-sheet` (folha).
+- Sombras: `--shadow-print` (foto), `--sombra-objeto` (câmera 3D), `--shadow-sheet` (folha).
 - Movimento: um momento autoral, a revelação (1,6 s, azul vira laranja, uma vez por evento e
   aparelho, com "Pular"). Flash no máximo 2,5 por segundo. Abertura do app instalado até 600 ms.
   Tudo vira esmaecimento com `prefers-reduced-motion: reduce`.

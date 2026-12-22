@@ -174,11 +174,11 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
       </div>
       <section className="cv-section" aria-labelledby="cv-fotos-h">
         <div className="cv-section__h">
-          <h2 id="cv-fotos-h" className="cv-num">{who === "t" ? `${p.total} fotos` : `${shown.length} de ${p.people.find((y) => y.id === who)?.name}`}</h2>
-          <div className="row" style={{ gap: 4 }}>
+          <h2 id="cv-fotos-h" className="cv-num">{who === "t" ? `${p.total.toLocaleString("pt-BR")} ${p.total === 1 ? "foto" : "fotos"}` : `${shown.length} de ${p.people.find((y) => y.id === who)?.name}`}</h2>
+          {shown.length > 0 && <div className="row" style={{ gap: 4 }}>
             <button type="button" className={`cv-iconbtn${view === "lista" ? "" : " cv-iconbtn--ghost"}`} aria-pressed={view === "lista"} aria-label="Ver em lista" onClick={() => setView("lista")}><IcLista /></button>
             <button type="button" className={`cv-iconbtn${view === "grade" ? "" : " cv-iconbtn--ghost"}`} aria-pressed={view === "grade"} aria-label="Ver em grade" onClick={() => setView("grade")}><IcGrade /></button>
-          </div>
+          </div>}
         </div>
         {view === "grade" ? (
           <div className="cv-grid" data-testid="feed-grade">
@@ -205,7 +205,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
           </article>
         ))}
         {shown.length === 0 && (
-          <div className="cv-empty"><Mascote nome="festa" largura={300} /><h3>Ainda sem fotos.</h3><p>Viu alguma coisa boa? Fotografe. Ela entra aqui na hora.</p></div>
+          <div className="cv-empty"><Mascote nome="festa" largura={300} /><h3>{p.live ? "Ainda sem fotos." : "O filme veio vazio."}</h3><p>{p.live ? "Viu alguma coisa boa? Fotografe. Ela entra aqui na hora." : "Ninguém fotografou nesta festa."}</p></div>
         )}
         {p.after}
       </section>
