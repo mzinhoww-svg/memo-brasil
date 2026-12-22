@@ -4,8 +4,8 @@ import { FILM_LABEL, type FilmLook } from "@/domain/options";
 import { WizardSheet } from "../WizardSheet";
 
 const FILMS: { id: FilmLook; src: string; alt: string }[] = [
-  { id: "natural", src: "/revela/ref/sc-bolo-natural.jpg", alt: "Sem filme" },
-  { id: "filme35", src: "/revela/ref/sc-bolo.jpg", alt: "Com filme 35mm" },
+  { id: "natural", src: "/revela/demo/filme-natural.webp", alt: "Sem filme" },
+  { id: "filme35", src: "/revela/demo/filme-35.webp", alt: "Com filme 35mm" },
 ];
 const CAPTION: Record<FilmLook, string> = {
   filme35: "Filme 35mm: tons quentes, grão, carimbo de data e o brilho do flash.",
@@ -13,7 +13,7 @@ const CAPTION: Record<FilmLook, string> = {
 };
 
 export interface CameraFiltroProps {
-  /** Amostras mostradas; as fotos do designer (`sc-bolo-natural.jpg` × `sc-bolo.jpg`, esta já com o Filme 35mm). */
+  /** Amostras mostradas; as fotos do designer (a segunda já passou pelo Filme 35mm do app). */
   samples?: Partial<Record<FilmLook, string>>;
   film?: FilmLook; busy?: boolean;
   onPick?: (f: FilmLook) => void; onBack?: () => void; onNext?: () => void;

@@ -16,7 +16,7 @@ export interface QRCompartilharProps {
   onDownload?: () => void;
 }
 
-export function QRCompartilhar({ cam = "/revela/ref/camera-casamento.webp", link = "revela.app/e/ana-leo", copied = false, onClose, onCopy, onWhatsapp, onStories, onQr, onDownload }: QRCompartilharProps = {}) {
+export function QRCompartilhar({ cam = "/revela/turma/landing-casamento.webp", link = "revela.app/e/ana-leo", copied = false, onClose, onCopy, onWhatsapp, onStories, onQr, onDownload }: QRCompartilharProps = {}) {
   const embedded = useEmbedded();
   const Title = embedded ? "h2" : "h1";
   return (

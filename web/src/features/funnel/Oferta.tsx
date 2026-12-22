@@ -50,7 +50,7 @@ export function Oferta({ leadParam, view = viewLead, create = createLead }: Ofer
   const lead = state.kind === "pronto" ? state.lead : null;
   const left = useCountdown(lead ? lead.expiresAtMs : null, lead?.clockOffsetMs ?? 0);
 
-  if (state.kind === "carregando") return <ScreenSkeleton variant="camera" label="Abrindo o seu resultado…" />;
+  if (state.kind === "carregando") return <ScreenSkeleton label="Abrindo o seu resultado…" />;
   if (state.kind === "erro" || !lead) {
     return (
       <div className="app-screen funil">

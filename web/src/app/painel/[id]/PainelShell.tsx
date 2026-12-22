@@ -94,9 +94,9 @@ export function PainelShell({ children }: { children: ReactNode }) {
   const status = (children: ReactNode) => <PainelFrame title="Painel do evento" backHref="/eventos" backLabel="Voltar">{children}</PainelFrame>;
 
   if (!ready || data.loading) {
-    if (FULLSCREEN.test(path)) return <main className="painel-scope"><ScreenSkeleton variant="lista" label="Abrindo pagamento…" /></main>;
+    if (FULLSCREEN.test(path)) return <main className="painel-scope"><ScreenSkeleton label="Abrindo pagamento…" /></main>;
     // toda rota abre no quadro (cabeçalho e abas já na tela) com o esqueleto do corpo
-    return <PainelFrame title={route.title} nome={nomeDaRota(path)} backHref={backHref} tabs={frameTabs(base, path)}><PainelBodySkeleton variant={slug === "conteudo" ? "grade" : "lista"} /></PainelFrame>;
+    return <PainelFrame title={route.title} nome={nomeDaRota(path)} backHref={backHref} tabs={frameTabs(base, path)}><PainelBodySkeleton /></PainelFrame>;
   }
   if (data.error) return status(<div className="app-screen">
     <h2 className="titulo-tela app-h1">{data.error === "forbidden" || data.error === "unauthorized" ? "Não foi possível confirmar seu acesso." : "Não deu para carregar o evento."}</h2>

@@ -53,5 +53,5 @@ it("depois da festa o botão do cartão não promete câmera", () => {
 
 it("a prévia de casamento escreve o nome digitado no lugar do casal de exemplo", () => {
   const { container } = render(<CameraNome wrap="casamento" name="Zoë e Łukasz" keyboard={false} onName={nada} />);
-  expect(container.querySelector(".namepreview__casal")?.textContent).toBe("Zoë e Łukasz");
+  expect(container.querySelector(".namepreview__nome")?.textContent).toBe("Zoë e Łukasz");
 });

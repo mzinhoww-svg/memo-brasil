@@ -44,7 +44,7 @@ export default function Compartilhar() {
   return (
     <>
       <QRCompartilhar
-        cam={`/revela/3d/camera-${wrapOf(event.cameraStyle)}-960.webp`}
+        cam={`/revela/turma/landing-${wrapOf(event.cameraStyle)}.webp`}
         link={`${origin.replace(/^https?:\/\//, "")}/e/${event.code}`} copied={copied}
         onClose={() => router.push(`/painel/${event.id}`)}
         onCopy={() => void copy()}

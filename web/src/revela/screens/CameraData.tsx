@@ -56,23 +56,17 @@ export function CameraData({
   error, busy, onDate, onStart, onEnd, onBack, onNext, minDate,
 }: CameraDataProps = {}) {
   return (
-    <WizardSheet step={3} title="Quando é a festa?" caption="A câmera abre quando a festa começa e fecha quando ela acaba. Os convidados só fotografam nesse intervalo." onBack={onBack} onNext={onNext} busy={busy}>
+    <WizardSheet step={3} title="Quando é a festa?" caption="Os convidados só fotografam entre o começo e o fim." onBack={onBack} onNext={onNext} busy={busy}>
+      <div className="wz-palco wz-abre" data-fase="guardada">
+        <span>Câmera aberta</span>
+        <b>{start} às {end}</b>
+        <span>{dayLabel}</span>
+      </div>
       <div style={{ alignSelf: "stretch" }}>
         <div className="rv-group">
           <PickRow on icon={CAL} meta="Dia" text={dayLabel} type="date" value={date} label="Dia" onChange={onDate} min={minDate} />
           <PickRow icon={CLOCK} meta="Começa" text={start} type="time" value={start} label="Começa" onChange={onStart} />
           <PickRow icon={CLOCK} meta="Termina" text={endLabel} type="time" value={end} label="Termina" onChange={onEnd} />
-        </div>
-        <div className="openbar">
-          <div className="row between">
-            <span className="rv-stamp" style={{ fontSize: "0.75rem" }}>{start}</span>
-            <span className="rv-stamp" style={{ fontSize: "0.75rem" }}>{end}</span>
-          </div>
-          <i><s /></i>
-          <div className="row between">
-            <span>câmera abre</span>
-            <span>filme fecha</span>
-          </div>
         </div>
         {error && <p className="rv-caption" role="alert" style={{ marginTop: "10px", color: "var(--danger)" }}>{error}</p>}
         <p className="rv-caption" style={{ marginTop: "10px" }}>Horário de {cityLabel}. Dá para mudar depois nos ajustes.</p>

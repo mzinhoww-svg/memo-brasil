@@ -91,15 +91,15 @@ async function canvasPng(r: QrRaster, porCima?: string): Promise<Blob> {
   return new Promise((ok, fail) => canvas.toBlob((b) => (b ? ok(b) : fail(new Error("png vazio"))), "image/png"));
 }
 
-/** Só o símbolo, na posição em que entra no QR. */
-function camadaDoSimbolo(text: string): string {
-  const n = qrMatrix(text).length, total = n + 2 * QR_QUIET;
+/** Só o símbolo, na posição em que entra no QR de `n` módulos. */
+export function camadaDoSimbolo(n: number): string {
+  const total = n + 2 * QR_QUIET;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${QR_PNG_SIZE}" height="${QR_PNG_SIZE}" viewBox="0 0 ${total} ${total}">${simboloNoCentro(n)}</svg>`;
 }
 
 export async function qrBlob(text: string, kind: QrKind): Promise<Blob> {
   if (kind === "svg") return new Blob([qrSvg(text)], { type: "image/svg+xml" });
-  return canvasPng(qrRaster(text, { transparent: kind === "png-transparente" }), kind === "png-simbolo" ? camadaDoSimbolo(text) : undefined);
+  return canvasPng(qrRaster(text, { transparent: kind === "png-transparente" }), kind === "png-simbolo" ? camadaDoSimbolo(qrMatrix(text).length) : undefined);
 }
 
 const isIos = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);

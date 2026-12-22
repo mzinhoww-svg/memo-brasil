@@ -6,19 +6,19 @@ test("assistente Revela: os passos com as telas do desenho (contador de 7), e a 
   await page.goto("/criar");
   await seedHost(page, "Emy");
 
-  // 1 · Escolha a embalagem
-  await expect(page.getByRole("heading", { name: "Escolha a embalagem" })).toBeVisible();
+  // 1 · Escolha a câmera
+  await expect(page.getByRole("heading", { name: "Escolha a câmera" })).toBeVisible();
   await expect(page.getByText("1/7")).toBeVisible();
   await expect(page.getByRole("radio")).toHaveText(["Festa", "Casamento", "Aniversário", "Noite"]);
   await page.getByRole("radio", { name: "Casamento" }).click();
-  await expect(page.getByText("Marfim com faixa dourada. O nome do casal sai impresso.")).toBeVisible();
+  await expect(page.getByText("Branca e dourada, para o grande dia.")).toBeVisible();
   await expect(page.getByAltText("Câmera com embalagem Casamento")).toBeVisible();
   await next();
 
   // 2 · Nome do evento: prévia da embalagem, chips e campo real (sem teclado desenhado)
   await expect(page.getByRole("heading", { name: "Nome do evento" })).toBeVisible();
   await expect(page.getByText("2/7")).toBeVisible();
-  await expect(page.getByAltText("Embalagem com o nome do evento")).toHaveAttribute("src", "/revela/ref/rotulo-casamento.jpg");
+  await expect(page.getByAltText("Câmera Casamento")).toHaveAttribute("src", "/revela/turma/landing-casamento.webp");
   await expect(page.getByText("espaço", { exact: true })).toHaveCount(0);
   await next();
   await expect(page.getByText(/^Escolha o nome do evento\./)).toBeVisible(); // vazio: não avança
@@ -30,7 +30,7 @@ test("assistente Revela: os passos com as telas do desenho (contador de 7), e a 
   // 3 · Quando é a festa?
   await expect(page.getByRole("heading", { name: "Quando é a festa?" })).toBeVisible();
   await expect(page.getByText("3/7")).toBeVisible();
-  await expect(page.getByText("câmera abre", { exact: true })).toBeVisible();
+  await expect(page.getByText("Câmera aberta", { exact: true })).toBeVisible();
   await expect(page.getByText(/^Horário de .+\. Dá para mudar depois nos ajustes\.$/)).toBeVisible();
   await page.getByLabel("Começa").fill("22:00");
   await page.getByLabel("Termina").fill("02:00"); // vira a meia-noite
@@ -53,8 +53,8 @@ test("assistente Revela: os passos com as telas do desenho (contador de 7), e a 
   // 6 · Qual filme? duas fotos reais lado a lado
   await expect(page.getByRole("heading", { name: "Qual filme?" })).toBeVisible();
   await expect(page.getByText("5/7")).toBeVisible();
-  await expect(page.getByAltText("Sem filme")).toHaveAttribute("src", "/revela/ref/sc-bolo-natural.jpg");
-  await expect(page.getByAltText("Com filme 35mm")).toHaveAttribute("src", "/revela/ref/sc-bolo.jpg");
+  await expect(page.getByAltText("Sem filme")).toHaveAttribute("src", "/revela/demo/filme-natural.webp");
+  await expect(page.getByAltText("Com filme 35mm")).toHaveAttribute("src", "/revela/demo/filme-35.webp");
   await expect(page.getByRole("radio", { name: "Filme 35mm" })).toBeChecked();
   await page.getByRole("radio", { name: "Natural" }).click();
   await expect(page.getByText(/^Natural: a foto como a câmera do celular viu/)).toBeVisible();

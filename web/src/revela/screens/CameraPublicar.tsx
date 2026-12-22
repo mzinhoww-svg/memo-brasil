@@ -6,7 +6,7 @@ import { PackSwitch, type PackSwitchProps } from "../PackSwitch";
 import { PlanCards } from "../PlanCards";
 import { WizardSheet } from "../WizardSheet";
 
-export interface PlanView { code: string; tier: string; price: string; lines: [string, string] }
+export interface PlanView { code: string; tier: string; price: string; /** Preço cheio, riscado, quando há oferta. */ was?: string; lines: [string, string] }
 export const PLANS_REF: PlanView[] = [
   { code: "gratis", tier: "Grátis", price: "Grátis", lines: ["10 convidados", "10 poses cada"] },
   { code: "festa", tier: "Festa", price: "R$ 29", lines: ["30 convidados", "24 poses cada"] },
@@ -28,7 +28,7 @@ export interface CameraPublicarProps {
 }
 
 export function CameraPublicar({
-  image = "/revela/ref/camera-casamento.webp", wrapLabel = "Casamento", posesLabel = "27 por pessoa", revealLabel = "dom, 12:00",
+  image = "/revela/turma/landing-casamento.webp", wrapLabel = "Casamento", posesLabel = "27 por pessoa", revealLabel = "dom, 12:00",
   plans = PLANS_REF, selected = "casamento", payNote = "Pix ou cartão, sem sair do app", next = "Continuar · R$ 189", busy, error, pack, legal, codeNotice, onSelect, onBack, onNext,
 }: CameraPublicarProps = {}) {
   return (
@@ -46,11 +46,11 @@ export function CameraPublicar({
       </p>}
       </>
     )}>
-      <div className="rv-stagebox" style={{ marginTop: "-6px" }}>
-        <Cam3D src={image} alt="Câmera do evento" width={260} />
+      <div className="wz-palco" data-fase="guardada">
+        <Cam3D src={image} alt="Câmera do evento" width={plans.length ? 170 : 240} />
       </div>
       <div className="summary">
-        <div><span className="rv-caption">Embalagem</span><b>{wrapLabel}</b></div>
+        <div><span className="rv-caption">Câmera</span><b>{wrapLabel}</b></div>
         <div><span className="rv-caption">Poses</span><b>{posesLabel}</b></div>
         <div><span className="rv-caption">Revela</span><b>{revealLabel}</b></div>
       </div>

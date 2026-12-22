@@ -8,24 +8,30 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/revela/Button";
 import { backendMode } from "@/lib/supabase/env";
+import { validapayCheckoutEnabled } from "./checkout-provider";
 import { claimWelcomeOffer, upgradeOffer, type UpgradeOffer } from "./api";
 
 const brl = (cents: number) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const prazo = (iso: string) =>
   new Date(iso).toLocaleString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", "").replace(/, /, " às ");
 
+/** Um toque: o pagamento já abre com o plano da oferta. Sem o pagamento dentro do app, cai na escolha do plano. */
+function hrefDaOferta(eventId: string): string {
+  const base = `/painel/${encodeURIComponent(eventId)}`;
+  const utm = "utm_source=app&utm_medium=presente&utm_campaign=boas_vindas";
+  return validapayCheckoutEnabled() ? `${base}/checkout-validapay?plano=ate150&de=presente&${utm}` : `${base}/plano?plano=ate150&${utm}`;
+}
+
 export function WelcomeOfferCard({ eventId, offer }: { eventId: string; offer: UpgradeOffer }) {
-  const href = `/painel/${encodeURIComponent(eventId)}/plano?plano=ate150&utm_source=app&utm_medium=presente&utm_campaign=boas_vindas`;
+  const preco = offer.listCents && offer.amountCents ? { de: brl(offer.listCents), por: brl(offer.amountCents) } : null;
   return (
-    <section className="app-card app-card--borda stack presente-card" aria-labelledby="presente-titulo" data-testid="presente-boas-vindas">
-      <p className="presente-over">{offer.kind === "proximo" ? "Desconto de quem voltou" : "Presente de boas-vindas"}</p>
-      <h2 id="presente-titulo" className="titulo-card">
-        {offer.listCents && offer.amountCents
-          ? <>Até 150 convidados por {brl(offer.amountCents)}<span className="presente-de"> em vez de {brl(offer.listCents)}</span></>
-          : <>{offer.percent}% de desconto para liberar mais convidados</>}
-      </h2>
-      <p className="app-p app-muted">Seu evento está no grátis, com 10 convidados. Se a festa for maior, o desconto vale até {prazo(offer.expiresAt)}.</p>
-      <Button href={href} variant="secundario" block>Ver o plano com desconto</Button>
+    <section className="oferta" aria-labelledby="presente-titulo" data-testid="presente-boas-vindas">
+      <h2 id="presente-titulo">{offer.kind === "proximo" ? "Desconto de quem voltou" : "Presente por criar a câmera"}</h2>
+      {preco
+        ? <p className="oferta__preco"><strong>{preco.por}</strong> <s><span className="rv-sr-only">em vez de </span>{preco.de}</s></p>
+        : <p className="oferta__preco"><strong>{offer.percent}% de desconto</strong></p>}
+      <p className="oferta__texto">Até 150 convidados. No grátis cabem 10. Vale até {prazo(offer.expiresAt)}.</p>
+      <Button href={hrefDaOferta(eventId)} block>Quero 150 convidados</Button>
     </section>
   );
 }

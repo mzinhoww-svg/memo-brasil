@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function OfertaPage() {
   return (
     <main className="app-col app-col--card app-fluid">
-      <Suspense fallback={<ScreenSkeleton variant="camera" label="Abrindo o seu resultado…" />}>
+      <Suspense fallback={<ScreenSkeleton label="Abrindo o seu resultado…" />}>
         <OfertaFromUrl />
       </Suspense>
     </main>

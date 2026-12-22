@@ -253,7 +253,7 @@ it.each([
   api.quote.mockResolvedValue({ payable: false, reason, amountCents: 0 });
   render(<ValidaPayCheckout eventId="event" planCode="festa" />);
   expect(await screen.findByRole("alert")).toHaveTextContent(message);
-  expect(screen.getByRole("button", { name: "Voltar aos planos" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Voltar" })).toBeInTheDocument();
   expect(api.call).not.toHaveBeenCalled();
 });
 it("does not submit a newly discovered reservation for another plan", async () => {

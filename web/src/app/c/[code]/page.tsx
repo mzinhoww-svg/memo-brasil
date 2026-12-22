@@ -36,7 +36,7 @@ export default function CodigoLink() {
     return () => { live = false; };
   }, [code]);
 
-  if (gift === undefined) return <main><ScreenSkeleton variant="camera" label="Abrindo o seu presente…" /></main>;
+  if (gift === undefined) return <main><ScreenSkeleton label="Abrindo o seu presente…" /></main>;
 
   const go = () => router.push("/criar");
   if (gift && gift.status !== "ativo") {

@@ -3,5 +3,5 @@ import { HostTabs } from "@/revela/HostTabs";
 
 /** Esqueleto enquanto a rota chega (mesmo quadro da tela final). */
 export default function Loading() {
-  return <ScreenSkeleton variant="inicio" label="Carregando seus eventos…" tabs={<HostTabs current="cameras" />} />;
+  return <ScreenSkeleton label="Carregando seus eventos…" tabs={<HostTabs current="cameras" />} />;
 }

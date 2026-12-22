@@ -1,5 +1,6 @@
 "use client";
 
+import { CamRecorte } from "./CamRecorte";
 import { WRAPS, WRAP_INFO, wrapOf, type CameraStyle, type Wrap } from "@/domain/options";
 
 /** Seletor das 4 embalagens: amostras de material (a textura impressa), não bolinhas de cor. */
@@ -17,7 +18,7 @@ export function WrapPicker({ value, onChange, disabled }: { value: CameraStyle |
           className="rvl-wrap"
           onClick={() => onChange(w)}
         >
-          <span className="rvl-wrap__sw" aria-hidden="true" style={{ backgroundImage: `url(/revela/embalagens/capa-${w}.webp)` }} />
+          <span className="rvl-wrap__sw" aria-hidden="true"><CamRecorte wrap={w} /></span>
           {WRAP_INFO[w].label}
         </button>
       ))}

@@ -44,8 +44,8 @@ export function ConvidadoLotado({ title = "30 anos do Rafa", wrap = "festa", sta
         </div>
         <div className="grow" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center", "margin": "0 -40px" }}>
           <div className="rv-stagebox" style={{ "filter": "grayscale(.7) brightness(.7)" }}>
-            <div style={{ "width": "330px", "maxWidth": "100%", "transform": "scale(1.62)" }}>
-              <CameraStage wrap={wrap} size={640} priority print={{ name: title, poses }} />
+            <div style={{ "width": "260px", "maxWidth": "80%" }}>
+              <CameraStage wrap={wrap} priority name={title} />
             </div>
           </div>
         </div>

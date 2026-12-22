@@ -10,10 +10,11 @@ describe("WelcomeOffer (presente de boas-vindas, régua item 1)", () => {
     const load = vi.fn(async () => ({ percent: 20, expiresAt: inH(72), kind: "boas_vindas" as const, listCents: 14700, amountCents: 11760 }));
     render(<WelcomeOffer eventId={EV} mode="claim" load={load} />);
     const card = await screen.findByTestId("presente-boas-vindas");
-    expect(card).toHaveTextContent("Presente de boas-vindas");
-    expect(card).toHaveTextContent(/Até 150 convidados por R\$\s?117,60/);
-    expect(card).toHaveTextContent(/em vez de R\$\s?147,00/);
-    expect(screen.getByRole("link", { name: "Ver o plano com desconto" })).toHaveAttribute(
+    expect(card).toHaveTextContent("Presente por criar a câmera");
+    expect(card).toHaveTextContent(/R\$\s?117,60/);
+    expect(card).toHaveTextContent(/R\$\s?147,00/);
+    expect(card).toHaveTextContent("Até 150 convidados");
+    expect(screen.getByRole("link", { name: "Quero 150 convidados" })).toHaveAttribute(
       "href", `/painel/${EV}/plano?plano=ate150&utm_source=app&utm_medium=presente&utm_campaign=boas_vindas`);
     expect(load).toHaveBeenCalledWith(EV);
   });
@@ -40,6 +41,6 @@ describe("WelcomeOffer (presente de boas-vindas, régua item 1)", () => {
   it("sem o texto de preço, cai para o percentual", async () => {
     const load = vi.fn(async () => ({ percent: 20, expiresAt: inH(10), kind: "boas_vindas" as const }));
     render(<WelcomeOffer eventId={EV} mode="show" load={load} />);
-    expect(await screen.findByRole("heading", { name: /20% de desconto/ })).toBeInTheDocument();
+    expect(await screen.findByText("20% de desconto")).toBeInTheDocument();
   });
 });

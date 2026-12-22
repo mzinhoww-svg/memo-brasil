@@ -85,6 +85,17 @@ export function PlanPicker({ eventId, plans, currentCode, settings, busy, error,
     return () => { cancelled = true; };
   }, [eventId, payCode, paidOff]);
 
+  // com oferta, todo cartão mostra o que será cobrado: nunca um preço no cartão e outro no botão
+  const [ofertas, setOfertas] = useState<Record<string, number>>({});
+  const temOferta = !!(q && q.quote !== "erro" && q.quote.payable && q.quote.discount);
+  useEffect(() => {
+    if (!temOferta) return;
+    let cancelled = false;
+    for (const p of higher) quote(eventId, p.code).then((r) => { if (!cancelled && r.payable && r.discount) setOfertas((o) => ({ ...o, [p.code]: r.amountCents })); }, () => undefined);
+    return () => { cancelled = true; };
+  }, [eventId, temOferta, higher]);
+  const comOferta = (p: PublicPlan): PlanView => (ofertas[p.code] === undefined ? planView(p) : { ...planView(p), price: money(ofertas[p.code]), was: money(p.priceCents) });
+
   const standaloneCode = standalone?.code;
   useEffect(() => {
     if (!standaloneCode || paidOff) return;
@@ -149,7 +160,7 @@ export function PlanPicker({ eventId, plans, currentCode, settings, busy, error,
           current={current ? `${current.name} · ${current.isFree ? "Grátis" : money(current.priceCents)}` : "Grátis"}
           gauges={gauges}
           warning={left !== null && left <= 5 ? `Faltam ${left} lugares. Quem chegar depois vê "câmera lotada".` : null}
-          plans={higher.map((p) => planView(p))}
+          plans={higher.map(comOferta)}
           selected={chosen} error={blockedText ?? error ?? undefined}
           onSelect={(code) => { if (higher.some((p) => p.code === code)) { setSelected(code); setPackChoice(null); } }}
           extra={<>{offerLine}{packCard}</>} afterPlans={<>{packSwitch}{salesLink}{garantias}</>}

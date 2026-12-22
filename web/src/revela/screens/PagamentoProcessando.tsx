@@ -1,7 +1,7 @@
 /* Gerado de design-system/revela/html/Pagamento-processando.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
 export interface PagamentoProcessandoProps { cam?: string; onClose?: () => void }
 
-export function PagamentoProcessando({ cam = "/revela/ref/camera-casamento.webp", onClose }: PagamentoProcessandoProps = {}) {
+export function PagamentoProcessando({ cam = "/revela/turma/landing-casamento.webp", onClose }: PagamentoProcessandoProps = {}) {
   return (
     <>
     <div className="scr">

@@ -1,54 +1,45 @@
-/* Gerado de design-system/revela/html/Camera-pronta.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
 "use client";
+/* Fim do cadastro: a saída para o painel e a oferta ficam à vista, antes dos botões. */
 import Link from "next/link";
-import { Cam3D } from "@/components/revela/Cam3D";
 import { useRef, type ReactNode } from "react";
+import { Cam3D } from "@/components/revela/Cam3D";
+import { Logo } from "@/components/revela/Logo";
+import { Button } from "@/components/revela/Button";
 import { confetti } from "@/lib/motion/revela-motion";
 import { useMomentOnce } from "@/lib/motion/use-moments";
 
-export interface CameraProntaProps { name?: string; cam?: string; shareLabel?: string; printHref?: string; onShare?: () => void; /** Abaixo dos botões (ex.: pergunta opcional dos avisos no WhatsApp). */ extra?: ReactNode }
+export interface CameraProntaProps {
+  name?: string; cam?: string; shareLabel?: string; printHref?: string; panelHref?: string; onShare?: () => void;
+  /** Oferta de boas-vindas, entre o título e os botões. */
+  offer?: ReactNode;
+  /** Abaixo dos botões (ex.: pergunta opcional dos avisos no WhatsApp). */
+  extra?: ReactNode;
+}
 
-export function CameraPronta({ name = "Ana & Leo", cam = "/revela/ref/camera-casamento.webp", shareLabel = "Compartilhar convite", printHref = "#", onShare, extra }: CameraProntaProps = {}) {
+export function CameraPronta({ name = "Ana & Leo", cam = "/revela/turma/landing-casamento.webp", shareLabel = "Compartilhar convite", printHref = "#", panelHref = "#", onShare, offer, extra }: CameraProntaProps = {}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   // câmera pronta: o confete estoura uma vez ao abrir a tela
-  useMomentOnce(true, () => { if (canvas.current) void confetti(canvas.current, { mode: "burst", origin: { x: 0.5, y: 0.5 } }); });
+  useMomentOnce(true, () => { if (canvas.current) void confetti(canvas.current, { mode: "burst", origin: { x: 0.5, y: 0.25 } }); });
   return (
-    <>
-    <div className="scr scr--festa">
+    <div className="pronta">
       <canvas ref={canvas} className="rvm-fx" aria-hidden="true" data-testid="confete" />
-      <div className="safe" style={{ "textAlign": "center", "alignItems": "center", "position": "relative" }}>
-        <div className="grow" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center", "margin": "0 -30px" }}>
-          <div className="rv-stagebox" style={{  }}>
-            <Cam3D src={cam} alt="Câmera do evento pronta" width={380} />
-          </div>
-        </div>
-        <h1 className="rv-title-lg" style={{ "fontSize": "clamp(1.5rem, 8vw, 2rem)", "lineHeight": "1.125" }}>
-          {`A câmera de ${name}`}
-          <br />
-          está pronta
-        </h1>
-        <p className="rv-body muted" style={{ "margin": "12px 0 24px", "maxWidth": "300px" }}>
-          Mande o link para os convidados ou imprima o QR para as mesas.
-        </p>
-        <div className="stack" style={{ "alignSelf": "stretch" }}>
-          <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onShare}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 3v13M7 8l5-5 5 5" />
-              <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
-            </svg>
-            {shareLabel}
-          </button>
-          <Link href={printHref} className="rv-btn rv-btn--block">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z" />
-            </svg>
-            Baixar QR code
-          </Link>
-          {extra}
+      <header className="pronta__topo">
+        <Logo />
+        <Link href={panelHref} className="pronta__sair rv-press">Ir para o painel</Link>
+      </header>
+      <section className="pronta__festa" data-fase="guardada">
+        <Cam3D src={cam} alt="Câmera do evento pronta" width={190} />
+        <h1>{`A câmera de ${name} está pronta`}</h1>
+      </section>
+      {offer}
+      <div className="pronta__acoes">
+        <Button block icon="enviar" onClick={onShare}>{shareLabel}</Button>
+        <div className="pronta__par">
+          <Button variant="secundario" href={printHref}>QR para as mesas</Button>
+          <Button variant="secundario" href={panelHref}>Administrar o evento</Button>
         </div>
       </div>
-      <div className="home-ind" />
+      {extra}
     </div>
-    </>
   );
 }

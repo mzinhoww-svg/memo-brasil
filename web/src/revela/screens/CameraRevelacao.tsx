@@ -30,21 +30,16 @@ export function CameraRevelacao({
   notice = "Todo mundo recebe o aviso no domingo, 15 de março, às 12:00.", error, busy, custom = "", customMin, onPick, onCustom, onBack, onNext,
 }: CameraRevelacaoProps = {}) {
   return (
-    <WizardSheet step={step} title="Quando revelar?" caption="Depois que o filme fecha, as fotos ficam guardadas no filme. Ninguém vê até a revelação, nem quem tirou." onBack={onBack} onNext={onNext} busy={busy}>
-      <div className="tline">
-        <div className="tl-p">
-          <i />
-          <b>Festa</b>
-          <span>{startLabel}</span>
+    <WizardSheet step={step} title="Quando revelar?" caption="Até lá ninguém vê as fotos, nem quem tirou." onBack={onBack} onNext={onNext} busy={busy}>
+      <div className="wz-virada">
+        <div data-fase="guardada">
+          <FaseIcone fase="guardada" size={24} />
+          <b>Guardadas</b>
+          <span>festa {startLabel}<br />filme fecha {endLabel}</span>
         </div>
-        <div className="tl-p">
-          <i />
-          <b>Filme fecha</b>
-          <span>{endLabel}</span>
-        </div>
-        <div className="tl-p on" data-fase="revelada">
-          <i><FaseIcone fase="revelada" size={16} /></i>
-          <b>Revela</b>
+        <div data-fase="revelada">
+          <FaseIcone fase="revelada" size={24} />
+          <b>Reveladas</b>
           <span>{revealLabel}</span>
         </div>
       </div>

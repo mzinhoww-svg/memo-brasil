@@ -1,5 +1,5 @@
 "use client";
-/* Casca comum dos passos do assistente "Montar a câmera" (Camera-*.html): grab, título + n/7, barra de passos, corpo e barra de ação. Mesmo markup da referência. */
+/* Casca dos passos de criar o evento: tela inteira, com o progresso no alto, o corpo que rola e a ação sempre à vista. */
 import { useEffect, useState, type ReactNode } from "react";
 import { useWizardDirection } from "./wizard-motion";
 
@@ -26,31 +26,25 @@ export function WizardSheet({ step, title, caption, children, next = "Próximo",
     return () => cancelAnimationFrame(id);
   }, [step]);
   return (
-    <>
-    <div className="scr sheet-scr">
-      <div className="sheet-full">
-        <div className="rv-sheet__grab" />
-        <div className="row between" style={{ alignItems: "flex-start" }}>
-          <div>
-            <h1 className="rv-title">{title}</h1>
-            <p className="rv-caption" style={{ marginTop: "4px", maxWidth: "290px" }}>{caption}</p>
-          </div>
-          <span className="rv-stamp" style={{ fontSize: "0.75rem", marginTop: "6px" }} aria-label={`Passo ${step} de 7`}>{step}/7</span>
-        </div>
+    <div className="wz">
+      <header className="wz__topo">
+        <button type="button" className="rv-icon-btn rv-press" aria-label="Voltar" onClick={onBack} disabled={busy}>{BACK}</button>
         <div className="rv-steps">
           {Array.from({ length: 7 }, (_, i) => <i key={i} className={`rv-seg${i < step ? " on" : ""}`} data-on={i < filled} />)}
         </div>
-        <div className={`sheet-body${stretch ? " sheet-body--campos" : ""} ${dir ? "rv-step" : "rv-rise"}`} data-dir={dir}>{children}</div>
-        {foot && <div className="sheet-foot" style={{ flex: "none", padding: "0 0 10px", textAlign: "center" }}>{foot}</div>}
-        {bar ?? (
-          <div className="cta-bar">
-            <button type="button" className="rv-icon-btn rv-press" aria-label="Voltar" onClick={onBack} disabled={busy}>{BACK}</button>
-            <button type="button" className="rv-btn rv-btn--primary rv-press" onClick={onNext} disabled={busy} aria-busy={busy}>{next}</button>
-          </div>
-        )}
+        <span className="wz__passo" aria-label={`Passo ${step} de 7`}>{step}/7</span>
+      </header>
+      <div className={`wz__corpo${stretch ? " wz__corpo--campos" : ""} ${dir ? "rv-step" : "rv-rise"}`} data-dir={dir}>
+        <div className="wz__titulo">
+          <h1>{title}</h1>
+          <p>{caption}</p>
+        </div>
+        {children}
       </div>
-      <div className="home-ind" />
+      <div className="wz__acao">
+        {foot}
+        {bar ?? <button type="button" className="rv-btn rv-btn--primary rv-btn--block rv-press" onClick={onNext} disabled={busy} aria-busy={busy || undefined}>{next}</button>}
+      </div>
     </div>
-    </>
   );
 }

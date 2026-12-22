@@ -61,7 +61,7 @@ export default function MeusEventos() {
   };
 
   // carregando: o quadro de "Suas câmeras" (a tela que abre para quem tem eventos), sem pular quando os dados chegam
-  if (!ready || (user && !data && !failed)) return <ScreenSkeleton variant="inicio" label="Carregando seus eventos…" tabs={<HostTabs current="cameras" />} />;
+  if (!ready || (user && !data && !failed)) return <ScreenSkeleton label="Carregando seus eventos…" tabs={<HostTabs current="cameras" />} />;
   let body;
   if (!user || (!organizer && !data?.joined.length)) {
     body = (

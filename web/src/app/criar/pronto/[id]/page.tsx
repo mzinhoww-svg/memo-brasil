@@ -20,7 +20,7 @@ export default function Pronto() {
   const linkInput = useRef<HTMLInputElement>(null);
   const link = event ? inviteUrl(window.location.origin, event.code) : "";
 
-  if (loading) return <main className="app-col"><ScreenSkeleton variant="lista" label="Preparando o convite…" /></main>;
+  if (loading) return <main className="app-col"><ScreenSkeleton label="Preparando o convite…" /></main>;
   if (!event && error) return (
     <main className="app-col app-fluid"><div className="app-screen">
       <h1 className="titulo-tela app-h1">Não deu para abrir o convite agora.</h1>
@@ -63,8 +63,8 @@ export default function Pronto() {
 
   return (
     <>
-      <CameraPronta name={event.title} cam={`/revela/3d/camera-${wrapOf(event.cameraStyle)}-960.webp`} shareLabel={copied ? "Convite copiado" : "Compartilhar convite"} printHref={`/painel/${event.id}/qr`} onShare={() => void share()}
-        extra={<div style={{ textAlign: "left", marginTop: "8px" }}><WelcomeOffer eventId={event.id} mode="claim" /><HostWhatsappOptIn variant="criacao" /></div>} />
+      <CameraPronta name={event.title} cam={`/revela/turma/landing-${wrapOf(event.cameraStyle)}.webp`} shareLabel={copied ? "Convite copiado" : "Compartilhar convite"} printHref={`/painel/${event.id}/qr`} panelHref={`/painel/${event.id}`} onShare={() => void share()}
+        offer={<WelcomeOffer eventId={event.id} mode="claim" />} extra={<HostWhatsappOptIn variant="criacao" />} />
       {/* leitura por teste/automação e foco de cópia quando a área de transferência falha; fora da vista */}
       <div className="rv-sr-only">
         <span data-testid="codigo">{event.code}</span>

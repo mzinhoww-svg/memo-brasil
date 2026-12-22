@@ -23,7 +23,7 @@ import { wrapOf } from "@/domain/options";
 const SLOW_AFTER_MS = Math.min(8_000, LOAD_TIMEOUT_MS);
 
 /** Native checkout. The Edge Function and database authorize payment operations. */
-export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa", wrap = "festa" }: { eventId: string; planCode: string; eventTitle?: string; wrap?: string }) {
+export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa", wrap = "festa", backHref = `/painel/${eventId}/plano` }: { eventId: string; planCode: string; eventTitle?: string; wrap?: string; /** Para onde vai quem desiste do pagamento. */ backHref?: string }) {
   const [config, setConfig] = useState<SandboxConfig | null>(null);
   const [amount, setAmount] = useState<number | null>(null);
   const [order, setOrder] = useState<SandboxReceipt | null>(null);
@@ -216,11 +216,11 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
   const money = (cents: number) => (cents % 100 === 0 ? `R$ ${cents / 100}` : formatBRL(cents));
   const exact = (cents: number) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
   const shown = order?.amountCents ?? amount ?? 0;
-  const camSrc = `/revela/3d/camera-${wrapOf(wrap)}-640.webp`;
+  const camSrc = `/revela/turma/landing-${wrapOf(wrap)}.webp`;
   const planCaption = plan ? `${plan.maxGuests === null ? "convidados sem limite" : `${plan.maxGuests} convidados`} · ${plan.maxShots === null ? "poses livres" : `${plan.maxShots} poses cada`}` : undefined;
   const cardEnabled = !!config?.publicId;
   const methodLabel = order?.paymentMethod === "card" ? "Cartão" : "Pix";
-  const back = () => router.push(`/painel/${eventId}/plano`);
+  const back = () => router.push(backHref);
   const abandon = async () => {
     if (!order) return;
     if (submitting.current) return;
@@ -258,14 +258,14 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
           <h2 className="rv-title-lg" style={{ marginTop: "var(--space-5)" }}>Está demorando mais que o normal</h2>
           <p className="rv-body muted" role="status" style={{ margin: "8px 0 var(--space-5)" }}>A conexão com o pagamento está lenta. Você pode esperar mais um pouco ou tentar de novo; nada foi cobrado.</p>
           <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={() => setLoadVersion((version) => version + 1)}>Tentar de novo</button>
-          <button type="button" className="rv-btn rv-btn--text rv-btn--block" onClick={back}>Voltar aos planos</button>
+          <button type="button" className="rv-btn rv-btn--text rv-btn--block" onClick={back}>Voltar</button>
         </div>
       </div>
     );
   }
   if (loading) return <Skeleton label="Abrindo pagamento…" />;
-  if (loadFailed) return <PagamentoFalhou title="Checkout indisponível" stamp="Indisponível" message={error ?? "Não foi possível abrir o checkout."} primary="Tentar novamente" secondary="Voltar aos planos" onPrimary={() => setLoadVersion((version) => version + 1)} onSecondary={back} onClose={back} />;
-  if (!config?.enabled) return <PagamentoFalhou title="Checkout indisponível" stamp="Indisponível" message={error ?? "Esta forma de pagamento ainda não está disponível."} primary="Tentar de novo" secondary="Voltar aos planos" onPrimary={() => setLoadVersion((version) => version + 1)} onSecondary={back} onClose={back} />;
+  if (loadFailed) return <PagamentoFalhou title="Checkout indisponível" stamp="Indisponível" message={error ?? "Não foi possível abrir o checkout."} primary="Tentar novamente" secondary="Voltar" onPrimary={() => setLoadVersion((version) => version + 1)} onSecondary={back} onClose={back} />;
+  if (!config?.enabled) return <PagamentoFalhou title="Checkout indisponível" stamp="Indisponível" message={error ?? "Esta forma de pagamento ainda não está disponível."} primary="Tentar de novo" secondary="Voltar" onPrimary={() => setLoadVersion((version) => version + 1)} onSecondary={back} onClose={back} />;
   if (order?.status === "estornado") return <PagamentoFalhou title="Pagamento estornado" stamp="Estornado" message="A devolução foi confirmada e o benefício deste pagamento foi revogado." primary="Ir para o painel" secondary={null} onPrimary={() => router.push(`/painel/${eventId}`)} onClose={() => router.push(`/painel/${eventId}`)} />;
   if (order?.status === "pago") {
     const active = order.entitlementActive;

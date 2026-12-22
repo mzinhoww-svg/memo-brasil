@@ -20,10 +20,10 @@ export type FilmLook = "natural" | "filme35";
 export const DEFAULT_FILM: FilmLook = "filme35";
 export const FILM_LABEL: Record<FilmLook, string> = { natural: "Natural", filme35: "Filme 35mm" };
 export const WRAP_INFO: Record<Wrap, { label: string; blurb: string }> = {
-  festa: { label: "Festa", blurb: "Laranja Revela, a embalagem clássica da câmera descartável." },
-  casamento: { label: "Casamento", blurb: "Marfim com faixa dourada. O nome do casal sai impresso." },
-  aniversario: { label: "Aniversário", blurb: "Azul cobalto com confete impresso." },
-  noite: { label: "Noite", blurb: "Verde garrafa e champanhe, para festa à luz de vela." },
+  festa: { label: "Festa", blurb: "Laranja e barulhenta. Serve para qualquer festa." },
+  casamento: { label: "Casamento", blurb: "Branca e dourada, para o grande dia." },
+  aniversario: { label: "Aniversário", blurb: "Azul de bexiga. Chega antes do bolo." },
+  noite: { label: "Noite", blurb: "Verde de garrafa. Para bar, formatura e confraternização." },
 };
 export type EventCategory = "casamento" | "festa" | "empresa" | "viagem" | "outro";
 

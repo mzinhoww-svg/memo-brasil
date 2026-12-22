@@ -75,13 +75,13 @@ describe("folha", () => {
 describe("assistente", () => {
   it("passo novo: rv-rise no primeiro, rv-step com data-dir ao avançar/voltar; traços rv-seg com data-on", async () => {
     const { container, rerender } = render(h(WizardSheet, { step: 3, title: "t", caption: "c", children: "corpo" }));
-    expect(container.querySelector(".sheet-body")).toHaveClass("rv-rise");
+    expect(container.querySelector(".wz__corpo")).toHaveClass("rv-rise");
     const segs = () => Array.from(container.querySelectorAll(".rv-steps i.rv-seg"));
     expect(segs()).toHaveLength(7);
     await waitFor(() => expect(segs().map((s) => s.getAttribute("data-on"))).toEqual(["true", "true", "true", "false", "false", "false", "false"]));
     for (const dir of ["next", "back"] as const) {
       rerender(h(WizardDirection.Provider, { value: dir }, h(WizardSheet, { step: 3, title: "t", caption: "c", children: "corpo" })));
-      const body = container.querySelector(".sheet-body")!;
+      const body = container.querySelector(".wz__corpo")!;
       expect(body).toHaveClass("rv-step");
       expect(body).toHaveAttribute("data-dir", dir);
     }

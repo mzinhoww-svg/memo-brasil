@@ -44,12 +44,13 @@ export function PlanCards({ plans, selected, onSelect, label = "Plano do evento"
     >
       {plans.map((p, i) => (
         <div
-          key={p.code} ref={(el) => { cards.current[i] = el; }} role="radio" aria-checked={p.code === selected} aria-label={`${p.tier}, ${p.price}`}
+          key={p.code} ref={(el) => { cards.current[i] = el; }} role="radio" aria-checked={p.code === selected} aria-label={`${p.tier}, ${p.price}${p.was ? `, em vez de ${p.was}` : ""}`}
           tabIndex={i === idx ? 0 : -1} className={`rv-plan${p.code === selected ? " rv-plan--on" : ""}`}
           onClick={() => onSelect?.(p.code)} onKeyDown={(e) => move(e, i, p.code)}
         >
           <span className="rv-plan__tier">{p.tier}</span>
           <span className="rv-plan__price">{p.price}</span>
+          {p.was && <s className="rv-plan__was">{p.was}</s>}
           <span className="rv-plan__note">{p.lines[0]}<br />{p.lines[1]}</span>
         </div>
       ))}

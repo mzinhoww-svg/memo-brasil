@@ -139,7 +139,7 @@ export function AnfitriaoEntrar({ view = DEMO, whatsapp = true, onGoogle, onPhon
         )}
         <CamVao wrap="festa" />
         {whatsapp && (
-          <button type="submit" className="rv-btn rv-btn--block rv-btn--whatsapp" aria-disabled={v.busy || undefined}>
+          <button type="submit" className="rv-btn rv-btn--block rv-btn--whatsapp" aria-disabled={v.busy || undefined} aria-busy={v.busy || undefined}>
             <WhatsappLogo />{v.busy ? "Preparando…" : "Continuar no WhatsApp"}
           </button>
         )}
