@@ -206,7 +206,7 @@ html:has([data-superficie="site"]) {
   --wa-texto: #0B0C0F;
 }
 
-/* --- Master · Estilo Mongarde (estilo de Matheus Mongarde, ZapFlow OS, MIT) ---
+/* --- Master · estrutura do Estilo Mongarde (Matheus Mongarde, ZapFlow OS, MIT), com letras e neutros da marca ---
    Só o console /master/*. Claro é o padrão; o escuro vem de html[data-mtheme="dark"] (botão sol/lua na barra de cima).
    Paleta sóbria em preto, branco e cinza; cor só para status; o laranja do Revela é o único acento (progresso, "agora", picos); por isso, só aqui, ação e seleção valem laranja. */
 :is(.dsk, .mmodal) {
@@ -218,14 +218,14 @@ html:has([data-superficie="site"]) {
   --fase-texto:var(--revelado-texto);
 }
 html:not([data-mtheme="dark"]) :is(.dsk, .mmodal) {
-  --bg:#F2F2F0;
+  --bg:#ECEEF1;
   --surface-1:#FFFFFF;
-  --surface-2:#F4F4F2;
-  --surface-3:#E8E8E5;
-  --line:#E6E6E3;
-  --ink:#121212;
-  --ink-muted:#555555; /* AA em --surface-3 (5,9:1) */
-  --ink-faint:#666666; /* texto pequeno: AA em branco, --bg, --surface-3 e --acao-suave */
+  --surface-2:#F3F4F7;
+  --surface-3:#E4E7EC;
+  --line:#DDE0E6;
+  --ink:#0B0C0F;
+  --ink-muted:#50545F; /* AA em --surface-3 (5,9:1) */
+  --ink-faint:#5C606B; /* texto pequeno: AA em branco, --bg, --surface-3 e --acao-suave */
   --contorno:#7E8491;
   --acao-suave:#FFE6DC;
   --guardado-texto:#00617D;
@@ -234,30 +234,30 @@ html:not([data-mtheme="dark"]) :is(.dsk, .mmodal) {
   --success:#186B45; /* AA sobre --success-soft */
   --success-soft:#1E7F521A;
   --danger:#C42B3E;
-  --focus:#121212;
+  --focus:#0B0C0F;
   --paper:#FFFFFF;
-  --on-paper:#121212;
+  --on-paper:#0B0C0F;
   --viewfinder:#FFFFFF;
-  --scrim:#12121259;
+  --scrim:#0B0C0F59;
   --hl:#FFFFFF00;
-  --shade:#1212120F;
-  --mg-action:#121212;
+  --shade:#0B0C0F0F;
+  --mg-action:#0B0C0F;
   --mg-on-action:#FFFFFF;
-  --mg-active:#121212;
+  --mg-active:#0B0C0F;
   --mg-on-active:#FFFFFF;
-  --mg-shadow:0 1px 2px #1212120A, 0 14px 36px #1212120F;
-  --mg-shadow-lg:0 28px 70px #12121226;
-  --mt-shade:#12121224;
+  --mg-shadow:0 1px 2px #0B0C0F0A, 0 14px 36px #0B0C0F0F;
+  --mg-shadow-lg:0 28px 70px #0B0C0F26;
+  --mt-shade:#0B0C0F24;
 }
 html[data-mtheme="dark"] :is(.dsk, .mmodal) {
-  --bg:#0B0B0C;
-  --surface-1:#151517;
-  --surface-2:#1C1C1F;
-  --surface-3:#27272B;
-  --line:#26262A;
+  --bg:#0B0C0F;
+  --surface-1:#1A1C21;
+  --surface-2:#23262C;
+  --surface-3:#2A2D34;
+  --line:#2A2D34;
   --ink:#F4F4F5;
   --ink-muted:#A1A1A8;
-  --ink-faint:#939399; /* AA em --surface-3 */
+  --ink-faint:#A1A1A8; /* AA em --surface-3 */
   --contorno:#6E7480;
   --acao-suave:#3D1A10;
   --guardado-texto:#4CC4E8;
@@ -268,15 +268,15 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) {
   --danger:#FF6B6B;
   --focus:#F4F4F5;
   --paper:#F4F4F5;
-  --on-paper:#0B0B0C;
-  --viewfinder:#151517;
+  --on-paper:#0B0C0F;
+  --viewfinder:#1A1C21;
   --scrim:#000000A6;
   --hl:#FFFFFF00;
   --shade:#00000066;
   --mg-action:#F4F4F5;
-  --mg-on-action:#0B0B0C;
+  --mg-on-action:#0B0C0F;
   --mg-active:#F4F4F5;
-  --mg-on-active:#0B0B0C;
+  --mg-on-active:#0B0C0F;
   --mg-shadow:0 1px 0 #FFFFFF08 inset, 0 14px 36px #00000059;
   --mg-shadow-lg:0 28px 70px #000000B3;
   --mt-shade:#00000073;
