@@ -187,7 +187,7 @@ test("retrospectiva: com 2 fotos a barra fica estreita (≤ 32 px) e mostra o n�
   const after = Date.now() + 7 * 3_600_000; // evento dura 6 h
   await page.goto(`/e/${code}/retrospectiva?agora=${after}`);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Retrospectiva");
-  await expect(page.locator(".cv-retro-h")).toContainText("em 2 fotos");
+  await expect(page.locator(".topo__t")).toContainText("em 2 fotos");
   const full = page.locator(".cv-bars > div").filter({ has: page.locator("b") });
   await expect(full).toHaveCount(1);
   await expect(full.locator("b")).toHaveText("2");
@@ -411,7 +411,7 @@ test.describe("jornada do convidado (Task 13)", () => {
     await expect(page.getByLabel("Tirar foto com a câmera do aparelho")).toHaveAttribute("capture", "environment");
 
     await gallery.setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
-    await page.getByRole("button", { name: "O sim", exact: true }).click();
+    await page.getByRole("button", { name: "Brinde", exact: true }).click();
     await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
     await expect(page.getByText("Foi para a Festa")).toBeVisible();
   });
@@ -447,7 +447,7 @@ test.describe("jornada do convidado (Task 13)", () => {
     await page.goto(`/e/${code}/postar`);
     await expect(page.locator(".rv-counter b")).toHaveText("5");
     await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
-    await page.getByRole("button", { name: "O sim", exact: true }).click();
+    await page.getByRole("button", { name: "Brinde", exact: true }).click();
     await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
 
     await expect(page.getByText("Sem sinal", { exact: true })).toBeVisible();
@@ -471,7 +471,7 @@ test.describe("jornada do convidado (Task 13)", () => {
     await page.addInitScript(() => { (window as unknown as { __mmFaults: unknown }).__mmFaults = { attach: 2 }; });
     await page.goto(`/e/${code}/postar`);
     await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
-    await page.getByRole("button", { name: "O sim", exact: true }).click();
+    await page.getByRole("button", { name: "Brinde", exact: true }).click();
     await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
     await expect(page.getByText(/Tentativa 2 de 3 · próxima em \d+ s/)).toBeVisible({ timeout: 10_000 }); // a 2ª falha abre a espera de 5 s
     await page.getByRole("button", { name: "Tentar agora" }).click();

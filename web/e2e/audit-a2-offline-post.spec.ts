@@ -15,7 +15,7 @@ for (const offline of [false, true, "reload"] as const) {
     else if (offline) await ctx.setOffline(true);
     const t0 = Date.now();
     await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
-    await page.getByRole("button", { name: "O sim", exact: true }).click();
+    await page.getByRole("button", { name: "Brinde", exact: true }).click();
     await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
     const states: string[] = [];
     let ok = false;
@@ -40,7 +40,7 @@ test("rede cai no envio: foto entra uma vez ao voltar, quota desconta 1", async 
   await page.addInitScript(() => { (window as unknown as { __mmFaults: unknown }).__mmFaults = { attach: 2 }; });
   await page.goto(`/e/${code}/postar`);
   await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
-  await page.getByRole("button", { name: "O sim", exact: true }).click();
+  await page.getByRole("button", { name: "Brinde", exact: true }).click();
   await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
   await expect(page.getByText("Sem sinal", { exact: true })).toBeVisible();
   await expect(page.getByText("Foi para a Festa")).toBeVisible({ timeout: 20_000 });

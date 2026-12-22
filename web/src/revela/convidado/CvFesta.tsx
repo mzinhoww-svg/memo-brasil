@@ -77,7 +77,7 @@ export function CvFestaLab(p: CvFestaLabProps) {
       <section className="festa-filme" aria-labelledby="cv-lab-n">
         <span className="festa-filme__k">No filme da festa</span>
         <h2 id="cv-lab-n" className="festa-filme__h">
-          <span className="festa-filme__n cv-num">{p.photos.toLocaleString("pt-BR")}</span>
+          <span className="festa-filme__n">{p.photos.toLocaleString("pt-BR")}</span>
           <span>{` ${p.photos === 1 ? "foto" : "fotos"} de ${p.guests} ${p.guests === 1 ? "convidado" : "convidados"}`}</span>
         </h2>
         <p>Ninguém vê antes. Nem quem tirou.</p>
@@ -164,6 +164,13 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
       <Notice text={p.notice} />
       <AgendaRow agenda={p.agenda} onAgenda={p.onAgenda} />
       {p.retro}
+      {p.total > 0 && who === "t" && (
+        <section className="festa-filme festa-filme--aberto" aria-label="O filme da festa">
+          <span className="festa-filme__k">{p.guardada ? "Só você vê por enquanto" : "No álbum da festa"}</span>
+          <h2 id="cv-fotos-h" className="festa-filme__h"><span className="festa-filme__n">{p.total.toLocaleString("pt-BR")}</span>{` ${p.total === 1 ? "foto" : "fotos"}`}</h2>
+          <p>{p.people.length > 0 ? `De ${p.people.length} ${p.people.length === 1 ? "pessoa" : "pessoas"}. ` : ""}{p.guardada ? "Para os convidados, elas continuam guardadas." : "Pode olhar. Agora vale."}</p>
+        </section>
+      )}
       <div className="cv-section">
         <div className="cv-people" role="group" aria-label="Fotos de quem">
           <button type="button" className="cv-person rv-press" aria-pressed={who === "t"} onClick={() => setWho("t")}><i>T</i>Todas</button>
@@ -174,7 +181,8 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
       </div>
       <section className="cv-section" aria-labelledby="cv-fotos-h">
         <div className="cv-section__h">
-          <h2 id="cv-fotos-h" className="cv-num">{who === "t" ? `${p.total.toLocaleString("pt-BR")} ${p.total === 1 ? "foto" : "fotos"}` : `${shown.length} de ${p.people.find((y) => y.id === who)?.name}`}</h2>
+          {p.total > 0 && who === "t" ? <span className="cv-label">Todas as fotos</span>
+            : <h2 id="cv-fotos-h" className="cv-num">{who === "t" ? "0 fotos" : `${shown.length} de ${p.people.find((y) => y.id === who)?.name}`}</h2>}
           {shown.length > 0 && <div className="row" style={{ gap: 4 }}>
             <button type="button" className={`cv-iconbtn${view === "lista" ? "" : " cv-iconbtn--ghost"}`} aria-pressed={view === "lista"} aria-label="Ver em lista" onClick={() => setView("lista")}><IcLista /></button>
             <button type="button" className={`cv-iconbtn${view === "grade" ? "" : " cv-iconbtn--ghost"}`} aria-pressed={view === "grade"} aria-label="Ver em grade" onClick={() => setView("grade")}><IcGrade /></button>

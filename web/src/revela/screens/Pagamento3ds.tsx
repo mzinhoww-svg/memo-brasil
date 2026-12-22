@@ -29,7 +29,7 @@ export function Pagamento3ds({ amount = "R$ 189", onBack, onApproved, onPix, bus
         <p className="rv-caption" style={{ "marginTop": "8px", "maxWidth": "290px" }}>
           Seu banco pediu uma verificação para esta compra de {amount}. Abra o app dele, aprove e volte aqui.
         </p>
-        <div className="spinner" style={{ "marginTop": "26px" }} />
+        <span className="espera__filme" style={{ marginTop: "26px" }} aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</span>
         </div>
         <div className="grow" />
         <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onApproved} disabled={busy}>

@@ -63,7 +63,7 @@ for (const vp of VPS) {
       await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
       await page.getByLabel("Legenda (opcional)").fill(CAPTION);
       await snap("postar-preview");
-      await page.getByRole("button", { name: "O sim", exact: true }).click();
+      await page.getByRole("button", { name: "Brinde", exact: true }).click();
       await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
       await expect(page.getByText("Foi para o filme")).toBeVisible();
       await snap("postar-publicado");

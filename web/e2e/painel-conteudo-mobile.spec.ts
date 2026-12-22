@@ -22,7 +22,7 @@ test("Conteúdo: 30 fotos rolam até o fim, 'Revelar agora' fica à vista e a fo
   const tiles = page.locator(".cont-tile");
   await expect(tiles).toHaveCount(30);
   // legenda com autor e hora
-  await expect(tiles.first().locator(".cont-cap")).toContainText(/^(Emy|Ana|Beto) · \d{2}:\d{2}$/);
+  await expect(tiles.first().locator(".cont-cap")).toContainText(/^(Emy|Ana|Beto), \d{2}:\d{2}$/);
   // 2 colunas no celular
   const xs = await tiles.evaluateAll((els) => new Set(els.slice(0, 6).map((e) => Math.round(e.getBoundingClientRect().x))).size);
   expect(xs).toBe(2);

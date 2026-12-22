@@ -203,10 +203,10 @@ test("confirmação contém o foco e remover momento só vale depois de salvar",
   const { id } = await createViaWizard(page);
   await page.goto(`/painel/${id}/momentos`);
   // 17f: a linha do momento abre a folha de edição; "Remover momento" abre a confirmação
-  const row = page.getByRole("button", { name: /O sim/ }).first();
+  const row = page.getByRole("button", { name: /Brinde/ }).first();
   const openRemove = async () => { await row.click(); await page.getByRole("button", { name: "Remover momento", exact: true }).click(); };
   await openRemove();
-  const dialog = page.getByRole("dialog", { name: "Remover momento O sim?" });
+  const dialog = page.getByRole("dialog", { name: "Remover momento Brinde?" });
   const cancel = dialog.getByRole("button", { name: "Cancelar", exact: true });
   const confirm = dialog.getByRole("button", { name: "Remover momento", exact: true });
   await expect(cancel).toBeFocused();
@@ -223,7 +223,7 @@ test("confirmação contém o foco e remover momento só vale depois de salvar",
   await expect(dialog).toHaveCount(0);
   await expect(row).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole("button", { name: /O sim/ })).toHaveCount(1); // não salvo: continua no evento
+  await expect(page.getByRole("button", { name: /Brinde/ })).toHaveCount(1); // não salvo: continua no evento
 });
 
 test("bloqueio persiste após recarregar e recusa a mesma identidade sem apagar suas fotos", async ({ page }) => {

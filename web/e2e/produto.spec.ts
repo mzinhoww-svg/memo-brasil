@@ -49,16 +49,16 @@ test("excluir foto e remover momento pedem confirmação; só removem depois de 
   await expect(page.getByText("Ainda sem fotos.")).toBeVisible();
 
   await page.goto(`/painel/${id}/momentos`);
-  await page.getByRole("button", { name: /^(--:--|\d\d:\d\d)\s*O sim/ }).click();
+  await page.getByRole("button", { name: /^(--:--|\d\d:\d\d)\s*Brinde/ }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Remover momento" }).click();
-  const md = page.getByRole("dialog", { name: "Remover momento O sim?" });
+  const md = page.getByRole("dialog", { name: "Remover momento Brinde?" });
   await expect(md).toBeVisible();
   await md.getByRole("button", { name: "Cancelar" }).click();
-  await expect(page.getByRole("button", { name: /O sim/ })).toBeVisible();
-  await page.getByRole("button", { name: /O sim/ }).click();
+  await expect(page.getByRole("button", { name: /Brinde/ })).toBeVisible();
+  await page.getByRole("button", { name: /Brinde/ }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Remover momento" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Remover momento" }).click();
-  await expect(page.getByRole("button", { name: /O sim/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Brinde/ })).toHaveCount(0);
 });
 
 test("QR das mesas: o texto da placa muda e continua lá depois de recarregar", async ({ page }) => {

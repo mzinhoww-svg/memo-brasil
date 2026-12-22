@@ -22,23 +22,18 @@ export function Voce({ name = "Ana Ribeiro", initial = "A", caption = "3 câmera
     <>
     <div className="scr">
       <div className="safe safe--tabs">
-        <div className="row" style={{ "gap": "14px", "marginTop": "8px" }}>
+        <section className="topo voce-topo" aria-label="Quem está na conta">
           <span className="avatar avatar--photo">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- foto do perfil Google (https), tamanho fixo
               <img src={avatarUrl} alt="" referrerPolicy="no-referrer" style={{ width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover" }} />
             ) : initial}
           </span>
-          <div>
-            <h1 className="rv-title" style={{ "fontSize": "1.625rem" }}>
-              {name}
-            </h1>
-            {email && <p className="rv-caption" data-testid="voce-email" style={{ overflowWrap: "anywhere" }}>Entrou com {email}</p>}
-            <p className="rv-caption">
-              {caption}
-            </p>
+          <div className="topo__texto">
+            <h1 className="topo__t">{name}</h1>
+            {email && <p className="topo__p" data-testid="voce-email">Entrou com {email}</p>}
           </div>
-        </div>
+        </section>
         {(shows("Nome e foto") || shows("Telefone") || shows("Avisos de revelação")) && (<>
         <div className="rv-group-h">
           Sua conta
@@ -197,6 +192,7 @@ export function Voce({ name = "Ana Ribeiro", initial = "A", caption = "3 câmera
           </div>
           )}
         </div>
+        <p className="rv-caption voce-versao">{caption}</p>
       </div>
       <HostTabs current="voce" />
       <div className="home-ind" />

@@ -35,7 +35,7 @@ test.describe("A3 uploads", () => {
       results[k] = r;
       if (k === "svg-script") results["svg-xss-flag"] = await page.evaluate(() => (window as unknown as { __svgxss?: number }).__svgxss ?? null);
       if (k === "gps-jpg" && r.outcome === "previa-aceita") {
-        await page.getByRole("button", { name: "O sim", exact: true }).click().catch(() => undefined);
+        await page.getByRole("button", { name: "Brinde", exact: true }).click().catch(() => undefined);
         await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
         await expect(page.getByText("Foi para o filme")).toBeVisible();
         results["gps-stored"] = await page.evaluate(

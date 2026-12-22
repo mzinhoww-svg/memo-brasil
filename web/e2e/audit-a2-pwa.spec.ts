@@ -111,7 +111,7 @@ test("service worker: registro, cache, offline", async ({ browser }) => {
   // 4. postar foto offline e reabrir offline
   await page.goto(`/e/${code}/postar`); await page.waitForTimeout(500);
   await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
-  await page.getByRole("button", { name: "O sim", exact: true }).click();
+  await page.getByRole("button", { name: "Brinde", exact: true }).click();
   await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
   const posted = await page.getByText("Foi para a Festa").isVisible({ timeout: 8000 }).catch(() => false);
   res.postOffline = { posted };

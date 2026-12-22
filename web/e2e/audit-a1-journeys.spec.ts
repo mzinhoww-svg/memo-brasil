@@ -50,7 +50,7 @@ test("J1 criar -> convite (código/link/QR) -> entrar -> limites de rolo e de ca
     await page.goto(`/e/${code}/postar`);
     if (await page.getByText("Acabou o filme").count()) { rolo.push("bloqueado: Acabou o filme"); break; }
     await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "f.png", mimeType: "image/png", buffer: PNG });
-    await page.getByRole("button", { name: "O sim", exact: true }).click();
+    await page.getByRole("button", { name: "Brinde", exact: true }).click();
     await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
     await expect(page.getByText("Foi para a Festa")).toBeVisible();
     rolo.push(`foto ${i + 1} ok`);

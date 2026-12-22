@@ -26,7 +26,7 @@ async function scenario(page: Page, reveal: Parameters<typeof createViaWizard>[1
   });
   await page.clock.install({ time: BASE });
   const { code, id } = await createViaWizard(page, { reveal, title: "Segredo" });
-  await postViaFile(page, code, "O sim");
+  await postViaFile(page, code, "Brinde");
   await page.getByRole("button", { name: "Tirar outra" }).click().catch(() => undefined);
   await switchPerson(page, code, "Ana");
   return { code, id };
@@ -69,7 +69,7 @@ test("E2 contagem e metadados na espera (everyoneSeesAll ligado vs desligado)", 
   const t = (await page.getByTestId("aguardando-revelacao").innerText()).replace(/\s+/g, " ");
   // quem vê o quê: nomes de autores/momentos/legendas na página?
   const html = await page.content();
-  rec.E2 = { espera: t, vaza_autor_ou_momento: /Emy|O sim/.test(await page.locator("main").innerText()), html_tem_authorName_Emy: html.includes("Emy") };
+  rec.E2 = { espera: t, vaza_autor_ou_momento: /Emy|Brinde/.test(await page.locator("main").innerText()), html_tem_authorName_Emy: html.includes("Emy") };
 });
 
 test("E3 reação / denúncia / quem reagiu em foto bloqueada (serviço) e convidado direto", async () => {

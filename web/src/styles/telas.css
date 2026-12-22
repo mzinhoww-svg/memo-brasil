@@ -194,3 +194,27 @@
   .pf .studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-8); align-items: start; }
   .pf .studio-prev-wrap { position: sticky; top: calc(var(--pf-top, 112px) + var(--space-4)); }
 }
+
+/* bloco da marca em telas sem painel: entrar, Você, programação, retrospectiva e a festa revelada */
+.topo h1.topo__t { margin: 0; }
+.entrar-topo { margin-top: var(--space-4); margin-bottom: var(--space-5); }
+.entrar-vao { height: var(--space-6); }
+.voce-topo { grid-template-columns: auto minmax(0, 1fr); }
+.voce-topo .avatar { background: var(--sobre-fase); color: var(--white-1); }
+.voce-topo .topo__p { overflow-wrap: anywhere; }
+.voce-versao { margin: var(--space-5) 0 0; text-align: center; }
+.cv .topo { margin-block: var(--space-3); }
+.festa-filme--aberto { margin-top: var(--space-3); background: var(--fase); }
+.festa-filme--aberto p { max-width: none; }
+
+/* o cartão principal de cada tela veste a cor da festa: câmera em "Suas câmeras", poses do convite, resumo do pedido */
+.hero-ev, .scr .quota, .scr .order { background: var(--fase); color: var(--sobre-fase); }
+:is(.hero-ev, .quota, .order) :is(.rv-caption, .rv-stamp, .live, small) { color: var(--sobre-fase); }
+.hero-ev .fase-tag { background: var(--sobre-fase); color: var(--white-1); }
+.hero-ev .live i { background: var(--sobre-fase); box-shadow: none; }
+.hero-ev .rv-btn--primary { background: var(--sobre-fase); color: var(--white-1); }
+.hero-ev :is(.rv-btn--line, .rv-icon-btn) { background: transparent; color: var(--sobre-fase); box-shadow: inset 0 0 0 2px var(--sobre-fase); }
+.hero-ev :is(.rv-btn, .rv-icon-btn):focus-visible { outline: 3px solid var(--sobre-fase); outline-offset: 3px; }
+.quota .rv-counter { background: var(--sobre-fase); color: var(--white-1); }
+.scr:not(.pf-body *) .safe > .row + .topo { margin-top: var(--space-4); }
+.quota p { color: var(--sobre-fase); }
