@@ -412,8 +412,8 @@ test.describe("jornada do convidado (Task 13)", () => {
 
     await gallery.setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "O sim", exact: true }).click();
-    await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
-    await expect(page.getByText("Foi para o filme")).toBeVisible();
+    await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
+    await expect(page.getByText("Foi para a Festa")).toBeVisible();
   });
 
   test("pré-permissão: 'Agora não' leva à galeria, que abre o seletor de fotos", async ({ page }) => {
@@ -448,7 +448,7 @@ test.describe("jornada do convidado (Task 13)", () => {
     await expect(page.locator(".rv-counter b")).toHaveText("5");
     await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "O sim", exact: true }).click();
-    await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
+    await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
 
     await expect(page.getByText("Sem sinal", { exact: true })).toBeVisible();
     await expect(page.getByText("Sua pose ainda não foi confirmada. Tente de novo com a mesma foto ou descarte.")).toBeVisible();
@@ -456,7 +456,7 @@ test.describe("jornada do convidado (Task 13)", () => {
     await expect(page.getByRole("button", { name: "Tentar agora" })).toBeVisible();
     await expect(page.getByText(/Verifique o espaço livre/)).toHaveCount(0);
 
-    await expect(page.getByText("Foi para o filme")).toBeVisible({ timeout: 20_000 }); // 2 s + 5 s
+    await expect(page.getByText("Foi para a Festa")).toBeVisible({ timeout: 20_000 }); // 2 s + 5 s
     const ready = await page.evaluate(() => new Promise<number>((resolve) => {
       const q = indexedDB.open("memoriesmt");
       q.onsuccess = () => { const all = q.result.transaction("photos").objectStore("photos").getAll(); all.onsuccess = () => resolve(all.result.filter((p: { uploadStatus: string }) => p.uploadStatus === "pronta").length); };
@@ -472,10 +472,10 @@ test.describe("jornada do convidado (Task 13)", () => {
     await page.goto(`/e/${code}/postar`);
     await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "O sim", exact: true }).click();
-    await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
+    await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
     await expect(page.getByText(/Tentativa 2 de 3 · próxima em \d+ s/)).toBeVisible({ timeout: 10_000 }); // a 2ª falha abre a espera de 5 s
     await page.getByRole("button", { name: "Tentar agora" }).click();
-    await expect(page.getByText("Foi para o filme")).toBeVisible({ timeout: 2500 }); // bem antes dos 5 s
+    await expect(page.getByText("Foi para a Festa")).toBeVisible({ timeout: 2500 }); // bem antes dos 5 s
   });
 
   test("join rate-limited mostra 'Muita gente entrando agora' e 'Tentar agora' entra na festa", async ({ page }) => {

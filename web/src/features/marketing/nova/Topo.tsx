@@ -33,14 +33,14 @@ export function Topo({ inviteHref = "/entrar#codigo", banner, actions, gratisAte
   const evento = EVENTOS[estado.evento], revelada = estado.fase === "revelada";
 
   /** A onda laranja sai do botão que revelou. */
-  function revelar(botao: HTMLElement) {
+  function revelar(botao: HTMLElement, agora: number) {
     const t = topo.current;
     if (t) {
       const a = t.getBoundingClientRect(), b = botao.getBoundingClientRect();
       t.style.setProperty("--x", `${b.left - a.left + b.width / 2}px`);
       t.style.setProperty("--y", `${b.top - a.top + b.height / 2}px`);
     }
-    despachar({ tipo: "revelar" });
+    despachar({ tipo: "revelar", agora });
   }
 
   return (

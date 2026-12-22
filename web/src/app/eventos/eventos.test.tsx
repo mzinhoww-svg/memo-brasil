@@ -60,6 +60,13 @@ describe("Meus eventos (/eventos)", () => {
     expect(screen.getByRole("heading", { name: "Na prateleira" })).toBeInTheDocument();
   });
 
+  it.each([[5, "Revela hoje"], [26, "Revela amanhã"], [47, "Revela em 2 dias"]])("a contagem segue o dia do calendário do evento: daqui a %i h é \"%s\"", async (horas, texto) => {
+    app.user = { id: "u1", name: "Ana", createdAt: 1 }; app.canCreate = true;
+    await app.repos.events.save({ ...ev("e1", "u1", NOW - HOUR, "Festa"), revealEnabled: true, revealAt: NOW + horas * HOUR, revealStatus: "pendente" }); // agora são 04:00 UTC
+    render(<MeusEventos />);
+    expect(await screen.findByText(texto)).toHaveAttribute("data-fase", "guardada");
+  });
+
   it("uma câmera só: sem título de prateleira vazia, e festa futura não está rolando", async () => {
     app.user = { id: "u1", name: "Ana", createdAt: 1 }; app.canCreate = true;
     await app.repos.events.save(ev("e1", "u1", NOW + 50 * HOUR, "Festa futura"));

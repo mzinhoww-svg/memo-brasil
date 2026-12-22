@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { EtiquetaFase } from "./EtiquetaFase";
 import { QuadroGuardado } from "./QuadroGuardado";
 
 describe("foto guardada", () => {
@@ -11,11 +10,7 @@ describe("foto guardada", () => {
     expect(container.querySelector("img, picture, canvas, [style*='url(']")).toBeNull();
   });
   it("a cor nunca aparece sem palavra e ícone", () => {
-    const { container, rerender } = render(<EtiquetaFase fase="guardada" />);
-    expect(screen.getByTestId("etiqueta-fase").textContent).toBe("No filme");
-    expect(container.querySelector("svg")).not.toBeNull();
-    rerender(<EtiquetaFase fase="revelada" />);
-    expect(screen.getByTestId("etiqueta-fase").textContent).toBe("Reveladas");
-    expect(container.querySelector("svg")).not.toBeNull();
+    render(<QuadroGuardado pose={3} />);
+    expect(screen.getByText("Guardada").querySelector("svg")).not.toBeNull();
   });
 });

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Fase 5: Landing e páginas do site

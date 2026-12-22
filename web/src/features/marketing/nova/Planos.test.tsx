@@ -50,4 +50,14 @@ describe("preços pelo número de convidados", () => {
     const livre = montarFaixas(tiersFromPlans([{ code: "livre", name: "", maxGuests: null, maxShots: 36, priceCents: 9900, isFree: false, features: [] }]));
     expect(livre.map((f) => f.id)).toEqual(["ate50", "livre"]);
   });
+  it("o contato de vendas aparece sempre, mesmo com plano sem limite ou catálogo vazio", () => {
+    for (const planos of [tiersFromPlans([{ code: "livre", name: "", maxGuests: null, maxShots: 36, priceCents: 9900, isFree: false, features: [] }]), []]) {
+      const { unmount, container } = render(<Planos tiers={planos} />);
+      const venda = container.querySelector(".nv-extras a[target=_blank]");
+      expect(venda).toHaveTextContent("Falar no WhatsApp");
+      expect(venda).toHaveAttribute("href", salesContactHref());
+      expect(container.textContent).not.toMatch(/Infinity|Mais de 0/);
+      unmount();
+    }
+  });
 });

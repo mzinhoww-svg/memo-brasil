@@ -1,8 +1,11 @@
 import type { MemoEvent } from "@/domain/event";
-import type { FaseDaCor } from "@/components/revela/FaseTag";
+import type { Fase } from "@/domain/reveal";
 import { plural } from "@/lib/plural";
-import type { Fase, PainelFasesProps } from "@/revela/screens/PainelFases";
 import { shortWhen } from "./panel-format";
+
+/** Etapa da festa no painel (a cor é outra coisa: ver `Fase` em domain/reveal.ts). */
+export type EtapaPainel = "preparar" | "festa" | "laboratorio" | "revelado";
+export interface BlocoPrincipal { k: string; n: string; note: string }
 
 const DIA = 86_400_000;
 const nf = (n: number) => n.toLocaleString("pt-BR");
@@ -12,8 +15,8 @@ const nf = (n: number) => n.toLocaleString("pt-BR");
  * O número vem sem unidade ("3", não "3 dias") para caber em uma linha; a unidade abre a linha de baixo.
  */
 export function blocoPrincipal({ event, fase, cor, now, photos, lastHour, guests }: {
-  event: Pick<MemoEvent, "startAt" | "timezone" | "revealEnabled" | "revealAt">; fase: Fase; cor: FaseDaCor; now: number; photos: number; lastHour: number; guests: number;
-}): PainelFasesProps["hero"] {
+  event: Pick<MemoEvent, "startAt" | "timezone" | "revealEnabled" | "revealAt">; fase: EtapaPainel; cor: Fase; now: number; photos: number; lastHour: number; guests: number;
+}): BlocoPrincipal {
   const { timezone: tz, revealAt } = event;
   const guardadas = cor === "guardada";
   const k = guardadas ? "Fotos guardadas" : event.revealEnabled ? "Fotos reveladas" : "Fotos na hora";

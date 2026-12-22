@@ -29,7 +29,7 @@ export function ConvidadoConsentimento({ checked = [true, true], onCheck, error,
   const open = useOpen();
   useEffect(() => { panel.current?.focus({ preventScroll: true }); }, []);
   const rows = [
-    <>Depois da revelação, minhas fotos aparecem na Festa, com meu nome. Li e aceito os Termos de Uso.</>,
+    <>Depois da revelação, minhas fotos aparecem no feed do evento, com meu nome. Li e aceito os Termos de Uso.</>,
     <>Os anfitriões podem esconder ou apagar qualquer foto ou comentário. Li a Política de Privacidade.</>,
   ];
   return (

@@ -25,13 +25,13 @@ function Sair() {
 
   if (view.state === "loading") return <div className="scr" role="status" aria-label="Saindo da lista"><div className="safe" /></div>;
   if (view.state === "invalid") {
-    return <FeedEmailSair heading={["Esse link não", "está valendo"]} message="Ele está incompleto ou não é mais válido. Para sair dos avisos, use o link do e-mail mais recente." feedHref="/" feedLabel="Ir para o início" />;
+    return <FeedEmailSair heading="Esse link não está valendo" message="Ele está incompleto ou não é mais válido. Para sair dos avisos, use o link do e-mail mais recente." feedHref="/" feedLabel="Ir para o início" />;
   }
   if (view.state === "unavailable") {
-    return <FeedEmailSair heading={["Não deu para", "sair agora"]} message="Confira a conexão e tente de novo. O link do e-mail continua valendo." feedHref="/" feedLabel="Ir para o início" onResubscribe={() => void run()} resubscribeLabel="Tentar de novo" />;
+    return <FeedEmailSair heading="Não deu para sair agora" message="Confira a conexão e tente de novo. O link do e-mail continua valendo." feedHref="/" feedLabel="Ir para o início" onResubscribe={() => void run()} resubscribeLabel="Tentar de novo" />;
   }
   if (view.state === "back") {
-    return <FeedEmailSair heading={["Combinado,", "avisamos você"]} message={`${view.email} volta a receber o aviso de revelação de ${view.title}.`} feedHref={`/e/${view.code}`} />;
+    return <FeedEmailSair heading="Combinado, avisamos você" message={`${view.email} volta a receber o aviso de revelação de ${view.title}.`} feedHref={`/e/${view.code}`} />;
   }
   const { email, title, code } = view;
   return (

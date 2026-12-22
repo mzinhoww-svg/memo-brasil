@@ -1,14 +1,15 @@
 /* Anfitriao-inicio.html (16): mesmo markup da referência; dados reais por props (padrão = desenho). */
 import Link from "next/link";
 import { CamRecorte } from "@/components/revela/CamRecorte";
-import { FaseTag, type FaseDaCor } from "@/components/revela/FaseTag";
+import { FaseTag } from "@/components/revela/FaseTag";
+import type { Fase } from "@/domain/reveal";
 import type { Wrap } from "@/domain/options";
 import { HostTabs } from "../HostTabs";
 
-export interface ShelfItem { id: string; name: string; wrap: Wrap; fase: FaseDaCor; /** Palavra da etiqueta: "Revela em 2 dias", "Revelada". */ faseTexto: string; href?: string }
+export interface ShelfItem { id: string; name: string; wrap: Wrap; fase: Fase; /** Palavra da etiqueta: "Revela em 2 dias", "Revelada". */ faseTexto: string; href?: string }
 export interface AnfitriaoInicioProps {
   /** Câmera em destaque; ausente = estado vazio (só a prateleira e o botão de montar). */
-  hero?: { name: string; wrap: Wrap; fase: FaseDaCor; faseTexto: string; live: boolean; /** "Fecha 23:59", data da festa ou "Encerrada". */ stamp: string; caption: string; openHref: string; qrHref: string; panelHref?: string; onShare?: () => void } | null;
+  hero?: { name: string; wrap: Wrap; fase: Fase; faseTexto: string; live: boolean; /** "Fecha 23:59", data da festa ou "Encerrada". */ stamp: string; caption: string; openHref: string; qrHref: string; panelHref?: string; onShare?: () => void } | null;
   shelf?: ShelfItem[];
 }
 

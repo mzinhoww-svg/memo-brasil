@@ -19,6 +19,7 @@ status: complete
 6. Erro usa vermelho rosado, sempre com ícone e texto.
 7. Azul e laranja têm quase a mesma luminosidade (1,07:1). Quem não distingue as cores precisa entender a fase pelo ícone e pela palavra.
 8. Foto guardada aparece como quadro azul liso com cadeado. **Nunca** como negativo da foto real: negativo se desfaz em segundos e vazaria a surpresa.
+9. Exceção: os quadros azuis e laranja que só decoram, vindos do protótipo aprovado, ficam como estão. Eles não dizem a fase de nenhum evento, então não levam ícone nem palavra.
 
 ## 2. Aparência por superfície
 
@@ -83,8 +84,8 @@ No app:
 ## 7. Aceite
 
 1. Nenhum texto abaixo de 4,5:1 (3:1 a partir de 24 px, ou 18,66 px em negrito) nas telas da matriz, medido em pixel.
-2. Todo uso de cor de fase tem ícone e palavra.
-3. Toda ação tem alvo de pelo menos 44 × 44 px no celular.
+2. Todo uso de cor de fase tem ícone e palavra. Exceção: os quadros decorativos da seção 1, regra 9.
+3. Toda ação tem alvo de pelo menos 44 × 44 px no celular. Exceção: link dentro de frase, que segue a altura da linha.
 4. Sem rolagem horizontal a 320, 390, 768 e 1440 px.
 5. Todos os testes existentes passam. Só mudam os que citam texto que mudou de nome.
 6. Landing no celular: LCP até 2,5 s e CLS até 0,1 na mesma medição em que a atual foi medida.

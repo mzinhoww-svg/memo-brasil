@@ -13,6 +13,8 @@
 .site-mascote { display: block; height: auto; width: clamp(96px, 27vw, 170px); }
 .site-conteudo { width: 100%; max-width: 640px; margin-inline: auto; padding: 28px max(18px, 5vw) calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
 .site-conteudo > .rv-btn { flex: none; }
+/* ao lado da mascote o título cabe sem deixar palavra sozinha numa linha ("vão / à festa?") */
+@media (min-width: 360px) and (max-width: 619px) { .site-quadro .site-titulo { font-size: 8.2vw; } }
 @media (max-width: 359px) { .site-quadro { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 900px) {
   .site { grid-template: minmax(100dvh, auto) / minmax(0, 5fr) minmax(0, 7fr); }

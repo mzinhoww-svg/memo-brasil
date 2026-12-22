@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EVENTOS } from "./demo-cenas";
-import { cenaAtual, INICIO, INTERVALO_MS, POSES, reduzir, type EstadoDemo } from "./demo-estado";
+import { cenaAtual, ESPERA_NOVO_MS, ESPERA_REVELAR_MS, INICIO, INTERVALO_MS, POSES, reduzir, type EstadoDemo } from "./demo-estado";
 
 const fotografa = (e: EstadoDemo, vezes: number, desde = 0) => Array.from({ length: vezes }).reduce<EstadoDemo>((s, _, i) => reduzir(s, { tipo: "disparar", agora: desde + i * INTERVALO_MS }), e);
 
@@ -19,11 +19,19 @@ describe("câmera de teste da landing", () => {
   });
   it("só revela com o filme cheio, e revelado não fotografa nem enquadra", () => {
     const tres = fotografa(INICIO, 3);
-    expect(reduzir(tres, { tipo: "revelar" })).toBe(tres);
-    const revelada = reduzir(fotografa(INICIO, POSES), { tipo: "revelar" });
+    expect(reduzir(tres, { tipo: "revelar", agora: 9000 })).toBe(tres);
+    const revelada = reduzir(fotografa(INICIO, POSES), { tipo: "revelar", agora: 9000 });
     expect(revelada.fase).toBe("revelada");
     expect(reduzir(revelada, { tipo: "disparar", agora: 99999 })).toBe(revelada);
     expect(reduzir(revelada, { tipo: "mover", dx: 10, dy: 0 })).toBe(revelada);
+  });
+  it("toque em rajada não revela logo depois da 4ª pose nem começa outro filme logo depois de revelar", () => {
+    const cheio = fotografa(INICIO, POSES), quarta = cheio.ultimo;
+    expect(reduzir(cheio, { tipo: "revelar", agora: quarta + ESPERA_REVELAR_MS - 1 })).toBe(cheio);
+    const hora = quarta + ESPERA_REVELAR_MS, revelada = reduzir(cheio, { tipo: "revelar", agora: hora });
+    expect(revelada.fase).toBe("revelada");
+    expect(reduzir(revelada, { tipo: "novo", agora: hora + ESPERA_NOVO_MS - 1 })).toBe(revelada);
+    expect(reduzir(revelada, { tipo: "novo", agora: hora + ESPERA_NOVO_MS }).poses).toHaveLength(0);
   });
   it("o enquadramento fica na pose, para nas bordas e volta ao centro na cena seguinte", () => {
     const movida = reduzir(INICIO, { tipo: "mover", dx: -80, dy: 20 });
@@ -35,7 +43,7 @@ describe("câmera de teste da landing", () => {
   it("trocar de festa começa outro filme; filme novo vai para a festa seguinte e dá a volta", () => {
     const trocada = reduzir(fotografa(INICIO, 2), { tipo: "trocar", evento: 3 });
     expect(trocada).toMatchObject({ evento: 3, poses: [], fase: "guardada" });
-    const nova = reduzir(reduzir(fotografa(trocada, POSES), { tipo: "revelar" }), { tipo: "novo" });
+    const nova = reduzir(reduzir(fotografa(trocada, POSES), { tipo: "revelar", agora: 9000 }), { tipo: "novo", agora: 19000 });
     expect(nova).toMatchObject({ evento: 0, poses: [], fase: "guardada" });
   });
   it("são quatro festas com quatro cenas descritas cada", () => {

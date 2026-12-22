@@ -13,7 +13,7 @@ export const test = base.extend<object, { tela: Page }>({
 
 /**
  * A moldura de `/dev/revela` corta na altura do aparelho o que no app rola. Estas telas recebem aqui a regra da rota real; as outras são medidas como vêm.
- * O risco da base do aparelho (`.home-ind`) só existe em `/dev`: some em todas.
+ * O risco da base do aparelho (`.home-ind`) e o seletor de etapa do painel (`.dz-demo`) só existem em `/dev`: somem em todas.
  */
 const NO_PAINEL = [
   "Pagamento-resumo", "Pagamento-pix", "Pagamento-cartao", "Pagamento-3ds", "Pagamento-processando", "Pagamento-aprovado", "Pagamento-falhou", "Pagamento-trocar-plano",
@@ -25,7 +25,7 @@ const NO_PAINEL = [
 const ROLA_POR_DENTRO = ["Feed-evento"];
 
 async function soltarMoldura(page: Page, id: string): Promise<void> {
-  await page.addStyleTag({ content: `.dev-frame .scr .home-ind { display: none; }${ROLA_POR_DENTRO.includes(id) ? " .dev-frame .safe { overflow: hidden auto !important; padding-bottom: calc(var(--tabs-h) + 8px) !important; }" : ""}` });
+  await page.addStyleTag({ content: `.dev-frame .scr .home-ind { display: none; } .dz-demo { visibility: hidden; }${ROLA_POR_DENTRO.includes(id) ? " .dev-frame .safe { overflow: hidden auto !important; padding-bottom: calc(var(--tabs-h) + 8px) !important; }" : ""}` });
   if (NO_PAINEL.includes(id)) await page.locator(".dev-frame").evaluate((e) => e.classList.add("painel-scope")); // src/styles/painel-scope.css
 }
 

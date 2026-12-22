@@ -11,6 +11,9 @@ async function fotografa(page: Page, vezes: number) {
   }
 }
 
+/** "Revelar agora" espera 600 ms depois da última pose e "Novo filme" 1 s depois de revelar: toque em rajada não pula etapa. */
+const vale = (acao: () => Promise<void>, prova: () => Promise<void>) => expect(async () => { await acao(); await prova(); }).toPass();
+
 test("quatro poses ficam guardadas, revelam juntas e o filme novo troca de festa; o h1 nunca muda", async ({ page }) => {
   await page.goto("/");
   const h1 = page.getByRole("heading", { level: 1 }), conta = page.getByTestId("demo-conta"), topo = page.getByTestId("topo");
@@ -24,16 +27,34 @@ test("quatro poses ficam guardadas, revelam juntas e o filme novo troca de festa
   await expect(conta).toHaveText("4fotos guardadas");
   await expect(botao(page, "Fotografar")).toHaveCount(0);
   await expect(topo).toHaveAttribute("data-fase", "guardada");
-  await botao(page, "Revelar agora").click();
-  await expect(topo).toHaveAttribute("data-fase", "revelada");
+  await vale(() => botao(page, "Revelar agora").click(), () => expect(topo).toHaveAttribute("data-fase", "revelada", { timeout: 300 }));
   await expect(conta).toHaveText("4fotos reveladas");
   await expect(pose(page, "revelada").locator("img")).toHaveCount(4);
   await expect(page.getByTestId("frase-do-topo").getByText("Pronto. Agora todo mundo vê.")).toBeVisible();
   await expect(h1).toHaveText(H1);
-  await botao(page, "Novo filme").click();
-  await expect(pose(page, "vazia")).toHaveCount(4);
+  await vale(async () => { if (await botao(page, "Novo filme").count()) await botao(page, "Novo filme").click(); }, () => expect(pose(page, "vazia")).toHaveCount(4, { timeout: 300 }));
   await expect(botao(page, "Aniversário")).toHaveAttribute("aria-pressed", "true");
   await expect(topo.getByText(/A câmera descartável do seu aniversário/)).toBeVisible();
+});
+
+test("toque em rajada no mesmo lugar para em cada etapa: não revela nem recomeça sem a pessoa ver", async ({ page }) => {
+  await page.goto("/");
+  await fotografa(page, 3);
+  await page.waitForTimeout(450);
+  // tudo no mesmo instante, com a tela atualizada entre um toque e outro
+  const fases = await page.evaluate(async () => {
+    const topo = document.querySelector<HTMLElement>('[data-testid="topo"]')!, saida: string[] = [];
+    const toca = async (nome: string) => {
+      [...topo.querySelectorAll("button")].find((b) => b.textContent?.trim() === nome)?.click();
+      await new Promise((r) => setTimeout(r, 60));
+      saida.push(`${topo.dataset.fase} ${topo.querySelectorAll('[data-pose="vazia"]').length}`);
+    };
+    await toca("Fotografar"); await toca("Revelar agora");
+    await new Promise((r) => setTimeout(r, 700));
+    await toca("Revelar agora"); await toca("Novo filme");
+    return saida;
+  });
+  expect(fases).toEqual(["guardada 0", "guardada 0", "revelada 0", "revelada 0"]);
 });
 
 test("trocar de festa no meio começa outro filme e muda a frase", async ({ page }) => {
@@ -56,6 +77,7 @@ test("tudo na câmera de teste funciona pelo teclado", async ({ page }) => {
   for (let i = 0; i < 5; i++) await page.keyboard.press("Tab"); // quatro festas e o botão
   await expect(botao(page, "Fotografar")).toBeFocused();
   for (let i = 2; i <= 4; i++) { await page.waitForTimeout(450); await page.keyboard.press("Enter"); await expect(pose(page, "guardada")).toHaveCount(i); }
+  await page.waitForTimeout(700); // "Revelar agora" não vale logo depois da quarta pose
   await botao(page, "Revelar agora").focus();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("topo")).toHaveAttribute("data-fase", "revelada");
@@ -102,6 +124,31 @@ test.describe("celular", () => {
     const ultimo = page.getByRole("contentinfo").getByRole("link").last();
     expect(await ultimo.evaluate((a) => { const r = a.getBoundingClientRect(); return a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })).toBe(true);
   });
+});
+
+test("a turma ocupa a mesma altura com as imagens e com o 3D", async ({ page }) => {
+  for (const width of [320, 390, 700, 701, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const palco = page.getByTestId("palco"), altura = () => palco.evaluate((e) => Math.round(e.getBoundingClientRect().height));
+    const comImagem = await altura();
+    await palco.evaluate((e) => e.setAttribute("data-3d", "true")); // o 3D de verdade só troca este atributo no palco
+    expect(await altura(), `${width} px`).toBe(comImagem);
+  }
+});
+
+test("folha aberta dentro do topo fica acima das seções e do botão fixo", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#precos").scrollIntoViewIfNeeded();
+  await expect(page.getByTestId("cta-fixo")).toHaveAttribute("data-show", "1");
+  const encobertos = await page.evaluate(() => {
+    const folha = Object.assign(document.createElement("div"), { style: "position:fixed;inset:0;z-index:1" });
+    folha.setAttribute("role", "dialog");
+    document.querySelector(".nv-topo")!.append(folha);
+    return [100, 400, innerHeight - 30].filter((y) => document.elementFromPoint(innerWidth / 2, y) !== folha);
+  });
+  expect(encobertos).toEqual([]);
 });
 
 test("sem WebGL e com movimento reduzido, a turma fica nas imagens e continua escolhendo", async ({ browser }) => {

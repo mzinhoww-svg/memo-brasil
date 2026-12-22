@@ -54,14 +54,12 @@ export default function GuestLayout({ children }: { children: ReactNode }) {
   // "Chegou a hora": se a pessoa estava com o app aberto e o estado virou de pendente para revelada, mostra a revelação.
   const [prevStatus, setPrevStatus] = useState(status);
   const [celebrate, setCelebrate] = useState(false);
-  const [developed, setDeveloped] = useState(false);
   const [virando, setVirando] = useState(false); // a animação ainda está na tela: a cor só troca quando ela acaba
   const [pulou, setPulou] = useState(false);
   if (status !== prevStatus) {
     setPrevStatus(status);
     if (prevStatus === "pendente" && status === "revelada") {
       setCelebrate(true);
-      setDeveloped(true);
       setVirando(true);
     }
   }
@@ -110,7 +108,7 @@ export default function GuestLayout({ children }: { children: ReactNode }) {
     if (absent) router.replace(`/entrar?erro=${encodeURIComponent(code)}`);
   }, [absent, code, router]);
 
-  const ctx = useMemo(() => (data.event && user ? { event: data.event, user, participant, isHost, viewer: { id: user.id, host: isHost }, now, photos: data.photos, reactions: data.reactions, participants: data.participants, counts: data.counts, refresh, revealStatus: status, developed, celebrating: celebrate } : null), [data, user, participant, isHost, now, refresh, status, developed, celebrate]);
+  const ctx = useMemo(() => (data.event && user ? { event: data.event, user, participant, isHost, viewer: { id: user.id, host: isHost }, now, photos: data.photos, reactions: data.reactions, participants: data.participants, counts: data.counts, refresh, revealStatus: status } : null), [data, user, participant, isHost, now, refresh, status]);
 
   // direção nova: o esqueleto da própria tela (mesma moldura), não a tela de espera genérica
   const waiting = direcao ? <main><CvSkeleton variant={cvSkeletonFor(path)} label="Carregando a festa" /></main> : <main role="status" aria-label="Carregando a festa"><ConvidadoCarregando name={null} /></main>;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BackButton, PainelEmbedContext, PainelSlotsContext, type PainelSlots } from "@/revela/painel-ui";
-import type { FaseDaCor } from "./FaseTag";
+import type { Fase } from "@/domain/reveal";
 import { CountBadge } from "./CountBadge";
 
 export interface PainelTab { href: string; label: string; current: boolean; count?: number }
@@ -20,7 +20,7 @@ export interface PainelFrameProps {
   /** Abas do painel; sem elas (erro, sem acesso) o quadro mostra só o cabeçalho. */
   tabs?: PainelTab[];
   /** Fase do evento (`data-fase`): dá a cor aos blocos e etiquetas das telas do painel. */
-  fase?: FaseDaCor;
+  fase?: Fase;
   children: ReactNode;
 }
 

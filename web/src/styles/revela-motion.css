@@ -71,9 +71,6 @@
   100% { filter: none; }
 }
 .rv-develop { animation: rv-develop var(--rv-t-develop) var(--rv-ease-out) both; animation-delay: calc(var(--i, 0) * 140ms); }
-/* foto borrada do feed antes da revelação: respira para chamar atenção sem mostrar nada */
-@keyframes rv-breathe { 0%, 100% { transform: scale(1.15); filter: blur(18px) saturate(1.2) brightness(.95); } 50% { transform: scale(1.2); filter: blur(15px) saturate(1.35) brightness(1.05); } }
-.rv-blurred { animation: rv-breathe 5s var(--rv-ease-inout) infinite; }
 @keyframes rv-lock { 0%, 100% { transform: none; } 6% { transform: rotate(-8deg); } 12% { transform: rotate(7deg); } 18% { transform: rotate(-4deg); } 24% { transform: none; } }
 .rv-lock-nudge { animation: rv-lock 3.6s var(--rv-ease-inout) infinite; transform-origin: 50% 20%; }
 /* foto nova chegando no feed */
@@ -119,8 +116,7 @@
 /* ---------- movimento reduzido: nada desliza, pisca ou gira; só aparece ---------- */
 @media (prefers-reduced-motion: reduce) {
   .rv-rise, .rv-pop, .rv-cam-in, .rv-step[data-dir], .rv-toast-in, .rv-stamp-slam { animation: rv-fade 160ms linear both; }
-  .rv-float, .rv-blurred, .rv-lock-nudge, .rv-live-dot, .rv-live-dot::after, .rv-dots > i, .rv-skeleton, .rv-shake, .rv-led[data-state] { animation: none; }
-  .rv-blurred { transform: scale(1.15); filter: blur(18px) saturate(1.2); }
+  .rv-float, .rv-lock-nudge, .rv-live-dot, .rv-live-dot::after, .rv-dots > i, .rv-skeleton, .rv-shake, .rv-led[data-state] { animation: none; }
   .rv-develop { animation: rv-fade 400ms linear both; }
   .rv-sheet-motion, .rv-odo > span > span, .rv-seg::after, .rv-tilt { transition-duration: 1ms; }
   .rv-flash-layer, .rv-shutter-layer { display: none; }

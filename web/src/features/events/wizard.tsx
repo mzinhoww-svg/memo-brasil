@@ -1,6 +1,7 @@
 "use client";
 
 import { HostSignInButtons } from "@/features/auth/HostSignInButtons";
+import { nextDoAssistente } from "@/features/auth/safe-next";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Breadcrumbs, Button, ScreenSkeleton } from "@/components/revela";
@@ -264,7 +265,7 @@ export function CreateWizard() {
         <Breadcrumbs items={[{ label: "Início", href: "/" }, { label: "Criar evento" }]} />
         <h1 className="titulo-tela app-h1">Entre para criar o seu evento.</h1>
         <p className="corpo app-p app-muted">Quem organiza entra com o WhatsApp ou o Google. Convidados entram só com o código, sem conta.</p>
-        <HostSignInButtons next="/criar" />
+        <HostSignInButtons next={nextDoAssistente(window.location.search)} />
       </div>
     );
   }

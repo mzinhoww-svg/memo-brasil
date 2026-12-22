@@ -1,8 +1,9 @@
 /* Telas do anfitrião na marca nova (fase 4). Só tokens; nenhum hex. O painel por fases está em painel-fases.css. */
 
-/* Etiqueta de fase: campo na cor da fase, letra e ícone em tinta. */
-.fase-tag { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; box-sizing: border-box; padding: 5px 12px 5px 9px; border-radius: var(--radius-pill); background: var(--fase); color: var(--sobre-fase); font: 700 0.8125rem/1.125rem var(--font-sans); }
+/* Etiqueta de fase, do anfitrião e do convidado: campo na cor da fase, letra e ícone em tinta. */
+.fase-tag { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; box-sizing: border-box; padding: 4px 12px 4px 9px; border-radius: var(--radius-pill); background: var(--fase); color: var(--sobre-fase); font: 700 0.875rem/1.25rem var(--font-sans); vertical-align: middle; }
 .fase-tag svg { flex: none; }
+.app-card > .fase-tag { align-self: flex-start; }
 
 /* Câmera 3D sem a borda vazia do render */
 .cam-recorte { position: relative; display: block; width: 100%; aspect-ratio: 1.45; overflow-x: clip; }
@@ -11,6 +12,10 @@
 .cam-vao { flex: 1 1 0; min-height: var(--space-4); container-type: size; display: grid; place-items: center; }
 .cam-vao .cam-recorte { width: min(100%, 145cqh, 340px); }
 @container (max-height: 130px) { .cam-vao .cam-recorte { display: none; } }
+
+/* Vazio: a mascote no espaço que sobra */
+.vazio-mascote { display: grid; place-items: center; }
+.vazio-mascote--cheio { flex: 1 0 auto; padding: var(--space-6) 0; }
 
 /* Eventos: cartão da câmera em destaque e prateleira em grade */
 .ev-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }

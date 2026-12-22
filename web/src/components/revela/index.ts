@@ -40,5 +40,5 @@ export { ShotCounter } from "./ShotCounter";
 export { ToggleRow } from "./Toggle";
 export { GuestShell, PrintBack } from "./GuestShell";
 export { PhaseRail, type PhaseRailProps } from "./PhaseRail";
-export { FaseTag, faseDe, type FaseDaCor } from "./FaseTag";
+export { FaseTag } from "./FaseTag";
 export { NextStep, type NextStepProps } from "./NextStep";

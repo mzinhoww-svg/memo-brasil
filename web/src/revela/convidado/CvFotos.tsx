@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { CvScreen, CvSegmented, type CvTabBarProps } from "./CvShell";
 import { Mascote } from "../Mascote";
 import { CvPrint, type CvPhoto } from "./CvPrint";
-import { EtiquetaFase } from "./EtiquetaFase";
+import { FaseTag } from "@/components/revela/FaseTag";
 import { QuadroGuardado } from "./QuadroGuardado";
 import { IcRolo, IcRosto } from "./icons";
 
@@ -37,7 +37,7 @@ export function CvFotos(p: CvFotosProps) {
   const left = p.total === null ? null : Math.max(0, p.total - p.used);
   const sub = p.total === null ? `${p.used} ${p.used === 1 ? "pose tirada" : "poses tiradas"}` : `${p.used} de ${p.total} poses · ${left === 1 ? "sobra 1" : `sobram ${left}`}`;
   return (
-    <CvScreen title="Fotos." sub={<><EtiquetaFase fase={p.revealed ? "revelada" : "guardada"} /> <b>{p.revealLine}</b><br /><span className="cv-num">{sub}</span></>} tabs={p.tabs} id="cv-fotos-titulo">
+    <CvScreen title="Fotos." sub={<><FaseTag fase={p.revealed ? "revelada" : "guardada"} /> <b>{p.revealLine}</b><br /><span className="cv-num">{sub}</span></>} tabs={p.tabs} id="cv-fotos-titulo">
       {p.face && (
         <CvSegmented<CvFotosSeg> label="Quais fotos" value={seg} onChange={setSeg} items={[{ id: "tirei", label: "Que eu tirei" }, { id: "apareco", label: "Em que apareço" }]} />
       )}

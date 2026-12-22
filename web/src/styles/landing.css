@@ -26,10 +26,13 @@
 
 /* ── Topo: azul com as fotos guardadas; a onda laranja sai do botão que revela ── */
 .nv-topo { position: relative; isolation: isolate; overflow: hidden; background: var(--guardado); padding: calc(20px + env(safe-area-inset-top)) var(--nv-margem) 0; }
+/* Folha da conta aberta: ela mora dentro do topo (`isolation`), então o topo inteiro sobe acima das seções e do botão fixo. */
+.nv-topo:has([role="dialog"]) { z-index: 50; }
 .nv-onda { position: absolute; inset: 0; z-index: -1; background: var(--revelado); clip-path: circle(0 at var(--x, 75%) var(--y, 80%)); }
 .nv-topo[data-fase="revelada"] .nv-onda { clip-path: circle(160% at var(--x, 75%) var(--y, 80%)); transition: clip-path .9s cubic-bezier(.5, 0, .2, 1); }
 .nv-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; font-weight: 650; }
 .nv-barra nav { display: flex; align-items: center; gap: 26px; }
+.nv-barra + .app-banner { margin-top: 12px; }
 .nv-marca { display: inline-flex; align-items: center; min-height: 44px; }
 .nv-menu { min-height: 44px; display: inline-flex; align-items: center; }
 .nv-menu:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
@@ -114,7 +117,7 @@
 .nv-palco { position: relative; height: clamp(330px, 44vw, 500px); overflow: hidden; }
 .nv-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .6s; touch-action: pan-y; cursor: grab; }
 .nv-palco[data-3d] canvas { opacity: 1; pointer-events: auto; }
-.nv-palco[data-3d] .nv-reserva { display: none; }
+.nv-palco[data-3d] .nv-reserva { visibility: hidden; } /* segue ocupando o lugar: o palco tem a mesma altura com imagem e com 3D */
 .nv-palco:not([data-3d]) .nv-rotulos { display: none; }
 .nv-reserva { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 250px)); justify-content: center; align-items: center; gap: 3vw; padding: 0 var(--nv-margem); }
 .nv-reserva button { border: 0; background: none; padding: 0; display: grid; justify-items: center; gap: 10px; border-radius: var(--radius-xl); transition: transform .2s var(--nv-sai); }
@@ -249,7 +252,7 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
   .nv-lugares { gap: 4px; }
   .nv-acoes .rv-btn { width: 100%; }
   .nv .nv-disparo .rv-btn { min-width: 9.5rem; }
-  .nv-palco:not([data-3d]) { height: auto; padding-block: 32px 28px; }
+  .nv-palco { height: auto; padding-block: 32px 28px; }
   .nv-reserva { position: static; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 20px 24px; }
   .nv-guia { flex-wrap: wrap; justify-content: space-between; }
   .nv-guia > div { order: -1; flex: 0 0 100%; min-height: 84px; padding: 4px 6px; }

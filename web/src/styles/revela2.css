@@ -732,7 +732,7 @@ body:has(.rv-tab-cam) .safe--tabs { padding-bottom: calc(var(--tabs-h) + 30px); 
 .pr-hero { flex: none; position: relative; margin-top: var(--space-4); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--fase); color: var(--sobre-fase); display: flex; flex-direction: column; container-type: inline-size; }
 .pr-hero-k { display: flex; align-items: center; gap: var(--space-2); font: 700 0.9375rem/1.25rem var(--font-sans); }
 .pr-hero-k svg { flex: none; }
-.pr-hero-n { font: 400 clamp(3rem, 27cqi, 6.5rem)/1 var(--font-display); letter-spacing: -.03em; white-space: nowrap; margin-top: var(--space-3); }
+.pr-hero-n { font: 400 clamp(3rem, 20vw, 5rem)/1 var(--font-display); font-size: clamp(3rem, 27cqi, 6.5rem); /* a primeira medida vale no navegador sem cqi */ letter-spacing: -.03em; white-space: nowrap; margin-top: var(--space-3); }
 .pr-hero small { font: 600 0.9375rem/1.25rem var(--font-sans); margin-top: var(--space-2); }
 .pr-facts { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin: var(--space-5) var(--space-1) 0; }
 .pr-fact { display: flex; flex-direction: column; gap: 2px; min-width: 0; }

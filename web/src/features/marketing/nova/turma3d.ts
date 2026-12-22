@@ -247,7 +247,7 @@ export function criarDesfile({ canvas, rotulos, itens, piso: [pisoA, pisoB], aoE
     larg = l; alt = a;
     tela.setSize(l, a, false);
     cam.aspect = l / a;
-    cam.position.set(0, 1.7, limita(8 / Math.min(1, cam.aspect * 1.2), 8, 9.6));
+    cam.position.set(0, 1.7, limita(9.6 / cam.aspect, 8, 10.4)); // palco alto e estreito (celular): recua para caber mais de uma mascote
     cam.lookAt(0, 0.95, 0);
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();

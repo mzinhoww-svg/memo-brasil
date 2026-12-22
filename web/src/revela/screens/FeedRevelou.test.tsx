@@ -30,6 +30,28 @@ describe("momento da revelação", () => {
     expect(screen.queryByTestId("revelacao-capa")).toBeNull();
     delete (HTMLElement.prototype as { animate?: unknown }).animate;
   });
+  it("a capa sai antes do fim da animação: some da tela, leva o Pular junto e solta o toque", async () => {
+    movimento(false);
+    const onTurn = vi.fn();
+    // tudo termina na hora, menos a foto do meio, que ainda está surgindo
+    Object.defineProperty(HTMLElement.prototype, "animate", { configurable: true, value(this: HTMLElement) { return { finished: this.classList.contains("rv-print") ? new Promise(() => {}) : Promise.resolve(), cancel() {} }; } });
+    try {
+      render(<FeedRevelou onTurn={onTurn} />);
+      const botao = screen.getByRole("button", { name: "Ver as fotos", hidden: true });
+      expect(botao.closest("[inert]")).not.toBeNull();
+      await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+      expect(screen.queryByTestId("revelacao-capa")).toBeNull();
+      expect(screen.queryByRole("button", { name: "Pular" })).toBeNull();
+      expect(botao.closest("[inert]")).toBeNull();
+    } finally { delete (HTMLElement.prototype as { animate?: unknown }).animate; }
+  });
+  it("mascote de mesa vazia só quando a festa não teve foto; foto que ainda não chegou deixa a mesa livre", () => {
+    movimento(true);
+    const { container, rerender } = render(<FeedRevelou prints={[]} />);
+    expect(container.querySelector("img")).toBeNull();
+    rerender(<FeedRevelou prints={[]} vazia />);
+    expect(container.querySelector("img")).not.toBeNull();
+  });
   it("Pular leva às fotos sem esperar", () => {
     movimento(false);
     const onOpen = vi.fn();

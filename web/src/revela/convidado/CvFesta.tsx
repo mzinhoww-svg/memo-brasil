@@ -5,7 +5,7 @@ import { Odo } from "../Odo";
 import { CvScreen, type CvTabBarProps } from "./CvShell";
 import { CvPrint, type CvPhoto } from "./CvPrint";
 import { Mascote } from "../Mascote";
-import { EtiquetaFase } from "./EtiquetaFase";
+import { FaseTag } from "@/components/revela/FaseTag";
 import { IcAgenda, IcAviso, IcBaixar, IcCadeado, IcComentario, IcCompartilhar, IcCoracao, IcGrade, IcLista, IcMais, IcSeta } from "./icons";
 
 export interface CvFestaBase {
@@ -72,7 +72,7 @@ export interface CvFestaLabProps extends CvFestaBase {
 /** Festa antes da revelação. Estrutura dominante (DESIGN 6.8): quantidade no azul + contagem + poses da pessoa. */
 export function CvFestaLab(p: CvFestaLabProps) {
   return (
-    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<><EtiquetaFase fase="guardada" /> <b>{p.revealLine}</b></>} tabs={p.tabs}>
+    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<><FaseTag fase="guardada" /> <b>{p.revealLine}</b></>} tabs={p.tabs}>
       {p.hostBar}
       <section className="festa-filme" aria-labelledby="cv-lab-n">
         <span className="festa-filme__k">No filme da festa</span>
@@ -159,7 +159,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
   const setView = p.onView ?? setViewState;
   const shown = p.onWho || who === "t" ? p.photos : p.photos.filter((x) => x.author === p.people.find((y) => y.id === who)?.name);
   return (
-    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<><EtiquetaFase fase={p.guardada ? "guardada" : "revelada"} /> <b>{p.revealLine}</b></>} tabs={p.tabs} scrollRef={p.scrollRef} onScroll={p.onScroll}>
+    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<><FaseTag fase={p.guardada ? "guardada" : "revelada"} /> <b>{p.revealLine}</b></>} tabs={p.tabs} scrollRef={p.scrollRef} onScroll={p.onScroll}>
       {p.hostBar}
       <Notice text={p.notice} />
       <AgendaRow agenda={p.agenda} onAgenda={p.onAgenda} />
@@ -191,7 +191,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
               <div className="cv-post__who"><b>{x.author}</b><span>{x.pose}</span></div>
               <button type="button" className="cv-iconbtn cv-iconbtn--ghost" aria-label={`Mais opções da foto de ${x.author}`} onClick={() => p.onMore(x.id)}><IcMais /></button>
             </div>
-            <CvPrint id={x.id} src={x.thumb} alt={`Abrir a foto de ${x.author}`} capLeft={x.stamp} capRight={x.author} onOpen={() => p.onOpen(x.id)} eager={i < 2} veiled={x.veiled} />
+            <CvPrint id={x.id} src={x.thumb} alt={`Abrir a foto de ${x.author}`} capLeft={x.stamp} capRight={x.author} onOpen={() => p.onOpen(x.id)} eager={i < 2} />
             <div className="cv-post__acts">
               <button type="button" className="cv-act rv-press" aria-pressed={x.liked} aria-label="Curtir" onClick={(e) => { if (!x.liked) popHeart(e); p.onLike(x.id); }}><IcCoracao /></button>
               <button type="button" className="cv-act rv-press" aria-label="Comentar" onClick={() => p.onComments(x.id)}><IcComentario /></button>

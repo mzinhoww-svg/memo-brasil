@@ -484,7 +484,7 @@ function PostarSession() {
     </>}>
       <div className="cv-center">
         <Mascote nome={isRevealed(event, now) ? "revelada" : "guardada"} largura={190} />
-        <h2>Foi para o filme</h2>
+        <h2>{isRevealed(event, now) ? "Foi para a Festa" : "Foi para o filme"}</h2>
         {draftWarning && <p role="alert" className="cv-alert">Foto enviada. Não foi possível apagar o rascunho local; ele pode reaparecer até expirar.</p>}
         <p data-testid={isRevealed(event, now) ? undefined : "guardada-no-escuro"}>{audienceCopy}</p>
       </div>
@@ -541,7 +541,7 @@ function PostarSession() {
       <CvModal title="Sua foto" closeHref={close} action={<>
         {phase === "sem-sinal"
           ? <button type="button" className="cv-btn cv-btn--block cv-btn--primary rv-press" onClick={() => void send(true)}>Tentar agora</button>
-          : <button type="button" className="cv-btn cv-btn--block cv-btn--primary rv-press" disabled={inFlight} onClick={() => void send(false)}>{phase === "guardando" ? "Enviando…" : "Mandar para o filme"}</button>}
+          : <button type="button" className="cv-btn cv-btn--block cv-btn--primary rv-press" disabled={inFlight} onClick={() => void send(false)}>{phase === "guardando" ? "Enviando…" : isRevealed(event, now) ? "Mandar para a Festa" : "Mandar para o filme"}</button>}
         <button type="button" className="cv-btn cv-btn--block cv-btn--text rv-press" onClick={() => void again()} disabled={phase === "guardando" || discarding}>{phase === "sem-sinal" ? "Descartar e tirar outra" : "Tirar outra"}</button>
       </>}>
         {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob) */}

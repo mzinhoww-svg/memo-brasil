@@ -6,7 +6,10 @@ import { Button, LiveIndicator, Logo, ScreenSkeleton } from "@/components/revela
 import { HostTabs } from "@/revela/HostTabs";
 import { endAt, eventStatus, type MemoEvent } from "@/domain/event";
 import { shortWhen } from "@/features/admin/panel-format";
-import { FaseTag, faseDe } from "@/components/revela/FaseTag";
+import { FaseTag } from "@/components/revela/FaseTag";
+import { computeRevealStatus, faseDe } from "@/domain/reveal";
+import { revealDayTime } from "@/features/invitations/invite-copy";
+import { Mascote } from "@/revela/Mascote";
 import { CamRecorte } from "@/components/revela/CamRecorte";
 import { hhmm } from "@/features/guest/format";
 import { AnfitriaoInicio } from "@/revela/screens/AnfitriaoInicio";
@@ -35,8 +38,8 @@ export default function MeusEventos() {
     if (!e.revealEnabled) return "Fotos na hora";
     if (e.revealedAt || (e.revealAt && e.revealAt <= nowMs) ) return "Revelada";
     if (!e.revealAt) return "Revela quando acabar";
-    const days = Math.ceil((e.revealAt - nowMs) / 86_400_000);
-    return days <= 0 ? "Revela hoje" : `Revela em ${days} ${days === 1 ? "dia" : "dias"}`;
+    const days = revealDayTime(e.revealAt, e.timezone, nowMs).daysAhead; // dias do calendário da festa, não blocos de 24 h
+    return days <= 0 ? "Revela hoje" : days === 1 ? "Revela amanhã" : `Revela em ${days} dias`;
   };
 
   const row = (e: MemoEvent, host: boolean) => {
@@ -48,7 +51,7 @@ export default function MeusEventos() {
         <span className="meta app-muted">{formatDate(e.startAt)}</span>
       </div>
       <span className="titulo-card">{e.title}</span>
-      <FaseTag fase={faseDe(e, nowMs)}>{revealText(e)}</FaseTag>
+      <FaseTag fase={faseDe(computeRevealStatus(e, nowMs))}>{revealText(e)}</FaseTag>
       <div className="app-row">
         <Button variant="pequeno" href={`/e/${e.code}/agora`}>Ver no Agora</Button>
         {host && <Button variant="pequeno" href={`/painel/${e.id}`}>Painel</Button>}
@@ -79,7 +82,7 @@ export default function MeusEventos() {
   } else if (data && !data.active.length && !data.ended.length && !data.joined.length) {
     body = (
       <>
-        <CamRecorte wrap="festa" />
+        <div className="vazio-mascote"><Mascote nome="festa" largura={330} /></div>
         <p className="corpo app-p app-muted">Você ainda não criou nenhum evento.</p>
         <Button href="/criar" variant="cta" block>Criar meu evento grátis</Button>
       </>
@@ -95,13 +98,13 @@ export default function MeusEventos() {
     return (
       <AnfitriaoInicio
         hero={{
-          name: heroEv.title, wrap: wrapOf(heroEv.cameraStyle), fase: faseDe(heroEv, nowMs), faseTexto: revealText(heroEv), live: heroLive && started,
+          name: heroEv.title, wrap: wrapOf(heroEv.cameraStyle), fase: faseDe(computeRevealStatus(heroEv, nowMs)), faseTexto: revealText(heroEv), live: heroLive && started,
           stamp: heroLive && !started ? shortWhen(heroEv.startAt, heroEv.timezone) : heroLive ? `Fecha ${hhmm(endAtMs, heroEv.timezone)}` : "Encerrada",
           caption: counts ? `${counts.guests} ${counts.guests === 1 ? "convidado entrou" : "convidados entraram"} · ${counts.photos} ${counts.photos === 1 ? "pose tirada" : "poses tiradas"}` : " ",
           openHref: `/e/${heroEv.code}/agora`, panelHref: `/painel/${heroEv.id}`, qrHref: `/painel/${heroEv.id}/qr`,
           onShare: () => { const url = `${window.location.origin}/e/${heroEv.code}`; if (navigator.share) void navigator.share({ title: heroEv.title, url }).catch(() => undefined); else void navigator.clipboard?.writeText(url); },
         }}
-        shelf={[...mine.slice(1), ...data.joined].map((e) => ({ id: e.id, name: e.title, wrap: wrapOf(e.cameraStyle), fase: faseDe(e, nowMs), faseTexto: revealText(e), href: e.hostId === user?.id ? `/painel/${e.id}` : `/e/${e.code}/agora` }))}
+        shelf={[...mine.slice(1), ...data.joined].map((e) => ({ id: e.id, name: e.title, wrap: wrapOf(e.cameraStyle), fase: faseDe(computeRevealStatus(e, nowMs)), faseTexto: revealText(e), href: e.hostId === user?.id ? `/painel/${e.id}` : `/e/${e.code}/agora` }))}
       />
     );
   }

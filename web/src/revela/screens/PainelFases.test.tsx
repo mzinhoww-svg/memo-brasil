@@ -1,8 +1,9 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PainelFases, painelFasesExemplo, type Fase } from "./PainelFases";
+import type { EtapaPainel } from "@/features/admin/bloco-principal";
+import { PainelFases, painelFasesExemplo } from "./PainelFases";
 
-const FASES: Fase[] = ["preparar", "festa", "laboratorio", "revelado"];
+const FASES: EtapaPainel[] = ["preparar", "festa", "laboratorio", "revelado"];
 const etapas = () => within(screen.getByRole("list", { name: "Fases do evento" })).getAllByRole("listitem");
 
 describe("painel por fases", () => {

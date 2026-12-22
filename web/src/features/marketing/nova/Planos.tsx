@@ -8,7 +8,7 @@ import { montarFaixas, OFERTA_HREF, OFERTA_PRECO } from "./faixas";
 /** Preços: tudo vem do catálogo recebido e da oferta de `offer-terms.ts`; aqui não há valor escrito. */
 export function Planos({ tiers }: { tiers: Tier[] }) {
   const faixas = montarFaixas(tiers), destaque = tiers.find((t) => t.highlighted)?.maxGuests ?? OFFER_FALLBACK.maxGuests;
-  const maior = Math.max(0, ...tiers.map((t) => t.maxGuests ?? Infinity));
+  const semTeto = tiers.some((t) => t.maxGuests === null), maior = Math.max(OFFER_FALLBACK.maxGuests, ...tiers.map((t) => t.maxGuests ?? 0));
   return (
     <section id="precos" className="nv nv-sec nv-preco" aria-labelledby="nv-precos">
       <div className="nv-larg">
@@ -26,15 +26,13 @@ export function Planos({ tiers }: { tiers: Tier[] }) {
             </div>
             <Link href={OFERTA_HREF} prefetch={false} className="rv-btn rv-btn--primary" data-cta>Ver a oferta de {OFERTA_PRECO}</Link>
           </div>
-          {Number.isFinite(maior) && (
+          <div>
             <div>
-              <div>
-                <h3>Mais de {maior} convidados?</h3>
-                <p>O preço é sob medida. Conte como é a festa e a gente responde.</p>
-              </div>
-              <a className="rv-btn" data-cta href={salesContactHref()} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+              <h3>{semTeto ? "Festa fora do comum?" : `Mais de ${maior} convidados?`}</h3>
+              <p>{semTeto ? "Conte como é a festa e a gente responde." : "O preço é sob medida. Conte como é a festa e a gente responde."}</p>
             </div>
-          )}
+            <a className="rv-btn" data-cta href={salesContactHref()} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { GuestTabs } from "../GuestTabs";
-import { EtiquetaFase } from "../convidado/EtiquetaFase";
+import { FaseTag } from "@/components/revela/FaseTag";
 import { Odo } from "../Odo";
 
 export interface LaboratorioProps {
@@ -55,7 +55,7 @@ export function ConvidadoLaboratorio({ code, stamp = "Sáb, 14 mar", title = "An
             <div key={pop} className={`rv-print rv-print--back${pop > 0 ? " rv-pop" : ""}`} data-testid="pilha-laboratorio" style={{ "position": "absolute", "left": "76px", "top": "40px", "width": "150px", "height": "190px", "rotate": "-2deg", "zIndex": "3" }} />
             <div className="rvm-lock" aria-hidden="true"><span className="rv-lock-nudge" style={{ display: "inline-flex" }}>{LOCK}</span></div>
           </div>
-          <p style={{ "textAlign": "center" }}><EtiquetaFase fase="guardada" /></p>
+          <p style={{ "textAlign": "center" }}><FaseTag fase="guardada" /></p>
           <h2 className="rv-title" style={{ "textAlign": "center", "marginTop": "6px" }}>
             {`${photos} ${photos === 1 ? "foto" : "fotos"} de ${guests} ${guests === 1 ? "convidado" : "convidados"}`}
           </h2>

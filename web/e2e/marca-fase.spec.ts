@@ -74,3 +74,18 @@ test("evento sem revelação já nasce na fase revelada", async ({ page }) => {
   await expect(fase(page)).toHaveAttribute("data-fase", "revelada");
   await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toHaveCount(0);
 });
+
+test("sem revelação, a pilha de poses da câmera não é azul nem tem cadeado", async ({ page }) => {
+  const { code } = await createViaWizard(page, { title: "Na hora", reveal: "desligada" });
+  await switchPerson(page, code, "Ana");
+  await page.goto(`/e/${code}/postar`);
+  const pilha = page.locator(".filmstack");
+  await expect(pilha).toBeVisible({ timeout: 15_000 });
+  const visto = await pilha.evaluate((p) => {
+    const cor = (v: string) => { const e = document.createElement("i"); e.style.color = v; p.append(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+    return { folhas: [...p.querySelectorAll("i")].map((i) => getComputedStyle(i).backgroundColor), neutro: cor("var(--surface-3)"), cadeados: [...p.querySelectorAll("svg")].filter((x) => getComputedStyle(x).display !== "none").length };
+  });
+  expect(visto.folhas.length).toBeGreaterThan(0);
+  expect(new Set(visto.folhas)).toEqual(new Set([visto.neutro]));
+  expect(visto.cadeados).toBe(0);
+});

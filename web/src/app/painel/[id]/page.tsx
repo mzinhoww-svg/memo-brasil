@@ -8,7 +8,7 @@ import { FunnelOfferBanner } from "@/features/funnel/FunnelOfferBanner";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { endAt, eventStatus } from "@/domain/event";
-import { computeRevealStatus } from "@/domain/reveal";
+import { computeRevealStatus, faseDe } from "@/domain/reveal";
 import { moderationQueue } from "@/domain/photo";
 import { CATEGORY_LABEL } from "@/domain/options";
 import { useAdmin } from "@/features/admin/context";
@@ -17,10 +17,9 @@ import { weekdayTime } from "@/features/admin/panel-format";
 import { usePlanInfo } from "@/features/admin/PlanInfo";
 import { capacityState } from "@/features/billing/capacity";
 import { useApp } from "@/features/app/provider";
-import { blocoPrincipal } from "@/features/admin/bloco-principal";
-import { faseDe } from "@/components/revela/FaseTag";
+import { blocoPrincipal, type EtapaPainel } from "@/features/admin/bloco-principal";
 import { plural } from "@/lib/plural";
-import { PainelFases, type Fase, type PainelFasesProps } from "@/revela/screens/PainelFases";
+import { PainelFases, type PainelFasesProps } from "@/revela/screens/PainelFases";
 
 const nf = (n: number) => n.toLocaleString("pt-BR");
 
@@ -64,10 +63,10 @@ export default function VisaoGeral() {
 
   const reveal = computeRevealStatus(event, now);
   const ended = eventStatus(event, now) === "encerrado";
-  const fase: Fase = now < event.startAt ? "preparar" : !ended ? "festa" : reveal === "pendente" ? "laboratorio" : "revelado";
+  const fase: EtapaPainel = now < event.startAt ? "preparar" : !ended ? "festa" : reveal === "pendente" ? "laboratorio" : "revelado";
   const tz = event.timezone;
   const end = endAt(event);
-  const cor = faseDe(event, now);
+  const cor = faseDe(reveal);
   const hero = blocoPrincipal({ event, fase, cor, now, photos: live.length, lastHour, guests });
   const proximo: PainelFasesProps["proximo"] =
     reports > 0 && fase !== "preparar" ? { titulo: `Revise ${nf(reports)} ${plural(reports, "denúncia", "denúncias")}`, texto: "Só você vê as denúncias. Mantenha ou esconda cada uma.", acao: "Abrir moderação", href: `${base}/moderacao`, tom: "alerta" }
@@ -94,7 +93,7 @@ export default function VisaoGeral() {
         avisos: { sub: notice ? "1 ativo" : "nenhum", href: `${base}/aviso` },
         moderacao: { sub: reports ? `${nf(reports)} ${plural(reports, "denúncia", "denúncias")}` : "nada a revisar", href: `${base}/moderacao` },
         conteudo: { sub: `${nf(live.length)} ${plural(live.length, "foto", "fotos")}`, href: `${base}/conteudo` },
-        downloads: { sub: fase === "revelado" ? "ZIP e CSV" : "depois da revelação", href: `${base}/downloads` },
+        downloads: { sub: "ZIP e CSV", href: `${base}/downloads` },
         plano: { sub: near ? "Lotação chegando" : (info.current?.name ?? "Grátis"), href: `${base}/plano` },
       }}
       settingsHref={`${base}/configuracoes`}

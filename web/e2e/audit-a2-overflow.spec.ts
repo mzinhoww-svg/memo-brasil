@@ -22,8 +22,8 @@ test("textos longos", async ({ browser }) => {
       await page.goto(`/e/${code}/postar`);
       await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "f.png", mimeType: "image/png", buffer: PNG });
       await page.getByLabel("Legenda (opcional)").fill(cap);
-      await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
-      await page.getByText("Foi para o filme").waitFor();
+      await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
+      await page.getByText("Foi para a Festa").waitFor();
     };
     await post(CAP);
     await page.goto(`/e/${code}/voce`);

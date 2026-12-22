@@ -21,8 +21,8 @@ export interface FeedRevelouProps {
   text?: string;
   /** a primeira é a que surge no meio da mesa */
   prints?: RevelouPrint[];
-  /** quantas fotos ainda vão chegar (as reais carregam depois da tela); 0 = a festa não tem foto para mostrar */
-  expected?: number;
+  /** a festa não teve nenhuma foto (as que só não chegaram ainda deixam a mesa livre, sem mascote) */
+  vazia?: boolean;
   /** a animação acabou: a fase do evento pode trocar de cor */
   onTurn?: () => void;
   onOpen?: () => void;
@@ -47,7 +47,7 @@ function Foto({ foto, ordem, aberta }: { foto: RevelouPrint; ordem: number; aber
   );
 }
 
-export function FeedRevelou({ stamp = "Dom, 15 mar · 12:00", text = "As 418 fotos de Ana & Leo estão prontas. 27 são suas.", prints = REVELOU_REF_PRINTS, expected = prints.length, onTurn, onOpen }: FeedRevelouProps = {}) {
+export function FeedRevelou({ stamp = "Dom, 15 mar · 12:00", text = "As 418 fotos de Ana & Leo estão prontas. 27 são suas.", prints = REVELOU_REF_PRINTS, vazia = false, onTurn, onOpen }: FeedRevelouProps = {}) {
   const capa = useRef<HTMLDivElement>(null);
   const cor = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -55,6 +55,7 @@ export function FeedRevelou({ stamp = "Dom, 15 mar · 12:00", text = "As 418 fot
   const turn = useRef(onTurn);
   useEffect(() => { turn.current = onTurn; });
   const [aberta, setAberta] = useState(false);
+  const [livre, setLivre] = useState(false); // a capa saiu: o toque chega na tela, e "Pular" não fica invisível por cima
   const [acabou, setAcabou] = useState(false);
   const montada = useRef(false);
   useEffect(() => {
@@ -63,10 +64,11 @@ export function FeedRevelou({ stamp = "Dom, 15 mar · 12:00", text = "As 418 fot
   }, []);
   useMomentOnce(true, () => {
     if (!capa.current || !cor.current || !title.current || !canvas.current) return;
-    const cena = revealMoment({ capa: capa.current, cor: cor.current, title: title.current, canvas: canvas.current, aoAbrir: () => setAberta(true) });
+    const cena = revealMoment({ capa: capa.current, cor: cor.current, title: title.current, canvas: canvas.current, aoAbrir: () => setAberta(true), aoLiberar: () => setLivre(true) });
     void Promise.race([cena, new Promise((ok) => setTimeout(ok, LIMITE_MS))]).then(() => {
       if (!montada.current) return; // "Pular" já fechou a tela
       setAberta(true);
+      setLivre(true);
       setAcabou(true);
       turn.current?.();
     });
@@ -75,12 +77,12 @@ export function FeedRevelou({ stamp = "Dom, 15 mar · 12:00", text = "As 418 fot
     <div className="scr revelou">
       <p role="status" className="rv-sr-only">{acabou ? "As fotos foram reveladas" : ""}</p>
       <canvas ref={canvas} className="rvm-fx" aria-hidden="true" data-testid="confete" />
-      <div className="safe" inert={!acabou}>
+      <div className="safe" inert={!livre}>
         <p className="revelou__hora">{stamp}</p>
         <h1 ref={title} className="rv-display">Revelou.</h1>
         <p className="revelou__texto">{text}</p>
         <div className="table revelou__mesa">
-          {expected === 0 ? <Mascote nome="festa" largura={330} /> : prints.slice(0, 3).map((p, i) => <Foto key={p.src} foto={p} ordem={i} aberta={aberta} />)}
+          {vazia ? <Mascote nome="festa" largura={330} /> : prints.slice(0, 3).map((p, i) => <Foto key={p.src} foto={p} ordem={i} aberta={aberta} />)}
         </div>
         <button type="button" className="rv-btn rv-btn--block" onClick={onOpen}>
           Ver as fotos
@@ -89,7 +91,7 @@ export function FeedRevelou({ stamp = "Dom, 15 mar · 12:00", text = "As 418 fot
           </svg>
         </button>
       </div>
-      {!acabou && (
+      {!livre && (
         <div ref={capa} className="revelou__capa" data-testid="revelacao-capa">
           <div ref={cor} className="revelou__cor" />
           <Simbolo tamanho={132} cor="tinta" />

@@ -51,8 +51,8 @@ test("J1 criar -> convite (código/link/QR) -> entrar -> limites de rolo e de ca
     if (await page.getByText("Acabou o filme").count()) { rolo.push("bloqueado: Acabou o filme"); break; }
     await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "f.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "O sim", exact: true }).click();
-    await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
-    await expect(page.getByText("Foi para o filme")).toBeVisible();
+    await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
+    await expect(page.getByText("Foi para a Festa")).toBeVisible();
     rolo.push(`foto ${i + 1} ok`);
   }
   await shot(page, "j1-rolo-acabou");
@@ -241,7 +241,7 @@ test("J7 remover convidado e reentrar; AC-01 término < 30 min; corrida do últi
   const prep = async (p: Page) => { await p.goto(`/e/${code}/postar`); await p.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "f.png", mimeType: "image/png", buffer: PNG }); };
   await prep(page);
   await prep(b);
-  await Promise.all([page.getByRole("button", { name: "Mandar para o filme", exact: true }).click(), b.getByRole("button", { name: "Mandar para o filme", exact: true }).click()]);
+  await Promise.all([page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click(), b.getByRole("button", { name: "Mandar para a Festa", exact: true }).click()]);
   await page.waitForTimeout(1200);
   const total = await page.evaluate(() => new Promise<number>((res) => { const r = indexedDB.open("memoriesmt"); r.onsuccess = () => { const g = r.result.transaction("photos").objectStore("photos").getAll(); g.onsuccess = () => res((g.result as { authorName: string }[]).filter((p) => p.authorName === "Ana").length); }; }));
   rec("J7", { ac01, apos_remover_convidado: aposRemover, reentrada_apos_remocao: reentrou, fotos_da_Ana_apos_corrida_rolo_5: total });

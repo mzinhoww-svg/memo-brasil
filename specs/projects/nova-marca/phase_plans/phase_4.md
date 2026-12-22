@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Fase 4: Anfitrião, claro e escuro

@@ -122,7 +122,7 @@ test("laboratório (23b): cadeado balança, as fotos guardadas são azul liso e 
   await page.goto("/dev/revela/Convidado-laboratorio");
   await expect(page.locator(".rv-lock-nudge")).toHaveCount(1);
   expect(await page.locator(".rv-print--back").count()).toBeGreaterThanOrEqual(3);
-  await expect(page.locator(".rv-print--back img, .rv-blurred")).toHaveCount(0);
+  await expect(page.locator(".rv-print--back img")).toHaveCount(0);
   expect(await running(page, ".rv-lock-nudge")).toBeGreaterThan(0);
   const digits = page.locator(".countdown .rvm-odo");
   await expect(digits).toHaveCount(3);
@@ -132,7 +132,18 @@ test("laboratório (23b): cadeado balança, as fotos guardadas são azul liso e 
   expect(await digits.nth(0).locator("> span > span").first().evaluate((e) => (e as HTMLElement).style.transform)).toBe("translateY(-20%)");
 });
 
-test("virada do feed: 'Revelou.' com confete e fotos na mesa; ao abrir a Festa o azul sai de cima das fotos", async ({ page, context }) => {
+/** Anota qualquer quadro guardado, cadeado ou véu que entre num post do feed. */
+async function vigiaCadeado(page: Page) {
+  await page.evaluate(() => {
+    const vistos: string[] = (window as unknown as { __cadeados: string[] }).__cadeados = [];
+    const olha = () => document.querySelectorAll("article.cv-post .cv-print :is(.rvm-lock, .quadro-guardado, svg)").forEach((e) => vistos.push(e.getAttribute("class") ?? e.tagName));
+    new MutationObserver(olha).observe(document.body, { subtree: true, childList: true, attributes: true });
+    olha();
+  });
+}
+const cadeadosVistos = (page: Page) => page.evaluate(() => (window as unknown as { __cadeados: string[] }).__cadeados);
+
+test("virada do feed: 'Revelou.' com confete e fotos na mesa; ao abrir a Festa as fotos já estão reveladas", async ({ page, context }) => {
   void context;
   const startedAt = Date.now();
   const t0 = Date.now();
@@ -161,15 +172,16 @@ test("virada do feed: 'Revelou.' com confete e fotos na mesa; ao abrir a Festa o
   await page.waitForTimeout(2800);
 
   const viradaFrom = Date.now();
+  await vigiaCadeado(page);
   await page.getByRole("button", { name: "Ver as fotos" }).click();
   await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toHaveCount(0);
-  // a foto chega coberta de azul com cadeado, e a virada troca pela real
+  // a foto revelada nunca volta a aparecer coberta de azul nem com cadeado, nem por um instante
   const post = page.locator("article.cv-post").first();
   await expect(post).toBeVisible();
-  await expect(page.locator("article.cv-post .cv-print img.rv-blurred, article.cv-post .rvm-lock")).toHaveCount(0, { timeout: 8000 });
   await expect(post.locator(".cv-print img")).toBeVisible();
   await expect.poll(() => post.locator(".cv-print img").evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(1);
   await page.waitForTimeout(1200);
+  expect(await cadeadosVistos(page)).toEqual([]);
   await saveCuts(page, startedAt, [
     { name: "revelou", from: revelouFrom, to: viradaFrom + 600 },
     { name: "virada-feed", from: viradaFrom - 300, to: Date.now() },
@@ -189,9 +201,11 @@ test("virada do feed com reduzir movimento: já abre com a foto real, sem cadead
   await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toBeVisible();
   await page.clock.fastForward("04:00");
   await expect(page.getByRole("heading", { name: "Revelou." })).toBeVisible({ timeout: 6000 });
+  await vigiaCadeado(page);
   await page.getByRole("button", { name: "Ver as fotos" }).click();
   await expect(page.locator("article.cv-post")).toHaveCount(1);
-  await expect(page.locator("article.cv-post .rv-blurred, article.cv-post .rvm-lock")).toHaveCount(0, { timeout: 5000 });
+  await page.waitForTimeout(1200);
+  expect(await cadeadosVistos(page)).toEqual([]);
   await ctx.close();
 });
 

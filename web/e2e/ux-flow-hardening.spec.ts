@@ -232,8 +232,8 @@ test("bloqueio persiste após recarregar e recusa a mesma identidade sem apagar 
   await enterAsGuest(page, "Ana");
   await expect(page).toHaveURL(new RegExp(`/e/${code}/postar$`));
   await choosePhoto(page, "História preservada depois do bloqueio");
-  await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
-  await expect(page.getByText("Foi para o filme")).toBeVisible();
+  await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
+  await expect(page.getByText("Foi para a Festa")).toBeVisible();
   const photos = await localPhotos(page);
   expect(photos).toHaveLength(1);
   expect(photos[0].uploadStatus).toBe("pronta");

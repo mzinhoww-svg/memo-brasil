@@ -4,16 +4,14 @@
 .mascote { display: block; height: auto; max-width: 100%; flex: none; }
 .cv-empty .mascote { margin: 0 auto var(--space-4); }
 
-.etiqueta-fase { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; margin-right: 6px; border-radius: var(--radius-pill); color: var(--sobre-fase); font: 700 0.9375rem/1.25rem var(--font-sans); vertical-align: middle; }
-.etiqueta-fase svg { width: 18px; height: 18px; flex: none; }
-.etiqueta-fase--guardada { background: var(--guardado); }
-.etiqueta-fase--revelada { background: var(--revelado); }
+.cv-sub .fase-tag { margin-right: 6px; }
 
-/* ---------- foto guardada: azul liso, cadeado, pose e hora ---------- */
+/* ---------- foto guardada: azul liso, cadeado e palavra, pose e hora ---------- */
 .quadros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(7rem, 40%), 1fr)); gap: 10px; }
 .rv-caption + .quadros { margin-top: 18px; }
 .quadro-guardado { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg); background: var(--guardado); color: var(--sobre-fase); }
-.quadro-guardado > svg { position: relative; width: 30px; height: 30px; }
+.quadro-guardado__meio { position: relative; display: grid; justify-items: center; gap: 2px; margin-bottom: 22px; font: 700 0.9375rem/1.25rem var(--font-sans); }
+.quadro-guardado__meio svg { width: 26px; height: 26px; }
 /* um círculo liso, como a lente do símbolo, muda de canto a cada pose para a parede não ficar igual */
 .quadro-guardado__lente { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--guardado) 80%, var(--paper)); left: -14%; top: -26%; }
 :is(.quadros > li, .quadros > .quadro-guardado):nth-child(4n + 2) .quadro-guardado__lente { left: auto; right: -18%; top: 34%; }
@@ -21,11 +19,6 @@
 :is(.quadros > li, .quadros > .quadro-guardado):nth-child(4n) .quadro-guardado__lente { left: 48%; top: -44%; width: 84%; }
 .quadro-guardado__pe { position: absolute; left: 12px; right: 12px; bottom: 8px; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); font: 600 0.875rem/1.25rem var(--font-sans); font-variant-numeric: tabular-nums; }
 .quadro-guardado__pe b { font: 400 1.25rem/1.25rem var(--font-display); }
-
-/* azul que cobre a foto na virada do feed; `revealFeed` tira */
-.cv-print__veu { inset: 0; background: var(--guardado); }
-.rvm-lock--veu { inset: 8px 8px 30px; background: var(--guardado); }
-.rv-print--feed:has(.rvm-lock--veu) { overflow: hidden; }
 
 /* ---------- Festa guardada ---------- */
 .festa-filme { position: relative; padding: var(--space-5) var(--space-5) var(--space-4); border-radius: 24px; background: var(--guardado); color: var(--sobre-fase); overflow: hidden; }
@@ -52,6 +45,9 @@
 .camscr .shutter i { width: 82px; height: 82px; transition: background-color var(--rv-t-base) linear; }
 .camscr .filmstack i { display: grid; place-items: center; color: var(--sobre-fase); }
 .camscr .filmstack svg { width: 20px; height: 20px; }
+/* fotos já à vista: a pilha não fala em "guardada" */
+[data-fase="revelada"] .camscr .filmstack i { background: var(--surface-3); }
+[data-fase="revelada"] .camscr .filmstack svg { display: none; }
 
 /* ---------- espera e fim ---------- */
 .fim__mascote { margin: 26px 0 18px; }

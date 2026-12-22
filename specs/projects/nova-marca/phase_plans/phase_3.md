@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Fase 3: Convidado e momento da revelação

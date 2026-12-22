@@ -110,16 +110,6 @@ export function dealPrints(prints: Iterable<HTMLElement>, gap = 130): Promise<vo
   })).then(() => undefined);
 }
 
-/** Revelação do feed: o azul sai de cima de cada foto em sequência. `swap` tira o azul da tela quando ele já sumiu. */
-export async function revealFeed(veus: Iterable<HTMLElement>, swap?: (index: number) => void): Promise<void> {
-  const list = [...veus];
-  if (reduced()) { list.forEach((_, i) => swap?.(i)); return; }
-  await Promise.all(list.map(async (veu, i) => {
-    await done(veu.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: i * 140, easing: EASE.inout, fill: "both" }));
-    swap?.(i);
-  }));
-}
-
 /** Troca a embalagem da câmera 3D com um giro: vira de lado, troca a imagem, volta. */
 export async function flipWrap(img: HTMLImageElement, nextSrc: string): Promise<void> {
   if (reduced()) { img.src = nextSrc; return; }
@@ -251,6 +241,8 @@ export type RevealMomentParts = {
   canvas: HTMLCanvasElement;
   /** O laranja chegou ao fim: a primeira foto já pode aparecer. */
   aoAbrir?: () => void;
+  /** A capa sumiu: a tela já recebe toque, mesmo com o resto da animação em andamento. */
+  aoLiberar?: () => void;
 };
 /** 1,6 s: azul parado (300 ms), laranja cobre o azul (600 ms), a foto surge com confete (700 ms). Com "reduzir movimento", 200 ms do azul para a foto. */
 export async function revealMoment(p: RevealMomentParts): Promise<void> {
@@ -263,6 +255,6 @@ export async function revealMoment(p: RevealMomentParts): Promise<void> {
   await animar(p.cor, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 600, delay: 300, easing: EASE.inout, fill: "both" });
   p.aoAbrir?.();
   void confetti(p.canvas, { mode: "burst", origin: { x: 0.5, y: 0.45 } });
-  void animar(p.capa, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "linear", fill: "forwards" });
+  void animar(p.capa, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "linear", fill: "forwards" }).then(() => p.aoLiberar?.());
   await animar(p.title, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: EASE.out, fill: "backwards" });
 }

@@ -14,6 +14,8 @@ export interface ConvidadoEntrarProps {
   /** Poses por pessoa; `null` = livre. */
   poses?: number | null;
   welcome?: string;
+  /** Quem vê as fotos e quando (o padrão vale para evento com revelação por vir). */
+  visibilidade?: string;
   name?: string;
   /** WhatsApp opcional para o aviso da revelação (no lugar do e-mail) */
   phone?: string;
@@ -40,7 +42,7 @@ const PHONE = (
 );
 
 export function ConvidadoEntrar({
-  title = "Ana & Leo", wrap = "casamento", stamp = "Sáb, 14 mar 2027", printDate, poses = 27, welcome, name = "Bia Moraes", phone = "",
+  title = "Ana & Leo", wrap = "casamento", stamp = "Sáb, 14 mar 2027", printDate, poses = 27, welcome, visibilidade = "Ninguém vê as fotos antes da revelação.", name = "Bia Moraes", phone = "",
   nameError, phoneError, phoneHelp, showPhone = true, busy, inside, cta, extra, onName, onPhone, onSubmit,
 }: ConvidadoEntrarProps = {}) {
   const [focus, setFocus] = useState<"name" | "phone" | null>("name");
@@ -75,7 +77,7 @@ export function ConvidadoEntrar({
             </span>
           </div>
           <p>
-            Foi o que o anfitrião liberou para você. Ninguém vê as fotos antes da revelação.
+            Foi o que o anfitrião liberou para você. {visibilidade}
           </p>
         </div>
         {inside !== undefined ? (

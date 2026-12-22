@@ -14,7 +14,7 @@ const enquadre = ({ x, y }: Mira): CSSProperties => ({ left: `${x * -0.18}%`, to
 const plural = (n: number, um: string, varios: string) => (n === 1 ? um : varios);
 
 /** Câmera de teste: quatro poses que ficam guardadas até a pessoa revelar. Tudo acontece na página; não abre a câmera do aparelho nem envia nada. */
-export function DemoFilme({ estado, despachar, aoRevelar }: { estado: EstadoDemo; despachar: Dispatch<AcaoDemo>; aoRevelar: (botao: HTMLElement) => void }) {
+export function DemoFilme({ estado, despachar, aoRevelar }: { estado: EstadoDemo; despachar: Dispatch<AcaoDemo>; aoRevelar: (botao: HTMLElement, agora: number) => void }) {
   const evento = EVENTOS[estado.evento], revelada = estado.fase === "revelada", feitas = estado.poses.length, resta = POSES - feitas;
   const cena = cenaAtual(estado), pega = useRef<{ id: number; x: number; y: number } | null>(null);
 
@@ -93,9 +93,9 @@ export function DemoFilme({ estado, despachar, aoRevelar }: { estado: EstadoDemo
           <b>{resta && !revelada ? resta : POSES}</b>
           <span>{revelada ? <><Icon name="imagem" decorative size={16} />fotos reveladas</> : resta ? plural(resta, "pose no filme", "poses no filme") : <><Icon name="cadeado" decorative size={16} />fotos guardadas</>}</span>
         </p>
-        {revelada ? <button type="button" className="rv-btn nv-bt-papel" onClick={() => despachar({ tipo: "novo" })}>Novo filme</button>
+        {revelada ? <button type="button" className="rv-btn nv-bt-papel" onClick={(e) => despachar({ tipo: "novo", agora: e.timeStamp })}>Novo filme</button>
           : resta ? <button type="button" className="rv-btn nv-bt-obturador" onClick={(e) => despachar({ tipo: "disparar", agora: e.timeStamp })}>Fotografar</button>
-          : <button type="button" className="rv-btn rv-btn--revelar" onClick={(e) => aoRevelar(e.currentTarget)}>Revelar agora</button>}
+          : <button type="button" className="rv-btn rv-btn--revelar" onClick={(e) => aoRevelar(e.currentTarget, e.timeStamp)}>Revelar agora</button>}
       </div>
     </div>
   );

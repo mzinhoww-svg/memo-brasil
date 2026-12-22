@@ -26,8 +26,6 @@ export interface FeedPostData {
   canDownload?: boolean;
   /** nome do botão; padrão "Baixar" */
   downloadLabel?: string;
-  /** virada da revelação: a foto chega coberta de azul, com cadeado, até `revealFeed` tirar o azul de cima */
-  veiled?: boolean;
 }
 export interface FeedPostHandlers {
   onOpen?: (id: string) => void;
@@ -75,7 +73,6 @@ export function FeedPost({ post, onOpen, onLike, onComments, onShare, onDownload
         style={{ transform: "rotate(0deg)", zIndex: "1", ...(onOpen ? { cursor: "pointer" } : {}) }}
       >
         <img src={p.imageSrc} alt={onOpen ? "" : "Foto de convidado"} />
-        {p.veiled && <span className="rvm-lock rvm-lock--veu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>}
         <div className="rv-print__cap">
           <span>{p.stampLeft}</span>{" "}
           <span>{p.stampRight}</span>

@@ -34,7 +34,7 @@ export function RevealIntro({ stage, onOpen, onTurn }: { stage: "aviso" | "revel
   }
   return (
     <FeedRevelou
-      stamp={`${stampDay(at, event.timezone)} · ${hhmm(at, event.timezone)}`} text={revealText(event.title, counts.total, counts.mine, "prontas")} expected={picks.length} onOpen={onOpen} onTurn={onTurn}
+      stamp={`${stampDay(at, event.timezone)} · ${hhmm(at, event.timezone)}`} text={revealText(event.title, counts.total, counts.mine, "prontas")} vazia={counts.total === 0} onOpen={onOpen} onTurn={onTurn}
       prints={picks.filter((p) => urls[p.id]).map((p) => ({ src: urls[p.id], stampLeft: printDate(photoMoment(p), event.timezone), stampRight: p.authorId === user.id ? "você" : firstName(p.authorName) }))}
     />
   );

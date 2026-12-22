@@ -5,8 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { MemoEvent } from "@/domain/event";
 import { loadMyEvents } from "@/features/app/my-events";
 import { useApp } from "@/features/app/provider";
-import type { Wrap } from "@/domain/options";
-import { CamVao } from "@/components/revela/CamRecorte";
+import { Mascote } from "@/revela/Mascote";
 import { HostTabs } from "@/revela/HostTabs";
 import { ScreenSkeleton } from "@/components/revela/ScreenSkeleton";
 import { revealedEvents } from "./pick";
@@ -31,14 +30,14 @@ export function useRevealedEvents(): { events: MemoEvent[] | undefined; failed: 
 }
 
 /** Tela simples no quadro do aparelho (carregando, vazio, erro), com as abas do anfitrião. */
-export function HostNote({ title, text, action, tabs = true, cam }: { title?: string; text?: string; action?: ReactNode; tabs?: boolean; /** Câmera no espaço livre dos estados vazios. */ cam?: Wrap }) {
+export function HostNote({ title, text, action, tabs = true, vazio = false }: { title?: string; text?: string; action?: ReactNode; tabs?: boolean; /** Estado vazio: a mascote ocupa o espaço livre. */ vazio?: boolean }) {
   return (
     <div className="scr">
       <div className={`safe${tabs ? " safe--tabs" : ""}`}>
         {title && <h1 className="rv-title-lg">{title}</h1>}
         {text && <p className="rv-body muted" style={{ margin: "10px 0 16px" }}>{text}</p>}
         {action}
-        {cam && <CamVao wrap={cam} />}
+        {vazio && <div className="vazio-mascote vazio-mascote--cheio"><Mascote nome="dormindo" largura={260} /></div>}
       </div>
       {tabs && <HostTabs current="revelados" />}
       <div className="home-ind" />

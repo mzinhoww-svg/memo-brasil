@@ -81,7 +81,8 @@ export default function Convite() {
   const [full, setFull] = useState(false);
   const member = data.participants.find((p) => p.userId === user?.id);
   const event = data.event ?? data.preview; // quem ainda não entrou só recebe a prévia do convite
-  const fase = faseDe(event ? computeRevealStatus({ revealEnabled: event.revealStatus !== "desativada", revealAt: event.revealAt, revealedAt: data.event?.revealedAt }, now()) : "pendente");
+  // a prévia não traz `revealedAt`: quando o anfitrião revela antes da hora, só `revealStatus` conta que já abriu
+  const fase = faseDe(event ? computeRevealStatus({ revealEnabled: event.revealStatus !== "desativada", revealAt: event.revealAt, revealedAt: data.event?.revealedAt ?? (event.revealStatus === "revelada" ? 0 : null) }, now()) : "pendente");
   const isHost = data.access === "organizador";
   const phoneDigits = phone.replace(/\D/g, "");
   const wantsWhatsapp = phoneDigits.length > 0;
@@ -297,6 +298,7 @@ export default function Convite() {
           poses={event.shotsPerPerson}
           welcome={event.theme?.welcomeMessage}
           name={name}
+          visibilidade={fase === "guardada" ? undefined : event.everyoneSeesAll ? "Suas fotos aparecem na hora para todos." : "Suas fotos aparecem na hora, só para você e o anfitrião."}
           phone={phone}
           showPhone={waAvailable}
           phoneHelp={waReady && phoneOk ? "Pronto: ao entrar, o WhatsApp abre com a mensagem. É só tocar em Enviar." : undefined}

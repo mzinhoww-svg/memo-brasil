@@ -10,24 +10,24 @@
 import Link from "next/link";
 import "@/styles/painel-fases.css";
 import { NextStep } from "@/components/revela/NextStep";
-import { FaseIcone, type FaseDaCor } from "@/components/revela/FaseTag";
+import { FaseIcone } from "@/components/revela/FaseTag";
 import type { IconName } from "@/components/revela/Icon";
 import { PhaseRail } from "@/components/revela/PhaseRail";
 import type { ReactNode } from "react";
+import type { Fase } from "@/domain/reveal";
+import type { BlocoPrincipal, EtapaPainel } from "@/features/admin/bloco-principal";
 import { ScreenHeader, svgProps } from "../painel-ui";
-
-export type Fase = "preparar" | "festa" | "laboratorio" | "revelado";
 
 export interface PainelFasesProps {
   name: string;
-  fase: Fase;
+  fase: EtapaPainel;
   /** Carimbo curto de cada fase, na ordem da linha (ex.: "Sáb, 14", "16:30", "Dom, 12:00"). */
   marcos: [string, string, string, string];
   /** Evento sem revelação marcada (fotos aparecem na hora): a 3ª e a 4ª fase viram "Depois". */
   semRevelacao?: boolean;
   /** Cor do bloco principal. Sem ela, decide pela fase: só é "guardada" quem ainda vai revelar. */
-  cor?: FaseDaCor;
-  hero: { k: string; n: string; note: string };
+  cor?: Fase;
+  hero: BlocoPrincipal;
   facts: { guests: string; guestsOf: string; reports: number };
   proximo: { titulo: string; texto: string; acao: string; href: string; icone?: IconName; tom?: "alerta" };
   links: Record<Atalho, { sub: string; href: string }>;
@@ -53,12 +53,12 @@ const LABEL: Record<Atalho, string> = {
   convites: "Convites e QR", programacao: "Programação", aparencia: "Aparência", convidados: "Convidados", avisos: "Avisos",
   moderacao: "Moderação", conteudo: "Fotos guardadas", downloads: "Downloads", plano: "Plano",
 };
-const GRUPOS: { fase: Fase; titulo: string; itens: Atalho[] }[] = [
+const GRUPOS: { fase: EtapaPainel; titulo: string; itens: Atalho[] }[] = [
   { fase: "preparar", titulo: "Antes da festa", itens: ["convites", "programacao", "aparencia"] },
   { fase: "festa", titulo: "Durante a festa", itens: ["convidados", "avisos", "moderacao"] },
   { fase: "laboratorio", titulo: "Depois da festa", itens: ["conteudo", "downloads"] },
 ];
-const ORDEM: Fase[] = ["preparar", "festa", "laboratorio", "revelado"];
+const ORDEM: EtapaPainel[] = ["preparar", "festa", "laboratorio", "revelado"];
 
 export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelacao || fase === "revelado" ? "revelada" : "guardada", hero, facts, proximo, links, settingsHref, onBack, extra }: PainelFasesProps) {
   const at = semRevelacao && fase === "revelado" ? 2 : ORDEM.indexOf(fase);
@@ -129,7 +129,7 @@ export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelac
 }
 
 /** Dados de exemplo para a amostra (/dev/direcao): o mesmo evento nas quatro fases. */
-export function painelFasesExemplo(fase: Fase): PainelFasesProps {
+export function painelFasesExemplo(fase: EtapaPainel): PainelFasesProps {
   const base = "#";
   const links = Object.fromEntries((["convites", "programacao", "aparencia", "convidados", "avisos", "moderacao", "conteudo", "downloads", "plano"] as Atalho[])
     .map((k) => [k, { sub: "", href: base }])) as PainelFasesProps["links"];

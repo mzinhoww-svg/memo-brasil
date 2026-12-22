@@ -32,6 +32,8 @@ const superficieDe = new Map((Object.keys(POR_SUPERFICIE) as Superficie[]).flatM
 /** A matriz: a landing real e cada tela de referência. O Master fica fora: continua no estilo atual. */
 export const TELAS: Tela[] = [
   { id: "landing", rota: "/", superficie: "site", temas: TEMAS.site },
+  // o painel que está no ar (Painel-resumo é o desenho antigo): as quatro etapas da festa
+  ...["preparar", "festa", "laboratorio", "revelado"].map((etapa): Tela => ({ id: `Painel-fases-${etapa}`, rota: `/dev/direcao?fase=${etapa}`, superficie: "anfitriao", temas: TEMAS.anfitriao })),
   ...SCREENS.filter((s) => !s.master).map((s): Tela => {
     const superficie = superficieDe.get(s.html);
     if (!superficie) throw new Error(`Tela ${s.html} sem superfície em e2e/marca/telas.ts`);
