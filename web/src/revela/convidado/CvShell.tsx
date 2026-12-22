@@ -2,6 +2,7 @@
 import "./convidado.css";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode, type Ref, type UIEvent } from "react";
+import { Simbolo } from "@/components/revela/Simbolo";
 import { IcCamera, IcFechar, IcFesta, IcFotos, IcVoce, IcVoltar } from "./icons";
 
 export type CvTab = "festa" | "fotos" | "voce";
@@ -19,7 +20,7 @@ export interface CvTabBarProps {
   onSelect?: (tab: CvTab) => void;
   /** Evento rolando: o obturador fica ao lado das abas. É ação, não destino; some quando o evento acaba. */
   camera?: { href?: string; onOpen?: () => void; poses: number | null } | null;
-  /** Ponto laranja numa aba (ex.: fotos reveladas que a pessoa ainda não viu). */
+  /** Ponto de novidade numa aba (ex.: fotos reveladas que a pessoa ainda não viu). */
   dot?: CvTab;
 }
 
@@ -51,7 +52,7 @@ export function CvTabBar({ current, hrefs, onSelect, camera, dot }: CvTabBarProp
 }
 
 export interface CvScreenProps {
-  /** Título grande (Gloock). Ao rolar, encolhe para a barra de cima em vidro. */
+  /** Título grande (Dela). Ao rolar, encolhe para a barra de cima. */
   title: string;
   /** Sobrelinha mono (data, "ao vivo"). */
   kicker?: ReactNode;
@@ -104,7 +105,7 @@ export function CvScreen({ title, kicker, sub, trailing, tabs, back, children, s
       </div>
       <div className="cv-scroll" ref={scrollRef} onScroll={onScroll}>
         <header className="cv-head">
-          {kicker && <div className="cv-kicker">{kicker}</div>}
+          {(kicker || tabs) && <div className="cv-kicker">{tabs && <Simbolo tamanho={24} />}{kicker}</div>}
           <div className="cv-head__row">
             <h1 id={id} ref={head} className="cv-title">{title}</h1>
             {trailing}

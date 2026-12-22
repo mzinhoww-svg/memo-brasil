@@ -82,7 +82,6 @@ export function MasterFrame({ current, children, links = false, user, env, q, vi
         <MasterTop env={env} q={q} links={links} />
         {children}
       </main>
-      <div className="grain" />
     </MasterChrome>
   );
 }

@@ -15,13 +15,13 @@ export interface QRCompartilharProps {
   onDownload?: () => void;
 }
 
-export function QRCompartilhar({ cam = "/revela/ref/cam-casamento.webp", link = "revela.app/e/ana-leo", copied = false, onClose, onCopy, onWhatsapp, onStories, onQr, onDownload }: QRCompartilharProps = {}) {
+export function QRCompartilhar({ cam = "/revela/ref/camera-casamento.webp", link = "revela.app/e/ana-leo", copied = false, onClose, onCopy, onWhatsapp, onStories, onQr, onDownload }: QRCompartilharProps = {}) {
   const embedded = useEmbedded();
   const Title = embedded ? "h2" : "h1";
   return (
     <>
     <div className="scr sheet-scr">
-      <div className="safe" style={embedded ? undefined : { "opacity": ".4" }}>
+      <div className="safe">
         <div className="rv-stagebox">
           <img src={cam} alt="" style={{ "width": embedded ? "min(240px, 70%)" : "340px" }} />
         </div>
@@ -87,7 +87,6 @@ export function QRCompartilhar({ cam = "/revela/ref/cam-casamento.webp", link = 
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

@@ -18,14 +18,14 @@ describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => 
     expect(screen.getByRole("radio", { name: "Casamento" })).toBeChecked();
     expect(screen.getByText("Marfim com faixa dourada. O nome do casal sai impresso.")).toBeInTheDocument();
     // a imagem gira (flipWrap) e só então assume o novo arquivo
-    await waitFor(() => expect(screen.getByAltText("Câmera com embalagem Casamento")).toHaveAttribute("src", "/revela/ref/cam-casamento.webp"));
+    await waitFor(() => expect(screen.getByAltText("Câmera com embalagem Casamento")).toHaveAttribute("src", "/revela/ref/camera-casamento.webp"));
   });
   it("2 · nome: prévia da embalagem, chips preenchem o campo real, sem teclado desenhado e nome vazio não avança", () => {
     render(<CreateWizard />);
     fireEvent.click(screen.getByRole("radio", { name: "Casamento" }));
     next();
     expect(screen.getByRole("heading", { name: "Nome do evento" })).toBeInTheDocument();
-    expect(screen.getByAltText("Embalagem com o nome do evento")).toHaveAttribute("src", "/revela/ref/label-casamento.jpg");
+    expect(screen.getByAltText("Embalagem com o nome do evento")).toHaveAttribute("src", "/revela/ref/rotulo-casamento.jpg");
     expect(screen.queryByText("espaço")).toBeNull();
     next();
     expect(screen.getByRole("alert")).toHaveTextContent("Escolha o nome do evento");

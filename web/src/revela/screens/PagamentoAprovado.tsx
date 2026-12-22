@@ -6,7 +6,7 @@ import { useMomentOnce } from "@/lib/motion/use-moments";
 
 export interface PagamentoAprovadoProps { cam?: string; message?: string; paid?: string; when?: string; onContinue?: () => void }
 
-export function PagamentoAprovado({ cam = "/revela/ref/cam-casamento.webp", message = "A câmera de Ana & Leo está liberada para 250 convidados, com 36 poses cada.", paid = "Pix · R$ 189,00", when = "hoje, 08:42 · comprovante por e-mail", onContinue }: PagamentoAprovadoProps = {}) {
+export function PagamentoAprovado({ cam = "/revela/ref/camera-casamento.webp", message = "A câmera de Ana & Leo está liberada para 250 convidados, com 36 poses cada.", paid = "Pix · R$ 189,00", when = "hoje, 08:42 · comprovante por e-mail", onContinue }: PagamentoAprovadoProps = {}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stamp = useRef<HTMLHeadingElement>(null);
   const paper = useRef<HTMLDivElement>(null);
@@ -58,7 +58,6 @@ export function PagamentoAprovado({ cam = "/revela/ref/cam-casamento.webp", mess
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

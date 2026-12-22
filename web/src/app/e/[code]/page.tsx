@@ -12,6 +12,7 @@ import { wrapOf } from "@/domain/options";
 import { ConvidadoCarregando } from "@/revela/screens/ConvidadoCarregando";
 import { eventStatus } from "@/domain/event";
 import { normalizeShareCode } from "@/domain/share-code";
+import { computeRevealStatus, faseDe } from "@/domain/reveal";
 import { formatDate, prefetchEventData, useEventData } from "@/features/app/hooks";
 import { useApp } from "@/features/app/provider";
 import { tableFromSearch } from "@/features/invitations/links";
@@ -80,6 +81,8 @@ export default function Convite() {
   const [full, setFull] = useState(false);
   const member = data.participants.find((p) => p.userId === user?.id);
   const event = data.event ?? data.preview; // quem ainda não entrou só recebe a prévia do convite
+  // a prévia não traz `revealedAt`: quando o anfitrião revela antes da hora, só `revealStatus` conta que já abriu
+  const fase = faseDe(event ? computeRevealStatus({ revealEnabled: event.revealStatus !== "desativada", revealAt: event.revealAt, revealedAt: data.event?.revealedAt ?? (event.revealStatus === "revelada" ? 0 : null) }, now()) : "pendente");
   const isHost = data.access === "organizador";
   const phoneDigits = phone.replace(/\D/g, "");
   const wantsWhatsapp = phoneDigits.length > 0;
@@ -203,7 +206,7 @@ export default function Convite() {
   const top = dateStamp ? <span className="rv-stamp">{dateStamp}</span> : undefined;
 
   // 20g · Carregando a festa: a câmera do evento com o nome, assim que o convite chega
-  if (!ready || data.loading) return <main role="status" aria-label="Carregando a festa"><ConvidadoCarregando name={event?.title ?? null} wrap={event?.cameraStyle} /></main>;
+  if (!ready || data.loading) return <main role="status" aria-label="Carregando a festa"><ConvidadoCarregando name={event?.title ?? null} /></main>;
   // 20h: o código não abre nenhuma festa — volta para a tela do código, em vermelho
   if (!inactive && data.error !== "forbidden" && !data.error && !sessionFailed && !waiting && (!event || data.access === "inexistente")) {
     router.replace(`/entrar?erro=${encodeURIComponent(code)}`);
@@ -243,7 +246,7 @@ export default function Convite() {
   // 20f (câmera lotou) e câmera fechada: mesma tela
   if (lotada || (ended && !isHost && !member)) {
     return (
-      <EventTheme wrap={event.cameraStyle}>
+      <EventTheme wrap={event.cameraStyle} fase={fase}>
         <main>
           <ConvidadoLotado
             title={event.title}
@@ -264,7 +267,7 @@ export default function Convite() {
   // 20d: Antes de fotografar (aceite dos Termos e da Política), sobre a câmera
   if (askConsent && !inside) {
     return (
-      <EventTheme wrap={event.cameraStyle}>
+      <EventTheme wrap={event.cameraStyle} fase={fase}>
         <main>
           <ConvidadoConsentimento
             title={event.title}
@@ -285,7 +288,7 @@ export default function Convite() {
 
   // 20b: Entrar no evento
   return (
-    <EventTheme wrap={event.cameraStyle}>
+    <EventTheme wrap={event.cameraStyle} fase={fase}>
       <main>
         <ConvidadoEntrar
           title={event.title}
@@ -295,6 +298,7 @@ export default function Convite() {
           poses={event.shotsPerPerson}
           welcome={event.theme?.welcomeMessage}
           name={name}
+          visibilidade={fase === "guardada" ? undefined : event.everyoneSeesAll ? "Suas fotos aparecem na hora para todos." : "Suas fotos aparecem na hora, só para você e o anfitrião."}
           phone={phone}
           showPhone={waAvailable}
           phoneHelp={waReady && phoneOk ? "Pronto: ao entrar, o WhatsApp abre com a mensagem. É só tocar em Enviar." : undefined}
@@ -322,10 +326,10 @@ export default function Convite() {
   );
 }
 
-const WEEK = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
-const MONTH = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
-/** Carimbo de data da câmera: "SÁB 14 MAR 2027". */
+const WEEK = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const MONTH = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+/** Data curta da festa: "Sáb, 14 mar 2027". */
 function stampDate(ts: number): string {
   const d = new Date(ts);
-  return `${WEEK[d.getDay()]} ${String(d.getDate()).padStart(2, "0")} ${MONTH[d.getMonth()]} ${d.getFullYear()}`;
+  return `${WEEK[d.getDay()]}, ${String(d.getDate()).padStart(2, "0")} ${MONTH[d.getMonth()]} ${d.getFullYear()}`;
 }

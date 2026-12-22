@@ -19,9 +19,8 @@ import { photoReasonAt } from "@/features/moderation/report-reasons";
 import { reportPhoto } from "@/features/photos/service";
 import { canDownloadOriginal, DOWNLOAD_DENIED_TEXT, downloadPhoto, DownloadNotAllowedError, reactorsOf } from "@/features/photos/share";
 import { stampDay } from "@/features/guest/format";
-import { DENUNCIA_MOTIVOS_FOTO, FeedDenunciar } from "@/revela/screens/FeedDenunciar";
+import { DENUNCIA_MOTIVOS_FOTO, DenunciaFoto, FeedDenunciar } from "@/revela/screens/FeedDenunciar";
 import type { FeedPostData, FeedStory, FeedView } from "@/revela/screens/FeedEvento";
-import { revealFeed } from "@/lib/motion/revela-motion";
 import { useFirstOpen } from "@/lib/motion/use-moments";
 import { readFeedScroll, saveFeedScroll } from "./feed-scroll";
 import { useDirecaoConvidado } from "@/revela/convidado/flag";
@@ -39,8 +38,6 @@ const FeedEvento = dynamic(() => import("@/revela/screens/FeedEvento").then((m) 
 
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const PAGE = 20;
-/** Eventos cuja virada (revealFeed) já tocou nesta sessão: voltar ao feed depois não repete. */
-const TURNED = new Set<string>();
 const VIEW_KEY = "mm-feed-view";
 /** Formato escolhido pela pessoa (lista ou grade de 3 colunas); lembrado neste aparelho. */
 function readView(): FeedView {
@@ -50,7 +47,7 @@ function readView(): FeedView {
 /** 24d · 24e · 24f · 24g: o feed do evento revelado, ligado às fotos, reações e comentários reais. */
 export function RevealedFeed() {
   const { repos, backend } = useApp();
-  const { event, user, viewer, now, photos, reactions, participants, refresh, revealStatus, developed, celebrating } = useGuest();
+  const { event, user, viewer, now, photos, reactions, participants, refresh, revealStatus } = useGuest();
   // posição guardada ao sair do feed (Retrospectiva, Minhas, Você…): autor e paginação voltam como estavam, a rolagem logo abaixo
   const [saved] = useState(() => (typeof window === "undefined" ? undefined : readFeedScroll(event.code)));
   const [pickedAuthor, setAuthor] = useState(() => saved?.author ?? "t");
@@ -132,38 +129,14 @@ export function RevealedFeed() {
   const near = useMemo(() => (open >= 0 ? [shown[open], shown[open - 1], shown[open + 1]].filter((p) => p !== undefined) : []), [open, shown]);
   const fullUrls = usePhotoUrls(near, "full");
 
-  // virada da revelação: se o feed nasceu da passagem pendente → revelada, as primeiras fotos chegam borradas e viram fotos reais
-  const [veil, setVeil] = useState<{ ids: string[]; done: boolean } | null>(null);
-  const [unveiled, setUnveiled] = useState<ReadonlySet<string>>(new Set());
-  if (veil === null && developed && !TURNED.has(event.id) && page.length > 0) setVeil({ ids: page.slice(0, 4).map((p) => p.id), done: false });
-  const [veilWaited, setVeilWaited] = useState(false);
-  useEffect(() => {
-    if (!veil) return;
-    const t = setTimeout(() => setVeilWaited(true), 2500);
-    return () => clearTimeout(t);
-  }, [veil === null]); // eslint-disable-line react-hooks/exhaustive-deps
-  const turning = useRef(false);
-  useEffect(() => {
-    if (!veil || veil.done || celebrating || turning.current) return;
-    if (!veilWaited && veil.ids.some((id) => !urls[id])) return; // espera as fotos reais chegarem
-    const items = veil.ids.flatMap((id) => {
-      const post = document.querySelector(`article.post[data-post-id="${id}"], article.cv-post[data-post-id="${id}"]`);
-      const photo = post?.querySelector<HTMLElement>(".rv-print img, .cv-print img");
-      return photo ? [{ id, photo, lock: post?.querySelector<HTMLElement>(".rvm-lock") ?? undefined }] : [];
-    });
-    turning.current = true;
-    TURNED.add(event.id);
-    void revealFeed(items, (i) => setUnveiled((s) => new Set(s).add(items[i].id))).then(() => setVeil((v) => v && { ...v, done: true }));
-  }, [veil, celebrating, veilWaited, urls, event.id]);
-
   const likeCount = (id: string) => reactions.filter((r) => r.photoId === id).length;
   const mine = (id: string) => reactions.find((r) => r.photoId === id && r.authorId === user.id);
   const toPost = useCallback((p: (typeof all)[number]): FeedPostData => ({
     id: p.id, avatar: initialOf(p.authorName), author: firstName(p.authorName), pose: poseLabel(p, all, event),
     imageSrc: urls[p.id] ?? BLANK, stampLeft: printStamp(photoMoment(p), event.timezone), stampRight: firstName(p.authorName),
-    canDownload: canDownloadOriginal(event, { host: viewer.host, userId: user.id }, p), downloadLabel: "Baixar em alta", liked: Boolean(mine(p.id)), likesText: likesText(likeCount(p.id)), veiled: Boolean(veil && !veil.done && veil.ids.includes(p.id) && !unveiled.has(p.id)), caption: p.caption, commentsText: commentsText(counts[p.id] ?? 0),
+    canDownload: canDownloadOriginal(event, { host: viewer.host, userId: user.id }, p), downloadLabel: "Baixar em alta", liked: Boolean(mine(p.id)), likesText: likesText(likeCount(p.id)), caption: p.caption, commentsText: commentsText(counts[p.id] ?? 0),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [all, event, urls, reactions, counts, user.id, veil, unveiled]);
+  }), [all, event, urls, reactions, counts, user.id]);
 
   async function onReact(photoId: string, kind: ReactionKind) {
     if (!event.reactionsEnabled) { setNote("O anfitrião desligou as reações deste evento."); return; }
@@ -231,11 +204,11 @@ export function RevealedFeed() {
       id: p.id, thumb: urls[p.id] ?? "", full: fullUrls[p.id] ?? urls[p.id] ?? "", author: firstName(p.authorName), avatar: initialOf(p.authorName),
       pose: poseLabel(p, all, event), stamp: printStamp(photoMoment(p), event.timezone), moment: p.moment, caption: p.caption,
       likes: likeCount(p.id), comments: counts[p.id] ?? 0, liked: Boolean(mine(p.id)),
-      veiled: Boolean(veil && !veil.done && veil.ids.includes(p.id) && !unveiled.has(p.id)),
     });
     return (
       <>
         <CvFestaRevelada
+          guardada={revealStatus === "pendente"}
           stamp={stampDay(event.startAt, event.timezone)} title={event.title} live={eventStatus(event, now) === "ativo"} revealLine={revealShort(event, revealed)}
           notice={cvNotice} agenda={agenda.resumo} onAgenda={agenda.onAgenda} tabs={cvTabs}
           hostBar={viewer.host ? (
@@ -244,7 +217,7 @@ export function RevealedFeed() {
               {revealStatus === "pendente" && <p className="cv-sub" role="status">Revelação pendente: os convidados ainda não veem as fotos. Você vê tudo como anfitrião.</p>}
             </div>
           ) : undefined}
-          retro={<RetroRow />}
+          retro={all.length > 0 ? <RetroRow /> : undefined}
           photos={page.map(toCv)} total={shown.length}
           people={authors.map((a) => ({ id: a.id, name: firstName(a.name), avatar: initialOf(a.name) }))}
           who={author} onWho={(id) => { setAuthor(id); setLimit(PAGE); }} view={view} onView={setView}
@@ -283,7 +256,7 @@ export function RevealedFeed() {
         {reportFor && reportPhotoRow && (
           <Overlay label="Denunciar foto">
             <FeedDenunciar
-              title={event.title} reasons={DENUNCIA_MOTIVOS_FOTO} selected={reportFor.reason} onSelect={(i) => setReportFor({ ...reportFor, reason: i })}
+              title={event.title} alvo={urls[reportFor.id] ? <DenunciaFoto src={urls[reportFor.id]} /> : null} reasons={DENUNCIA_MOTIVOS_FOTO} selected={reportFor.reason} onSelect={(i) => setReportFor({ ...reportFor, reason: i })}
               onBack={() => setReportFor(undefined)} onSubmit={reportFor.sent ? () => setReportFor(undefined) : () => void sendPhotoReport()}
               cta={reportFor.sent ? "Fechar" : reportFor.busy ? "Enviando…" : "Enviar denúncia"} disabled={reportFor.busy}
               message={reportFor.sent ? "Denúncia enviada. O anfitrião vai analisar." : reportFor.error ? "Não deu para enviar a denúncia. Tente de novo." : undefined}
@@ -354,7 +327,7 @@ export function RevealedFeed() {
       {reportFor && reportPhotoRow && (
         <Overlay label="Denunciar foto">
           <FeedDenunciar
-            title={event.title} reasons={DENUNCIA_MOTIVOS_FOTO} selected={reportFor.reason} onSelect={(i) => setReportFor({ ...reportFor, reason: i })}
+            title={event.title} alvo={urls[reportFor.id] ? <DenunciaFoto src={urls[reportFor.id]} /> : null} reasons={DENUNCIA_MOTIVOS_FOTO} selected={reportFor.reason} onSelect={(i) => setReportFor({ ...reportFor, reason: i })}
             onBack={() => setReportFor(undefined)} onSubmit={reportFor.sent ? () => setReportFor(undefined) : () => void sendPhotoReport()}
             cta={reportFor.sent ? "Fechar" : reportFor.busy ? "Enviando…" : "Enviar denúncia"} disabled={reportFor.busy}
             message={reportFor.sent ? "Denúncia enviada. O anfitrião vai analisar." : reportFor.error ? "Não deu para enviar a denúncia. Tente de novo." : undefined}

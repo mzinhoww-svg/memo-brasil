@@ -1,10 +1,11 @@
 "use client";
 
 import { HostSignInButtons } from "@/features/auth/HostSignInButtons";
+import { nextDoAssistente } from "@/features/auth/safe-next";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Breadcrumbs, Button, ScreenSkeleton } from "@/components/revela";
-import { DEFAULT_FILM, DEFAULT_WRAP, WRAP_INFO, type EventCategory, type FilmLook, type Wrap } from "@/domain/options";
+import { DEFAULT_FILM, DEFAULT_WRAP, WRAP_INFO, wrapOf, type EventCategory, type FilmLook, type Wrap } from "@/domain/options";
 import { useApp } from "@/features/app/provider";
 import { CONSENT_FAILED } from "@/features/consent/ConsentCheck";
 import { currentConsent, recordConsent } from "@/lib/consent";
@@ -114,6 +115,8 @@ export function CreateWizard() {
 
   useEffect(() => {
     const t = setTimeout(() => {
+      const embalagem = new URLSearchParams(window.location.search).get("embalagem"); // vem de "Usar esta", na home
+      if (embalagem) setWrap(wrapOf(embalagem));
       const pc = readPendingCode();
       setPendingCode(pc);
       if (pc) void peekCode(pc).then((g) => {
@@ -262,7 +265,7 @@ export function CreateWizard() {
         <Breadcrumbs items={[{ label: "Início", href: "/" }, { label: "Criar evento" }]} />
         <h1 className="titulo-tela app-h1">Entre para criar o seu evento.</h1>
         <p className="corpo app-p app-muted">Quem organiza entra com o WhatsApp ou o Google. Convidados entram só com o código, sem conta.</p>
-        <HostSignInButtons next="/criar" />
+        <HostSignInButtons next={nextDoAssistente(window.location.search)} />
       </div>
     );
   }
@@ -319,7 +322,7 @@ export function CreateWizard() {
       return (
         <>
           <CameraPublicar
-            image={`/revela/3d/cam-${wrap}-640.webp`} wrapLabel={wrapLabelUi} posesLabel={`${giftView && gift?.maxShots ? gift.maxShots : shots} por pessoa`} revealLabel={revealShort}
+            image={`/revela/3d/camera-${wrap}-640.webp`} wrapLabel={wrapLabelUi} posesLabel={`${giftView && gift?.maxShots ? gift.maxShots : shots} por pessoa`} revealLabel={revealShort}
             plans={giftView ? [giftView] : []} selected={giftView?.code ?? "gratis"} next={cta} busy={busy} error={errors.create}
             onBack={back}
             legal={{ termsHref: "/termos", privacyHref: "/privacidade" }}

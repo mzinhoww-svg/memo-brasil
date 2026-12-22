@@ -4,7 +4,7 @@ const PORT = Number(process.env.E2E_PORT ?? 3187);
 
 export default defineConfig({
   testDir: "./e2e",
-  testIgnore: [/audit-.*\.spec\.ts/, /public-surface\.spec\.ts/], // specs da auditoria rodam só com playwright.audit.config.ts
+  testIgnore: [/audit-.*\.spec\.ts/, /public-surface\.spec\.ts/, /marca-.*\.spec\.ts/], // auditoria: playwright.audit.config.ts; marca: playwright.marca.config.ts
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,

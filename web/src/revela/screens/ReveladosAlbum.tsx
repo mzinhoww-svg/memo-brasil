@@ -84,7 +84,6 @@ export function ReveladosAlbum({ title = "Ana & Leo", date = "14 · 03 · 2027",
           : <Link href={chooseHref ?? "#"} className="rv-btn rv-btn--block rv-btn--primary">Escolher as fotos</Link>}
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

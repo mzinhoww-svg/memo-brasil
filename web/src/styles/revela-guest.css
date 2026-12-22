@@ -8,7 +8,6 @@
 /* campo com erro */
 .rv-field--err { box-shadow: inset 0 0 0 2px var(--danger); }
 .rv-caption--err { color: var(--danger); font-weight: 600; }
-.rv-btn:disabled, .rv-btn[aria-busy="true"] { opacity: .6; }
 
 /* câmera: o visor ocupa o que sobra acima do corpo (276 px), em qualquer altura de tela */
 .camscr .vf:not(.vf--full) { height: calc(100% - 296px); }
@@ -19,13 +18,11 @@ a.glass { text-decoration: none; }
 .glass[aria-pressed="true"] { color: var(--carimbo); }
 .camscr[data-fase="iniciando"] .shutter, .camscr[data-fase="guardando"] .shutter { opacity: .55; }
 .body-band { position: absolute; left: 0; right: 0; bottom: 0; }
+.rv-cam__band { padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom)); font: 600 0.8125rem/1rem var(--font-sans); background: var(--sobre-fase); color: var(--white-1); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-cam__date { position: absolute; right: var(--space-5); bottom: var(--space-4); z-index: 2; font: 400 1.375rem/1 var(--font-stamp); letter-spacing: .08em; color: var(--carimbo-foto); text-shadow: 0 0 8px var(--glow-carimbo); }
 .rv-notice:focus { outline: none; }
-.shutter:focus-visible, .filmstack:focus-visible, .glass:focus-visible, .rv-icon-btn:focus-visible { outline: 2px solid var(--revela); outline-offset: 3px; }
-.body-status { position: relative; margin: 8px 20px 0; text-align: center; font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--wrap-casamento-ink); opacity: .8; }
-.body--festa { background: var(--wrap-festa); }
-.body--aniversario { background: var(--wrap-aniversario); }
-.body--noite { background: var(--wrap-noite); }
-.body--festa .rv-icon-btn, .body--aniversario .rv-icon-btn, .body--noite .rv-icon-btn { color: var(--black-1); }
+.shutter:focus-visible, .filmstack:focus-visible, .glass:focus-visible, .rv-icon-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.body-status { position: relative; margin: 8px 20px 0; text-align: center; font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
 
 /* aviso sobre a câmera (23 e 20d): cabe em telas baixas e aceita mais de duas ações */
 .camscr .notice-wrap .rv-notice { max-height: calc(100dvh - 260px); overflow-y: auto; }
@@ -36,26 +33,23 @@ a.glass { text-decoration: none; }
 .rv-notice__body h4 { margin: var(--space-2) 0 0; font: 700 0.875rem/1.25rem var(--font-sans); }
 .rv-notice__body .rv-caption { margin: 0; }
 .rv-notice__body .rv-field-erro { margin: 0; }
-.rv-notice__actions button:focus-visible { outline: 2px solid var(--revela); outline-offset: -3px; }
+.rv-notice__actions button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 
 /* consentimento: a caixa do desenho é um <i>; o <input> real fica por cima, sem aparecer */
 .consent { position: relative; cursor: pointer; }
 .consent input[type="checkbox"] { position: absolute; left: 0; top: 0; width: 24px; height: 24px; margin: 0; opacity: 0; cursor: pointer; }
-.consent input[type="checkbox"]:focus-visible + .cbx { outline: 2px solid var(--revela); outline-offset: 2px; }
+.consent input[type="checkbox"]:focus-visible + .cbx { outline: 3px solid var(--focus); outline-offset: 2px; }
 .consent-optional { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); }
-.consent-optional__tag { margin: 0 0 var(--space-2); font: 600 0.75rem/0.875rem var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.consent-optional__tag { margin: 0 0 var(--space-2); font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
 .cbx:not(.on) { background: transparent; color: transparent; box-shadow: inset 0 0 0 2px var(--ink-muted); }
-.consent .link { color: var(--revela-text); }
+.consent .link { color: var(--acao); }
 
 /* convite vencido / câmera lotada: ações e textos de apoio */
-.rv-body--center { text-align: center; }
 
-/* abertura (01): o vídeo cobre o quadro; com "reduzir movimento" fica só o quadro */
-@media (prefers-reduced-motion: reduce) { .bgvideo--play { display: none; } }
 a.rv-btn { text-decoration: none; }
-.rv-btn--paper:focus-visible, .rv-btn--line:focus-visible, .rv-btn--text:focus-visible, .scr a.link:focus-visible { outline: 2px solid var(--revela); outline-offset: 3px; }
-/* 00 · splash do app instalado: cobre a abertura por um instante e some */
-.rv-splash { position: fixed; inset: 0; z-index: 100; background: var(--bg); animation: rv-splash-out .4s ease 1s forwards; }
+.scr a.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* 00 · splash do app instalado: cobre a abertura por no máximo 600 ms e some (o mesmo tempo está em HomeHero) */
+.rv-splash { position: fixed; inset: 0; z-index: 100; background: var(--guardado); animation: rv-splash-out .15s ease .45s forwards; }
 @keyframes rv-splash-out { to { opacity: 0; visibility: hidden; } }
 
 /* Aviso por WhatsApp: o verde da marca aparece só no botão, no ícone e no "Ativado ✓"; o resto segue o brandkit do Revela. */
@@ -68,14 +62,14 @@ a.rv-btn { text-decoration: none; }
 .wa-btn--compacto { min-height: 48px; font-size: 1.0625rem; }
 .wa-spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: wa-spin .8s linear infinite; }
 @keyframes wa-spin { to { transform: rotate(360deg); } }
-.wa-ok { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--wa-green); font: 700 1rem/1.25rem var(--font-sans); }
+.wa-ok { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--cartao); color: var(--wa-green); font: 700 1rem/1.25rem var(--font-sans); }
 .wa-ok svg { width: 18px; height: 18px; fill: currentColor; }
 .wa-wait { display: flex; flex-direction: column; gap: 6px; }
 .wa-wait b { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font: 600 1rem/1.375rem var(--font-sans); }
 .wa-again { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; color: var(--ink-muted); font: 500 0.875rem/1.25rem var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
 .wa-icon { color: var(--wa-green); }
 .wa-hero { display: flex; flex-direction: column; gap: var(--space-3); }
-.wa-hero__badge { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--surface-2); color: var(--wa-green); }
+.wa-hero__badge { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--cartao); color: var(--wa-green); }
 .wa-hero__badge svg { width: 32px; height: 32px; fill: currentColor; }
 .wa-skip { align-self: center; min-height: 44px; border: 0; background: none; color: var(--ink-faint); font: 500 0.9375rem/1.25rem var(--font-sans); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .wa-spin { animation-duration: 2.4s; } .wa-btn { transition: none; } }

@@ -31,7 +31,7 @@ export function CameraPrivacidade({ feed = true, download = true, showDownload =
           <img src="/revela/ref/sc-aliancas.jpg" alt="Foto de convidado" />
         </div>
         <div className="rv-print" style={{ position: "absolute", left: "232px", top: "16px", width: "120px", height: "150px", transform: "rotate(-2deg)", zIndex: 1 }}>
-          <img src="/revela/ref/sc-camera.jpg" alt="Foto de convidado" />
+          <img src="/revela/ref/sc-maquina.jpg" alt="Foto de convidado" />
         </div>
       </div>
       <div className="rv-group">

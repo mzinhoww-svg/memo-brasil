@@ -7,6 +7,7 @@
  */
 import { useEffect, useState } from "react";
 import { FunilButton } from "./FunilButton";
+import { Icon } from "@/components/revela/Icon";
 import { ScreenSkeleton } from "@/components/revela/ScreenSkeleton";
 import { validapayCheckoutEnabled } from "@/features/billing/checkout-provider";
 import { brl, createLead, formatRemaining, isLeadId, readLead, rememberLead, viewLead, type LeadView } from "./api";
@@ -63,6 +64,7 @@ export function Oferta({ leadParam, view = viewLead, create = createLead }: Ofer
     );
   }
 
+  const trava = <Icon name={lead.paid ? "check" : "cadeado"} decorative size={20} />;
   const profile = lead.profile && lead.profile in PROFILES ? PROFILES[lead.profile as ProfileId] : null;
   const lost = lead.guests ? lead.guests * PHOTOS_PER_GUEST : null;
   const price = brl(lead.priceCents);
@@ -74,9 +76,13 @@ export function Oferta({ leadParam, view = viewLead, create = createLead }: Ofer
 
   return (
     <div className="app-screen funil" data-testid="funil-oferta">
-      <div className="app-stack">
+      <div className="oferta-cabeca sobre-tinta">
         <p className="funil-etapa">Seu resultado</p>
+        {/* eslint-disable-next-line @next/next/no-img-element -- mascote em WebP estático com medidas declaradas */}
+        <img src="/revela/turma/landing-aponta.webp" alt="" width={560} height={445} />
         <h1 className="titulo-tela app-h1">{profile ? `Seu perfil: ${profile.name}` : "As melhores fotos do seu casamento estão no celular dos convidados."}</h1>
+      </div>
+      <div className="app-stack">
         {lost !== null && (
           <p className="app-p">
             Numa festa de {lead.guests} convidados, cerca de <strong>{lost.toLocaleString("pt-BR")} fotos</strong> ficam espalhadas em {lead.guests} celulares.
@@ -90,8 +96,8 @@ export function Oferta({ leadParam, view = viewLead, create = createLead }: Ofer
       <section className="app-card app-card--borda funil-plano" aria-labelledby="funil-plano-titulo">
         <h2 id="funil-plano-titulo" className="titulo-card app-h1">O seu plano{open ? ", travado" : ""}</h2>
         <ul className="funil-travas">
-          {LOCKED.map((t) => <li key={t} className="funil-trava"><span aria-hidden="true">{lead.paid ? "✓" : "🔒"}</span> {t}</li>)}
-          <li className="funil-trava"><span aria-hidden="true">{lead.paid ? "✓" : "🔒"}</span> Até {lead.maxGuests} convidados{lead.maxShots ? `, ${lead.maxShots} poses cada` : ""}</li>
+          {LOCKED.map((t) => <li key={t} className="funil-trava" data-livre={lead.paid || undefined}>{trava} {t}</li>)}
+          <li className="funil-trava" data-livre={lead.paid || undefined}>{trava} Até {lead.maxGuests} convidados{lead.maxShots ? `, ${lead.maxShots} poses cada` : ""}</li>
         </ul>
       </section>
 

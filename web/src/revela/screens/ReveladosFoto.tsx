@@ -32,7 +32,7 @@ export function ReveladosFoto({ position = "12 de 418", imageSrc = "/revela/ref/
   return (
     <>
     <div className="scr">
-      <div className="safe" style={{ background: "var(--k-070606)" }}>
+      <div className="safe">
         <div className="row between">
           <Link href={closeHref ?? "#"} className="rv-icon-btn" aria-label="Fechar">
             <svg {...svg}>
@@ -73,7 +73,7 @@ export function ReveladosFoto({ position = "12 de 418", imageSrc = "/revela/ref/
             <b style={{ fontWeight: "600" }}>{author}</b>
             <div className="rv-caption">{meta}</div>
           </div>
-          <button type="button" className="rv-icon-btn" aria-label={onStar ? "Destacar" : "Curtir"} aria-pressed={onStar ? highlighted : undefined} onClick={onStar} style={highlighted ? { color: "var(--revela-text)" } : undefined}>
+          <button type="button" className="rv-icon-btn" aria-label={onStar ? "Destacar" : "Curtir"} aria-pressed={onStar ? highlighted : undefined} onClick={onStar} style={highlighted ? { background: "var(--selecao)", color: "var(--sobre-selecao)" } : undefined}>
             <svg {...svg} fill={highlighted ? "currentColor" : "none"}>
               <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z" />
             </svg>
@@ -92,7 +92,6 @@ export function ReveladosFoto({ position = "12 de 418", imageSrc = "/revela/ref/
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

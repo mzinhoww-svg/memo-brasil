@@ -26,8 +26,6 @@ export interface FeedPostData {
   canDownload?: boolean;
   /** nome do botão; padrão "Baixar" */
   downloadLabel?: string;
-  /** virada da revelação: a foto aparece borrada, com cadeado, até `revealFeed` trocar pela foto real */
-  veiled?: boolean;
 }
 export interface FeedPostHandlers {
   onOpen?: (id: string) => void;
@@ -71,11 +69,10 @@ export function FeedPost({ post, onOpen, onLike, onComments, onShare, onDownload
         </button>
       </div>
       <div
-        className={p.veiled ? "rv-print rv-print--feed rvm-veiled" : "rv-print rv-print--feed"}
+        className="rv-print rv-print--feed"
         style={{ transform: "rotate(0deg)", zIndex: "1", ...(onOpen ? { cursor: "pointer" } : {}) }}
       >
-        <img src={p.imageSrc} alt={onOpen ? "" : "Foto de convidado"} className={p.veiled ? "rv-blurred" : undefined} />
-        {p.veiled && <span className="rvm-lock" aria-hidden="true"><svg className="rv-lock-nudge" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>}
+        <img src={p.imageSrc} alt={onOpen ? "" : "Foto de convidado"} />
         <div className="rv-print__cap">
           <span>{p.stampLeft}</span>{" "}
           <span>{p.stampRight}</span>
@@ -122,7 +119,7 @@ export function FeedPost({ post, onOpen, onLike, onComments, onShare, onDownload
 
 export interface FeedEventoProps extends FeedPostHandlers {
   code?: string;
-  /** "DOM 15 MAR" */
+  /** "Dom, 15 mar" */
   stamp?: string;
   title?: string;
   stories?: FeedStory[];
@@ -152,7 +149,7 @@ const ICON_GRID = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1" /><rect x="13.5" y="3.5" width="7" height="7" rx="1" /><rect x="3.5" y="13.5" width="7" height="7" rx="1" /><rect x="13.5" y="13.5" width="7" height="7" rx="1" /></svg>
 );
 
-export function FeedEvento({ code, stamp = "DOM 15 MAR", title = "Ana & Leo", stories = FEED_REF_STORIES, posts = FEED_REF_POSTS, scroll, bellHref, onStory, after, notice, scrollRef, onScroll, view = "lista", onView, ...h }: FeedEventoProps = {}) {
+export function FeedEvento({ code, stamp = "Dom, 15 mar", title = "Ana & Leo", stories = FEED_REF_STORIES, posts = FEED_REF_POSTS, scroll, bellHref, onStory, after, notice, scrollRef, onScroll, view = "lista", onView, ...h }: FeedEventoProps = {}) {
   return (
     <>
     <div className="scr">
@@ -160,7 +157,7 @@ export function FeedEvento({ code, stamp = "DOM 15 MAR", title = "Ana & Leo", st
         <div className="row between">
           <div>
             <div className="rv-stamp" style={{ fontSize: "0.75rem" }}>{stamp}</div>
-            <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "36px", marginTop: "4px" }}>{title}</h1>
+            <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "1.06", marginTop: "4px" }}>{title}</h1>
           </div>
           <Link href={bellHref ?? "#"} className="rv-icon-btn" aria-label="Notificações">
             <svg {...svg}>
@@ -198,7 +195,6 @@ export function FeedEvento({ code, stamp = "DOM 15 MAR", title = "Ana & Leo", st
       </div>
       <GuestTabs code={code} current="feed" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

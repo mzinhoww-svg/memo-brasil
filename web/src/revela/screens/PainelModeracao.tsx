@@ -1,5 +1,6 @@
 "use client";
 /* Painel-moderacao.html (17i): mesmo markup da referência; dados reais por props (padrão = desenho). */
+import { Icon } from "@/components/revela/Icon";
 import { ScreenHeader, RowAction, ScreenFoot } from "../painel-ui";
 
 export type ModTab = "fotos" | "comentarios" | "bloqueados";
@@ -75,7 +76,8 @@ export function PainelModeracao({ tab = MODERACAO_REF.tab, counts = MODERACAO_RE
                 </p>
                 <div className="row" style={{ "gap": "8px" }}>
                   {it.actions.map((a) => (
-                    <button key={a.label} type="button" className="rv-btn rv-btn--sm" style={a.danger ? { "color": "var(--danger)" } : undefined} onClick={a.onClick}>
+                    <button key={a.label} type="button" className={`rv-btn rv-btn--sm${a.danger ? " rv-btn--destrutivo" : ""}`} onClick={a.onClick}>
+                      {a.danger && <Icon name="lixeira" decorative size={18} />}
                       {a.label}
                     </button>
                   ))}

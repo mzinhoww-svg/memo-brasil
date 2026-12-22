@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Quiz } from "@/features/funnel/Quiz";
 import { QUIZZES, quizBySlug } from "@/features/funnel/quizzes";
+import { WIDE_IMAGE } from "@/features/share/previews";
 
 /** Quizzes do funil: páginas de anúncio, uma por nível de consciência. Fora do índice do Google (o conteúdo indexado é a home). */
 export function generateStaticParams() {
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: `${quiz.title} | Revela` },
     description: quiz.lead,
     robots: { index: false, follow: false },
-    openGraph: { type: "website", locale: "pt_BR", siteName: "Revela", title: quiz.title, description: quiz.lead },
+    openGraph: { type: "website", locale: "pt_BR", siteName: "Revela", title: quiz.title, description: quiz.lead, images: [WIDE_IMAGE] },
   };
 }
 

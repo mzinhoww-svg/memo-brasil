@@ -1,10 +1,11 @@
 "use client";
 
+import { plural, suasFotos } from "@/lib/plural";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { EventTheme } from "@/components/revela";
 import { CvModal } from "@/revela/convidado/CvShell";
 import { useRollPickerOptional } from "@/features/photos/roll-picker";
+import { Mascote } from "@/revela/Mascote";
 import { DEFAULT_FILM, wrapOf } from "@/domain/options";
 import { ConvidadoCamera } from "@/revela/screens/ConvidadoCamera";
 import type { CameraFx } from "@/revela/screens/CameraFrame";
@@ -450,7 +451,7 @@ function PostarSession() {
   }
 
   const close = `${base}/agora`;
-  const shotsTxt = event.shotsPerPerson === null ? "poses livres" : `${event.shotsPerPerson} poses`;
+  const shotsTxt = event.shotsPerPerson === null ? "poses livres" : `${event.shotsPerPerson} ${plural(event.shotsPerPerson, "pose", "poses")}`;
   const d = new Date(event.startAt);
   const band = [event.title, shotsTxt, `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getFullYear() % 100).padStart(2, "0")}`].join(" · ");
   const inputs = (
@@ -483,8 +484,8 @@ function PostarSession() {
       {(left === null || left > 0) && <button type="button" className="cv-btn cv-btn--block rv-press" onClick={again}>Tirar outra</button>}
     </>}>
       <div className="cv-center">
-        <div className="cv-stack3" aria-hidden="true"><span /><span /><span /></div>
-        <h2>Foi para o laboratório</h2>
+        <Mascote nome={isRevealed(event, now) ? "revelada" : "guardada"} largura={190} />
+        <h2>{isRevealed(event, now) ? "Foi para a Festa" : "Foi para o filme"}</h2>
         {draftWarning && <p role="alert" className="cv-alert">Foto enviada. Não foi possível apagar o rascunho local; ele pode reaparecer até expirar.</p>}
         <p data-testid={isRevealed(event, now) ? undefined : "guardada-no-escuro"}>{audienceCopy}</p>
       </div>
@@ -504,22 +505,20 @@ function PostarSession() {
     </CvModal>
   );
 
-  // 24 · Seu filme acabou (e câmera fechada)
+  // 24 · Acabou o filme (e câmera fechada)
   if (blocked) {
     const revealed = isRevealed(event, now);
     const ms = event.revealEnabled && event.revealAt ? Math.max(0, event.revealAt - now) : 0;
     const notify = typeof Notification !== "undefined" && Notification.permission === "granted";
     const text = ended
-      ? (revealed ? "Não dá mais para fotografar. As fotos já estão na Festa." : "Não dá mais para fotografar. Suas fotos estão no laboratório até a revelação.")
-      : revealed ? `Suas ${used} fotos já estão na Festa.`
-      : notify ? undefined : `Suas ${used} fotos estão no laboratório. Quando todas forem reveladas, elas aparecem na Festa.`;
+      ? (revealed ? "Não dá mais para fotografar. As fotos já estão na Festa." : "Não dá mais para fotografar. Suas fotos estão guardadas no filme até a revelação.")
+      : revealed ? suasFotos(used, "já está na Festa.", "já estão na Festa.")
+      : notify ? undefined : suasFotos(used, "está guardada no filme. Ela aparece na Festa quando revelar.", "estão guardadas no filme. Quando todas forem reveladas, elas aparecem na Festa.");
     return (
-      <EventTheme wrap={event.cameraStyle}>
-        <ConvidadoFim taken={used} ended={ended} revealed={revealed} remainingMs={ms} notify={notify} body={text} closeHref={close} feedHref={close}
-          extra={<WhatsappOptIn variant="compacta" eventId={event.id} revealed={revealed} />}>
-          <span data-testid="contador-rolo" className="rv-sr-only">{left ?? "ilimitado"}</span>
-        </ConvidadoFim>
-      </EventTheme>
+      <ConvidadoFim taken={used} ended={ended} revealed={revealed} remainingMs={ms} notify={notify} body={text} closeHref={close} feedHref={close}
+        extra={<WhatsappOptIn variant="compacta" eventId={event.id} revealed={revealed} />}>
+        <span data-testid="contador-rolo" className="rv-sr-only">{left ?? "ilimitado"}</span>
+      </ConvidadoFim>
     );
   }
 
@@ -543,7 +542,7 @@ function PostarSession() {
       <CvModal title="Sua foto" closeHref={close} action={<>
         {phase === "sem-sinal"
           ? <button type="button" className="cv-btn cv-btn--block cv-btn--primary rv-press" onClick={() => void send(true)}>Tentar agora</button>
-          : <button type="button" className="cv-btn cv-btn--block cv-btn--primary rv-press" disabled={inFlight} onClick={() => void send(false)}>{phase === "guardando" ? "Enviando…" : "Mandar para o laboratório"}</button>}
+          : <button type="button" className="cv-btn cv-btn--block cv-btn--primary rv-press" disabled={inFlight} onClick={() => void send(false)}>{phase === "guardando" ? "Enviando…" : isRevealed(event, now) ? "Mandar para a Festa" : "Mandar para o filme"}</button>}
         <button type="button" className="cv-btn cv-btn--block cv-btn--text rv-press" onClick={() => void again()} disabled={phase === "guardando" || discarding}>{phase === "sem-sinal" ? "Descartar e tirar outra" : "Tirar outra"}</button>
       </>}>
         {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob) */}

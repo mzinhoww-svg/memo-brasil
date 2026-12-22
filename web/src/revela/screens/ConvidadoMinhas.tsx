@@ -1,8 +1,8 @@
 "use client";
 /* Gerado de design-system/revela/html/Convidado-minhas.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { GuestTabs } from "../GuestTabs";
+import { QuadroGuardado } from "../convidado/QuadroGuardado";
 import { Odo } from "../Odo";
 
 export interface MinhasProps {
@@ -27,7 +27,7 @@ export function ConvidadoMinhas({ code, left = 18, total = 27, taken = DEFAULT_T
   return (
     <>
     <div className="scr">
-      <div className="safe safe--tabs safe--scroll">
+      <div className="safe safe--tabs">
         <div className="row between">
           <h1 className="rv-title-lg" style={{ "fontSize": "1.875rem" }}>
             Minhas poses
@@ -42,9 +42,9 @@ export function ConvidadoMinhas({ code, left = 18, total = 27, taken = DEFAULT_T
         <p className="rv-caption" style={{ "marginTop": "6px" }}>
           {total === null ? `${taken.length} tiradas` : `${taken.length} de ${total} tiradas`}. {revealed ? "Aqui estão as suas fotos reveladas." : "Elas viram foto na revelação."}
         </p>
-        <div className="rollgrid rv-rise" style={{ "--i": 1 } as React.CSSProperties}>
-          {taken.map((t, i) => (
-            <div key={i} className={`rv-print${thumbs?.[i] ? "" : " rv-print--back"}`} data-testid={thumbs?.[i] ? "minha-foto" : undefined}>
+        <div className={`${revealed ? "rollgrid" : "quadros"} rv-rise`} style={{ "--i": 1 } as React.CSSProperties}>
+          {taken.map((t, i) => (revealed ? (
+            <div key={i} className="rv-print" data-testid={thumbs?.[i] ? "minha-foto" : undefined}>
               {thumbs?.[i] && (
                 // eslint-disable-next-line @next/next/no-img-element -- miniatura assinada do Storage
                 <img src={thumbs[i]} alt={`Pose ${i + 1}`} loading="lazy" decoding="async" />
@@ -54,7 +54,7 @@ export function ConvidadoMinhas({ code, left = 18, total = 27, taken = DEFAULT_T
                 <span>{t}</span>
               </div>
             </div>
-          ))}
+          ) : <QuadroGuardado key={i} pose={i + 1} hora={t} />))}
         </div>
         {!revealed && extra}
         <div className="grow" />
@@ -69,7 +69,6 @@ export function ConvidadoMinhas({ code, left = 18, total = 27, taken = DEFAULT_T
       </div>
       <GuestTabs code={code} current="minhas" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

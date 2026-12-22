@@ -1,2 +1,94 @@
-:root,[data-theme="dark"]{--bg:#0E0C0B;--surface-1:#191614;--surface-2:#24201D;--surface-3:#302A26;--line:#3E3732;--ink:#F6EFE6;--ink-muted:#B5AA9F;--ink-faint:#776D65;--revela:#FF4D1F;--on-revela:#1A0700;--revela-text:#FF8A5E;--revela-soft:#3D1A10;--carimbo:#FFA23A;--champanhe:#E8CF9E;--paper:#F7F2EA;--on-paper:#17120F;--flash:#FFF7EA;--wrap-festa:#FF4D1F;--wrap-casamento:#F1E7D6;--wrap-aniversario:#2340D8;--wrap-noite:#17392C;--success:#5BC98F;--danger:#FF6B6B;--focus:#FFB199;--scrim:#000000B8;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-print:3px;--radius-sm:6px;--radius-md:12px;--radius-lg:18px;--radius-xl:28px;--radius-pill:999px;--shadow-print:0 18px 36px #000000B3, 0 2px 6px #00000099;--shadow-object:0 40px 60px #000000A6;--shadow-sheet:0 -16px 40px #00000099;--font-display:Gloock, Georgia, serif;--font-sans:"Schibsted Grotesk", system-ui, -apple-system, sans-serif;--font-stamp:"Share Tech Mono", ui-monospace, monospace;}
-[data-theme="light"]{--bg:#F6F0E7;--surface-1:#FFFFFF;--surface-2:#EEE6DB;--surface-3:#E2D8CB;--line:#D5C9BA;--ink:#17120F;--ink-muted:#62574F;--ink-faint:#A3978C;--revela:#E23E12;--on-revela:#1A0700;--revela-text:#B3300C;--revela-soft:#FFE1D5;--carimbo:#9E5400;--champanhe:#7E5F22;--paper:#FFFFFF;--on-paper:#17120F;--flash:#FFF7EA;--wrap-festa:#FF4D1F;--wrap-casamento:#F1E7D6;--wrap-aniversario:#2340D8;--wrap-noite:#17392C;--success:#1E7F52;--danger:#C42B3E;--focus:#B3300C;--scrim:#17120F80;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-print:3px;--radius-sm:6px;--radius-md:12px;--radius-lg:18px;--radius-xl:28px;--radius-pill:999px;--shadow-print:0 14px 30px #17120F33, 0 2px 4px #17120F26;--shadow-object:0 30px 50px #17120F40;--shadow-sheet:0 -12px 32px #17120F26;--font-display:Gloock, Georgia, serif;--font-sans:"Schibsted Grotesk", system-ui, -apple-system, sans-serif;--font-stamp:"Share Tech Mono", ui-monospace, monospace;}
+/* Revela · cópia dos papéis de cor, espaço e raio para usar fora do app. A fonte é web/src/styles/tokens.css; se divergir, ela manda. */
+
+/* Escuro: padrão */
+:root {
+  color-scheme: dark;
+  --bg: #0B0C0F;
+  --surface-1: #1A1C21;
+  --surface-2: #2A2D34;
+  --surface-3: #3A3E47;
+  --line: #2A2D34;
+  --contorno: #6E7480; /* controle: 3:1 contra a superfície onde fica */
+  --ink: #FFFFFF;
+  --ink-muted: #C9CCD3;
+  --ink-faint: #9A9FAA; /* não usar sobre --surface-3 (4:1) */
+  --acao: #FFFFFF;
+  --sobre-acao: #0B0C0F;
+  --acao-suave: #2A2D34;
+  --guardado-texto: #4CC4E8;
+  --revelado-texto: #FF8A66;
+  --danger: #FF8095;
+  --success: #5BD6A0;
+  --success-soft: #5BD6A01F;
+  --focus: #4CC4E8;
+  --carimbo: #FFA23A;
+  --scrim: #000000B8;
+  --shadow-print: 0 18px 36px #000000B3, 0 2px 6px #00000099;
+  --sombra-objeto: #00000099;
+  --shadow-sheet: 0 -16px 40px #00000099;
+}
+
+/* Claro */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ECEEF1;
+  --surface-1: #FFFFFF;
+  --surface-2: #ECEEF1;
+  --surface-3: #DDE0E6;
+  --line: #DDE0E6;
+  --contorno: #7E8491;
+  --ink: #0B0C0F;
+  --ink-muted: #4A4F59;
+  --ink-faint: #5B606B;
+  --acao: #0B0C0F;
+  --sobre-acao: #FFFFFF;
+  --acao-suave: #DDE0E6;
+  --guardado-texto: #00617D;
+  --revelado-texto: #B2320C;
+  --danger: #B4123C;
+  --success: #0F6B45;
+  --success-soft: #0F6B451F;
+  --focus: #00617D;
+  --carimbo: #9E5400;
+  --scrim: #0B0C0F80;
+  --shadow-print: 0 14px 30px #0B0C0F33, 0 2px 4px #0B0C0F26;
+  --sombra-objeto: #0B0C0F40;
+  --shadow-sheet: 0 -12px 32px #0B0C0F26;
+}
+
+/* Iguais nos dois */
+:root {
+  --guardado: #00A4D1;
+  --revelado: #FF5B2E;
+  --sobre-fase: #0B0C0F;
+  --paper: #FFFFFF;
+  --on-paper: #0B0C0F;
+  --carimbo-foto: #FFA23A;
+  --wrap-festa: #FF4D1F;
+  --wrap-casamento: #F1E7D6;
+  --wrap-aniversario: #2340D8;
+  --wrap-noite: #17392C;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-print: 3px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --fase: var(--guardado);
+  --fase-texto: var(--guardado-texto);
+  --font-display: "Dela Gothic One", "Arial Black", sans-serif;
+  --font-sans: "M PLUS 2", system-ui, sans-serif;
+  --font-stamp: "Share Tech Mono", ui-monospace, monospace;
+}
+
+/* Azul enquanto a revelação está por vir, laranja depois. Sempre com ícone e palavra. */
+[data-fase="guardada"] { --fase: var(--guardado); --fase-texto: var(--guardado-texto); }
+[data-fase="revelada"] { --fase: var(--revelado); --fase-texto: var(--revelado-texto); }

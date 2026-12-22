@@ -216,7 +216,7 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
   const money = (cents: number) => (cents % 100 === 0 ? `R$ ${cents / 100}` : formatBRL(cents));
   const exact = (cents: number) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
   const shown = order?.amountCents ?? amount ?? 0;
-  const camSrc = `/revela/3d/cam-${wrapOf(wrap)}-640.webp`;
+  const camSrc = `/revela/3d/camera-${wrapOf(wrap)}-640.webp`;
   const planCaption = plan ? `${plan.maxGuests === null ? "convidados sem limite" : `${plan.maxGuests} convidados`} · ${plan.maxShots === null ? "poses livres" : `${plan.maxShots} poses cada`}` : undefined;
   const cardEnabled = !!config?.publicId;
   const methodLabel = order?.paymentMethod === "card" ? "Cartão" : "Pix";
@@ -264,9 +264,9 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
     );
   }
   if (loading) return <Skeleton label="Abrindo pagamento…" />;
-  if (loadFailed) return <PagamentoFalhou title="Checkout indisponível" stamp="INDISPONÍVEL" message={error ?? "Não foi possível abrir o checkout."} primary="Tentar novamente" secondary="Voltar aos planos" onPrimary={() => setLoadVersion((version) => version + 1)} onSecondary={back} onClose={back} />;
-  if (!config?.enabled) return <PagamentoFalhou title="Checkout indisponível" stamp="INDISPONÍVEL" message={error ?? "Esta forma de pagamento ainda não está disponível."} primary="Tentar de novo" secondary="Voltar aos planos" onPrimary={() => setLoadVersion((version) => version + 1)} onSecondary={back} onClose={back} />;
-  if (order?.status === "estornado") return <PagamentoFalhou title="Pagamento estornado" stamp="ESTORNADO" message="A devolução foi confirmada e o benefício deste pagamento foi revogado." primary="Ir para o painel" secondary={null} onPrimary={() => router.push(`/painel/${eventId}`)} onClose={() => router.push(`/painel/${eventId}`)} />;
+  if (loadFailed) return <PagamentoFalhou title="Checkout indisponível" stamp="Indisponível" message={error ?? "Não foi possível abrir o checkout."} primary="Tentar novamente" secondary="Voltar aos planos" onPrimary={() => setLoadVersion((version) => version + 1)} onSecondary={back} onClose={back} />;
+  if (!config?.enabled) return <PagamentoFalhou title="Checkout indisponível" stamp="Indisponível" message={error ?? "Esta forma de pagamento ainda não está disponível."} primary="Tentar de novo" secondary="Voltar aos planos" onPrimary={() => setLoadVersion((version) => version + 1)} onSecondary={back} onClose={back} />;
+  if (order?.status === "estornado") return <PagamentoFalhou title="Pagamento estornado" stamp="Estornado" message="A devolução foi confirmada e o benefício deste pagamento foi revogado." primary="Ir para o painel" secondary={null} onPrimary={() => router.push(`/painel/${eventId}`)} onClose={() => router.push(`/painel/${eventId}`)} />;
   if (order?.status === "pago") {
     const active = order.entitlementActive;
     const message = active === true
@@ -297,7 +297,7 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
   }
   if (order && (["pendente", "expirado"].includes(order.status) || uncertain)) {
     if (order.status === "expirado") {
-      return <PagamentoFalhou title="Pagamento expirado" stamp="EXPIROU" message="O tempo para pagar acabou e nada foi cobrado. Gere um novo pagamento para continuar." primary="Tentar novo pagamento" secondary={null}
+      return <PagamentoFalhou title="Pagamento expirado" stamp="Expirou" message="O tempo para pagar acabou e nada foi cobrado. Gere um novo pagamento para continuar." primary="Tentar novo pagamento" secondary={null}
         onPrimary={() => {
           key.current = null;
           for (const chosen of ["pix", "card"]) { try { sessionStorage.removeItem(`validapay:${config.environment}:${eventId}:${order.planCode}:${chosen}`); } catch { /* in-memory fallback */ } }
@@ -327,7 +327,7 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
   }
   if (order && ["falhou", "cancelado"].includes(order.status) && !busy) {
     const card = order.paymentMethod === "card";
-    return <PagamentoFalhou title={card ? "O banco recusou" : "Não deu certo"} stamp={card ? "RECUSADO" : "NÃO PAGO"} message={card ? "O cartão não foi aprovado. Nada foi cobrado. Tente com Pix ou com outro cartão." : "O pagamento não foi concluído. Nada foi cobrado. Você pode tentar de novo."}
+    return <PagamentoFalhou title={card ? "O banco recusou" : "Não deu certo"} stamp={card ? "Recusado" : "Não pago"} message={card ? "O cartão não foi aprovado. Nada foi cobrado. Tente com Pix ou com outro cartão." : "O pagamento não foi concluído. Nada foi cobrado. Você pode tentar de novo."}
       primary="Pagar com Pix" secondary={card && cardEnabled ? "Usar outro cartão" : null} onClose={back}
       onPrimary={() => { setOrder(null); setMethod("pix"); setStep("resumo"); }} onSecondary={() => { setOrder(null); setMethod("card"); setStep("cartao"); }} />;
   }

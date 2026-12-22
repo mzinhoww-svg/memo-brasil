@@ -2,6 +2,8 @@
 /* Convidado-fim.html (24): o filme acabou. Serve também para "A câmera fechou" (festa encerrada) e, depois da revelação, leva ao feed. */
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Mascote } from "../Mascote";
+import { suasFotos } from "@/lib/plural";
 import { Odo } from "../Odo";
 
 export interface ConvidadoFimProps {
@@ -45,11 +47,7 @@ export function ConvidadoFim({ taken = 27, ended, revealed, remainingMs = 13 * 3
             : <button type="button" className="rv-icon-btn" aria-label="Fechar" onClick={onClose}>{x}</button>}
           <span />
         </div>
-        <div className="stackviz">
-          <div className="rv-print rv-print--back" style={{ "position": "absolute", "left": "40px", "top": "30px", "width": "170px", "height": "215px", "transform": "rotate(-9deg)", "zIndex": "1" }} />
-          <div className="rv-print rv-print--back" style={{ "position": "absolute", "left": "100px", "top": "10px", "width": "170px", "height": "215px", "transform": "rotate(4deg)", "zIndex": "2" }} />
-          <div className="rv-print rv-print--back" style={{ "position": "absolute", "left": "70px", "top": "50px", "width": "170px", "height": "215px", "transform": "rotate(-2deg)", "zIndex": "3" }} />
-        </div>
+        <Mascote nome={revealed ? "revelada" : "dormindo"} largura={250} className="fim__mascote" />
         {!ended && (
           <div className="rv-counter" style={{ "margin": "6px 0 18px" }}>
             <Odo value={0} padText />
@@ -59,10 +57,10 @@ export function ConvidadoFim({ taken = 27, ended, revealed, remainingMs = 13 * 3
           </div>
         )}
         <h1 className="rv-title-lg">
-          {ended ? "A câmera fechou" : "Seu filme acabou"}
+          {ended ? "A câmera fechou" : "Acabou o filme"}
         </h1>
         <p className="rv-body muted" style={{ "margin": "12px 0 0", "maxWidth": "300px" }}>
-          {body ?? `Suas ${taken} fotos estão no laboratório. Quando todas forem reveladas, você recebe um aviso e elas aparecem na Festa.`}
+          {body ?? suasFotos(taken, "está guardada no filme. Quando revelar, você recebe um aviso e ela aparece na Festa.", "estão guardadas no filme. Quando todas forem reveladas, você recebe um aviso e elas aparecem na Festa.")}
         </p>
         <div className="grow" />
         {!revealed && ms > 0 && (
@@ -104,7 +102,6 @@ export function ConvidadoFim({ taken = 27, ended, revealed, remainingMs = 13 * 3
           : <button type="button" className="rv-btn rv-btn--block" aria-disabled="true">Ver a Festa quando revelar</button>}
       </div>
       <div className="home-ind" />
-      <div className="grain" />
       {children}
     </div>
     </>

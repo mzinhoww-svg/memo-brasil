@@ -6,13 +6,13 @@ import { PackSwitch, type PackSwitchProps } from "../PackSwitch";
 import { PlanCards } from "../PlanCards";
 import { WizardSheet } from "../WizardSheet";
 
-export interface PlanView { code: string; tier: string; price: string; lines: [string, string]; gold?: boolean }
+export interface PlanView { code: string; tier: string; price: string; lines: [string, string] }
 export const PLANS_REF: PlanView[] = [
   { code: "gratis", tier: "Grátis", price: "Grátis", lines: ["10 convidados", "10 poses cada"] },
   { code: "festa", tier: "Festa", price: "R$ 29", lines: ["30 convidados", "24 poses cada"] },
   { code: "celebracao", tier: "Celebração", price: "R$ 89", lines: ["100 convidados", "24 poses cada"] },
   { code: "casamento", tier: "Casamento", price: "R$ 189", lines: ["250 convidados", "36 poses cada"] },
-  { code: "grande", tier: "Grande", price: "R$ 349", lines: ["500 convidados", "poses livres"], gold: true },
+  { code: "grande", tier: "Grande", price: "R$ 349", lines: ["500 convidados", "poses livres"] },
 ];
 
 export interface CameraPublicarProps {
@@ -28,7 +28,7 @@ export interface CameraPublicarProps {
 }
 
 export function CameraPublicar({
-  image = "/revela/ref/cam-casamento.webp", wrapLabel = "Casamento", posesLabel = "27 por pessoa", revealLabel = "dom, 12:00",
+  image = "/revela/ref/camera-casamento.webp", wrapLabel = "Casamento", posesLabel = "27 por pessoa", revealLabel = "dom, 12:00",
   plans = PLANS_REF, selected = "casamento", payNote = "Pix ou cartão, sem sair do app", next = "Continuar · R$ 189", busy, error, pack, legal, codeNotice, onSelect, onBack, onNext,
 }: CameraPublicarProps = {}) {
   return (
@@ -36,7 +36,7 @@ export function CameraPublicar({
       caption={plans.length ? "Pague uma vez por evento. Sem assinatura." : "Grátis até 10 convidados. Para mais gente, escolha o tamanho no painel."} onBack={onBack} onNext={onNext} next={next} busy={busy}
       foot={(legal || codeNotice) && (
       <>
-      {codeNotice && <p className="rv-caption center" role="status" data-testid="aviso-codigo" style={{ margin: "0 0 6px", color: "var(--revela-text)" }}>{codeNotice}</p>}
+      {codeNotice && <p className="rv-caption center" role="status" data-testid="aviso-codigo" style={{ margin: "0 0 6px", color: "var(--acao)" }}>{codeNotice}</p>}
       {legal && <p className="rv-caption center" data-testid="aviso-aceite" style={{ margin: "0" }}>
         {"Ao continuar, você aceita os "}
         <Link href={legal.termsHref} className="link" target="_blank">Termos de Uso</Link>

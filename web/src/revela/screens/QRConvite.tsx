@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Carousel } from "../Carousel";
 import { BackButton, PainelFoot, QrSvg, ScreenFoot, svgProps, useEmbedded } from "../painel-ui";
+import { Simbolo } from "@/components/revela/Simbolo";
 
 export interface QRConviteProps {
   name?: string;
@@ -26,7 +27,7 @@ export interface QRConviteProps {
 }
 
 export const QR_CONVITE_REF = {
-  name: "Ana & Leo", date: "14 de março de 2027", stamp: "REVELA DOM 12:00",
+  name: "Ana & Leo", date: "14 de março de 2027", stamp: "Revela dom, 12:00",
   copy: "Aponte a câmera do celular para o código, pegue a câmera do casamento e fotografe a festa pelo seu olhar. Você tem 27 poses.",
 };
 
@@ -40,26 +41,22 @@ function TableCard({ name, date, copy, stamp, qr, square, withQr }: TableCardPro
           <div style={{ "font": "400 2.125rem/2.25rem var(--font-display)" }}>
             {name}
           </div>
-          <div style={{ "font": "400 0.8125rem/1.125rem var(--font-sans)", "color": "var(--k-5c5048)", "marginTop": "4px" }}>
+          <div style={{ "font": "400 0.8125rem/1.125rem var(--font-sans)", "color": "var(--paper-ink)", "marginTop": "4px" }}>
             {date}
           </div>
         </div>
-        {withQr ? <QrSvg size={96} modules={qr} /> : <span style={{ "width": "96px", "height": "96px", "flex": "none" }} aria-hidden="true" />}
+        {withQr ? <QrSvg size={116} modules={qr} /> : <span style={{ "width": "116px", "height": "116px", "flex": "none" }} aria-hidden="true" />}
       </div>
       <div className="tc-rule" />
       <p className="tc-copy">
         {copy}
       </p>
       <div className="tc-foot">
-        <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="16" fill="var(--on-paper)" />
-          <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
-          <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
-        </svg>
+        <Simbolo tamanho={20} />
         <span style={{ "font": "400 0.875rem/1 var(--font-display)" }}>
           revela
         </span>
-        <span className="rv-stamp" style={{ "marginLeft": "auto", "color": "var(--carimbo-on-paper)", "textShadow": "none", "fontSize": "0.75rem" }}>
+        <span className="rv-stamp" style={{ "marginLeft": "auto", "color": "var(--paper-ink)", "fontSize": "0.75rem" }}>
           {stamp}
         </span>
       </div>

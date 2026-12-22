@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { createViaWizard, switchPerson } from "./helpers";
+import { obturadorApertado } from "./marca/corte";
 
 /**
  * Câmera descartável com fila de envio: o obturador libera logo depois de cada disparo, a prévia da última pose aparece
@@ -75,4 +76,15 @@ test("rede cai no envio: a câmera continua, avisa a fila e envia sozinha quando
   await expect(page.locator(".rv-counter b")).toHaveText("4");
   await page.goto(`/e/${code}/voce`);
   await expect(page.getByText("1 de 5", { exact: true })).toBeVisible();
+});
+
+test("obturador redondo e com folga nas larguras de celular", async ({ page }) => {
+  const { code } = await createViaWizard(page, { title: "Obturador", reveal: "desligada", shots: "10" });
+  await switchPerson(page, code, "Ana");
+  await page.goto(`/e/${code}/postar`);
+  await expect(page.getByRole("button", { name: "Tirar foto" })).toBeEnabled({ timeout: 15_000 });
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 740 });
+    expect(await obturadorApertado(page), `${width}px`).toEqual([]);
+  }
 });

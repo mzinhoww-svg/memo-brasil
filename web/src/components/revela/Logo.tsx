@@ -1,20 +1,12 @@
-/* Logos oficiais do Revela 2.0. Mínimos do brandkit: símbolo 24px, lockup 88px de largura. */
-const FILES = {
-  wordmark: { file: "revela-wordmark-paper.svg", ratio: 2802 / 804, min: 88 },
-  selo: { file: "revela-mark.svg", ratio: 1, min: 24 },
-  lockup: { file: "revela-lockup-dark.svg", ratio: 221.4 / 64, min: 88 },
-  "icone-app": { file: "revela-app-icon.svg", ratio: 1, min: 32 },
-} as const;
+import { Simbolo, type CorDoSimbolo } from "./Simbolo";
 
-export type LogoVariant = keyof typeof FILES;
-
-/** `size` = largura (wordmark e lockup) ou lado (demais). Valores abaixo do mínimo são elevados ao mínimo. */
-export function Logo({ variant = "wordmark", size, className }: { variant?: LogoVariant; size?: number; className?: string }) {
-  const f = FILES[variant];
-  const w = Math.max(f.min, size ?? (variant === "wordmark" || variant === "lockup" ? 132 : 40));
-  const h = Math.round(w / f.ratio);
+/** Marca completa: símbolo e "revela" em Dela. `tamanho` é o lado do símbolo (mínimo 24 px); a palavra acompanha, e os dois crescem juntos com a letra do aparelho. */
+export function Logo({ tamanho = 40, cor, className = "" }: { tamanho?: number; cor?: CorDoSimbolo; className?: string }) {
+  const lado = Math.max(24, tamanho);
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className={className} src={`/revela/logos/${f.file}`} alt="Revela" width={w} height={h} />
+    <span className={`rv-marca ${className}`.trim()} style={{ fontSize: `min(${(lado * 0.675) / 16}rem, 17vw)` }}>
+      <Simbolo tamanho={"1.4815em"} cor={cor} />
+      <span>revela</span>
+    </span>
   );
 }

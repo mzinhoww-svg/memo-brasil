@@ -41,6 +41,8 @@ const ref = (name: string) => new DOMParser().parseFromString(readFileSync(resol
 function sig(el: Element, out: string[] = [], depth = 0): string[] {
   const tag = el.tagName.toLowerCase();
   if (tag === "input" || tag === "style" || tag === "script" || el.hasAttribute("data-rsp")) return out; // data-rsp: peças só do app responsivo (botão de menu, fundo da gaveta)
+  if (el.classList.contains("grain")) return out; // camada de grão: só no HTML de referência, a marca nova tirou
+  if (el.classList.contains("rv-marca")) { out.push(`${"  ".repeat(depth)}svg`, `${"  ".repeat(depth)}svg`); return out; } // marca nova: no HTML de referência eram dois <svg>, símbolo e nome
   const cls = [...el.classList].filter((c) => !FILTER_UX.has(c)).sort().join(".");
   out.push(`${"  ".repeat(depth)}${tag}${cls ? "." + cls : ""}`);
   if (tag === "svg" || tag === "textarea") return out;

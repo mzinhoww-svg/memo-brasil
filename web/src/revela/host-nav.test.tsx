@@ -13,11 +13,11 @@ const tabNames = () => screen.getAllByRole("link").map((a) => a.getAttribute("ar
 describe("anfitrião dentro da área do convidado", () => {
   it("o convidado vê só Feed, Minhas e Você", () => {
     wrap(false, <GuestTabs code="ABC123" current="feed" />, true);
-    expect(tabNames()).toEqual(["Feed", "Fotos", "Você"]);
+    expect(tabNames()).toEqual(["Festa", "Fotos", "Você"]);
   });
   it("evento rolando: botão central de câmera com duas abas de cada lado", () => {
     wrap(false, <GuestTabs code="ABC123" current="feed" />);
-    expect(tabNames()).toEqual(["Feed", "Fotos", "Abrir câmera", "Agenda", "Você"]);
+    expect(tabNames()).toEqual(["Festa", "Fotos", "Abrir câmera", "Agenda", "Você"]);
     expect(screen.getByRole("link", { name: "Agenda" }).getAttribute("href")).toBe("/e/ABC123/programacao");
     expect(screen.getByRole("link", { name: "Abrir câmera" }).getAttribute("href")).toBe("/e/ABC123/postar");
   });
@@ -32,7 +32,7 @@ describe("anfitrião dentro da área do convidado", () => {
   });
   it("anfitrião com o evento rolando: Você e Painel do lado direito do botão", () => {
     wrap(true, <GuestTabs code="ABC123" current="feed" />);
-    expect(tabNames()).toEqual(["Feed", "Fotos", "Abrir câmera", "Você", "Painel do evento"]);
+    expect(tabNames()).toEqual(["Festa", "Fotos", "Abrir câmera", "Você", "Painel do evento"]);
   });
   it("fora do layout do convidado (telas de desenho) não quebra e não mostra Painel", () => {
     render(<GuestTabs current="voce" />);

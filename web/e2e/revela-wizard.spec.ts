@@ -18,7 +18,7 @@ test("assistente Revela: os passos com as telas do desenho (contador de 7), e a 
   // 2 · Nome do evento: prévia da embalagem, chips e campo real (sem teclado desenhado)
   await expect(page.getByRole("heading", { name: "Nome do evento" })).toBeVisible();
   await expect(page.getByText("2/7")).toBeVisible();
-  await expect(page.getByAltText("Embalagem com o nome do evento")).toHaveAttribute("src", "/revela/ref/label-casamento.jpg");
+  await expect(page.getByAltText("Embalagem com o nome do evento")).toHaveAttribute("src", "/revela/ref/rotulo-casamento.jpg");
   await expect(page.getByText("espaço", { exact: true })).toHaveCount(0);
   await next();
   await expect(page.getByText(/^Escolha o nome do evento\./)).toBeVisible(); // vazio: não avança

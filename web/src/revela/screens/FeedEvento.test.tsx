@@ -14,10 +14,10 @@ describe("cartão do feed fluido", () => {
     expect(print.style.zIndex).toBe("1");
     expect(print.style.cursor).toBe("pointer");
   });
-  it("legenda, véu e ações continuam no cartão", () => {
-    const { container } = render(<FeedPost post={{ ...FEED_REF_POSTS[0], veiled: true }} />);
+  it("legenda e ações continuam no cartão", () => {
+    const { container } = render(<FeedPost post={FEED_REF_POSTS[0]} />);
     expect(container.querySelector(".rv-print__cap")).not.toBeNull();
-    expect(container.querySelector(".rvm-lock")).not.toBeNull();
+    expect(container.querySelector(".rvm-lock")).toBeNull();
     for (const n of ["Curtir", "Comentar", "Compartilhar", "Baixar", "Mais"]) expect(screen.getByRole("button", { name: n })).toBeInTheDocument();
   });
   it("com rolagem, o feed reserva a barra de abas pela classe (sem 92px inline)", () => {

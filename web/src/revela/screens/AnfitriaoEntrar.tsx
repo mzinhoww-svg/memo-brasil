@@ -1,10 +1,11 @@
 "use client";
 /*
  * Entrada do anfitrião: WhatsApp primeiro, Google como segunda opção. Estrutura dominante: um campo só (o número) e um passo de espera.
- * Moldura de sempre (DESIGN.md 6.1): sobrelinha em carimbo, título em Gloock com ponto final, uma linha de apoio.
+ * Moldura de sempre (DESIGN.md 6.1): sobrelinha em carimbo, título em Dela com ponto final, uma linha de apoio.
  * O código vai DA pessoa para o Revela (mensagem pronta no WhatsApp), então a espera é só o tempo de ela tocar em enviar.
  */
 import type { FormEvent } from "react";
+import { CamVao } from "@/components/revela/CamRecorte";
 import { GoogleButton } from "@/components/revela/GoogleButton";
 
 const CHECK = (
@@ -141,7 +142,7 @@ export function AnfitriaoEntrar({ view = DEMO, whatsapp = true, onGoogle, onPhon
             </label>
           </>
         )}
-        <div className="grow" />
+        <CamVao wrap="festa" />
         {whatsapp && (
           <button type="submit" className="rv-btn rv-btn--block rv-btn--primary login-wa-btn" aria-disabled={v.busy || undefined}>
             {WA}{v.busy ? "Preparando…" : "Continuar no WhatsApp"}

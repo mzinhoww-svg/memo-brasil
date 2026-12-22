@@ -1,5 +1,6 @@
 "use client";
 /* Feed-comentarios.html (24e): mesmo markup da referência; dados reais por props (padrão = desenho). */
+import { usePrendeFoco } from "@/components/revela/usePrendeFoco";
 import { popHeart } from "@/lib/motion/use-moments";
 import { FeedPost, FEED_REF_POSTS, type FeedPostData } from "./FeedEvento";
 
@@ -40,6 +41,8 @@ export interface FeedComentariosProps {
   sending?: boolean;
   /** mensagem de erro/estado da folha (ex.: "As fotos ainda não foram rereveladas") */
   message?: string;
+  /** A lista já chegou: vazia de verdade, e não só carregando. */
+  empty?: boolean;
   onClose?: () => void;
   onLike?: (id: string) => void;
   onReply?: (id: string) => void;
@@ -47,24 +50,26 @@ export interface FeedComentariosProps {
   onDelete?: (id: string) => void;
 }
 
-export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0], count = 14, comments = COMMENTS_REF, meAvatar = "B", placeholder = "Comente como Bia", value, onChange, onSend, sending, message, onClose, onLike, onReply, onReport, onDelete }: FeedComentariosProps = {}) {
+export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0], count = 14, comments = COMMENTS_REF, meAvatar = "B", placeholder = "Comente como Bia", value, onChange, onSend, sending, message, empty, onClose, onLike, onReply, onReport, onDelete }: FeedComentariosProps = {}) {
+  const folha = usePrendeFoco<HTMLDivElement>(onClose);
   const act = (fn?: () => void) => fn && { role: "button" as const, tabIndex: 0, style: { cursor: "pointer" }, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } };
   return (
     <>
-    <div className="scr sheet-scr">
-      <div className="safe" style={{ paddingBottom: "0", overflow: "hidden", opacity: ".35" }} onClick={onClose}>
+    <div className="scr sheet-scr" onClick={(e) => { if (e.target === e.currentTarget) onClose?.(); }}>
+      <div className="safe" style={{ paddingBottom: "0", overflow: "hidden" }} inert>
         <div className="row between">
           <h1 className="rv-display" style={{ fontSize: "2.125rem" }}>{title}</h1>
         </div>
         <FeedPost post={post} />
       </div>
-      <div className="sheet-full" style={{ top: "150px" }} role={onClose ? "dialog" : undefined} aria-label={onClose ? "Comentários" : undefined}>
-        <div className="rv-sheet__grab" {...act(onClose)} />
+      <div ref={folha} tabIndex={-1} className="sheet-full" style={{ top: "150px" }} role={onClose ? "dialog" : undefined} aria-modal={onClose ? true : undefined} aria-label={onClose ? "Comentários" : undefined}>
+        <div className="rv-sheet__grab" aria-label={onClose ? "Fechar comentários" : undefined} {...act(onClose)} />
         <div className="row between" style={{ margin: "8px 0 4px" }}>
           <h2 className="rv-title">Comentários</h2>
           <span className="rv-stamp" style={{ fontSize: "0.8125rem" }}>{count}</span>
         </div>
         <div className="cmts" style={onChange ? { overflowY: "auto", flex: "1 1 auto", minHeight: 0 } : undefined}>
+          {empty && comments.length === 0 && <p className="cmts-vazio">Nenhum comentário ainda.<br />Escreva o primeiro.</p>}
           {comments.map((c) => (
             <div key={c.id} className="cmt">
               <span className="avatar avatar--sm">{c.avatar}</span>
@@ -91,10 +96,10 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
         {message && <p className="rv-caption" role="alert" style={{ margin: "0 0 8px" }}>{message}</p>}
         <form className="cmt-in" onSubmit={(e) => { e.preventDefault(); onSend?.(); }}>
           <span className="avatar avatar--sm">{meAvatar}</span>
-          <label className="rv-field rv-field--focus" style={{ flex: "1", height: "48px" }}>
+          <label className="rv-field" style={{ flex: "1", height: "48px" }}>
             {onChange ? <input value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label="Comentário" maxLength={280} autoComplete="off" /> : <input defaultValue={placeholder} aria-label="Comentário" />}
           </label>
-          <button type="submit" className="rv-icon-btn" style={{ background: "var(--revela)", color: "var(--on-revela)" }} aria-label="Enviar" disabled={Boolean(onChange) && (sending || !(value ?? "").trim())}>
+          <button type="submit" className="rv-icon-btn" style={{ background: "var(--acao)", color: "var(--sobre-acao)" }} aria-label="Enviar" disabled={Boolean(onChange) && (sending || !(value ?? "").trim())}>
             <svg {...svg}>
               <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />
             </svg>
@@ -102,7 +107,6 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
         </form>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

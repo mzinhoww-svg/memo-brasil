@@ -44,6 +44,14 @@ for (const [route, button, tela] of SCREENS) {
     expect(text).toContain("<svg");
     expect(text).not.toMatch(/<(text|image)/);
 
+    const marca = await download(page, "PNG com o símbolo do Revela");
+    expect(marca.name).toBe("qr-ana-e-rui-revela.png");
+    const c = decodePng(marca.bytes);
+    expect([c.png.width, c.png.height]).toEqual([2048, 2048]);
+    const meio = (1024 * 2048 + 1024) * 4;
+    expect([...c.png.data.subarray(meio, meio + 3)]).not.toEqual([255, 255, 255]);
+    expect(c.text).toBe(url);
+
     const white = await download(page, "PNG 2048 px, fundo branco");
     expect(white.name).toBe("qr-ana-e-rui.png");
     const w = decodePng(white.bytes);

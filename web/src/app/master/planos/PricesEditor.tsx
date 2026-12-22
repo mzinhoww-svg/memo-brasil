@@ -22,10 +22,10 @@ export function previewOf(plans: PlanRow[], env: Env): { plans: PreviewPlan[]; c
   const idx = Math.max(0, visible.findIndex((p) => p.code === chosen?.code));
   const total = visible.length * PLAN_W + Math.max(0, visible.length - 1) * GAP;
   return {
-    plans: visible.map((p, i) => ({
+    plans: visible.map((p) => ({
       code: p.code, tier: p.name, price: p.isFree ? "Grátis" : money(p.priceCents),
       note: [p.maxGuests == null ? "convidados sem limite" : `${p.maxGuests} convidados`, p.maxShots == null ? "poses livres" : `${p.maxShots} poses cada`],
-      on: p.code === chosen?.code, gold: !p.isFree && i === visible.length - 1 && visible.length > 2,
+      on: p.code === chosen?.code,
     })),
     cta: chosen ? `Continuar${chosen.isFree ? "" : ` · ${money(chosen.priceCents)}`}` : "Continuar",
     shift: Math.max(0, Math.min(idx * (PLAN_W + GAP) - 162, total - VIEW)),

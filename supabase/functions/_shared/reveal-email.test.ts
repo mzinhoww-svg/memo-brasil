@@ -14,6 +14,12 @@ describe("reveal-email", () => {
     expect(m.html).not.toContain("Ana & Leo <3");
     expect(m.text).toContain("Não quer mais receber?");
   });
+  it("usa as cores da marca e a letra do sistema, sem imagem externa", () => {
+    const { html } = buildRevealEmail(row, cfg.appUrl);
+    expect(html).toContain('bgcolor="#FF5B2E"');
+    expect(html).not.toMatch(/#(0E0C0B|FF4D1F|F6EFE6|1A0700)|Georgia|<img|<link/i);
+    expect(new Set(html.match(/#[0-9A-F]{6}\b/gi))).toEqual(new Set(["#ECEEF1", "#0B0C0F", "#FFFFFF", "#FF5B2E", "#4A4F59"]));
+  });
   it("modo console só registra, sem rede", async () => {
     const log = vi.fn(); const fetchFn = vi.fn();
     expect(await sendRevealEmail(row, { ...cfg, log, fetchFn: fetchFn as never })).toBeNull();

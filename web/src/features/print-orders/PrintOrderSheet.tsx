@@ -104,7 +104,7 @@ export function PrintOrderSheet({ eventId, eventTitle, photos, urls, onClose, on
                 const on = d.photoIds.includes(p.id);
                 return (
                   <button key={p.id} type="button" aria-pressed={on} aria-label={`Foto de ${p.authorName}`} onClick={() => toggle(p.id)}
-                    style={{ padding: 0, border: 0, borderRadius: "var(--radius-md)", overflow: "hidden", aspectRatio: "1", background: "var(--surface-2)", outline: on ? "3px solid var(--revela)" : "none", outlineOffset: "-3px", cursor: "pointer" }}>
+                    style={{ padding: 0, border: 0, borderRadius: "var(--radius-md)", overflow: "hidden", aspectRatio: "1", background: "var(--surface-2)", outline: on ? "3px solid var(--selecao)" : "none", outlineOffset: "-3px", cursor: "pointer" }}>
                     {urls[p.id] && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={urls[p.id]} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: on ? 1 : 0.85 }} />

@@ -1,5 +1,6 @@
 "use client";
 /* Convidado-codigo.html (20c) e Convidado-codigo-erro.html (20h): uma só tela, com a mesma árvore e as mesmas classes. */
+import { CamVao } from "@/components/revela/CamRecorte";
 import type { ChangeEvent, FormEvent, ClipboardEvent } from "react";
 
 export interface ConvidadoCodigoProps {
@@ -8,12 +9,14 @@ export interface ConvidadoCodigoProps {
   /** 20h: o código não abre nenhuma festa. */
   error?: boolean;
   busy?: boolean;
+  /** Chegou por "Tenho um convite" (`#codigo`): o campo ganha moldura. */
+  destaque?: boolean;
   onChange?: (raw: string) => void;
   onSubmit?: () => void;
   onBack?: () => void;
 }
 
-export function ConvidadoCodigo({ code = "TX5EV", error = false, busy = false, onChange, onSubmit, onBack }: ConvidadoCodigoProps = {}) {
+export function ConvidadoCodigo({ code = "TX5EV", error = false, busy = false, destaque = false, onChange, onSubmit, onBack }: ConvidadoCodigoProps = {}) {
   const chars = code.slice(0, 8).split("");
   const full = chars.length === 8;
   const boxes = Array.from({ length: 8 }, (_, i) => chars[i] ?? " ");
@@ -36,7 +39,7 @@ export function ConvidadoCodigo({ code = "TX5EV", error = false, busy = false, o
         <p className="rv-body muted" style={{ "margin": "10px 0 28px" }}>
           Sem QR por perto? O código está no convite impresso, embaixo do QR.
         </p>
-        <div className={`otp otp--code${error ? " otp--err" : ""}`} style={{ position: "relative" }}>
+        <div id="codigo" className={`otp otp--code${error ? " otp--err" : ""}${destaque ? " otp--destaque" : ""}`} style={{ position: "relative" }}>
           {boxes.map((c, i) => (
             <span key={i} className={error ? undefined : i === on && !full ? "on" : ""}>{c}</span>
           ))}
@@ -71,13 +74,13 @@ export function ConvidadoCodigo({ code = "TX5EV", error = false, busy = false, o
             São 8 letras e números. Não tem 0, O, 1 nem I.
           </p>
         )}
-        <div className="grow" />
+        <CamVao wrap="festa" />
         {error ? (
           <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={() => onChange?.("")}>
             Tentar de novo
           </button>
         ) : (
-          <button type="submit" className="rv-btn rv-btn--block" aria-disabled={!ready} style={{ ...(ready ? { background: "var(--revela)", color: "var(--on-revela)" } : {}) }}>
+          <button type="submit" className="rv-btn rv-btn--block" aria-disabled={!ready} style={{ ...(ready ? { background: "var(--acao)", color: "var(--sobre-acao)" } : {}) }}>
             Entrar no evento
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
@@ -86,7 +89,6 @@ export function ConvidadoCodigo({ code = "TX5EV", error = false, busy = false, o
         )}
       </form>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

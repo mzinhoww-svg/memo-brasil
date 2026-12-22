@@ -20,7 +20,7 @@ export interface CameraPrint {
 
 type Txt = { x: number; y: number; size: number; family: "display" | "sans" | "stamp"; weight?: number; anchor?: "start" | "end"; ls?: number; color: string; text: string; maxWidth: number; blend?: boolean };
 
-const posesText = (p: number | null | undefined) => (p === null ? "poses livres" : `${p ?? 27} poses`);
+const posesText = (p: number | null | undefined) => (p === null ? "poses livres" : `${p ?? 27} ${p === 1 ? "pose" : "poses"}`);
 const upper = (s: string) => s.toLocaleUpperCase("pt-BR");
 
 function texts(wrap: Wrap, p: CameraPrint): Txt[] {
@@ -58,11 +58,23 @@ function localMatrix(h: number[][], x: number, y: number): string {
 }
 
 const FAMILY = { display: "var(--font-display)", sans: "var(--font-sans)", stamp: "var(--font-stamp)" } as const;
-const CHAR_W = { display: 0.5, sans: 0.52, stamp: 0.6 } as const;
+const CHAR_W = { display: 0.64, sans: 0.52, stamp: 0.6 } as const;
+/** Maiúscula da Dela Gothic One é bem mais larga que a minúscula. */
+const CAIXA_ALTA = 0.8;
+/** Quanto a letra do título pode diminuir antes de começar a ser espremida. */
+const MENOR_CORPO = 0.6;
+
+function largura(t: Txt): number {
+  const altas = t.family === "display" ? [...t.text].filter((c) => c !== c.toLocaleLowerCase("pt-BR")).length : 0;
+  return ((t.text.length - altas) * CHAR_W[t.family] + altas * CAIXA_ALTA) * t.size + (t.ls ?? 0) * t.text.length;
+}
+
+/** Nome comprido encolhe por igual: a Dela espremida perde o desenho. */
+const caber = (t: Txt): Txt => (t.family === "display" ? { ...t, size: Math.round(t.size * Math.min(1, Math.max(MENOR_CORPO, t.maxWidth / largura(t)))) } : t);
 
 export function CameraStage({ wrap, size = 640, priority = false, label, className, print }: { wrap?: CameraStyle | null; size?: 360 | 640 | 960; priority?: boolean; label?: string; className?: string; print?: CameraPrint }) {
   const w = wrapOf(wrap);
-  const base = `/revela/3d/cam-${w}`;
+  const base = `/revela/3d/camera-${w}`;
   const h = (HOMOGRAPHY as Record<Wrap, number[][]>)[w];
   return (
     <div className={`rvl-stagebox ${className ?? ""}`} data-wrap={w}>
@@ -82,8 +94,8 @@ export function CameraStage({ wrap, size = 640, priority = false, label, classNa
           />
         </picture>
         <svg className="rvl-stagebox__print" viewBox="0 0 1200 1200" aria-hidden="true" focusable="false">
-          {texts(w, print ?? {}).map((t, k) => {
-            const est = t.text.length * t.size * CHAR_W[t.family] + (t.ls ?? 0) * t.text.length;
+          {texts(w, print ?? {}).map(caber).map((t, k) => {
+            const est = largura(t);
             return (
               <text key={k} transform={localMatrix(h, t.x, t.y)} textAnchor={t.anchor ?? "start"}
                 style={{ fill: t.color, fontFamily: FAMILY[t.family], fontSize: t.size, fontWeight: t.weight ?? 400, letterSpacing: t.ls ?? 0, mixBlendMode: t.blend ? "multiply" : "normal" }}

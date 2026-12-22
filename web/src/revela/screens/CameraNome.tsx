@@ -40,10 +40,12 @@ export function CameraNome({ wrap = "casamento", name = "Ana & Leo", suggestions
           {Array.from({ length: 7 }, (_, i) => <i key={i} className={`rv-seg${i < 2 ? " on" : ""}`} data-on={i < 2} />)}
         </div>
         <div className="namepreview">
-          <img src={`/revela/ref/label-${wrap}.jpg`} alt="Embalagem com o nome do evento" />
+          <img src={`/revela/ref/rotulo-${wrap}.jpg`} alt="Embalagem com o nome do evento" />
+          {/* o rótulo de casamento traz um casal de exemplo impresso: o nome digitado entra no lugar dele */}
+          {wrap === "casamento" && <span className="namepreview__casal" aria-hidden="true"><b>{name.trim() || "Nome do evento"}</b></span>}
           <span className="namepreview__band" aria-hidden="true" style={{ background: BAND[wrap].bg, color: BAND[wrap].ink }}>{name.trim() || "Nome do evento"}</span>
         </div>
-        <label className="rv-field rv-field--focus" style={{ marginTop: "14px" }}>
+        <label className="rv-field" style={{ marginTop: "14px" }}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 20h4L19 9l-4-4L4 16z" />
           </svg>
@@ -172,7 +174,6 @@ export function CameraNome({ wrap = "casamento", name = "Ana & Leo", suggestions
           </div>
         )}
       </div>
-      <div className="grain" />
     </div>
     </>
   );

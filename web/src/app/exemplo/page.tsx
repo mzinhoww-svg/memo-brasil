@@ -8,7 +8,7 @@ import { createExampleParty, type ExampleParty } from "@/features/demo/example";
 import { renderPhoto } from "@/features/photos/capture";
 
 /** Cenas do kit (geradas por `scripts/gen-revela-assets.mjs`): fotos de quem já está na festa e imagem do disparo sem câmera. */
-const SCENES = ["pista", "aliancas", "bolo", "brinde", "baloes", "bolo-natural", "camera"] as const;
+const SCENES = ["pista", "aliancas", "bolo", "brinde", "baloes", "bolo-natural", "maquina"] as const;
 const scene = (i: number, w: 360 | 720 = 720) => `/revela/exemplo/sc-${SCENES[((i % SCENES.length) + SCENES.length) % SCENES.length]}-${w}.webp`;
 
 const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -122,7 +122,7 @@ export default function Exemplo() {
             <div className="row between">
               <div>
                 <div className="rv-stamp" style={{ fontSize: "0.75rem" }} data-testid="selo-exemplo">Exemplo · nada é salvo</div>
-                <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "36px", marginTop: "4px" }}>{title}</h1>
+                <h1 className="rv-display" style={{ fontSize: "2.125rem", lineHeight: "1.06", marginTop: "4px" }}>{title}</h1>
               </div>
               <button className="rv-icon-btn" aria-label="Voltar para a câmera" onClick={() => setView("camera")}>
                 <svg {...svg}><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3" /></svg>
@@ -150,7 +150,6 @@ export default function Exemplo() {
               <p className="rv-caption center">Grátis até 10 convidados. Sem cartão.</p>
             </div>
           </div>
-          <div className="grain" />
         </div>
       </main>
     );
@@ -159,14 +158,14 @@ export default function Exemplo() {
   // Convidado-camera: visor, contador, disparo e rolo
   return (
     <main>
-      <div className="scr camscr">
+      <div className="scr camscr sobre-tinta">
         <div className="vf">
           <img src={scene(0)} alt="" style={{ display: camera === "ligada" ? "none" : "block" }} />
           <video ref={video} playsInline muted aria-label="Câmera ao vivo" style={{ width: "100%", height: "100%", objectFit: "cover", display: camera === "ligada" ? "block" : "none" }} />
           <div className="vf-top">
             <Link href="/" className="glass" aria-label="Sair"><svg {...svg}><path d="M6 6l12 12M18 6L6 18" /></svg></Link>
             <h1 className="vf-title">{title}</h1>
-            <span data-testid="selo-exemplo" className="rv-stamp" style={{ fontSize: "0.625rem", color: "var(--paper)", maxWidth: "80px", textAlign: "right" }}>Exemplo · nada é salvo</span>
+            <span data-testid="selo-exemplo" className="exemplo-selo">Exemplo · nada é salvo</span>
           </div>
           {message && (
             <div role="status" style={{ position: "absolute", left: "24px", right: "24px", bottom: "90px", display: "grid", gap: "10px", justifyItems: "center", textAlign: "center", padding: "12px 14px", borderRadius: "var(--radius-md)", background: "var(--shade)", color: "var(--paper)", font: "500 0.875rem/1.1875rem var(--font-sans)" }}>
@@ -179,8 +178,7 @@ export default function Exemplo() {
           )}
           <div className="vf-corners"><i /><i /><i /><i /></div>
         </div>
-        <div className="body body--casamento">
-          <div className="body-shade" />
+        <div className="body">
           <div className="body-row">
             <div className="rv-counter" aria-live="polite">
               <b>{left}</b>
@@ -199,7 +197,6 @@ export default function Exemplo() {
             <Link href="/criar" className="rv-btn rv-btn--primary" style={{ minHeight: "44px" }}>Criar meu evento grátis</Link>
           </div>
         </div>
-        <div className="grain" />
       </div>
     </main>
   );

@@ -63,7 +63,7 @@ export default function AvisoEmail() {
       <FeedEmail
         subject={`Revelou: as fotos de ${event.title}`} from={`Revela <avisos@revela.app> · ${day} ${hhmm(at, event.timezone)}`}
         greeting={`Revelou, ${firstName(user.name)}.`}
-        body={`${revealText(event.title, counts.total, counts.mine, "no feed").replace(`de ${event.title}`, `do ${kind}`)} Curta, comente e baixe as que quiser.`}
+        body={`${revealText(event.title, counts.total, counts.mine, "na festa").replace(`de ${event.title}`, `do ${kind}`)} Curta, comente e baixe as que quiser.`}
         prints={picks.filter((p) => urls[p.id]).map((p) => ({ src: urls[p.id] }))}
         backHref={feed} onBack={back} openHref={feed} onOptOut={cloud ? () => void leave() : undefined}
       />
@@ -78,7 +78,7 @@ export default function AvisoEmail() {
           <p className="app-p" role="status">{note ?? ""}</p>
           <Button block disabled={!cloud || busy || (!email.trim() && !mine?.email)} onClick={() => void save()}>{email.trim() ? "Salvar e-mail" : "Remover e-mail"}</Button>
           {cloud && mine?.email && <Button variant="secundario" block disabled={busy} onClick={() => void leave()}>Não quero mais avisos</Button>}
-          <Button variant="texto" block onClick={() => { setOpen(false); router.push(feed); }}>Voltar ao feed</Button>
+          <Button variant="texto" block onClick={() => { setOpen(false); router.push(feed); }}>Voltar à Festa</Button>
         </Sheet>
       )}
     </>

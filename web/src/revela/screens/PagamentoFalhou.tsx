@@ -1,12 +1,19 @@
 "use client";
 /* Gerado de design-system/revela/html/Pagamento-falhou.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
 import { useRef } from "react";
+import { Icon } from "@/components/revela/Icon";
 import { stampSlam } from "@/lib/motion/revela-motion";
 import { useMomentOnce } from "@/lib/motion/use-moments";
 
 export interface PagamentoFalhouProps { title?: string; message?: string; stamp?: string; primary?: string; secondary?: string | null; onClose?: () => void; onPrimary?: () => void; onSecondary?: () => void }
 
-export function PagamentoFalhou({ title = "O banco recusou", message = "O cartão final 4417 não foi aprovado. Nada foi cobrado. Tente com Pix ou com outro cartão.", stamp = "RECUSADO", primary = "Pagar com Pix", secondary = "Usar outro cartão", onClose, onPrimary, onSecondary }: PagamentoFalhouProps = {}) {
+/** O ícone segue o que o botão diz; "Voltar aos planos" ou "Tentar de novo" não são Pix nem cartão. */
+function IconeDe({ texto }: { texto: string }) {
+  const nome = /pix/i.test(texto) ? "pix" : /cartão/i.test(texto) ? "cartao" : undefined;
+  return nome ? <Icon name={nome} decorative size={18} /> : null;
+}
+
+export function PagamentoFalhou({ title = "O banco recusou", message = "O cartão final 4417 não foi aprovado. Nada foi cobrado. Tente com Pix ou com outro cartão.", stamp = "Recusado", primary = "Pagar com Pix", secondary = "Usar outro cartão", onClose, onPrimary, onSecondary }: PagamentoFalhouProps = {}) {
   const mark = useRef<HTMLSpanElement>(null);
   const paper = useRef<HTMLDivElement>(null);
   // recusado ou expirado: o carimbo bate no papel (sem confete)
@@ -23,8 +30,8 @@ export function PagamentoFalhou({ title = "O banco recusou", message = "O cartã
           </button>
           <span />
         </div>
-        <div className="failviz">
-          <div ref={paper} className="rv-print rv-print--back" style={{ "position": "absolute", "left": "40px", "top": "20px", "width": "170px", "height": "215px", "rotate": "-6deg", "zIndex": "1" }} />
+        <div className="failviz failviz--cartao">
+          <div ref={paper} className="failcard" aria-hidden="true"><i /><i /><i /></div>
           <span className="failstamp-pos">
             <span ref={mark} className="rv-stamp failstamp" data-testid="carimbo-falha" style={{ visibility: "hidden" }}>
               {stamp}
@@ -40,22 +47,16 @@ export function PagamentoFalhou({ title = "O banco recusou", message = "O cartã
         <div className="grow" />
         <div className="stack" style={{ "alignSelf": "stretch" }}>
           <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onPrimary}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 2.5l3.6 3.6-3.6 3.6-3.6-3.6zM12 14.3l3.6 3.6-3.6 3.6-3.6-3.6zM2.5 12l3.6-3.6 3.6 3.6-3.6 3.6zM14.3 12l3.6-3.6 3.6 3.6-3.6 3.6z" />
-            </svg>
+            <IconeDe texto={primary} />
             {primary}
           </button>
           {secondary && <button type="button" className="rv-btn rv-btn--block" onClick={onSecondary}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
-              <path d="M2.5 10h19M6 15h4" />
-            </svg>
+            <IconeDe texto={secondary} />
             {secondary}
           </button>}
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

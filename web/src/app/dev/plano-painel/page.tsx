@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Superficie } from "@/components/revela/Superficie";
 import { devToolsEnabled } from "@/lib/dev-tools";
 import { PlanoPainelHarness } from "./harness";
 
@@ -13,5 +14,5 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
  */
 export default function DevPlanoPainel() {
   if (!devToolsEnabled() || process.env.VERCEL_ENV === "production") notFound();
-  return <Suspense fallback={null}><PlanoPainelHarness /></Suspense>;
+  return <Superficie tipo="anfitriao"><Suspense fallback={null}><PlanoPainelHarness /></Suspense></Superficie>;
 }

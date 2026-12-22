@@ -1,4 +1,5 @@
 /* Gerado de design-system/revela/html/Convidado-qr.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
+import { Simbolo } from "@/components/revela/Simbolo";
 export function ConvidadoQr() {
   return (
     <>
@@ -24,11 +25,7 @@ export function ConvidadoQr() {
           </div>
         </div>
         <div className="qchip">
-          <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="var(--surface-1)" />
-            <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
-            <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
-          </svg>
+          <Simbolo tamanho={36} />
           <div style={{ "flex": "1" }}>
             <b>
               {"Ana & Leo"}
@@ -43,7 +40,6 @@ export function ConvidadoQr() {
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

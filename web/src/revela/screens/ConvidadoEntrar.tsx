@@ -7,13 +7,15 @@ import type { CameraStyle } from "@/domain/options";
 export interface ConvidadoEntrarProps {
   title?: string;
   wrap?: CameraStyle;
-  /** Carimbo de data, ex.: "SÁB 14 MAR 2027". */
+  /** Carimbo de data, ex.: "Sáb, 14 mar 2027". */
   stamp?: string;
   /** Data impressa na embalagem da câmera. */
   printDate?: string;
   /** Poses por pessoa; `null` = livre. */
   poses?: number | null;
   welcome?: string;
+  /** Quem vê as fotos e quando (o padrão vale para evento com revelação por vir). */
+  visibilidade?: string;
   name?: string;
   /** WhatsApp opcional para o aviso da revelação (no lugar do e-mail) */
   phone?: string;
@@ -40,7 +42,7 @@ const PHONE = (
 );
 
 export function ConvidadoEntrar({
-  title = "Ana & Leo", wrap = "casamento", stamp = "SÁB 14 MAR 2027", printDate, poses = 27, welcome, name = "Bia Moraes", phone = "",
+  title = "Ana & Leo", wrap = "casamento", stamp = "Sáb, 14 mar 2027", printDate, poses = 27, welcome, visibilidade = "Ninguém vê as fotos antes da revelação.", name = "Bia Moraes", phone = "",
   nameError, phoneError, phoneHelp, showPhone = true, busy, inside, cta, extra, onName, onPhone, onSubmit,
 }: ConvidadoEntrarProps = {}) {
   const [focus, setFocus] = useState<"name" | "phone" | null>("name");
@@ -57,11 +59,11 @@ export function ConvidadoEntrar({
           <span style={{ "width": "44px" }} />
         </div>
         <div style={{ "display": "flex", "justifyContent": "center", "margin": "4px 0 0" }}>
-          <div style={{ "width": "220px", "margin": "-38px 0 -40px", "transform": "scale(1.62)", "filter": "drop-shadow(0 11px 9px var(--k-000000aa))" }}>
+          <div style={{ "width": "220px", "margin": "-38px 0 -40px", "transform": "scale(1.62)", "filter": "drop-shadow(0 11px 9px var(--sombra-objeto))" }}>
             <CameraStage wrap={wrap} size={640} priority print={{ name: title, poses, date: printDate }} />
           </div>
         </div>
-        <h1 className="rv-display" style={{ "fontSize": "2.75rem", "lineHeight": "46px", "textAlign": "center", "marginTop": "4px", "overflowWrap": "anywhere", "position": "relative", "zIndex": "1" }}>
+        <h1 className="rv-display" style={{ "fontSize": "2.75rem", "lineHeight": "1.06", "textAlign": "center", "marginTop": "4px", "overflowWrap": "anywhere", "position": "relative", "zIndex": "1" }}>
           {title}
         </h1>
         {welcome && <p className="rv-body muted" data-testid="mensagem-evento" style={{ "margin": "8px 0 0", "textAlign": "center" }}>{welcome}</p>}
@@ -75,7 +77,7 @@ export function ConvidadoEntrar({
             </span>
           </div>
           <p>
-            Foi o que o anfitrião liberou para você. Ninguém vê as fotos antes da revelação.
+            Foi o que o anfitrião liberou para você. {visibilidade}
           </p>
         </div>
         {inside !== undefined ? (
@@ -101,7 +103,7 @@ export function ConvidadoEntrar({
             </>}
           </>
         )}
-        {extra}
+        {extra && <div className="entrar-extra">{extra}</div>}
         <div className="grow" />
         {inside !== undefined ? cta : (
           <button type="submit" className="rv-btn rv-btn--block rv-btn--primary" disabled={busy} aria-busy={busy || undefined}>
@@ -115,7 +117,6 @@ export function ConvidadoEntrar({
         )}
       </form>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

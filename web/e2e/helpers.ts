@@ -151,12 +151,13 @@ export async function createViaWizard(page: Page, opts: { title?: string; reveal
   return { code, id };
 }
 
+/** Com revelação a foto vai para "o filme"; sem revelação, ou depois dela, para "a Festa". */
 export async function postViaFile(page: Page, code: string, moment = "O sim") {
   await page.goto(`/e/${code}/postar`);
   await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
   await page.getByRole("button", { name: moment, exact: true }).click();
-  await page.getByRole("button", { name: "Mandar para o laboratório", exact: true }).click();
-  await expect(page.getByText("Foi para o laboratório")).toBeVisible();
+  await page.getByRole("button", { name: /^Mandar para (o filme|a Festa)$/ }).click();
+  await expect(page.getByText(/^Foi para (o filme|a Festa)$/)).toBeVisible();
 }
 
 export async function switchPerson(page: Page, code: string, name: string) {

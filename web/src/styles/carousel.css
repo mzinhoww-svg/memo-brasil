@@ -9,7 +9,7 @@
   scrollbar-width: none; -webkit-overflow-scrolling: touch; position: relative;
 }
 .cx-track::-webkit-scrollbar { display: none; }
-.cx-track:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--radius-md); }
+.cx-track:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; border-radius: var(--radius-md); }
 .cx-track > * { flex: none; scroll-snap-align: center; scroll-snap-stop: always; }
 .cx-track--free > * { scroll-snap-stop: normal; }
 /* slide de largura cheia com o conteúdo centrado (cartões do QR) */
@@ -20,21 +20,23 @@
 .cx-dot { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
 .cx-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--surface-3); transition: background .15s, transform .15s; }
 .cx-dot[aria-current="true"]::before { background: var(--ink); transform: scale(1.25); }
-.cx-dot:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.cx-dot:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; }
 @media (prefers-reduced-motion: reduce) { .cx-dot::before { transition: none; } }
 
 /* seletor de planos (src/revela/PlanCards.tsx) */
 .cx--plans .cx-track { gap: 8px; padding-block: 2px; }
-.cx--plans .cx-track > .rv-plan { width: 112px; cursor: pointer; }
+.cx--plans .cx-track > .rv-plan { width: max-content; min-width: 112px; cursor: pointer; }
 .cx--plans .rv-plan__price { font-size: 1.5rem; }
-.cx--plans .rv-plan:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-/* setas dos planos: só com mouse (no toque o gesto basta), sobrepostas ao trilho para não ocupar altura no assistente */
-.cx--plans .cx-controls { display: none; position: absolute; inset: 0; margin: 0; padding-inline: 2px; justify-content: space-between; pointer-events: none; }
-.cx--plans .cx-arrow { pointer-events: auto; border-radius: 50%; box-shadow: 0 2px 8px var(--k-00000080); }
+.cx--plans .rv-plan:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* setas dos planos: só com mouse (no toque o gesto basta), abaixo do trilho para não cobrir preço nem nome */
+.cx--plans .cx-controls { display: none; margin-top: var(--space-2); gap: var(--space-2); }
 @media (hover: hover) and (pointer: fine) { .cx--plans .cx-controls { display: flex; } }
 
 /* cartões de mesa do QR (src/revela/screens/QRConvite.tsx) */
+/* folga embaixo para a sombra do cartão não ser cortada pela rolagem */
+.cx-track:has(> .cx-slide) { padding-bottom: 60px; margin-bottom: -44px; }
+.cx-controls { position: relative; }
 .cx-slide .tablecard { width: min(330px, 100%); }
 /* palco do carrossel de cartões: ocupa o espaço que sobra e centraliza; no quadro do painel (.pf) o conteúdo manda na altura, sem virar o espaçador de 16px do .grow */
 .qr-stage { flex: 1 0 auto; display: flex; align-items: center; min-width: 0; padding-block: var(--space-4); }
-.cx-ratio { position: relative; z-index: 4; width: auto; min-width: 44px; padding: 0 var(--space-3); gap: 6px; font: 600 0.8125rem/1 var(--font-sans); }
+.cx-ratio { position: relative; z-index: 4; width: auto; border-radius: var(--radius-pill); min-width: 44px; padding: 0 var(--space-3); gap: 6px; font: 600 0.8125rem/1 var(--font-sans); }

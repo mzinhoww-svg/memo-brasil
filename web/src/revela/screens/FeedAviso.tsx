@@ -1,7 +1,8 @@
 "use client";
 /* Feed-aviso.html (24b): mesmo markup da referência; dados reais por props (padrão = desenho). */
+import { Simbolo } from "@/components/revela/Simbolo";
 export interface FeedAvisoProps {
-  /** "DOM 15 MAR" */
+  /** "Dom, 15 mar" */
   stamp?: string;
   /** hora do aparelho, "12:00" */
   time?: string;
@@ -12,24 +13,20 @@ export interface FeedAvisoProps {
   onOpen?: () => void;
 }
 
-export function FeedAviso({ stamp = "DOM 15 MAR", time = "12:00", body = "As 418 fotos de Ana & Leo estão na Festa. 27 são suas.", background = "/revela/ref/sc-pista.jpg", onOpen }: FeedAvisoProps = {}) {
+export function FeedAviso({ stamp = "Dom, 15 mar", time = "12:00", body = "As 418 fotos de Ana & Leo estão na Festa. 27 são suas.", background = "/revela/ref/sc-pista.jpg", onOpen }: FeedAvisoProps = {}) {
   const tap = onOpen && { role: "button" as const, tabIndex: 0, "aria-label": "Abrir a notificação: Revelou!", style: { cursor: "pointer" }, onClick: onOpen, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); } } };
   return (
     <>
     <div className="scr camscr">
       <div className="vf vf--full">
         <img src={background} alt="" />
-        <div className="vfdim" style={{ background: "var(--k-0e0c0bd9)" }} />
+        <div className="vfdim" style={{ background: "var(--scrim)" }} />
       </div>
       <div className="lockscr">
         <div className="rv-stamp">{stamp}</div>
         <div className="lk-time">{time}</div>
         <div className="lk-note" {...tap}>
-          <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="var(--surface-1)" />
-            <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
-            <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
-          </svg>
+          <Simbolo tamanho={40} />
           <div>
             <div className="lk-h">
               <b>Revela</b>
@@ -41,7 +38,6 @@ export function FeedAviso({ stamp = "DOM 15 MAR", time = "12:00", body = "As 418
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

@@ -23,7 +23,7 @@ export interface ConvidadoLotadoProps {
   onRetry?: () => void;
 }
 
-export function ConvidadoLotado({ title = "30 anos do Rafa", wrap = "festa", stamp = "SÁB 14 MAR 2027", capacity = 30, closed, poses = 27, body, closeHref, homeHref = "/", onClose, onRetry }: ConvidadoLotadoProps = {}) {
+export function ConvidadoLotado({ title = "30 anos do Rafa", wrap = "festa", stamp = "Sáb, 14 mar 2027", capacity = 30, closed, poses = 27, body, closeHref, homeHref = "/", onClose, onRetry }: ConvidadoLotadoProps = {}) {
   const x = (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       <path d="M6 6l12 12M18 6L6 18" />
@@ -69,7 +69,6 @@ export function ConvidadoLotado({ title = "30 anos do Rafa", wrap = "festa", sta
         )}
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

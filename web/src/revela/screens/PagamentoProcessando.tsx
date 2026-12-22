@@ -1,7 +1,7 @@
 /* Gerado de design-system/revela/html/Pagamento-processando.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
 export interface PagamentoProcessandoProps { cam?: string; onClose?: () => void }
 
-export function PagamentoProcessando({ cam = "/revela/ref/cam-casamento.webp", onClose }: PagamentoProcessandoProps = {}) {
+export function PagamentoProcessando({ cam = "/revela/ref/camera-casamento.webp", onClose }: PagamentoProcessandoProps = {}) {
   return (
     <>
     <div className="scr">
@@ -20,7 +20,7 @@ export function PagamentoProcessando({ cam = "/revela/ref/cam-casamento.webp", o
           </div>
         </div>
         <p className="rv-stamp">
-          REVELANDO O PAGAMENTO
+          Confirmando o pagamento
         </p>
         <h1 className="rv-title-lg" style={{ "marginTop": "10px" }}>
           Confirmando com o banco
@@ -39,7 +39,6 @@ export function PagamentoProcessando({ cam = "/revela/ref/cam-casamento.webp", o
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

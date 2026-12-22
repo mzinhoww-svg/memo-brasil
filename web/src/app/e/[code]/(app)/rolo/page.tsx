@@ -12,7 +12,7 @@ import { useRollPicker } from "@/features/photos/roll-picker";
 import { momentName } from "@/domain/moments";
 import { ConvidadoPostar, type RoloEnvio } from "@/revela/screens/ConvidadoPostar";
 
-/** 23d · Enviar do rolo: as fotos escolhidas no aparelho, com o mesmo filme, vão direto para o laboratório. */
+/** 23d · Enviar do rolo: as fotos escolhidas no aparelho, com o mesmo filme, vão direto para o filme. */
 export default function Rolo() {
   const router = useRouter();
   const { repos, now: clock } = useApp();

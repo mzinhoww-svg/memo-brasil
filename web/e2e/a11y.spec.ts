@@ -41,6 +41,8 @@ for (const width of [390, 1280]) {
     for (let passo = 1; passo <= 7; passo++) {
       await page.getByText(`${passo}/7`, { exact: true }).waitFor();
       await page.evaluate(() => document.fonts.ready);
+      // a troca de passo entra com fade de 200 a 300 ms: mede a tela parada, não um quadro no meio da entrada
+      await page.waitForFunction(() => document.getAnimations().every((x) => x.playState !== "running" || x.effect?.getTiming().iterations === Infinity));
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       for (const v of r.violations) problems.push(`passo ${passo} [${v.impact}] ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
       if (passo === 2) await page.getByLabel("Nome do evento").fill("Axe");

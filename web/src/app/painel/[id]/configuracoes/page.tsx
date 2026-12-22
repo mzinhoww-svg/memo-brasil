@@ -86,7 +86,7 @@ export default function Configuracoes() {
     <>
       <AnfitriaoAjustes
         name={event.title}
-        cam={`/revela/3d/cam-${wrapOf(event.cameraStyle)}-640.webp`}
+        cam={`/revela/3d/camera-${wrapOf(event.cameraStyle)}-640.webp`}
         plan={`${planName} · ${event.capacity === null ? "convidados sem limite" : `até ${event.capacity} convidados`}`}
         closes={shortWhen(endAt(event), event.timezone)}
         reveals={reveals}
@@ -122,7 +122,7 @@ export default function Configuracoes() {
             <div className="app-stack-sm">
               <span className="rv-group-label">Mudar o fim para daqui a</span>
               <Chips label="Mudar o fim">
-                {EXTEND.map((h) => <Chip key={h} variant="filtro" onClick={() => setConfirm(h)}>{h === 1 ? "1 hora" : h === 24 ? "1 dia" : `${h} horas`}</Chip>)}
+                {EXTEND.map((h) => <Chip key={h} onClick={() => setConfirm(h)}>{h === 1 ? "1 hora" : h === 24 ? "1 dia" : `${h} horas`}</Chip>)}
               </Chips>
             </div>
           )}

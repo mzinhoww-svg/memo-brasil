@@ -17,7 +17,7 @@ export function WrapPicker({ value, onChange, disabled }: { value: CameraStyle |
           className="rvl-wrap"
           onClick={() => onChange(w)}
         >
-          <span className="rvl-wrap__sw" aria-hidden="true" style={{ backgroundImage: `url(/revela/embalagens/wrap-${w}.webp)` }} />
+          <span className="rvl-wrap__sw" aria-hidden="true" style={{ backgroundImage: `url(/revela/embalagens/capa-${w}.webp)` }} />
           {WRAP_INFO[w].label}
         </button>
       ))}

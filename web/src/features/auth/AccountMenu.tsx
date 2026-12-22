@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Sheet } from "@/components/revela";
+import { Sheet } from "@/components/revela/Sheet";
 import { useApp } from "@/features/app/provider";
 import { visibleEmail } from "@/features/whatsapp/technical-email";
 
@@ -48,7 +48,7 @@ export function AccountMenu() {
           <div className="row" style={{ gap: "14px", marginBottom: "8px" }}>
             <span className="avatar" aria-hidden="true">{name.slice(0, 1).toUpperCase()}</span>
             <div>
-              <b style={{ font: "400 1.25rem/1.5rem var(--font-display)" }}>{name}</b>
+              <b style={{ font: "700 1.125rem/1.5rem var(--font-sans)" }}>{name}</b>
               {email && <div className="rv-caption" data-testid="conta-email">{email}</div>}
             </div>
           </div>

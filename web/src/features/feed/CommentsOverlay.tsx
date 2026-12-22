@@ -87,10 +87,11 @@ export function CommentsOverlay({ api, photoId, post, title, me, now, onClose, o
   }
 
   if (report) {
+    const alvo = list?.find((c) => c.id === report.id);
     return (
       <Overlay label="Denunciar comentário">
         <FeedDenunciar
-          title={title} heading="Denunciar este comentário" caption="Só os anfitriões veem a denúncia. Quem comentou não sabe quem foi."
+          title={title} alvo={alvo ? <blockquote className="denuncia__fala"><b>{firstName(alvo.authorName)}</b><p>{alvo.body}</p></blockquote> : null} heading="Denunciar este comentário" caption="Só os anfitriões veem a denúncia. Quem comentou não sabe quem foi."
           reasons={DENUNCIA_MOTIVOS_COMENTARIO} selected={report.reason} onSelect={(i) => setReport({ ...report, reason: i })}
           onBack={() => setReport(undefined)} onSubmit={report.sent ? () => setReport(undefined) : () => void sendReport()}
           cta={report.sent ? "Fechar" : report.busy ? "Enviando…" : "Enviar denúncia"} disabled={report.busy}
@@ -105,7 +106,7 @@ export function CommentsOverlay({ api, photoId, post, title, me, now, onClose, o
         title={title} post={post} count={list?.length ?? 0} meAvatar={initialOf(me)} placeholder={`Comente como ${firstName(me)}`}
         comments={(list ?? []).map((c) => ({ id: c.id, avatar: initialOf(c.authorName), name: firstName(c.authorName), ago: commentAgo(c.createdAt, now), text: c.body, likes: c.likes, liked: c.likedByMe, mine: c.mine }))}
         value={text} onChange={setText} onSend={() => void send()} sending={sending} message={message ?? (text.length > COMMENT_MAX ? commentFailureText("invalid") : undefined)}
-        onClose={onClose} onLike={(id) => void like(id)}
+        empty={list?.length === 0 && !message} onClose={onClose} onLike={(id) => void like(id)}
         onReply={(id) => { const c = list?.find((x) => x.id === id); if (c) setText((t) => (t.startsWith(`@${firstName(c.authorName)} `) ? t : `@${firstName(c.authorName)} ${t}`)); }}
         onReport={(id) => setReport({ id, sent: false, busy: false, reason: 0 })} onDelete={(id) => void remove(id)}
       />

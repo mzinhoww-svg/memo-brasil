@@ -1,6 +1,6 @@
 "use client";
 /* Gerado de design-system/revela/html/Convidado-postar.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
-/** `enviando`: subindo agora · `ok`: já está no laboratório · `erro`: não subiu (dá para tentar de novo) */
+/** `enviando`: subindo agora · `ok`: já está no filme · `erro`: não subiu (dá para tentar de novo) */
 export type RoloEnvio = "fila" | "enviando" | "ok" | "erro";
 export interface RoloItem { src: string; on: boolean; state?: RoloEnvio }
 export interface RoloProps {
@@ -20,7 +20,7 @@ export interface RoloProps {
   onSend?: () => void;
   onClose?: () => void;
 }
-const DEFAULT_ITEMS: RoloItem[] = ["sc-brinde", "sc-bolo-natural", "sc-baloes", "sc-pista", "sc-camera", "sc-aliancas", "sc-bolo", "sc-pista", "sc-brinde"].map((n, i) => ({ src: `/revela/ref/${n}.jpg`, on: i === 0 || i === 2 || i === 8 }));
+const DEFAULT_ITEMS: RoloItem[] = ["sc-brinde", "sc-bolo-natural", "sc-baloes", "sc-pista", "sc-maquina", "sc-aliancas", "sc-bolo", "sc-pista", "sc-brinde"].map((n, i) => ({ src: `/revela/ref/${n}.jpg`, on: i === 0 || i === 2 || i === 8 }));
 
 export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEMS, busy = false, sendLabel, status, done = false, onToggle, onSend, onClose }: RoloProps = {}) {
   const n = items.filter((x) => x.on).length;
@@ -35,7 +35,7 @@ export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEM
               Do rolo da câmera
             </h1>
             <p className="rv-caption" style={{ "marginTop": "4px" }}>
-              {perPerson === null ? "O anfitrião liberou fotos sem limite por pessoa." : `O anfitrião liberou até ${perPerson} fotos por pessoa.`}
+              {perPerson === null ? "O anfitrião liberou fotos sem limite por pessoa." : `O anfitrião liberou até ${perPerson} ${perPerson === 1 ? "foto" : "fotos"} por pessoa.`}
             </p>
           </div>
           <div className="row" style={{ gap: "8px", alignItems: "center" }}>
@@ -81,7 +81,6 @@ export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEM
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

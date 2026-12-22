@@ -62,7 +62,7 @@ export function CvRetrospectiva({ stamp, headline, tiles, bars, shooters, back, 
               <div key={s.name} className="cv-row" style={{ cursor: "default" }}>
                 <span className="cv-avatar" aria-hidden="true">{s.avatar}</span>
                 <span className="cv-row__text">{s.name}</span>
-                <span className="cv-rank" aria-label={s.total ? `${s.n} de ${s.total} poses` : `${s.n} fotos`}>{s.n}{s.total ? <small>/{s.total}</small> : null}</span>
+                <span className="cv-rank" aria-label={s.total ? `${s.n} de ${s.total} poses` : `${s.n} ${s.n === 1 ? "foto" : "fotos"}`}>{s.n}{s.total ? <small>/{s.total}</small> : null}</span>
               </div>
             ))}
           </div>

@@ -31,7 +31,7 @@ export function PagamentoCartao({ amount = "R$ 189", values = CARD_REF, busy, er
         <div className="ccard">
           <div className="row between">
             <span className="ccard-chip" />
-            <span className="rv-stamp" style={{ "color": "var(--carimbo)", "textShadow": "none", "fontSize": "0.75rem" }}>
+            <span className="rv-stamp" style={{ "color": "inherit" }}>
               {amount}
             </span>
           </div>
@@ -40,14 +40,14 @@ export function PagamentoCartao({ amount = "R$ 189", values = CARD_REF, busy, er
           </div>
           <div className="row between">
             <span>
-              {values.holder.toUpperCase()}
+              {values.holder}
             </span>
             <span>
               {values.exp}
             </span>
           </div>
         </div>
-        <label className="rv-field rv-field--focus" style={{ "marginTop": "18px" }}>
+        <label className="rv-field" style={{ "marginTop": "18px" }}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
             <path d="M2.5 10h19M6 15h4" />
@@ -90,7 +90,6 @@ export function PagamentoCartao({ amount = "R$ 189", values = CARD_REF, busy, er
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

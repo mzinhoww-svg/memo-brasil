@@ -31,7 +31,7 @@ test("manifest e ícones", async ({ request, page }) => {
     const w = b.readUInt32BE(16), h = b.readUInt32BE(20);
     icons.push({ src: i.src, declared: i.sizes, purpose: i.purpose, status: r.status(), actual: `${w}x${h}`, bytes: b.length, ct: r.headers()["content-type"] });
   }
-  const apple = await request.get("/pwa/apple-touch-icon.png");
+  const apple = await request.get("/pwa/revela-apple-180.png");
   const ab = await apple.body();
   await page.goto("/");
   const links = await page.evaluate(() => ({ manifest: document.querySelector("link[rel=manifest]")?.getAttribute("href"), themeColors: [...document.querySelectorAll("meta[name=theme-color]")].map((m) => m.getAttribute("content") + "|" + m.getAttribute("media")), apple: document.querySelector("link[rel=apple-touch-icon]")?.getAttribute("href"), viewport: document.querySelector("meta[name=viewport]")?.getAttribute("content") }));
@@ -112,8 +112,8 @@ test("service worker: registro, cache, offline", async ({ browser }) => {
   await page.goto(`/e/${code}/postar`); await page.waitForTimeout(500);
   await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
   await page.getByRole("button", { name: "O sim", exact: true }).click();
-  await page.getByRole("button", { name: "Mandar para o laboratório", exact: true }).click();
-  const posted = await page.getByText("Foi para o laboratório").isVisible({ timeout: 8000 }).catch(() => false);
+  await page.getByRole("button", { name: "Mandar para a Festa", exact: true }).click();
+  const posted = await page.getByText("Foi para a Festa").isVisible({ timeout: 8000 }).catch(() => false);
   res.postOffline = { posted };
   await page.screenshot({ path: path.join(SHOTS, "a2-pwa-offline-postado-390-dia.png") });
   await page.goto(`/e/${code}/agora`); await page.waitForTimeout(800);

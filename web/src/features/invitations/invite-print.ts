@@ -1,8 +1,5 @@
 import type { MemoEvent } from "@/domain/event";
 import { computeRevealStatus } from "@/domain/reveal";
-import { PALETTES } from "@/lib/event-theme";
-import { contrastRatio } from "@/lib/event-theme/contrast";
-import { qrDarkColor } from "@/lib/event-theme/spec";
 import { plural } from "@/lib/plural";
 import { siteOrigin } from "@/lib/site";
 import { inviteUrl } from "./links";
@@ -20,13 +17,7 @@ export interface PrintInvite {
   altAddress: string;
   /** Conteúdo do QR: a URL canônica do convite (`/e/<código>`), que é o mesmo destino de digitar o código em /entrar. */
   qrText: string;
-  /** Cor do QR (≥ 7:1 sobre branco) e do destaque (≥ 4,5:1), da identidade do evento quando legível. */
-  qrColor: string;
-  accent: string;
 }
-
-const INK = "#1C1917";
-const HEX = /^#[0-9A-Fa-f]{6}$/;
 
 /** Data e hora da revelação no fuso do evento, por extenso para papel ("sábado, 25 de outubro, às 22h"). Nada de "hoje"/"amanhã": o convite é impresso antes. */
 export function revealPhrase(at: number, tz: string): string {
@@ -37,17 +28,13 @@ export function revealPhrase(at: number, tz: string): string {
   return `${g("weekday")}, ${Number(g("day"))} de ${g("month")}, às ${m === "00" ? `${h}h` : `${h}h${m}`}`;
 }
 
-function accentFor(e: Pick<MemoEvent, "theme" | "palette">): string {
-  const c = e.theme?.colors.profundo ?? PALETTES[e.palette]?.dia.profundo;
-  return c && HEX.test(c) && contrastRatio(c, "#FFFFFF") >= 4.5 ? c.toUpperCase() : INK;
-}
-
 export function printInvite(e: MemoEvent, now: number, origin: string = siteOrigin()): PrintInvite {
   const shots = e.shotsPerPerson === null ? "Fotos sem limite por pessoa." : `Cada pessoa tem ${e.shotsPerPerson} ${plural(e.shotsPerPerson, "foto", "fotos")}.`;
   const status = computeRevealStatus(e, now);
   let reveal: string;
   if (!e.everyoneSeesAll) reveal = `As fotos ficam com ${e.hostName}.`;
-  else if (status === "desativada" || status === "revelada") reveal = "As fotos aparecem para todos na hora.";
+  else if (status === "desativada") reveal = "As fotos aparecem para todos na hora.";
+  else if (status === "revelada") reveal = "As fotos já foram reveladas.";
   else if (e.revealAt === null) reveal = "As fotos aparecem para todos quando a festa terminar.";
   else {
     const when = revealPhrase(e.revealAt, e.timezone);
@@ -64,7 +51,5 @@ export function printInvite(e: MemoEvent, now: number, origin: string = siteOrig
     code: e.code,
     altAddress: `${host}/entrar`,
     qrText: inviteUrl(origin, e.code),
-    qrColor: qrDarkColor(e.theme),
-    accent: accentFor(e),
   };
 }

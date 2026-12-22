@@ -18,13 +18,13 @@ function SmartAlbumTab({ eventId, href, on }: { eventId: string; href: string; o
   );
 }
 
-/** Barra de abas do convidado (Feed / Minhas / Você): `nav.tabs` de Convidado-laboratorio.html, com links reais. */
+/** Barra de abas do convidado (Festa / Fotos / Você): `nav.tabs` de Convidado-laboratorio.html, com links reais. */
 export function GuestTabs({ code, current }: { code?: string; current: TabId }) {
   const href = (p: string) => (code ? `/e/${code}/${p}` : "#");
   const host = useHostNav();
   const guest = useGuestOptional();
   const tab = (id: TabId) => `rv-tab rv-press${current === id ? " rv-tab--on" : ""}`;
-  // evento rolando: botão central de câmera, laranja e em destaque; terminou o evento, a barra volta ao desenho normal
+  // evento rolando: botão central de câmera em destaque; terminou o evento, a barra volta ao desenho normal
   const live = guest ? eventStatus(guest.event, guest.now) === "ativo" : false;
   const voce = (
     <Link href={href("voce")} className={tab("voce")} aria-current={current === "voce" ? "page" : undefined}>
@@ -49,7 +49,7 @@ export function GuestTabs({ code, current }: { code?: string; current: TabId }) 
       <div className="rv-tabbar">
         <Link href={href("agora")} className={tab("feed")} aria-current={current === "feed" ? "page" : undefined}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 9" /></svg>
-          <span>Feed</span>
+          <span>Festa</span>
         </Link>
         <Link href={href("minhas")} data-tab="minhas" className={tab("minhas")} aria-current={current === "minhas" ? "page" : undefined}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" /><circle cx="12" cy="13" r="4" /></svg>

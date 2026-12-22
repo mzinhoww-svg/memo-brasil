@@ -6,6 +6,7 @@ import { useApp } from "@/features/app/provider";
 import {
   loadPending, LoginWhatsappError, loginWhatsappAvailable, maskBrPhone, normalizeBrPhone, parseWaLink, pollLogin, savePending, startLogin, type Pending,
 } from "@/features/auth/login-whatsapp";
+import { safeNextPath } from "@/features/auth/safe-next";
 import { AnfitriaoEntrar, type AnfitriaoEntrarView } from "@/revela/screens/AnfitriaoEntrar";
 
 const POLL_MS = 2500;
@@ -16,7 +17,7 @@ function waitingView(p: Pending): AnfitriaoEntrarView {
 
 /** Destino seguro depois de entrar: só caminho interno. */
 function safeNext(raw: string | null): string {
-  return raw && raw.startsWith("/") && !raw.startsWith("//") ? raw : "/eventos";
+  return raw && safeNextPath(raw) === raw ? raw : "/eventos";
 }
 
 /**

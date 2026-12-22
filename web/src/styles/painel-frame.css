@@ -22,9 +22,9 @@
 @media (max-width: 767px) { .pf-tabs-wrap { display: none; } }
 .pf-tabs[data-start="true"] { --pf-fade-start: 28px; }
 .pf-tabs[data-end="true"] { --pf-fade-end: 28px; }
-.pf-tab { flex: none; scroll-snap-align: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); font: 600 0.875rem/1.25rem var(--font-sans); color: var(--ink-muted); text-decoration: none; background: var(--surface-2); }
-.pf-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.pf-tab[aria-current="page"] { background: var(--revela); color: var(--on-revela); font-weight: 700; }
+.pf-tab { flex: none; scroll-snap-align: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); font: 600 0.875rem/1.25rem var(--font-sans); color: var(--ink-muted); text-decoration: none; background: var(--surface-1); }
+.pf-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pf-tab[aria-current="page"] { background: var(--selecao); color: var(--sobre-selecao); font-weight: 700; }
 
 /* corpo: respiro para a barra do navegador e a área segura do iPhone */
 .pf-body { flex: 1; min-width: 0; padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom)); }
@@ -42,7 +42,7 @@ html:has(.pf) { scroll-padding-top: calc(var(--pf-top, 112px) + var(--space-3));
 .pf .scr .safe { padding: var(--space-4) var(--space-5) 0; min-height: 0; flex: none; }
 .pf .scr .safe > .grow { flex: 1 0 var(--space-4); min-height: var(--space-4); }
 .pf .scr .safe > .a5-stage { flex: 1 0 auto; padding: var(--space-2) 0; } /* o convite manda na altura; não vaza sob o cabeçalho (A4) */
-.pf .scr .home-ind, .pf .scr .grain { display: none; }
+.pf .scr .home-ind { display: none; }
 .pf .sheet-full { position: static; inset: auto; height: auto !important; padding: var(--space-4) var(--space-5) 0; background: transparent; border-radius: 0; box-shadow: none; overflow: visible; }
 .pf .sheet-full > * { flex-shrink: 0; }
 .pf .sheet-full .rv-sheet__grab { display: none; }
@@ -52,15 +52,14 @@ html:has(.pf) { scroll-padding-top: calc(var(--pf-top, 112px) + var(--space-3));
 /* Conteúdo: contagem, filtros e grade de fotos (2 colunas no celular, 3 a partir de 480 px) */
 .cont-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
 .cont-count { margin: 0; font: 700 1.125rem/1.5rem var(--font-sans); color: var(--ink); }
-.cont-status { margin: 0; font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--carimbo); }
 .cont-intro { margin-top: var(--space-1); }
 .cont-filters { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
 .cont-grid { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 @media (min-width: 480px) { .cont-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cont-tile { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
-.cont-media { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.cont-media { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--surface-3); color: var(--ink); cursor: pointer; }
 .cont-media:disabled { cursor: default; }
-.cont-media:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cont-media:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .cont-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cont-skel { position: absolute; inset: 0; border-radius: 0; }
 .cont-tile.off .cont-media img { opacity: .3; filter: grayscale(1); }
@@ -75,7 +74,7 @@ html:has(.pf) { scroll-padding-top: calc(var(--pf-top, 112px) + var(--space-3));
 .cont-more { align-self: center; margin-top: var(--space-3); min-height: 44px; }
 .cont-nomatch { margin-top: var(--space-5); }
 .cont-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-3); margin-top: var(--space-8); padding: 0 var(--space-4); }
-.cont-empty-ico { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--surface-2); color: var(--ink-muted); }
+.cont-empty-ico { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--cartao); color: var(--ink-muted); }
 .cont-empty-ico svg { width: 28px; height: 28px; }
 .cont-tile-skel { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: var(--radius-md); }
 /* visualização grande da foto, na folha */
@@ -87,13 +86,12 @@ html:has(.pf) { scroll-padding-top: calc(var(--pf-top, 112px) + var(--space-3));
 .studio { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-4) var(--space-5) 0; }
 .studio-prev-wrap { gap: var(--space-2); }
 .studio-prev-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
-.studio-prev-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.studio-prev-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .studio-prev-chev { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 160ms linear; margin-right: var(--space-2); }
 .studio-prev-chev[data-open="true"] { transform: rotate(-135deg); }
 .studio-previa[hidden] { display: none; }
 .studio-cartao-corpo { gap: var(--space-2); padding: var(--space-4); }
 .studio-stage { width: 160px; max-width: 100%; margin: 0 auto; }
-.studio-previa .studio-qr { display: none; }
 .studio-acoes { display: flex; flex-direction: column; gap: var(--space-2); }
 
 /* Compartilhar: o link longo se corta com reticências em vez de empurrar o botão Copiar para fora da tela */

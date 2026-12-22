@@ -5,6 +5,12 @@ import Link from "next/link";
 import { Button, LiveIndicator, Logo, ScreenSkeleton } from "@/components/revela";
 import { HostTabs } from "@/revela/HostTabs";
 import { endAt, eventStatus, type MemoEvent } from "@/domain/event";
+import { shortWhen } from "@/features/admin/panel-format";
+import { FaseTag } from "@/components/revela/FaseTag";
+import { computeRevealStatus, faseDe } from "@/domain/reveal";
+import { revealDayTime } from "@/features/invitations/invite-copy";
+import { Mascote } from "@/revela/Mascote";
+import { CamRecorte } from "@/components/revela/CamRecorte";
 import { hhmm } from "@/features/guest/format";
 import { AnfitriaoInicio } from "@/revela/screens/AnfitriaoInicio";
 import { formatDate, useCachedQuery } from "@/features/app/hooks";
@@ -29,10 +35,11 @@ export default function MeusEventos() {
   ).data;
   const nowMs = now();
   const revealText = (e: MemoEvent) => {
-    if (e.revealedAt || (e.revealEnabled && e.revealAt && e.revealAt <= nowMs) || !e.revealEnabled) return "Revelada";
+    if (!e.revealEnabled) return "Fotos na hora";
+    if (e.revealedAt || (e.revealAt && e.revealAt <= nowMs) ) return "Revelada";
     if (!e.revealAt) return "Revela quando acabar";
-    const days = Math.ceil((e.revealAt - nowMs) / 86_400_000);
-    return days <= 0 ? "Revela hoje" : `Revela em ${days} ${days === 1 ? "dia" : "dias"}`;
+    const days = revealDayTime(e.revealAt, e.timezone, nowMs).daysAhead; // dias do calendário da festa, não blocos de 24 h
+    return days <= 0 ? "Revela hoje" : days === 1 ? "Revela amanhã" : `Revela em ${days} dias`;
   };
 
   const row = (e: MemoEvent, host: boolean) => {
@@ -40,12 +47,13 @@ export default function MeusEventos() {
     return (
     <li key={e.id} className="app-card app-card--borda" style={{ listStyle: "none" }}>
       <div className="app-between">
-        {live ? <LiveIndicator /> : <span className="eyebrow app-muted">Encerrado</span>}
+        {live ? <LiveIndicator /> : <span className="app-muted">Encerrado</span>}
         <span className="meta app-muted">{formatDate(e.startAt)}</span>
       </div>
       <span className="titulo-card">{e.title}</span>
+      <FaseTag fase={faseDe(computeRevealStatus(e, nowMs))}>{revealText(e)}</FaseTag>
       <div className="app-row">
-        <Button variant="pequeno" href={`/e/${e.code}/agora`}>Ver no Agora</Button>
+        <Button variant="pequeno" href={`/e/${e.code}/agora`}>Ver a festa</Button>
         {host && <Button variant="pequeno" href={`/painel/${e.id}`}>Painel</Button>}
       </div>
     </li>
@@ -58,6 +66,7 @@ export default function MeusEventos() {
   if (!user || (!organizer && !data?.joined.length)) {
     body = (
       <>
+        <CamRecorte wrap="festa" />
         <p className="corpo app-p app-muted">Entre para ver os eventos que você criou.</p>
         <HostSignInButtons next="/eventos" />
         <Button href="/entrar" variant="texto">Entrar com código</Button>
@@ -73,6 +82,7 @@ export default function MeusEventos() {
   } else if (data && !data.active.length && !data.ended.length && !data.joined.length) {
     body = (
       <>
+        <div className="vazio-mascote"><Mascote nome="festa" largura={330} /></div>
         <p className="corpo app-p app-muted">Você ainda não criou nenhum evento.</p>
         <Button href="/criar" variant="cta" block>Criar meu evento grátis</Button>
       </>
@@ -83,17 +93,18 @@ export default function MeusEventos() {
     const mine = [...data.active, ...data.ended];
     const heroEv = mine[0];
     const heroLive = eventStatus(heroEv, nowMs) === "ativo";
+    const started = nowMs >= heroEv.startAt;
     const endAtMs = endAt(heroEv);
     return (
       <AnfitriaoInicio
         hero={{
-          name: heroEv.title, cam: `/revela/3d/cam-${wrapOf(heroEv.cameraStyle)}-960.webp`, live: heroLive,
-          stamp: heroLive ? `FECHA ${hhmm(endAtMs, heroEv.timezone)}` : "ENCERRADA",
+          name: heroEv.title, wrap: wrapOf(heroEv.cameraStyle), fase: faseDe(computeRevealStatus(heroEv, nowMs)), faseTexto: revealText(heroEv), live: heroLive && started,
+          stamp: heroLive && !started ? shortWhen(heroEv.startAt, heroEv.timezone) : heroLive ? `Fecha ${hhmm(endAtMs, heroEv.timezone)}` : "Encerrada",
           caption: counts ? `${counts.guests} ${counts.guests === 1 ? "convidado entrou" : "convidados entraram"} · ${counts.photos} ${counts.photos === 1 ? "pose tirada" : "poses tiradas"}` : " ",
-          openHref: `/e/${heroEv.code}/agora`, panelHref: `/painel/${heroEv.id}`, qrHref: `/painel/${heroEv.id}/qr`,
+          openHref: `/e/${heroEv.code}/agora`, openLabel: heroLive ? undefined : "Ver a festa", panelHref: `/painel/${heroEv.id}`, qrHref: `/painel/${heroEv.id}/qr`,
           onShare: () => { const url = `${window.location.origin}/e/${heroEv.code}`; if (navigator.share) void navigator.share({ title: heroEv.title, url }).catch(() => undefined); else void navigator.clipboard?.writeText(url); },
         }}
-        shelf={[...mine.slice(1), ...data.joined].map((e) => ({ id: e.id, name: e.title, cam: `/revela/3d/cam-${wrapOf(e.cameraStyle)}-640.webp`, caption: revealText(e), href: e.hostId === user?.id ? `/painel/${e.id}` : `/e/${e.code}/agora` }))}
+        shelf={[...mine.slice(1), ...data.joined].map((e) => ({ id: e.id, name: e.title, wrap: wrapOf(e.cameraStyle), fase: faseDe(computeRevealStatus(e, nowMs)), faseTexto: revealText(e), href: e.hostId === user?.id ? `/painel/${e.id}` : `/e/${e.code}/agora` }))}
       />
     );
   }
@@ -101,10 +112,24 @@ export default function MeusEventos() {
     body = <section className="app-stack-sm"><h2 className="titulo-card app-h1">Festas em que você entrou</h2><ul className="app-stack" style={{ padding: 0, margin: 0 }}>{data.joined.map((e) => row(e, false))}</ul>{organizer && <Button href="/criar" block>Criar meu evento</Button>}</section>;
   }
 
+  // com conta, a casa é a mesma nos três estados (vazia, só convidado, com câmeras): título e abas no lugar de sempre
+  if (user && !failed && organizer) {
+    return (
+      <div className="scr">
+        <div className="safe safe--tabs">
+          <h1 className="rv-title-lg" style={{ fontSize: "1.875rem" }}>Suas câmeras</h1>
+          <div className="app-stack eventos-vazio">{body}</div>
+        </div>
+        <HostTabs current="cameras" />
+        <div className="home-ind" />
+      </div>
+    );
+  }
+
   return (
     <main className="app-col app-col--card app-fluid">
       <div className="app-topbar">
-        <Link href="/" aria-label="Início"><Logo variant="wordmark" size={128} /></Link>
+        <Link href="/" aria-label="revela, início"><Logo tamanho={36} /></Link>
       </div>
       <div className="app-screen">
         <h1 className="titulo-tela app-h1">Meus eventos</h1>

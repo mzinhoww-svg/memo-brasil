@@ -44,7 +44,6 @@ export function WizardSheet({ step, title, caption, children, next = "Próximo",
         </div>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

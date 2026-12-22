@@ -1,0 +1,45 @@
+/* Master (console interno) nas peças comuns: a marca nova não muda o console, então ele guarda aqui as medidas que tinha.
+   `:where()` não pesa: master-mongarde.css continua mandando. Só o que difere de revela.css e revela2.css. */
+.dsk, .mmodal { --cartao: var(--surface-2); }
+:where(.dsk, .mmodal) .rv-stamp { font: 400 0.875rem/1rem var(--font-stamp); letter-spacing: .08em; color: var(--carimbo); text-shadow: 0 0 6px var(--glow-carimbo); }
+:where(.dsk, .mmodal) .rv-btn { height: 56px; min-height: 0; padding: 0 var(--space-6); }
+:where(.dsk, .mmodal) a.rv-btn { text-align: start; }
+:where(.dsk, .mmodal) .rv-btn--text { height: 44px; padding: 0 var(--space-3); }
+:where(.dsk, .mmodal) .rv-btn--sm { height: 44px; padding: 0 var(--space-4); }
+:where(.dsk, .mmodal) .rv-btn[aria-disabled="true"] { background: var(--surface-2); color: var(--ink-faint); }
+:where(.dsk, .mmodal) .rv-icon-btn { border-radius: var(--radius-md); }
+:where(.dsk, .mmodal) .rv-field, :where(.dsk, .mmodal) .rv-field-input { height: 56px; }
+:where(.dsk, .mmodal) .rv-field input { min-height: 0; }
+:where(.dsk, .mmodal) .rv-group { overflow: hidden; }
+:where(.dsk, .mmodal) .rv-toggle { background: var(--surface-3); }
+:where(.dsk, .mmodal) .rv-toggle::after { background: var(--ink-muted); box-shadow: 0 2px 4px var(--shade); }
+:where(.dsk, .mmodal) .rv-toggle--on::after { background: var(--sobre-selecao); }
+:where(.dsk, .mmodal) .rv-plan { background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line); }
+:where(.dsk, .mmodal) .rv-plan--on { background: var(--acao-suave); color: inherit; box-shadow: inset 0 0 0 2px var(--selecao); }
+:where(.dsk, .mmodal) :is(.rv-plan__tier, .rv-plan__note) { color: var(--ink-muted); }
+:where(.dsk, .mmodal) .rv-plan--on .rv-plan__tier { color: var(--acao); }
+:where(.dsk, .mmodal) .chip { min-height: 0; height: 32px; padding: 0 12px; line-height: 1; }
+:where(.dsk, .mmodal) .chip--sm { height: 26px; }
+:where(.dsk, .mmodal) .avatar { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+:where(.dsk, .mmodal) .countdown div { width: 84px; min-width: 0; padding: 10px 0; background: var(--viewfinder); box-shadow: inset 0 2px 6px var(--black-1), inset 0 0 0 1px var(--hl); }
+:where(.dsk, .mmodal) .countdown :is(b, .rvm-odo) { font: 400 2.125rem/2.375rem var(--font-stamp); color: var(--carimbo); text-shadow: 0 0 10px var(--glow-carimbo); }
+:where(.dsk, .mmodal) .paym { background: var(--surface-2); box-shadow: none; }
+:where(.dsk, .mmodal) .seg span, :where(.dsk, .mmodal) .seg a { display: block; min-height: 0; height: 38px; padding: 0; font: 600 0.875rem/2.375rem var(--font-sans); color: var(--ink-muted); }
+:where(.dsk, .mmodal) .bars span { height: 14px; }
+:where(.dsk, .mmodal) .bars--retro small { text-transform: uppercase; height: 14px; }
+:where(.dsk, .mmodal) .area { height: 130px; min-height: 0; }
+:where(.dsk, .mmodal) .rv-toggle--on { background: var(--selecao); }
+:is(.dsk, .mmodal) .rv-plan--on::after { content: none; }
+:where(.dsk, .mmodal) .rv-btn:disabled, :where(.dsk, .mmodal) .rv-btn[aria-busy="true"] { opacity: .6; }
+:where(.dsk, .mmodal) .otp span { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+:where(.dsk, .mmodal) .rv-field { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+:where(.dsk, .mmodal) .rv-field--focus { box-shadow: inset 0 0 0 2px var(--focus); outline: none; }
+:is(.dsk, .mmodal) :is(.rv-field--focus, .rv-field:has(:is(input, textarea):focus-visible), .otp span.on) { outline: none; }
+:is(.dsk, .mmodal) .rv-plan--on .rv-plan__note { color: var(--ink-muted); }
+/* no console a seleção continua só pela cor e pelo peso */
+:is(.dsk, .mmodal) :is(.chip.on, .seg .on, .rv-toggle--on, .rvl-tab, .rv-opt, .rv-chip)::before { content: none; }
+.dsk .chip { gap: normal; }
+:is(.dsk, .mmodal) .seg > :is(span, a) { flex: 1; }
+:is(.dsk, .mmodal) .app-dialog-panel, .mmodal.app-dialog-panel { --cartao: var(--surface-2); background: var(--bg); }
+:is(.dsk, .mmodal) .app-dialog-foot { background: var(--bg); }
+:is(.dsk, .mmodal) .seg > :is(span, a).on { font-weight: 600; }

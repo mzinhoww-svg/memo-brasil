@@ -8,7 +8,7 @@ export interface PagamentoResumoProps {
 }
 
 export function PagamentoResumo({
-  cam = "/revela/ref/cam-casamento.webp", planName = "Casamento", caption = "250 convidados · 36 poses cada", price = "R$ 189", eventName = "Ana & Leo", priceExact = "R$ 189,00",
+  cam = "/revela/ref/camera-casamento.webp", planName = "Casamento", caption = "250 convidados · 36 poses cada", price = "R$ 189", eventName = "Ana & Leo", priceExact = "R$ 189,00",
   method = "pix", cardEnabled = true, askDocument = false, document: doc = "", busy, error, onMethod, onDocument, onBack, onPay,
 }: PagamentoResumoProps = {}) {
   return (
@@ -30,7 +30,7 @@ export function PagamentoResumo({
           <div className="order-cam">
             <img src={cam} alt="" style={{ "width": "96px" }} />
           </div>
-          <div style={{ "flex": "1" }}>
+          <div className="order-info">
             <span className="rv-caption">
               Plano
             </span>
@@ -40,9 +40,7 @@ export function PagamentoResumo({
             <span className="rv-caption">
               {caption}
             </span>
-          </div>
-          <div className="order-p">
-            {price}
+            <b className="order-p">{price}</b>
           </div>
         </div>
         <div className="rv-group" style={{ "marginTop": "14px" }}>
@@ -63,7 +61,7 @@ export function PagamentoResumo({
                 Pagamento único, sem assinatura
               </span>
             </div>
-            <span className="rv-row__end" style={{ "font": "400 1.5rem/1 var(--font-display)", "color": "var(--ink)" }}>
+            <span className="rv-row__end" style={{ "font": "800 1.375rem/1 var(--font-sans)", "whiteSpace": "nowrap", "fontVariantNumeric": "tabular-nums", "color": "var(--ink)" }}>
               {price}
             </span>
           </div>
@@ -111,7 +109,6 @@ export function PagamentoResumo({
         </button>
       </div>
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

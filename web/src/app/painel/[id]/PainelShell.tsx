@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, type ReactNode } from "react";
 import { Button, GoogleButton, Icon, PainelFrame, ScreenSkeleton, type PainelTab } from "@/components/revela";
 import { PainelBodySkeleton } from "@/components/revela/PainelBodySkeleton";
 import { LOCAL_ACTOR, can } from "@/domain/roles";
-import { computeRevealStatus } from "@/domain/reveal";
+import { computeRevealStatus, faseDe } from "@/domain/reveal";
 import { moderationQueue } from "@/domain/photo";
 import { isUuid, useClock, useEventData } from "@/features/app/hooks";
 import { copyFor } from "@/features/app/copy";
@@ -104,7 +104,7 @@ export function PainelShell({ children }: { children: ReactNode }) {
     {(data.error === "forbidden" || data.error === "unauthorized") && backend === "supabase" && <GoogleButton block label="Entrar com a conta do evento" onClick={() => void signInWithGoogle(`/painel/${id}`)} />}
     <Button href="/eventos" variant="texto">Meus eventos</Button>
   </div>);
-  if (data.access === "convite" && data.preview) return status(<div className="app-screen"><h2 className="titulo-tela app-h1">Só o anfitrião abre o painel.</h2><Button href={`/e/${data.preview.code}`} block>Entrar na festa</Button></div>);
+  if (data.access === "convite" && data.preview) return status(<div className="app-screen"><h2 className="titulo-tela app-h1">Só o anfitrião abre o painel.</h2><p className="corpo app-p app-muted">A festa continua aberta para você: entre para fotografar e ver as fotos.</p><Button href={`/e/${data.preview.code}`} block>Entrar na festa</Button></div>);
   if (!data.event) {
     // na nuvem, sem a conta do organizador o servidor não devolve o evento: pedir o login é mais útil que "não existe"
     if (backend === "supabase" && !canCreate && isUuid(id)) {
@@ -129,11 +129,12 @@ export function PainelShell({ children }: { children: ReactNode }) {
       </div>,
     );
   }
-  if (!can(LOCAL_ACTOR(user?.id ?? null), "event.configure", data.event)) return status(<div className="app-screen"><h2 className="titulo-tela app-h1">Só o anfitrião abre o painel.</h2><Button href={`/e/${data.event.code}`} block>Entrar na festa</Button></div>);
+  if (!can(LOCAL_ACTOR(user?.id ?? null), "event.configure", data.event)) return status(<div className="app-screen"><h2 className="titulo-tela app-h1">Só o anfitrião abre o painel.</h2><p className="corpo app-p app-muted">A festa continua aberta para você: entre para fotografar e ver as fotos.</p><Button href={`/e/${data.event.code}`} block>Entrar na festa</Button></div>);
 
   const event = data.event;
   const ctx = { event, now, photos: data.photos, reactions: data.reactions, participants: data.participants, refresh };
-  if (FULLSCREEN.test(path)) return <AdminProvider value={ctx}><main className="painel-scope">{children}</main></AdminProvider>;
+  const fase = faseDe(computeRevealStatus(event, now));
+  if (FULLSCREEN.test(path)) return <AdminProvider value={ctx}><main className="painel-scope" data-fase={fase}>{children}</main></AdminProvider>;
   const title = slug ? route.title : event.title; // a visão geral leva o nome do evento no lugar do título
-  return <AdminProvider value={ctx}><PainelFrame title={title} eventName={slug ? event.title : undefined} backHref={backHref} tabs={frameTabs(base, path, pending)}>{children}</PainelFrame></AdminProvider>;
+  return <AdminProvider value={ctx}><PainelFrame title={title} eventName={slug ? event.title : undefined} backHref={backHref} tabs={frameTabs(base, path, pending)} fase={fase}>{children}</PainelFrame></AdminProvider>;
 }

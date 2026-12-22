@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test";
 test("Minhas poses: rola até o fim e o botão do rolo fica livre da barra de abas", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto("/dev/revela/Convidado-minhas");
-  const area = page.locator(".safe--scroll");
+  const area = page.locator(".safe");
   await expect(area).toBeVisible();
   await area.evaluate((e) => { e.scrollTop = e.scrollHeight; });
   const btn = (await page.getByRole("button", { name: "Enviar do rolo da câmera" }).boundingBox())!;

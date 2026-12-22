@@ -23,16 +23,16 @@ export function CvSkeleton({ variant, label = "Carregando" }: { variant: CvSkele
         </div>
         {variant === "festa" && (
           <>
-            <Bone h={330} r="var(--radius-lg)" />
-            <Bone h={88} r="var(--radius-lg)" style={{ marginTop: "var(--space-3)" }} />
-            <Bone h={64} r="var(--radius-lg)" style={{ marginTop: "var(--space-3)" }} />
+            <Bone h={218} r="24px" />
+            <Bone h={136} r="var(--radius-lg)" style={{ marginTop: "var(--space-3)" }} />
+            <Bone h={150} r="var(--radius-lg)" style={{ marginTop: "var(--space-3)" }} />
           </>
         )}
         {variant === "fotos" && (
           <>
-            <Bone h={44} />
-            <div className="cv-grid" style={{ marginTop: "var(--space-5)" }}>
-              {Array.from({ length: 9 }, (_, i) => <Bone key={i} h={0} r="var(--radius-print)" style={{ paddingBottom: "calc(133% + 22px)" }} />)}
+            <Bone w="82%" h={18} r="4px" style={{ marginBottom: "var(--space-3)" }} />
+            <div className="quadros">
+              {Array.from({ length: 6 }, (_, i) => <Bone key={i} h="auto" r="var(--radius-lg)" style={{ aspectRatio: "4 / 3" }} />)}
             </div>
           </>
         )}

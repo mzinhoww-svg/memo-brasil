@@ -7,7 +7,7 @@ test.use({ reducedMotion: "reduce" });
 
 const KIT = [
   ".rv-press", ".rv-rise", ".rv-fade", ".rv-pop", ".rv-step", ".rv-seg", ".rv-sheet-motion", ".rv-backdrop", ".rv-cam-in", ".rv-float", ".rv-tilt",
-  ".rv-live-dot", ".rv-dots > i", ".rv-skeleton", ".rv-spin", ".rv-toast-in", ".rv-toast-out", ".rv-blurred", ".rv-lock-nudge", ".rv-develop",
+  ".rv-live-dot", ".rv-dots > i", ".rv-skeleton", ".rv-spin", ".rv-toast-in", ".rv-toast-out", ".rv-lock-nudge", ".rv-develop",
   ".rv-btn", ".rv-icon-btn", ".rv-tab", ".rv-chip",
 ].join(", ");
 const ALLOWED_ANIMATIONS = new Set(["none", "rv-fade"]);

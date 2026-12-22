@@ -2,6 +2,7 @@
 
 import { useId, type InputHTMLAttributes } from "react";
 import { cx } from "./cx";
+import { Icon } from "./Icon";
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "className"> & { label: string; error?: string; help?: string; code?: boolean };
 
@@ -20,7 +21,7 @@ export function Field({ label, error, help, code, ...input }: Props) {
         aria-describedby={[errId, helpId].filter(Boolean).join(" ") || undefined}
         {...input}
       />
-      {error && <span id={errId} className="rv-field-erro">{error}</span>}
+      {error && <span id={errId} className="rv-field-erro"><Icon name="sem-sinal" decorative size={20} />{error}</span>}
       {help && <span id={helpId} className="rv-field-ajuda">{help}</span>}
     </div>
   );

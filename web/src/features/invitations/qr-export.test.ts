@@ -50,10 +50,10 @@ describe("QR para download", () => {
     const total = qrMatrix(URL_MESA).length + 2 * QR_QUIET;
     const quiet = Math.floor((QR_QUIET * QR_PNG_SIZE) / total);
     let firstDark = -1;
-    for (let x = 0; x < back.width && firstDark < 0; x++) for (let y = 0; y < back.height; y++) if (back.data[(y * back.width + x) * 4] === 0) { firstDark = x; break; }
+    for (let x = 0; x < back.width && firstDark < 0; x++) for (let y = 0; y < back.height; y++) if (back.data[(y * back.width + x) * 4] === 0x0b) { firstDark = x; break; }
     expect(firstDark).toBeGreaterThanOrEqual(quiet - 1);
   });
-  it("PNG transparente: canais alfa zerados no fundo, módulos pretos opacos e leitura ok sobre branco", () => {
+  it("PNG transparente: canais alfa zerados no fundo, módulos em tinta, opacos e leitura ok sobre branco", () => {
     const { back } = roundTripPng(URL_GERAL, true);
     expect(back.data[3]).toBe(0);
     const flat = new Uint8ClampedArray(back.data.length);

@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { GuestTabs } from "../GuestTabs";
+import { FaseTag } from "@/components/revela/FaseTag";
 import { Odo } from "../Odo";
 
 export interface LaboratorioProps {
   code?: string;
-  /** "SÁB 14 MAR" */
+  /** "Sáb, 14 mar" */
   stamp?: string;
   title?: string;
   live?: boolean;
@@ -28,8 +29,8 @@ const LOCK = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
 );
 
-export function ConvidadoLaboratorio({ code, stamp = "SÁB 14 MAR", title = "Ana & Leo", live = true, photos = 418, guests = 32, countdown = { h: 27, m: 17, s: 40 }, revealLabel = "Revela domingo, 12:00", cta = "Abrir câmera · 18 poses", extra, poses = 18 }: LaboratorioProps = {}) {
-  // foto nova chegando no laboratório: a pilha da frente "pula" para dentro (rv-pop), sem mostrar nada
+export function ConvidadoLaboratorio({ code, stamp = "Sáb, 14 mar", title = "Ana & Leo", live = true, photos = 418, guests = 32, countdown = { h: 27, m: 17, s: 40 }, revealLabel = "Revela domingo, 12:00", cta = "Abrir câmera · 18 poses", extra, poses = 18 }: LaboratorioProps = {}) {
+  // foto nova entrando no filme: a pilha da frente "pula" para dentro (rv-pop), sem mostrar nada
   const [pop, setPop] = useState(0);
   const last = useRef(photos);
   useEffect(() => {
@@ -39,7 +40,7 @@ export function ConvidadoLaboratorio({ code, stamp = "SÁB 14 MAR", title = "Ana
   return (
     <>
     <div className="scr scr-lab">
-      <div className="safe safe--tabs safe--scroll">
+      <div className="safe safe--tabs">
         <div className="row between">
           <div>
             <div className="rv-stamp" style={{ "fontSize": "0.75rem" }}>{stamp}</div>
@@ -49,14 +50,12 @@ export function ConvidadoLaboratorio({ code, stamp = "SÁB 14 MAR", title = "Ana
         </div>
         <div className="lab">
           <div className="stackviz lab-stack">
-            <div className="rv-print rv-print--back" style={{ "position": "absolute", "left": "40px", "top": "24px", "width": "150px", "height": "190px", "transform": "rotate(-9deg)", "zIndex": "1" }}><i className="rvm-ph"><i className="rv-blurred" /></i></div>
-            <div className="rv-print rv-print--back" style={{ "position": "absolute", "left": "110px", "top": "6px", "width": "150px", "height": "190px", "transform": "rotate(5deg)", "zIndex": "2" }}><i className="rvm-ph"><i className="rv-blurred" /></i></div>
-            <div key={pop} className={`rv-print rv-print--back${pop > 0 ? " rv-pop" : ""}`} data-testid="pilha-laboratorio" style={{ "position": "absolute", "left": "76px", "top": "40px", "width": "150px", "height": "190px", "rotate": "-2deg", "zIndex": "3" }}><i className="rvm-ph"><i className="rv-blurred" /></i></div>
+            <div className="rv-print rv-print--back" style={{ "position": "absolute", "left": "40px", "top": "24px", "width": "150px", "height": "190px", "transform": "rotate(-9deg)", "zIndex": "1" }} />
+            <div className="rv-print rv-print--back" style={{ "position": "absolute", "left": "110px", "top": "6px", "width": "150px", "height": "190px", "transform": "rotate(5deg)", "zIndex": "2" }} />
+            <div key={pop} className={`rv-print rv-print--back${pop > 0 ? " rv-pop" : ""}`} data-testid="pilha-laboratorio" style={{ "position": "absolute", "left": "76px", "top": "40px", "width": "150px", "height": "190px", "rotate": "-2deg", "zIndex": "3" }} />
             <div className="rvm-lock" aria-hidden="true"><span className="rv-lock-nudge" style={{ display: "inline-flex" }}>{LOCK}</span></div>
           </div>
-          <p className="rv-stamp" style={{ "textAlign": "center" }}>
-            NO LABORATÓRIO
-          </p>
+          <p style={{ "textAlign": "center" }}><FaseTag fase="guardada" /></p>
           <h2 className="rv-title" style={{ "textAlign": "center", "marginTop": "6px" }}>
             {`${photos} ${photos === 1 ? "foto" : "fotos"} de ${guests} ${guests === 1 ? "convidado" : "convidados"}`}
           </h2>
@@ -102,7 +101,6 @@ export function ConvidadoLaboratorio({ code, stamp = "SÁB 14 MAR", title = "Ana
       </div>
       <GuestTabs code={code} current="feed" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

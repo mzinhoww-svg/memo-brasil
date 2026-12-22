@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { Superficie } from "@/components/revela/Superficie";
 import { HomeHero } from "@/features/home/HomeHero";
 import { Landing } from "@/features/marketing/Landing";
 import { loadPublicTiers } from "@/features/marketing/pricing";
+import { WIDE_IMAGE } from "@/features/share/previews";
+import { BARRA } from "@/lib/barra-sistema";
 
 const DESCRIPTION = "Os convidados fotografam pelo celular, sem app, e as fotos se revelam juntas na hora marcada. Grátis até 10 convidados; até 150 por R$ 29,90.";
 
@@ -9,8 +12,10 @@ export const metadata: Metadata = {
   title: { absolute: "Fotos do casamento tiradas pelos convidados | Revela" },
   description: DESCRIPTION,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Revela", title: "Fotos do casamento tiradas pelos convidados", description: DESCRIPTION, url: "/" },
+  openGraph: { type: "website", locale: "pt_BR", siteName: "Revela", title: "Fotos do casamento tiradas pelos convidados", description: DESCRIPTION, url: "/", images: [WIDE_IMAGE] },
 };
+
+export const viewport = BARRA.site;
 
 /** Catálogo público relido a cada hora (preços na página que o Google indexa). */
 export const revalidate = 3600;
@@ -19,9 +24,11 @@ export const revalidate = 3600;
 export default async function Home() {
   const tiers = await loadPublicTiers();
   return (
-    <main>
-      <HomeHero />
-      <Landing tiers={tiers} />
-    </main>
+    <Superficie tipo="site">
+      <main>
+        <HomeHero gratisAte={tiers.find((t) => t.priceCents === 0)?.maxGuests} />
+        <Landing tiers={tiers} />
+      </main>
+    </Superficie>
   );
 }

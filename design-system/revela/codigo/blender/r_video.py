@@ -1,7 +1,7 @@
 """Vídeo de abertura (loop de 4 s, 24 fps): câmera Revela flutuando, confete caindo, bokeh e flash."""
-import sys, time, random, os; sys.path.insert(0, '/home/claude/rv2')
+import sys, time, random, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blib import *
-OUT = '/home/claude/rv2/video'; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get('REVELA_OBRA', '/tmp/revela-obra') + '/video'; os.makedirs(OUT, exist_ok=True)
 N = 96
 start = int(sys.argv[1]) if len(sys.argv) > 1 else 0
 end = int(sys.argv[2]) if len(sys.argv) > 2 else N

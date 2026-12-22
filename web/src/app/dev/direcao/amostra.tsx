@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
-import { PainelFases, painelFasesExemplo, type Fase } from "@/revela/screens/PainelFases";
+import type { EtapaPainel } from "@/features/admin/bloco-principal";
+import { PainelFases, painelFasesExemplo } from "@/revela/screens/PainelFases";
 
-const FASES: { f: Fase; label: string }[] = [
-  { f: "preparar", label: "Antes" }, { f: "festa", label: "Na festa" }, { f: "laboratorio", label: "Laboratório" }, { f: "revelado", label: "Revelado" },
+const FASES: { f: EtapaPainel; label: string }[] = [
+  { f: "preparar", label: "Antes" }, { f: "festa", label: "Na festa" }, { f: "laboratorio", label: "Filme" }, { f: "revelado", label: "Revelado" },
 ];
 
 /** Seletor fixo de fase (só na amostra) sobre o painel proposto. */
-export function Amostra({ fase }: { fase: Fase }) {
+export function Amostra({ fase }: { fase: EtapaPainel }) {
   return (
     <>
       <nav className="dz-demo" aria-label="Fase do exemplo">
@@ -16,7 +17,7 @@ export function Amostra({ fase }: { fase: Fase }) {
         ))}
         <Link href="/dev/revela/Painel-resumo" className="dz-demo__atual">Ver o atual</Link>
       </nav>
-      <PainelFases {...painelFasesExemplo(fase)} />
+      <main className="painel-scope"><PainelFases {...painelFasesExemplo(fase)} /></main>
     </>
   );
 }

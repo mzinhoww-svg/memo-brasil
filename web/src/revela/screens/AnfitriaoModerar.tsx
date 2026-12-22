@@ -3,6 +3,7 @@
    esqueleto por foto, "não carregou" com tentar de novo e "Revelar agora" no rodapé fixo. Dados reais por props (padrão = desenho). */
 import { useEffect, useRef, useState } from "react";
 import { Chip, Chips } from "@/components/revela/Chip";
+import { FaseTag } from "@/components/revela/FaseTag";
 import { Select } from "@/components/revela/Select";
 import { PainelFoot, ScreenFoot, ScreenHeader, svgProps, useEmbedded } from "../painel-ui";
 
@@ -58,7 +59,7 @@ export const MODERAR_REF = {
   items: [
     { id: "1", src: "/revela/ref/sc-pista.jpg", name: "Bia", when: "21:42" },
     { id: "2", src: "/revela/ref/sc-bolo.jpg", name: "Rafa", when: "21:40" },
-    { id: "3", src: "/revela/ref/sc-camera.jpg", name: "Leo", when: "21:31", off: true },
+    { id: "3", src: "/revela/ref/sc-maquina.jpg", name: "Leo", when: "21:31", off: true },
     { id: "4", src: "/revela/ref/sc-aliancas.jpg", name: "Leo", when: "21:20" },
     { id: "5", src: "/revela/ref/sc-baloes.jpg", name: "Tia Lu", when: "21:12" },
     { id: "6", src: "/revela/ref/sc-bolo-natural.jpg", name: "Ana", when: "21:05" },
@@ -129,7 +130,7 @@ export function AnfitriaoModerar({
   const none = items.length === 0;
   const nothingAtAll = none && Boolean(empty) && (filter === undefined || filter === "todas") && (person === undefined || person === "");
   const reveal = canReveal && (
-    <button type="button" className="rv-btn rv-btn--block rv-btn--line" onClick={onReveal}>
+    <button type="button" className="rv-btn rv-btn--block rv-btn--revelar" onClick={onReveal}>
       <svg {...svgProps}>
         <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
       </svg>
@@ -143,14 +144,14 @@ export function AnfitriaoModerar({
         <ScreenHeader onBack={onBack} title="Conteúdo" />
         <div className="cont-head">
           <p className="cont-count" data-testid="conteudo-contagem">{count}</p>
-          <p className="cont-status">{status}</p>
+          <FaseTag fase={canReveal ? "guardada" : "revelada"}>{status}</FaseTag>
         </div>
-        <p className="rv-caption cont-intro">{intro}</p>
+        {intro && <p className="rv-caption cont-intro">{intro}</p>}
         {!nothingAtAll && <p className="rv-caption cont-intro">{hint}</p>}
         {filters && onFilter && !nothingAtAll && (
           <div className="cont-filters">
             <Chips label="Filtrar fotos">
-              {filters.map((f) => <Chip key={f.id} variant="filtro" pressed={filter === f.id} count={f.count} onClick={() => onFilter(f.id)}>{f.label}</Chip>)}
+              {filters.map((f) => <Chip key={f.id} pressed={filter === f.id} count={f.count} onClick={() => onFilter(f.id)}>{f.label}</Chip>)}
             </Chips>
             {people && people.length > 1 && onPerson && (
               <Select label="Por pessoa" value={person ?? ""} onChange={(e) => onPerson(e.target.value)} options={[{ value: "", label: "Todas as pessoas" }, ...people]} />

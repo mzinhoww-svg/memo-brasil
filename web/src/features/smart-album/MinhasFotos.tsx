@@ -195,7 +195,7 @@ export function MinhasFotos() {
         </div>
       ) : (
         <div className="scr">
-          <div className="safe safe--tabs safe--scroll sa-hub">
+          <div className="safe safe--tabs sa-hub">
             <div className="row between">
               <h1 className="rv-title-lg" style={{ fontSize: "1.875rem" }}>{COPY.title}</h1>
               <span className="avatar" aria-hidden="true">{user.name.trim().charAt(0).toUpperCase() || "?"}</span>
@@ -262,10 +262,9 @@ function FaceCard({ state, onSetup, onRetry, onRevoke }: { state: SmartAlbumStat
   const job = f.job;
   const working = job?.status === "queued" || job?.status === "processing";
   const failed = f.profile === "error" || job?.status === "failed";
-  const done = state.revealed && !working && !failed;
   const n = typeof f.matches === "number" ? f.matches : null;
   return (
-    <div className={`sa-card${done && n ? " sa-card--hero" : ""}`}>
+    <div className="sa-card">
       {working ? (
         <div className="sa-progress" role="status">
           <p className="rv-body"><b>{COPY.searching}</b> {COPY.searchingBody}</p>

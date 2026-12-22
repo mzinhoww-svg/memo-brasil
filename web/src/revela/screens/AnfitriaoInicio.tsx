@@ -1,19 +1,23 @@
 /* Anfitriao-inicio.html (16): mesmo markup da referência; dados reais por props (padrão = desenho). */
 import Link from "next/link";
+import { CamRecorte } from "@/components/revela/CamRecorte";
+import { FaseTag } from "@/components/revela/FaseTag";
+import type { Fase } from "@/domain/reveal";
+import type { Wrap } from "@/domain/options";
 import { HostTabs } from "../HostTabs";
 
-export interface ShelfItem { id: string; name: string; cam: string; caption: string; href?: string }
+export interface ShelfItem { id: string; name: string; wrap: Wrap; fase: Fase; /** Palavra da etiqueta: "Revela em 2 dias", "Revelada". */ faseTexto: string; href?: string }
 export interface AnfitriaoInicioProps {
   /** Câmera em destaque; ausente = estado vazio (só a prateleira e o botão de montar). */
-  hero?: { name: string; cam: string; live: boolean; stamp: string; caption: string; openHref: string; qrHref: string; panelHref?: string; onShare?: () => void } | null;
+  hero?: { name: string; wrap: Wrap; fase: Fase; faseTexto: string; live: boolean; /** "Fecha 23:59", data da festa ou "Encerrada". */ stamp: string; caption: string; openHref: string; /** Ausente: "Abrir câmera". Depois da festa não há mais câmera para abrir. */ openLabel?: string; qrHref: string; panelHref?: string; onShare?: () => void } | null;
   shelf?: ShelfItem[];
 }
 
 export const HOST_HOME_REF: Required<AnfitriaoInicioProps> = {
-  hero: { name: "Ana & Leo", cam: "/revela/ref/cam-casamento.webp", live: true, stamp: "FECHA 23:59", caption: "32 convidados entraram · 418 poses tiradas", openHref: "#", qrHref: "#" },
+  hero: { name: "Ana & Leo", wrap: "casamento", fase: "guardada", faseTexto: "Fotos guardadas", live: true, stamp: "Fecha 23:59", caption: "32 convidados entraram · 418 poses tiradas", openHref: "#", qrHref: "#" },
   shelf: [
-    { id: "a", name: "30 anos do Rafa", cam: "/revela/ref/cam-aniversario.webp", caption: "Revela em 2 dias" },
-    { id: "b", name: "Happy hour", cam: "/revela/ref/cam-noite.webp", caption: "Revelada · 186 fotos" },
+    { id: "a", name: "30 anos do Rafa", wrap: "aniversario", fase: "guardada", faseTexto: "Revela em 2 dias" },
+    { id: "b", name: "Happy hour", wrap: "noite", fase: "revelada", faseTexto: "Revelada" },
   ],
 };
 
@@ -21,7 +25,7 @@ export function AnfitriaoInicio({ hero = HOST_HOME_REF.hero, shelf = HOST_HOME_R
   return (
     <>
     <div className="scr">
-      <div className="safe safe--tabs safe--scroll">
+      <div className="safe safe--tabs">
         <div className="row between">
           <h1 className="rv-title-lg" style={{ fontSize: "1.875rem" }}>Suas câmeras</h1>
           <Link href="/criar" className="rv-icon-btn" aria-label="Montar câmera">
@@ -31,26 +35,22 @@ export function AnfitriaoInicio({ hero = HOST_HOME_REF.hero, shelf = HOST_HOME_R
           </Link>
         </div>
         {hero && (
-          <div className="hero-ev">
-            <div className="row between">
-              {hero.live ? <span className="live"><i className="rv-live-dot" />Rolando agora</span> : <span className="rv-caption">Encerrada</span>}
-              <span className="rv-stamp" style={{ fontSize: "0.75rem" }}>{hero.stamp}</span>
+          <div className="hero-ev" data-fase={hero.fase}>
+            <div className="ev-topo">
+              <FaseTag fase={hero.fase}>{hero.faseTexto}</FaseTag>
+              {hero.live && <span className="live"><i className="rv-live-dot" />Rolando agora</span>}
             </div>
-            <div style={{ margin: "4px -24px -10px" }}>
-              <div className="rv-stagebox">
-                {/* eslint-disable-next-line @next/next/no-img-element -- render 3D do kit */}
-                <img src={hero.cam} alt={`Câmera ${hero.name}`} style={{ width: "330px" }} />
-              </div>
-            </div>
+            <div className="ev-cam"><CamRecorte wrap={hero.wrap} alt={`Câmera ${hero.name}`} /></div>
             <h2 className="ev-title">{hero.name}</h2>
+            <p className="rv-stamp" style={{ margin: "4px 0 0" }}>{hero.stamp}</p>
             <p className="rv-caption">{hero.caption}</p>
             <div className="row" style={{ gap: "8px", marginTop: "14px" }}>
               <Link href={hero.openHref} className="rv-btn rv-btn--block rv-btn--primary" style={{ flex: "1" }}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                {!hero.openLabel && (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
                   <circle cx="12" cy="13" r="4" />
-                </svg>
-                Abrir câmera
+                </svg>)}
+                {hero.openLabel ?? "Abrir câmera"}
               </Link>
               <Link href={hero.qrHref} className="rv-icon-btn" style={{ width: "56px", height: "56px" }} aria-label="QR code">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -75,23 +75,23 @@ export function AnfitriaoInicio({ hero = HOST_HOME_REF.hero, shelf = HOST_HOME_R
             )}
           </div>
         )}
-        <div className="shelf-h">
-          <span className="rv-group-h" style={{ margin: "0" }}>Na prateleira</span>
-        </div>
-        <div className="shelf">
-          {shelf.map((it, i) => (
-            <Link key={it.id} href={it.href ?? "#"} className="shelf-item rv-rise" style={{ "--i": Math.min(i, 8) } as React.CSSProperties}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- render 3D do kit */}
-              <img src={it.cam} alt={`Câmera ${it.name}`} style={{ width: "150px" }} />
-              <b>{it.name}</b>
-              <span className="rv-caption">{it.caption}</span>
-            </Link>
-          ))}
-        </div>
+        {shelf.length > 0 && (
+          <>
+            <h2 className="rv-group-h shelf-h">Na prateleira</h2>
+            <div className="shelf">
+              {shelf.map((it, i) => (
+                <Link key={it.id} href={it.href ?? "#"} className="shelf-item rv-rise" style={{ "--i": Math.min(i, 8) } as React.CSSProperties}>
+                  <CamRecorte wrap={it.wrap} alt={`Câmera ${it.name}`} />
+                  <b>{it.name}</b>
+                  <FaseTag fase={it.fase}>{it.faseTexto}</FaseTag>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
       </div>
       <HostTabs current="cameras" />
       <div className="home-ind" />
-      <div className="grain" />
     </div>
     </>
   );

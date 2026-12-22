@@ -13,7 +13,7 @@ export function ConfirmSheet({ title, body, confirmLabel = "Remover", onCancel, 
       footer={(
         <div className="app-stack-sm">
           <Button variant="secundario" block disabled={busy} onClick={onCancel}>Cancelar</Button>
-          <Button variant="destrutivo" block disabled={busy} onClick={async () => { if (busy) return; setError(undefined); setBusy(true); try { await onConfirm(); } catch (e) { setError((e as { userMessage?: string }).userMessage ?? "Não foi possível concluir. Tente de novo."); } finally { setBusy(false); } }}>{confirmLabel}</Button>
+          <Button variant="destrutivo-final" block disabled={busy} onClick={async () => { if (busy) return; setError(undefined); setBusy(true); try { await onConfirm(); } catch (e) { setError((e as { userMessage?: string }).userMessage ?? "Não foi possível concluir. Tente de novo."); } finally { setBusy(false); } }}>{confirmLabel}</Button>
         </div>
       )}>
       {error && <p className="app-p" role="alert">{error}</p>}

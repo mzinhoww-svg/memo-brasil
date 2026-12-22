@@ -12,6 +12,6 @@ export default function Revelados() {
   if (!ready || (signedIn && !events && !failed)) return <LoadingNote tabs />;
   if (!signedIn) return <HostNote title="Entre para ver o que foi revelado." text="Use a conta com que você criou suas câmeras." action={<Link href="/eventos" className="rv-btn rv-btn--block rv-btn--primary">Entrar</Link>} />;
   if (failed) return <HostNote title="Não deu para carregar." text="Confira a conexão e abra de novo." action={<GoHome />} />;
-  if (!events?.length) return <HostNote title="Nada revelado ainda." text="Quando uma das suas câmeras, ou uma festa em que você entrou, revelar, as fotos aparecem aqui." action={<GoHome />} />;
+  if (!events?.length) return <HostNote vazio title="Nada revelado ainda." text="Quando uma das suas câmeras, ou uma festa em que você entrou, revelar, as fotos aparecem aqui." action={<GoHome />} />;
   return <Gallery id={events[0].id} />;
 }

@@ -39,7 +39,7 @@ for (const vp of [{ n: "390", w: 390, h: 844 }, { n: "1440", w: 1440, h: 900 }])
       await switchPerson(page, code, "Ana");
       await postViaFile(page, code);
       await page.goto(`/e/${code}/agora`);
-      await expect(page.getByText("NO LABORATÓRIO")).toBeVisible();
+      await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toBeVisible();
       await shot(page, `${key}-espera`);
       await axe(page, `espera ${key}`);
       const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
