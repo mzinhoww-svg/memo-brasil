@@ -72,7 +72,7 @@ test.describe("painel · Plano: cartão Mais poses (bancada /dev/plano-painel)",
   });
   test("quem já tem o pacote vê Festa + Mais poses e nenhum cartão; Grátis e pacotes desligados também não", async ({ page }) => {
     await page.goto("/dev/plano-painel?atual=festa_36");
-    await expect(page.getByText("Festa + Mais poses · R$ 48,90")).toBeVisible();
+    await expect(page.getByTestId("plano-atual")).toContainText(/Festa \+ Mais poses\s*R\$ 48,90/);
     await expect(page.getByTestId("cartao-mais-poses")).toHaveCount(0);
     await page.goto("/dev/plano-painel");
     await expect(page.getByTestId("cartao-mais-poses")).toHaveCount(0);

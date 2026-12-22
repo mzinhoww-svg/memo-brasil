@@ -218,3 +218,10 @@
 .quota .rv-counter { background: var(--sobre-fase); color: var(--white-1); }
 .scr:not(.pf-body *) .safe > .row + .topo { margin-top: var(--space-4); }
 .quota p { color: var(--sobre-fase); }
+
+/* pacote extra do plano: cartão neutro, para não disputar com o bloco "Plano atual" */
+.plano-extra { margin-top: var(--space-4); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--cartao); color: var(--ink); }
+.plano-extra h2 { margin: 0 0 var(--space-2); }
+.plano-extra .app-p { margin: 0 0 var(--space-2); }
+.plano-extra .rv-btn { margin-top: var(--space-3); }
+.plano-nat .plano-whatsapp { margin-top: var(--space-4); }

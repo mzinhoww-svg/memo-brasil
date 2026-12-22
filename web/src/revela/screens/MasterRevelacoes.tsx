@@ -23,7 +23,7 @@ export function MasterRevelacoesView({
   return (
     <>
       <MHead title="Revelações" caption={caption} />
-      <MTable cols="0.9fr 1.5fr .6fr 1fr 1.3fr .8fr 1fr" head={["Revela", "Evento", "Fotos", "Avisos no celular", "Avisos por e-mail", "Situação", ""]} rows={mrows} empty={empty ?? "Nenhuma revelação na fila."} />
+      <MTable cols="0.9fr 1.4fr .5fr .9fr 1.2fr .75fr 1.45fr" head={["Revela", "Evento", "Fotos", "Avisos no celular", "Avisos por e-mail", "Situação", ""]} rows={mrows} empty={empty ?? "Nenhuma revelação na fila."} />
       <MNote icon="bell" style={{ marginTop: "16px" }}>{note}</MNote>
     </>
   );

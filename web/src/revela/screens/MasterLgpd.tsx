@@ -24,7 +24,7 @@ export function MasterLgpdView({ caption = "Pedidos de exclusão e prazos de ret
       <MHead title="LGPD" caption={caption} />
       <div className="mgrid2" style={{ gridTemplateColumns: "1.6fr 1fr" }}>
         <MCard style={{ padding: "0" }}>
-          <MTable cols="0.7fr 1.6fr 1fr .7fr 1fr" head={["Pedido", "Quem", "Tipo", "Prazo", "Situação"]} rows={mrows} empty={empty ?? "Nenhum pedido."} />
+          <MTable cols="0.7fr 1.5fr 1fr .7fr 1.4fr" head={["Pedido", "Quem", "Tipo", "Prazo", "Situação"]} rows={mrows} empty={empty ?? "Nenhum pedido."} />
         </MCard>
         <MCard>
           <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Retenção</h2>
