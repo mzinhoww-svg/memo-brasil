@@ -9,12 +9,12 @@ const TZ = "America/Cuiaba";
 test("anfitrião cria um evento pelo wizard e vê o convite com código e QR", async ({ page }) => {
   const { code } = await createViaWizard(page);
   expect(code).toMatch(/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/);
-  // 15 · "A câmera de ... está pronta": o QR agora fica numa tela própria, aberta por "Baixar QR code"
+  // 15 · "A câmera de ... está pronta": o QR agora fica numa tela própria, aberta por "QR para as mesas"
   await expect(page.getByRole("heading", { level: 1, name: /A câmera de Emy e Igor\s*está pronta/ })).toBeVisible();
   await expect(page.getByAltText("Câmera do evento pronta")).toBeVisible();
   await expect(page.getByRole("button", { name: "Compartilhar convite" })).toBeVisible();
   await expect(page.getByLabel("Link do convite")).toHaveValue(new RegExp(`/e/${code}$`));
-  await page.getByRole("link", { name: "Baixar QR code" }).click();
+  await page.getByRole("link", { name: "QR para as mesas" }).click();
   await page.waitForURL(/\/painel\/[^/]+\/qr$/);
 });
 
@@ -159,7 +159,7 @@ test("convidado entra, posta com a câmera de teste, gasta o rolo e reage uma ve
   await expect(page.getByRole("heading", { name: "Acabou o filme" })).toBeVisible();
   await expect(page.getByText(/Suas 5 fotos (estão guardadas no filme|já estão na Festa)/)).toBeVisible();
   await page.goto(`/e/${code}/voce`);
-  await expect(page.getByText("5 de 5", { exact: true })).toBeVisible();
+  await expect(page.getByText("5 de 5 usadas", { exact: true })).toBeVisible();
 });
 
 test("revelação: outras pessoas só veem depois do fim do evento (relógio de teste)", async ({ page }) => {
@@ -463,7 +463,7 @@ test.describe("jornada do convidado (Task 13)", () => {
     }));
     expect(ready).toBe(1);
     await page.goto(`/e/${code}/voce`);
-    await expect(page.getByText("1 de 5", { exact: true })).toBeVisible();
+    await expect(page.getByText("1 de 5 usadas", { exact: true })).toBeVisible();
   });
 
   test("'Tentar agora' reenvia sem esperar a contagem", async ({ page }) => {
