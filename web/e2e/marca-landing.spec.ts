@@ -156,8 +156,9 @@ test("aparelho que não aguenta o 3D volta para as imagens e continua escolhendo
   await page.goto("/");
   const palco = page.getByTestId("palco");
   await palco.scrollIntoViewIfNeeded();
-  // o canvas só sai dos 300 px de fábrica quando o 3D chegou a desenhar; a desistência vem poucos quadros depois
-  await expect.poll(() => palco.locator("canvas").evaluate((c: HTMLCanvasElement) => c.width)).toBeGreaterThan(300);
+  // o canvas só sai dos 300 px de fábrica quando o 3D chegou a desenhar; a desistência vem poucos quadros depois.
+  // Sem placa de vídeo o primeiro quadro já leva de 1 a 3 s com a máquina livre; com a CI cheia, os 5 s de fábrica não bastam
+  await expect.poll(() => palco.locator("canvas").evaluate((c: HTMLCanvasElement) => c.width), { timeout: 30_000 }).toBeGreaterThan(300);
   await expect(palco).not.toHaveAttribute("data-3d", "true");
   await palco.getByRole("button", { name: "Casamento" }).click();
   await expect(page.getByTestId("guia")).toContainText("Vestida de branco.");

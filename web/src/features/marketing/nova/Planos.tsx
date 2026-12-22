@@ -1,3 +1,4 @@
+import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
 import Link from "next/link";
 import { OFFER_FALLBACK, OFFER_MINUTES } from "@/features/funnel/offer-terms";
 import { salesContactHref } from "@/lib/contact";
@@ -31,7 +32,7 @@ export function Planos({ tiers }: { tiers: Tier[] }) {
               <h3>{semTeto ? "Festa fora do comum?" : `Mais de ${maior} convidados?`}</h3>
               <p>{semTeto ? "Conte como é a festa e a gente responde." : "O preço é sob medida. Conte como é a festa e a gente responde."}</p>
             </div>
-            <a className="rv-btn" data-cta href={salesContactHref()} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+            <a className="rv-btn rv-btn--whatsapp" data-cta href={salesContactHref()} target="_blank" rel="noopener noreferrer"><WhatsappLogo />Falar no WhatsApp</a>
           </div>
         </div>
       </div>

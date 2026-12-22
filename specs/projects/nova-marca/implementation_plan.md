@@ -16,7 +16,7 @@ Branch única, PR em rascunho, um commit revisado por bloco. A `main` entra na b
 - [x] Fase 5: Landing e páginas do site ([landing](components/landing.md))
 - [x] Fase 6: Peças da marca ([peças](components/pecas.md))
 - [x] Fase 7: Limpeza dos nomes antigos, documentação e QA completo
-- [ ] Fase 8: Liberação do Mazinho, publicação e conferência
+- [x] Fase 8: Liberação do Mazinho, publicação e conferência
 
 ## Pronto quando
 

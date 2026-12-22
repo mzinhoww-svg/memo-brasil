@@ -7,15 +7,10 @@
 import type { FormEvent } from "react";
 import { CamVao } from "@/components/revela/CamRecorte";
 import { GoogleButton } from "@/components/revela/GoogleButton";
+import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
 
 const CHECK = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
-);
-const WA = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z" />
-    <path d="M9.5 8.8c.2 2.6 2.5 5 5.4 5.6l1-1.2-1.8-.9-.7.7c-.9-.4-1.9-1.4-2.2-2.2l.7-.7-.8-1.8z" />
-  </svg>
 );
 
 export type AnfitriaoEntrarView =
@@ -97,8 +92,8 @@ export function AnfitriaoEntrar({ view = DEMO, whatsapp = true, onGoogle, onPhon
           {view.problem === "expirado" || view.problem === "outro_numero" ? (
             <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onRetry}>Gerar mensagem nova</button>
           ) : (
-            <a className="rv-btn rv-btn--block rv-btn--primary login-wa-btn" href={view.waLink} target="_blank" rel="noopener" onClick={onOpenWhatsapp}>
-              {WA}Abrir o WhatsApp
+            <a className="rv-btn rv-btn--block rv-btn--whatsapp" href={view.waLink} target="_blank" rel="noopener" onClick={onOpenWhatsapp}>
+              <WhatsappLogo />Abrir o WhatsApp
             </a>
           )}
           <div className="login-wa-links">
@@ -144,8 +139,8 @@ export function AnfitriaoEntrar({ view = DEMO, whatsapp = true, onGoogle, onPhon
         )}
         <CamVao wrap="festa" />
         {whatsapp && (
-          <button type="submit" className="rv-btn rv-btn--block rv-btn--primary login-wa-btn" aria-disabled={v.busy || undefined}>
-            {WA}{v.busy ? "Preparando…" : "Continuar no WhatsApp"}
+          <button type="submit" className="rv-btn rv-btn--block rv-btn--whatsapp" aria-disabled={v.busy || undefined}>
+            <WhatsappLogo />{v.busy ? "Preparando…" : "Continuar no WhatsApp"}
           </button>
         )}
         {whatsapp && <p className="login-wa-ou" aria-hidden="true">ou</p>}

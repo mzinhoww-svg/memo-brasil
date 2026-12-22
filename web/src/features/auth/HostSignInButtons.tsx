@@ -9,7 +9,7 @@ export function HostSignInButtons({ next, googleLabel }: { next: string; googleL
   const whatsapp = useLoginWhatsappAvailable();
   return (
     <>
-      {whatsapp && <Button block href={`/entrar/anfitriao?next=${encodeURIComponent(next)}`}>Entrar com WhatsApp</Button>}
+      {whatsapp && <Button variant="whatsapp" block href={`/entrar/anfitriao?next=${encodeURIComponent(next)}`}>Entrar com WhatsApp</Button>}
       <GoogleButton block label={googleLabel} onClick={() => void signInWithGoogle(next)} />
     </>
   );

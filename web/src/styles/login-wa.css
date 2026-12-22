@@ -8,7 +8,6 @@
 .login-wa-manual__text { margin: 0; font: 400 0.9375rem/1.3125rem var(--font-sans); color: var(--ink); user-select: all; }
 .login-wa-links { display: grid; gap: 0; margin-top: 4px; }
 .login-wa-ou { margin: 14px 0; text-align: center; font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
-.login-wa-btn svg { width: 20px; height: 20px; margin-right: 8px; }
 @media (prefers-reduced-motion: reduce) { .login-wa-dot { animation: none; opacity: 1; } }
 
 /* Presente de boas-vindas (WelcomeOffer): sobrelinha em carimbo, preço em Dela pelo .titulo-card */

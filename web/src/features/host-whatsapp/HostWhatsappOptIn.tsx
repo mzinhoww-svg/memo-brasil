@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { WhatsappLogo } from "@/features/whatsapp/WhatsappOptIn";
+import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
 import { getHostWhatsappStatus, HostWhatsappError, requestHostWhatsappLink, subscribeHostWhatsapp, type HostWhatsappStatus } from "./api";
 
 const ERRORS = {

@@ -197,12 +197,13 @@ html:has([data-superficie="site"]) {
   --size-nav: 64px;
 }
 
-/* --- marca WhatsApp: só no botão e no ícone do aviso (cores oficiais). Texto em #075E54 sobre #25D366 = 4,2:1 em negrito grande (AA);
-   branco sobre o verde fica em 2:1 e reprova contraste. --- */
+/* --- marca WhatsApp: só nos botões e ícones do WhatsApp (cores oficiais). Logo branco sobre o verde, como na marca;
+   o texto do botão é tinta (cerca de 10:1), porque branco sobre o verde fica em 2:1 e reprova contraste. --- */
 :root {
   --wa-green: #25D366;
   --wa-green-press: #1FB959;
-  --wa-teal: #075E54;
+  --wa-logo: #FFFFFF;
+  --wa-texto: #0B0C0F;
 }
 
 /* --- Master · Estilo Mongarde (estilo de Matheus Mongarde, ZapFlow OS, MIT) ---

@@ -1,5 +1,6 @@
 "use client";
 /* QR-compartilhar.html (26): mesmo markup da referência; dados reais por props (padrão = desenho). */
+import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
 import { svgProps, useEmbedded } from "../painel-ui";
 
 export interface QRCompartilharProps {
@@ -44,9 +45,7 @@ export function QRCompartilhar({ cam = "/revela/ref/camera-casamento.webp", link
         </div>
         <div className="sharegrid">
           <button type="button" onClick={onWhatsapp}>
-            <svg {...svgProps}>
-              <path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z" />
-            </svg>
+            <WhatsappLogo className="wa-icon" />
             <span>
               WhatsApp
             </span>
