@@ -71,8 +71,11 @@ const nextConfig: NextConfig = {
       { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=()" },
       ...(isProd ? [{ key: "Content-Security-Policy", value: csp }] : []),
     ];
+    // Telas do app e convites: abrem para quem tem o link, mas não entram no Google (ver app/robots.ts).
+    const foraDoGoogle = ["/painel", "/master", "/e", "/c", "/q", "/conta", "/eventos", "/criar", "/entrar", "/email", "/oferta", "/offline", "/exemplo"];
     return [
       { source: "/:path*", headers: security },
+      ...foraDoGoogle.map((p) => ({ source: `${p}/:path*`, headers: [{ key: "X-Robots-Tag", value: "noindex" }] })),
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
     ];
   },

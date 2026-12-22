@@ -37,10 +37,10 @@ export const PRICING_FALLBACK: Tier[] = tiersFromPlans([
 type RawPlan = { code?: unknown; name?: unknown; maxGuests?: unknown; maxShots?: unknown; priceCents?: unknown; isFree?: unknown; highlighted?: unknown };
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
-/** Servidor: catálogo público com revalidação de 1 hora; nunca lança. */
-export async function loadPublicTiers(): Promise<Tier[]> {
+/** Servidor: catálogo público com revalidação de 1 hora; `null` quando não dá para ler. Nunca lança. */
+export async function loadPublicPlans(): Promise<PublicPlan[] | null> {
   const cfg = supabaseConfig();
-  if (!cfg) return PRICING_FALLBACK;
+  if (!cfg) return null;
   try {
     const res = await fetch(`${cfg.url}/rest/v1/rpc/list_public_plans`, {
       method: "POST",
@@ -48,14 +48,19 @@ export async function loadPublicTiers(): Promise<Tier[]> {
       body: "{}",
       next: { revalidate: 3600 },
     } as RequestInit & { next: { revalidate: number } });
-    if (!res.ok) return PRICING_FALLBACK;
+    if (!res.ok) return null;
     const raw = (await res.json()) as RawPlan[] | null;
-    const plans: PublicPlan[] = (raw ?? []).map((p) => ({
+    return (raw ?? []).map((p) => ({
       code: String(p.code), name: String(p.name), maxGuests: num(p.maxGuests), maxShots: num(p.maxShots),
       priceCents: num(p.priceCents) ?? 0, isFree: p.isFree === true, features: [], highlighted: p.highlighted === true,
     }));
-    return plans.some((p) => !p.isFree) ? tiersFromPlans(plans) : PRICING_FALLBACK;
   } catch {
-    return PRICING_FALLBACK;
+    return null;
   }
+}
+
+/** Faixas da home: catálogo lido no servidor ou, sem plano pago nele, o fallback fixo. */
+export async function loadPublicTiers(): Promise<Tier[]> {
+  const plans = await loadPublicPlans();
+  return plans?.some((p) => !p.isFree) ? tiersFromPlans(plans) : PRICING_FALLBACK;
 }

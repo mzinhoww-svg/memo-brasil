@@ -4,6 +4,19 @@ import type { Metadata } from "next";
 export const WIDE_IMAGE = { url: "/og/revela-turma.jpg", width: 1200, height: 630, alt: "Revela: todo mundo fotografa, ninguém espia. Cinco câmeras de pelúcia lado a lado" };
 
 /**
+ * Metadados de uma página pública do site: título e descrição próprios, endereço canônico e a prévia com o mesmo texto.
+ * Sem isto a página herda a descrição e o `og:url` da home, e o Google lê as duas como a mesma.
+ */
+export function publicPage(path: string, title: string, description: string): Metadata {
+  return {
+    title: { absolute: `${title} | Revela` },
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: "website", locale: "pt_BR", siteName: "Revela", title, description, url: path, images: [WIDE_IMAGE] },
+  };
+}
+
+/**
  * Prévias de link (WhatsApp, iMessage, Instagram) das páginas que vão nas mensagens ao anfitrião.
  * O WhatsApp mostra a imagem num quadrado pequeno: a imagem dessas páginas já é quadrada (símbolo, nome e duas câmeras, sem nada cortado).
  * A prévia não mostra preço, para não ficar velha quando o preço muda.

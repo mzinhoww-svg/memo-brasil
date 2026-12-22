@@ -50,4 +50,13 @@ describe("PrecosView (30 · Preços)", () => {
     expect(await screen.findByTestId("preco-ate150")).toBeInTheDocument();
     expect(screen.queryByTestId("esqueleto-preco")).toBeNull();
   });
+  it("preços lidos no servidor já aparecem na primeira pintura e ficam se o navegador não conseguir atualizar", async () => {
+    api.listPublicPlans.mockRejectedValue(new Error("offline")); api.getPublicSettings.mockRejectedValue(new Error("offline"));
+    render(<PrecosView iniciais={ALL} />);
+    expect(screen.getByTestId("preco-ate150")).toHaveTextContent("R$ 147");
+    expect(screen.queryByTestId("esqueleto-preco")).toBeNull();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(screen.getByTestId("preco-ate150")).toHaveTextContent("R$ 147");
+    expect(screen.queryByText("Não deu para carregar os preços agora")).toBeNull();
+  });
 });

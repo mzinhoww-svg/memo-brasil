@@ -50,6 +50,9 @@ describe("Landing (seções de texto da home para o Google)", () => {
     expect(faq.mainEntity).toHaveLength(FAQ.length);
     expect(FAQ).toHaveLength(5);
     const product = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "Product");
+    expect(product.image).toMatch(/^https:.*\/og\/revela-turma\.jpg$/);
+    const org = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "Organization"), site = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "WebSite");
+    expect(site).toMatchObject({ name: "Revela", publisher: { "@id": org["@id"] } });
     expect(product.offers.map((o: { price: string; priceCurrency: string }) => [o.price, o.priceCurrency])).toEqual([["29.90", "BRL"], ["53.90", "BRL"]]);
   });
 });
