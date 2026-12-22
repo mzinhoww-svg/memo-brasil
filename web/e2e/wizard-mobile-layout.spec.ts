@@ -20,6 +20,7 @@ for (const [w, h] of [[390, 844], [360, 640]] as const) {
     await page.getByLabel("Nome do evento").fill("Teste");
     await page.getByRole("button", { name: /Próximo|Continuar/ }).click();
     for (const i of [0, 1, 2]) {
+      await page.locator(".rv-row").nth(i).scrollIntoViewIfNeeded(); // no celular baixo a última linha fica abaixo da ação
       const row = (await page.locator(".rv-row").nth(i).boundingBox())!;
       const hit = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y) as HTMLInputElement | null; return `${e?.tagName}:${e?.type}`; }, [row.x + row.width / 2, row.y + row.height / 2]);
       expect(hit).toBe(i === 0 ? "INPUT:date" : "INPUT:time");

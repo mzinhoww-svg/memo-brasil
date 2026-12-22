@@ -57,15 +57,14 @@
 .pronta__par .rv-btn { padding-inline: var(--space-2); font-size: 0.9375rem; }
 
 /* ---------- criar o evento, passo a passo ---------- */
-.wz { width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); --cartao: var(--surface-1); }
-.app-col--card .wz { height: auto; flex: 1; min-height: 100dvh; }
-@media (min-width: 768px) { .app-col--card .wz { min-height: calc(100dvh - 2 * var(--space-6) - 2px); } }
+.wz { width: 100%; max-width: 480px; height: 100dvh; overflow-x: clip; /* o corpo entra deslizando */ margin: 0 auto; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); --cartao: var(--surface-1); }
+/* no cartão das telas largas a página rola; no celular quem rola é o corpo, com a ação sempre no pé */
+@media (min-width: 768px) { .app-col--card .wz { height: auto; flex: 1; min-height: calc(100dvh - 2 * var(--space-6) - 2px); } .app-col--card .wz__corpo { flex: 1 0 auto; } }
 .wz__topo { flex: none; display: flex; align-items: center; gap: var(--space-3); padding: max(12px, env(safe-area-inset-top)) var(--space-5) var(--space-2); }
 .wz__topo .rv-steps { flex: 1; margin: 0; }
 .wz__topo .rv-steps i { height: 6px; border-radius: 3px; }
 .wz__passo { font: 700 0.9375rem/1 var(--font-sans); font-variant-numeric: tabular-nums; }
-.wz__corpo { flex: 1 1 0; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-3) var(--space-5) var(--space-4); }
-.app-col--card .wz__corpo { flex: 1 0 auto; }
+.wz__corpo { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-3) var(--space-5) var(--space-4); }
 .wz__corpo > * { flex-shrink: 0; }
 .wz__titulo h1 { margin: 0; font-size: clamp(1.75rem, 8.6vw, 2.125rem); line-height: 1.08; }
 .wz__titulo p { margin: var(--space-2) 0 0; font: 400 1rem/1.4 var(--font-sans); color: var(--ink-muted); }
