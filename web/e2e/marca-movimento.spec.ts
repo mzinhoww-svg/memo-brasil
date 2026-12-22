@@ -61,8 +61,12 @@ test.describe("site no celular", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     const turma = page.getByTestId("turma"), usar = turma.locator(".nv-usar");
     await turma.scrollIntoViewIfNeeded();
+    // sem o 3D pronto, a primeira "próxima" escolhe a própria câmera de abertura: a segunda sempre troca
+    const proxima = page.getByRole("button", { name: "Próxima câmera" });
+    await proxima.click();
+    await expect(usar).toHaveAttribute("data-on", "1");
     const antes = await usar.getAttribute("href");
-    await page.getByRole("button", { name: "Próxima câmera" }).click();
+    await proxima.click();
     await expect(usar).not.toHaveAttribute("href", antes!);
     await usar.click();
     await page.waitForURL(/\/criar/);
