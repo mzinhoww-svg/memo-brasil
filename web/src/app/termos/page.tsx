@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/features/consent/LegalPage";
+import { publicPage } from "@/features/share/previews";
 import { TERMS_TEXT } from "@/lib/legal-text";
 
-export const metadata: Metadata = { title: "Termos de uso" };
+export const metadata = publicPage("/termos", "Termos de uso", "As regras de uso do Revela para quem organiza a festa e para quem fotografa: conta, pagamento, fotos e responsabilidades.");
 
 export default function Termos() {
   return <LegalPage title="Termos de uso" kind="terms" sections={TERMS_TEXT} />;

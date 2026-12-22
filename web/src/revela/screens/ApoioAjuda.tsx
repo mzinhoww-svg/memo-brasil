@@ -39,11 +39,8 @@ export function ApoioAjuda({ faqs = FAQ_REF, openId = "app", query = "", support
                   <path d="M9 6l6 6-6 6" />
                 </svg>
               </div>
-              {f.id === openId && (
-                <p>
-                  {f.a}
-                </p>
-              )}
+              {/* a resposta fechada continua no HTML: é o que o Google lê */}
+              <p hidden={f.id !== openId}>{f.a}</p>
             </div>
           ))}
         </div>

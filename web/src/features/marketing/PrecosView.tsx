@@ -17,8 +17,10 @@ const shotsLine = (plans: PublicPlan[] | null, code: string) => {
 };
 
 /** 30 · Preços: tudo vem do catálogo (`listPublicPlans`); sem planos pagos ativos, só o Grátis e o aviso de que voltam em breve. */
-export function PrecosView() {
-  const { plans, settings, failed } = usePublicCatalog();
+export function PrecosView({ iniciais = null }: { /** Catálogo lido no servidor: vale até o navegador trazer o atual, ou se ele falhar. */ iniciais?: PublicPlan[] | null } = {}) {
+  const { plans: atuais, settings, failed: falhou } = usePublicCatalog();
+  const plans = atuais ?? iniciais;
+  const failed = falhou && !plans;
   const router = useRouter();
   const paid = plans ? hasPaidPlans(plans) : false;
   const views: PrecoView[] = tiersFromPlans(plans ?? []).map((t) => ({ code: t.code, name: t.label, line: shotsLine(plans, t.code), price: t.price, on: paid && t.highlighted }));

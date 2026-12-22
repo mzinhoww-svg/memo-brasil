@@ -6,7 +6,7 @@ vi.mock("@/features/app/provider", () => ({ useApp: () => ({ signInWithGoogle: m
 vi.mock("@/features/marketing/usePublicCatalog", () => ({ usePublicCatalog: () => ({ plans: [], settings: null, failed: false }) }));
 vi.mock("@/features/marketing/ContactEmail", () => ({ ContactEmail: () => <span>suporte</span> }));
 import { HomeHero as Home } from "@/features/home/HomeHero";
-import Ajuda from "@/app/ajuda/page";
+import { AjudaView as Ajuda } from "@/features/marketing/AjudaView";
 import { PricingLine } from "./PricingLine";
 import { SiteFooter } from "@/components/revela/SiteFooter";
 import { PrecosView } from "./PrecosView";

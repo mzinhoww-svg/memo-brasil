@@ -1,4 +1,5 @@
 import { siteOrigin } from "@/lib/site";
+import { WIDE_IMAGE } from "@/features/share/previews";
 import { FAQ } from "./faq";
 import { Duvidas } from "./nova/Duvidas";
 import { Festa } from "./nova/Festa";
@@ -13,11 +14,13 @@ function jsonLd(tiers: Tier[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", name: "Revela", url: origin, logo: `${origin}/revela/logos/revela-simbolo.svg` },
+      { "@type": "WebSite", "@id": `${origin}/#site`, name: "Revela", url: `${origin}/`, inLanguage: "pt-BR", publisher: { "@id": `${origin}/#org` } },
+      { "@type": "Organization", "@id": `${origin}/#org`, name: "Revela", url: `${origin}/`, logo: `${origin}/revela/logos/revela-simbolo.svg` },
       {
         "@type": "Product",
         name: "Revela: câmera descartável coletiva para casamentos",
         description: "Os convidados fotografam pelo celular, sem app, e as fotos se revelam juntas na hora marcada.",
+        image: `${origin}${WIDE_IMAGE.url}`,
         brand: { "@type": "Brand", name: "Revela" },
         offers: tiers.filter((t) => t.priceCents > 0).map((t) => ({
           "@type": "Offer", name: t.label, price: (t.priceCents / 100).toFixed(2), priceCurrency: "BRL", url: `${origin}/precos`, availability: "https://schema.org/InStock",
