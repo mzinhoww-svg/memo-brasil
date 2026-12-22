@@ -64,7 +64,7 @@ export function PainelFrame({ title, nome, eventName, backHref, backLabel = "Vol
     <main className="pf" data-fase={fase}>
       {tabs && tabs.length > 0 && (
         <div className="pf-lado no-print">
-          <Link href="/eventos" className="pf-lado__marca" aria-label="Meus eventos"><Logo /></Link>
+          <Link href="/eventos" className="pf-lado__marca" aria-label="revela: meus eventos"><Logo /></Link>
           <nav aria-label="Seções do painel">
           {tabs.map((t) => (
             <Link key={t.href} href={t.href} className="pf-lado__item" aria-current={t.current ? "page" : undefined}>

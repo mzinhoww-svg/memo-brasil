@@ -42,14 +42,14 @@ test("excluir foto e remover momento pedem confirmação; só removem depois de 
   await expect(dlg.getByRole("button", { name: "Cancelar" })).toBeFocused();
   await dlg.getByRole("button", { name: "Cancelar" }).click();
   await expect(dlg).toHaveCount(0);
-  await expect(page.getByText("Ainda sem fotos.")).toHaveCount(0);
+  await expect(page.getByText("Ainda sem fotos")).toHaveCount(0);
   await page.getByRole("button", { name: /^Foto de/ }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Excluir a foto" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Excluir foto" }).click();
-  await expect(page.getByText("Ainda sem fotos.")).toBeVisible();
+  await expect(page.getByText("Ainda sem fotos")).toBeVisible();
 
   await page.goto(`/painel/${id}/momentos`);
-  await page.getByRole("button", { name: /^(--:--|\d\d:\d\d)\s*Brinde/ }).click();
+  await page.getByRole("button", { name: /^(Pôr hora|\d\d:\d\d)\s*Brinde/ }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Remover momento" }).click();
   const md = page.getByRole("dialog", { name: "Remover momento Brinde?" });
   await expect(md).toBeVisible();

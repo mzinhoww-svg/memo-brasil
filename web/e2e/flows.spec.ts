@@ -169,7 +169,7 @@ test("revelação: outras pessoas só veem depois do fim do evento (relógio de 
   await switchPerson(page, code, "Beto");
   await page.goto(`/e/${code}/agora`);
   await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toBeVisible();
-  await expect(page.getByText("Ainda sem fotos.")).toBeHidden();
+  await expect(page.getByText("Ainda sem fotos")).toBeHidden();
 
   const after = Date.now() + 7 * 3_600_000; // evento dura 6 h
   await page.goto(`/e/${code}/agora?agora=${after}`);
@@ -225,7 +225,7 @@ test("pedido de remoção cai na fila do anfitrião, que oculta e depois remove 
   await page.getByRole("button", { name: /^Foto de Ana/ }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Excluir a foto" }).click();
   await page.getByRole("dialog", { name: "Excluir esta foto?" }).getByRole("button", { name: "Excluir foto" }).click();
-  await expect(page.getByText("Ainda sem fotos.")).toBeVisible();
+  await expect(page.getByText("Ainda sem fotos")).toBeVisible();
 });
 
 test("tema por área: site sempre claro, anfitrião segue o aparelho, sem alternador", async ({ page }) => {
