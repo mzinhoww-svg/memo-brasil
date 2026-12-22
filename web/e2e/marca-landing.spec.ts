@@ -129,6 +129,40 @@ test.describe("celular", () => {
   });
 });
 
+test("o 3D só desenha com a turma na tela, mesmo quando ela encosta na borda de baixo", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { desenhos: number }, original = WebGL2RenderingContext.prototype.clear;
+    w.desenhos = 0;
+    WebGL2RenderingContext.prototype.clear = function (m) { w.desenhos++; original.call(this, m); };
+  });
+  await page.goto("/");
+  const palco = page.getByTestId("palco"), desenhos = () => page.evaluate(() => (window as unknown as { desenhos: number }).desenhos);
+  const topo = await palco.evaluate((e) => Math.round(e.getBoundingClientRect().top + scrollY));
+  await page.setViewportSize({ width: 1280, height: topo });
+  await expect(palco).toHaveAttribute("data-3d", "true");
+  await page.waitForTimeout(500);
+  const antes = await desenhos();
+  await page.waitForTimeout(700);
+  expect(await desenhos()).toBe(antes);
+  await palco.scrollIntoViewIfNeeded();
+  await expect.poll(desenhos).toBeGreaterThan(antes);
+});
+
+test("aparelho que não aguenta o 3D volta para as imagens e continua escolhendo", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (f) => original((t) => f(t * 40)); // cada quadro parece levar mais de 600 ms
+  });
+  await page.goto("/");
+  const palco = page.getByTestId("palco");
+  await palco.scrollIntoViewIfNeeded();
+  // o canvas só sai dos 300 px de fábrica quando o 3D chegou a desenhar; a desistência vem poucos quadros depois
+  await expect.poll(() => palco.locator("canvas").evaluate((c: HTMLCanvasElement) => c.width)).toBeGreaterThan(300);
+  await expect(palco).not.toHaveAttribute("data-3d", "true");
+  await palco.getByRole("button", { name: "Casamento" }).click();
+  await expect(page.getByTestId("guia")).toContainText("Vestida de branco.");
+});
+
 test("a turma ocupa a mesma altura com as imagens e com o 3D", async ({ page }) => {
   for (const width of [320, 390, 700, 701, 1024, 1280]) {
     await page.setViewportSize({ width, height: 844 });

@@ -185,8 +185,8 @@ export interface Desfile {
 }
 
 /** Faz a turma desfilar no `canvas`. Os nomes entram em `rotulos` como botões. Quem chama decide se o aparelho aguenta: aqui não há versão parada. */
-export function criarDesfile({ canvas, rotulos, itens, piso: [pisoA, pisoB], aoEscolher }: {
-  canvas: HTMLCanvasElement; rotulos: HTMLElement; itens: readonly Mascote[]; piso: readonly [string, string]; aoEscolher: (item: Mascote) => void;
+export function criarDesfile({ canvas, rotulos, itens, piso: [pisoA, pisoB], aoEscolher, aoDesistir }: {
+  canvas: HTMLCanvasElement; rotulos: HTMLElement; itens: readonly Mascote[]; piso: readonly [string, string]; aoEscolher: (item: Mascote) => void; aoDesistir: () => void;
 }): Desfile {
   const tela = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   const maxCamadas = matchMedia("(max-width: 760px)").matches ? 12 : 18;
@@ -331,7 +331,9 @@ export function criarDesfile({ canvas, rotulos, itens, piso: [pisoA, pisoB], aoE
 
   // Se o aparelho não acompanha, baixa a nitidez e a quantidade de pelo.
   const niveis = [[1.25, 0.85], [1, 0.8], [0.9, 0.75]];
-  let soma = 0, conta = 0, nivel = 0;
+  let soma = 0, conta = 0, nivel = 0, travados = 0;
+  /** Seis quadros seguidos acima de 250 ms: o aparelho desenha sem placa de vídeo. Voltar às imagens devolve a página à pessoa. */
+  const travou = (ms: number) => (travados = ms > 250 ? travados + 1 : 0) >= 6;
   function aliviar(ms: number) {
     if (ms > 250 || nivel >= niveis.length) return;
     soma += ms;
@@ -349,6 +351,7 @@ export function criarDesfile({ canvas, rotulos, itens, piso: [pisoA, pisoB], aoE
     quadro = requestAnimationFrame(girar);
     const ms = agora - antes;
     antes = agora;
+    if (travou(ms)) return aoDesistir();
     aliviar(ms);
     medir();
     passo(Math.min(0.05, ms / 1000), agora / 1000);

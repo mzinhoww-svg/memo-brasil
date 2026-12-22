@@ -33,7 +33,7 @@ export function Turma() {
       if (!aguenta3d()) return;
       void import("./turma3d").then(({ criarDesfile }) => {
         if (!vivo) return;
-        desfile.current = criarDesfile({ canvas: tela, rotulos: nomes, itens: TURMA, piso: PISO, aoEscolher: setEscolhida });
+        desfile.current = criarDesfile({ canvas: tela, rotulos: nomes, itens: TURMA, piso: PISO, aoEscolher: setEscolhida, aoDesistir: parar });
         setPronto(true);
         ligar();
       }).catch((e: unknown) => {
@@ -41,7 +41,8 @@ export function Turma() {
         if (process.env.NODE_ENV !== "production") console.warn("Turma sem 3D:", e);
       });
     }, { rootMargin: "600px" });
-    const vista = new IntersectionObserver(([e]) => { vendo = e.isIntersecting; ligar(); });
+    // 1 px para dentro: encostada na borda da tela o navegador já diz que cruza, e o 3D rodaria sem ninguém ver
+    const vista = new IntersectionObserver(([e]) => { vendo = e.isIntersecting; ligar(); }, { rootMargin: "-1px" });
     chega.observe(el);
     vista.observe(el);
     document.addEventListener("visibilitychange", ligar);
