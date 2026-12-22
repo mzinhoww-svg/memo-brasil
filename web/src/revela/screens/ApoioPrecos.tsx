@@ -2,6 +2,7 @@
 /* Apoio-precos: casca do site; dados reais por props (padrão = desenho). */
 import { CascaSite } from "@/components/revela/CascaSite";
 import { Icon } from "@/components/revela/Icon";
+import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
 
 export interface PrecoView { code: string; name: string; line: string; price: string; on?: boolean }
 export const PRECOS_REF: PrecoView[] = [
@@ -44,7 +45,7 @@ export function ApoioPrecos({ plans = PRECOS_REF, loading = false, payNote = "Pi
         <span aria-hidden="true">·</span>
         <span>{payProvider}</span>
       </div>
-      {salesHref && <a className="rv-btn rv-btn--block" href={salesHref} target="_blank" rel="noopener noreferrer">Mais de 300 convidados? Fale no WhatsApp</a>}
+      {salesHref && <a className="rv-btn rv-btn--block rv-btn--whatsapp" href={salesHref} target="_blank" rel="noopener noreferrer"><WhatsappLogo />Mais de 300 convidados? Fale no WhatsApp</a>}
     </CascaSite>
   );
 }

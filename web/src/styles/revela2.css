@@ -27,6 +27,11 @@
 .rv-btn--sm, .rv-btn--pequeno { min-height: 44px; padding: 8px var(--space-4); font-size: 0.9375rem; }
 .rv-btn:disabled, .rv-btn[aria-disabled="true"] { background: var(--surface-3); color: var(--ink-muted); box-shadow: none; cursor: default; }
 :is(.rv-btn--text, .rv-btn--texto):is(:disabled, [aria-disabled="true"]) { background: transparent; color: var(--ink-faint); }
+/* WhatsApp: verde e logo da marca, iguais nos temas claro e escuro */
+.rv-btn--whatsapp, .rv-btn--whatsapp[aria-disabled="true"] { background: var(--wa-green); color: var(--wa-texto); box-shadow: none; }
+.rv-btn--whatsapp:hover { background: var(--wa-green-press); }
+.rv-btn--whatsapp svg { width: 24px; height: 24px; color: var(--wa-logo); }
+.rv-btn--whatsapp[aria-disabled="true"] { opacity: .7; }
 .rv-btn:focus-visible, .rv-icon-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .rv-icon-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--cartao); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
 .rv-icon-btn svg { width: 20px; height: 20px; }

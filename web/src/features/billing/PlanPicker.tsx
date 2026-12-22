@@ -116,7 +116,7 @@ export function PlanPicker({ eventId, plans, currentCode, settings, busy, error,
         <section className="plano-cartao">
           <h2 className="titulo-card app-h1">Evento maior?</h2>
           <p className="app-p app-muted">Os planos pagos voltam em breve. Enquanto isso, fale com a gente e liberamos o seu evento.</p>
-          <Button href={sales} variant="secundario" block>Falar no WhatsApp</Button>
+          <Button href={sales} variant="whatsapp" block>Falar no WhatsApp</Button>
         </section>
         <RedeemCode eventId={eventId} onApplied={onRedeemed} />
       </div>

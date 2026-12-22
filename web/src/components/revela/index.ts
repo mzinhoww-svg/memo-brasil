@@ -33,6 +33,7 @@ export { Tabs, panelId, tabId, type TabDef } from "./Tabs";
 export { VisionGrid, VisionTile } from "./VisionTile";
 export { EventTheme } from "./EventTheme";
 export { CameraStage } from "./CameraStage";
+export { WhatsappLogo } from "./WhatsappLogo";
 export { WrapPicker } from "./WrapPicker";
 export { Print } from "./Print";
 export { PainelFrame, type PainelTab, type PainelFrameProps } from "./PainelFrame";
