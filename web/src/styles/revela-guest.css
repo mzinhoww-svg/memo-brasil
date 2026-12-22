@@ -47,8 +47,6 @@ a.glass { text-decoration: none; }
 /* convite vencido / câmera lotada: ações e textos de apoio */
 .rv-body--center { text-align: center; }
 
-/* abertura (01): o vídeo cobre o quadro; com "reduzir movimento" fica só o quadro */
-@media (prefers-reduced-motion: reduce) { .bgvideo--play { display: none; } }
 a.rv-btn { text-decoration: none; }
 .scr a.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 /* 00 · splash do app instalado: cobre a abertura por um instante e some */

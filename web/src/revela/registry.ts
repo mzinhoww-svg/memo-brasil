@@ -11,7 +11,7 @@ export const SCREENS: ScreenMeta[] = [
  },
  {
   "id": "01",
-  "title": "Abertura com vídeo",
+  "title": "Topo da landing",
   "webp": "telas/01-abertura/01-abertura-com-video.webp",
   "html": "Main",
   "name": "Main",

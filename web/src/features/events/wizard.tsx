@@ -4,7 +4,7 @@ import { HostSignInButtons } from "@/features/auth/HostSignInButtons";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Breadcrumbs, Button, ScreenSkeleton } from "@/components/revela";
-import { DEFAULT_FILM, DEFAULT_WRAP, WRAP_INFO, type EventCategory, type FilmLook, type Wrap } from "@/domain/options";
+import { DEFAULT_FILM, DEFAULT_WRAP, WRAP_INFO, wrapOf, type EventCategory, type FilmLook, type Wrap } from "@/domain/options";
 import { useApp } from "@/features/app/provider";
 import { CONSENT_FAILED } from "@/features/consent/ConsentCheck";
 import { currentConsent, recordConsent } from "@/lib/consent";
@@ -114,6 +114,8 @@ export function CreateWizard() {
 
   useEffect(() => {
     const t = setTimeout(() => {
+      const embalagem = new URLSearchParams(window.location.search).get("embalagem"); // vem de "Usar esta", na home
+      if (embalagem) setWrap(wrapOf(embalagem));
       const pc = readPendingCode();
       setPendingCode(pc);
       if (pc) void peekCode(pc).then((g) => {

@@ -158,14 +158,14 @@ export default function Exemplo() {
   // Convidado-camera: visor, contador, disparo e rolo
   return (
     <main>
-      <div className="scr camscr">
+      <div className="scr camscr sobre-tinta">
         <div className="vf">
           <img src={scene(0)} alt="" style={{ display: camera === "ligada" ? "none" : "block" }} />
           <video ref={video} playsInline muted aria-label="Câmera ao vivo" style={{ width: "100%", height: "100%", objectFit: "cover", display: camera === "ligada" ? "block" : "none" }} />
           <div className="vf-top">
             <Link href="/" className="glass" aria-label="Sair"><svg {...svg}><path d="M6 6l12 12M18 6L6 18" /></svg></Link>
             <h1 className="vf-title">{title}</h1>
-            <span data-testid="selo-exemplo" className="rv-stamp" style={{ fontSize: "0.625rem", color: "var(--paper)", maxWidth: "80px", textAlign: "right" }}>Exemplo · nada é salvo</span>
+            <span data-testid="selo-exemplo" className="exemplo-selo">Exemplo · nada é salvo</span>
           </div>
           {message && (
             <div role="status" style={{ position: "absolute", left: "24px", right: "24px", bottom: "90px", display: "grid", gap: "10px", justifyItems: "center", textAlign: "center", padding: "12px 14px", borderRadius: "var(--radius-md)", background: "var(--shade)", color: "var(--paper)", font: "500 0.875rem/1.1875rem var(--font-sans)" }}>

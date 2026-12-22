@@ -1,5 +1,8 @@
 "use client";
-/* Gerado de design-system/revela/html/Apoio-ajuda.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
+/* Apoio-ajuda: casca do site; dados reais por props (padrão = desenho). */
+import { CascaSite } from "@/components/revela/CascaSite";
+import { Icon } from "@/components/revela/Icon";
+
 export interface FaqView { id: string; q: string; a: string }
 export const FAQ_REF: FaqView[] = [
   { id: "app", q: "Os convidados precisam baixar app?", a: "Não. Eles apontam a câmera do celular para o QR e a câmera do evento abre no navegador." },
@@ -16,28 +19,15 @@ export interface ApoioAjudaProps {
 
 export function ApoioAjuda({ faqs = FAQ_REF, openId = "app", query = "", supportHref, onBack, onQuery, onToggle }: ApoioAjudaProps = {}) {
   return (
-    <>
-    <div className="scr">
-      <div className="safe">
-        <div className="row between">
-          <button className="rv-icon-btn" aria-label="Voltar" onClick={onBack}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </button>
-          <h1 className="rv-title" style={{ "fontSize": "1.125rem" }}>
-            Ajuda
-          </h1>
-          <span style={{ "width": "44px" }} />
-        </div>
-        <label className="rv-field" style={{ "marginTop": "16px" }}>
+    <CascaSite titulo="Ajuda" frase="Respostas para quem organiza e para quem fotografa." pose="oi" onBack={onBack}>
+        <label className="rv-field">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-4-4" />
           </svg>
           <input value={query} onChange={(e) => onQuery?.(e.target.value)} placeholder="Buscar uma dúvida" aria-label="Buscar" />
         </label>
-        <div className="faqs" style={{ overflowY: "auto", minHeight: 0 }}>
+        <div className="faqs">
           {faqs.map((f) => (
             <div key={f.id} className={`faq${f.id === openId ? " open" : ""}`} data-testid={`faq-${f.id}`}>
               <div className="row between" role="button" tabIndex={0} aria-expanded={f.id === openId} style={{ cursor: "pointer" }} onClick={() => onToggle?.(f.id)}
@@ -57,16 +47,8 @@ export function ApoioAjuda({ faqs = FAQ_REF, openId = "app", query = "", support
             </div>
           ))}
         </div>
-        <div className="grow" />
-        <a className="rv-btn rv-btn--block" style={{  }} href={supportHref}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z" />
-          </svg>
-          Falar com o suporte
-        </a>
-      </div>
-      <div className="home-ind" />
-    </div>
-    </>
+        {!faqs.length && <p className="rv-body muted" role="status">Nada com essas palavras. Tente outras, ou fale com a gente.</p>}
+        <a className="rv-btn rv-btn--block" href={supportHref}><Icon name="email" decorative size={20} />Falar com o suporte</a>
+    </CascaSite>
   );
 }

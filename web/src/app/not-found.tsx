@@ -1,15 +1,11 @@
-import { Button, Icon, Signature } from "@/components/revela";
+import { Button } from "@/components/revela/Button";
+import { TelaDeAviso } from "@/components/revela/CascaSite";
 
 export default function NotFound() {
   return (
-    <main className="app-col app-col--card app-fluid">
-      <div className="app-screen">
-        <Icon name="explorar" label="Página não encontrada" size={28} />
-        <h1 className="titulo-tela app-h1">Essa página não existe.</h1>
-        <p className="corpo app-p app-muted">Confira o endereço ou volte ao início.</p>
-        <Button href="/" block>Voltar ao início</Button>
-        <div style={{ marginTop: "auto" }}><Signature /></div>
-      </div>
-    </main>
+    <TelaDeAviso pose="perdida" titulo="Essa página não existe." frase="Procuramos em todos os rolos e nada. Confira o endereço ou volte ao início.">
+      <Button href="/" variant="primario">Voltar ao início</Button>
+      <Button variant="secundario" href="/entrar#codigo">Tenho um convite</Button>
+    </TelaDeAviso>
   );
 }

@@ -6,7 +6,7 @@
 import type { PublicPlan } from "@/features/billing/types";
 import { supabaseConfig } from "@/lib/supabase/env";
 
-export type Tier = { code: string; label: string; price: string; priceCents: number; note: string; highlighted: boolean };
+export type Tier = { code: string; label: string; price: string; priceCents: number; note: string; highlighted: boolean; /** `null` = sem limite. */ maxGuests: number | null };
 
 const NOTES: Record<string, string> = {
   gratis: "Para testar ou para um encontro pequeno. 10 poses por convidado.",
@@ -24,6 +24,7 @@ export function tiersFromPlans(plans: PublicPlan[]): Tier[] {
     priceCents: p.priceCents,
     note: NOTES[p.code] ?? (p.maxShots === null ? "Poses livres por convidado." : `${p.maxShots} poses por convidado.`),
     highlighted: !!p.highlighted,
+    maxGuests: p.maxGuests,
   }));
 }
 

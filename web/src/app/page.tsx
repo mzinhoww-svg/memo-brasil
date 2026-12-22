@@ -25,7 +25,7 @@ export default async function Home() {
   return (
     <Superficie tipo="site">
       <main>
-        <HomeHero />
+        <HomeHero gratisAte={tiers.find((t) => t.priceCents === 0)?.maxGuests} />
         <Landing tiers={tiers} />
       </main>
     </Superficie>

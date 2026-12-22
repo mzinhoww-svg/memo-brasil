@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Sheet } from "@/components/revela";
+import { Sheet } from "@/components/revela/Sheet";
 import { useApp } from "@/features/app/provider";
 import { visibleEmail } from "@/features/whatsapp/technical-email";
 

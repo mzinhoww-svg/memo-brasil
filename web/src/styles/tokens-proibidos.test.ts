@@ -20,7 +20,7 @@ const RESTAM: Record<string, Partial<Record<keyof typeof PROIBIDOS, number>>> = 
   "styles/painel-frame.css": { "degradê": 2 }, // máscara das bordas da barra que rola
   "styles/revela-motion.css": { "degradê": 1 },
   "styles/revela.css": { "caixa alta": 1 }, // o código do convite é digitado em maiúsculas
-  "styles/revela2.css": { "--champanhe": 3, "degradê": 3, "caixa alta": 2 }, // texto sobre o vídeo; letra impressa na câmera; etiqueta do Master
+  "styles/revela2.css": { "--champanhe": 3, "degradê": 1, "caixa alta": 2 }, // letra impressa na câmera; etiqueta do Master
   "styles/tokens.css": { "--revela": 8, "--champanhe": 5 },
 };
 

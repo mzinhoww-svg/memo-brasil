@@ -93,8 +93,8 @@ html:has([data-superficie="site"]) {
   }
 }
 
-/* Topo da home: o vídeo é escuro nos dois temas, então o texto sobre ele usa sempre as cores do escuro. */
-.sobre-video {
+/* Trecho que fica em tinta nos dois temas (corpo da câmera, turma, telas de erro): o conteúdo usa sempre as cores do escuro. */
+.sobre-tinta {
   color-scheme: dark;
   --bg: #0B0C0F;
   --surface-1: #1A1C21;
