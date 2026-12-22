@@ -59,7 +59,7 @@ export const MODERAR_REF = {
   items: [
     { id: "1", src: "/revela/ref/sc-pista.jpg", name: "Bia", when: "21:42" },
     { id: "2", src: "/revela/ref/sc-bolo.jpg", name: "Rafa", when: "21:40" },
-    { id: "3", src: "/revela/ref/sc-camera.jpg", name: "Leo", when: "21:31", off: true },
+    { id: "3", src: "/revela/ref/sc-maquina.jpg", name: "Leo", when: "21:31", off: true },
     { id: "4", src: "/revela/ref/sc-aliancas.jpg", name: "Leo", when: "21:20" },
     { id: "5", src: "/revela/ref/sc-baloes.jpg", name: "Tia Lu", when: "21:12" },
     { id: "6", src: "/revela/ref/sc-bolo-natural.jpg", name: "Ana", when: "21:05" },

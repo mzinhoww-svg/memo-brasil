@@ -45,7 +45,7 @@ function TableCard({ name, date, copy, stamp, qr, square, withQr }: TableCardPro
             {date}
           </div>
         </div>
-        {withQr ? <QrSvg size={96} modules={qr} /> : <span style={{ "width": "96px", "height": "96px", "flex": "none" }} aria-hidden="true" />}
+        {withQr ? <QrSvg size={116} modules={qr} /> : <span style={{ "width": "116px", "height": "116px", "flex": "none" }} aria-hidden="true" />}
       </div>
       <div className="tc-rule" />
       <p className="tc-copy">

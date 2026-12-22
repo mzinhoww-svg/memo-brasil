@@ -1,8 +1,9 @@
 """Pós-processamento 'câmera descartável': gradação quente, halação, vinheta, grão e carimbo de data."""
-import sys, numpy as np, cv2
+import io, os, sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-FONT = '/home/claude/rv2/fonts/Share_Tech_Mono.ttf'
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from letras import ttf, CARIMBO
 
 def film(src, dst, stamp="'27 03 14", seed=0, denoise=True):
     im = cv2.imread(src, cv2.IMREAD_COLOR)
@@ -33,7 +34,7 @@ def film(src, dst, stamp="'27 03 14", seed=0, denoise=True):
     out = Image.fromarray(cv2.cvtColor((f * 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
     if stamp:
         fs = int(w * 0.055)
-        font = ImageFont.truetype(FONT, fs)
+        font = ImageFont.truetype(io.BytesIO(ttf(CARIMBO)), fs)
         layer = Image.new('RGBA', out.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(layer)
         tw = dr.textlength(stamp, font=font)
         pos = (w - tw - w * 0.07, h - fs * 2.1)

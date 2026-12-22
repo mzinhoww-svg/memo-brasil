@@ -322,7 +322,7 @@ export function CreateWizard() {
       return (
         <>
           <CameraPublicar
-            image={`/revela/3d/cam-${wrap}-640.webp`} wrapLabel={wrapLabelUi} posesLabel={`${giftView && gift?.maxShots ? gift.maxShots : shots} por pessoa`} revealLabel={revealShort}
+            image={`/revela/3d/camera-${wrap}-640.webp`} wrapLabel={wrapLabelUi} posesLabel={`${giftView && gift?.maxShots ? gift.maxShots : shots} por pessoa`} revealLabel={revealShort}
             plans={giftView ? [giftView] : []} selected={giftView?.code ?? "gratis"} next={cta} busy={busy} error={errors.create}
             onBack={back}
             legal={{ termsHref: "/termos", privacyHref: "/privacidade" }}

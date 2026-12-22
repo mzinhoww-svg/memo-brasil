@@ -1,12 +1,13 @@
-import sys, time, random; sys.path.insert(0, '/home/claude/rv2')
+import os, sys, time, random; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blib import *
-OUT = '/home/claude/rv2/renders'
+OUT = os.environ.get('REVELA_OBRA', '/tmp/revela-obra') + '/renders'
 which = sys.argv[1]
 t = time.time()
 
 if which.startswith('cam-') and which != 'cam-hero-tilt':
-    wrap = which.split('-')[1]
-    sc = reset(); root, fm = disposable(wrap)
+    # cam-<embalagem> ou cam-<embalagem>-limpa (sem os textos do evento, que entram na tela pela homografia)
+    wrap, limpa = which.split('-')[1], which.endswith('-limpa')
+    sc = reset(); root, fm = disposable(wrap, limpa=limpa)
     root.rotation_euler = (0, 0, math.radians(-34))
     studio()
     camera((-1.55, -3.2, 1.15), (0.0, 0, -0.02), lens=58)

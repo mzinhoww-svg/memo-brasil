@@ -1,10 +1,11 @@
 export type CorDoSimbolo = "marca" | "tinta" | "atual";
 
-const QUADRO_DIREITO = "M32 0h17a15 15 0 0 1 15 15v34a15 15 0 0 1-15 15H32z";
-const DISCO_ESQUERDO = "M32 18a18 18 0 0 0 0 36z";
-const DISCO_DIREITO = "M32 18a18 18 0 0 1 0 36z";
+/** Traços do símbolo, também usados no QR impresso e nos arquivos de design-system/revela/logos. */
+export const QUADRO_DIREITO = "M32 0h17a15 15 0 0 1 15 15v34a15 15 0 0 1-15 15H32z";
+export const DISCO_ESQUERDO = "M32 18a18 18 0 0 0 0 36z";
+export const DISCO_DIREITO = "M32 18a18 18 0 0 1 0 36z";
 /** Uma cor só: a câmera cheia, com o anel da lente, o brilho e o flash vazados. */
-const VAZADO = "M15 0h34a15 15 0 0 1 15 15v34a15 15 0 0 1-15 15H15A15 15 0 0 1 0 49V15A15 15 0 0 1 15 0zM14 36a18 18 0 0 0 36 0a18 18 0 0 0-36 0zM24 36a8 8 0 0 0 16 0a8 8 0 0 0-16 0zM26.6 33a2.4 2.4 0 0 0 4.8 0a2.4 2.4 0 0 0-4.8 0zM45.5 8h8A2.5 2.5 0 0 1 56 10.5v3a2.5 2.5 0 0 1-2.5 2.5h-8a2.5 2.5 0 0 1-2.5-2.5v-3A2.5 2.5 0 0 1 45.5 8z";
+export const VAZADO = "M15 0h34a15 15 0 0 1 15 15v34a15 15 0 0 1-15 15H15A15 15 0 0 1 0 49V15A15 15 0 0 1 15 0zM14 36a18 18 0 0 0 36 0a18 18 0 0 0-36 0zM24 36a8 8 0 0 0 16 0a8 8 0 0 0-16 0zM26.6 33a2.4 2.4 0 0 0 4.8 0a2.4 2.4 0 0 0-4.8 0zM45.5 8h8A2.5 2.5 0 0 1 56 10.5v3a2.5 2.5 0 0 1-2.5 2.5h-8a2.5 2.5 0 0 1-2.5-2.5v-3A2.5 2.5 0 0 1 45.5 8z";
 
 /** Símbolo do Revela: a câmera com uma metade em negativo e a outra revelada. `marca` em campo colorido, `tinta` sobre quadro escuro, `atual` na cor do texto. */
 export function Simbolo({ tamanho = 40, cor = "marca", titulo }: { tamanho?: number | string; cor?: CorDoSimbolo; titulo?: string }) {

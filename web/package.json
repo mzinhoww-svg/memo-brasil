@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "gen:revela": "node scripts/gen-revela-assets.mjs",
+    "gen:previas": "node scripts/gen-previas.mjs",
     "test:integration": "vitest run --config vitest.integration.config.ts && node --test --test-force-exit integration/supabase.integration.test.mjs",
     "test:e2e:layout": "playwright test --config playwright.layout.config.ts"
   },

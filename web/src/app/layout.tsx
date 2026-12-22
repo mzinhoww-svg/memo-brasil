@@ -5,6 +5,7 @@ import { AppProvider } from "@/features/app/provider";
 import { SiteFooter } from "@/components/revela/SiteFooter";
 import { StorageBanner } from "@/components/revela/StorageBanner";
 import { AccessTracker } from "@/lib/access/Tracker";
+import { WIDE_IMAGE } from "@/features/share/previews";
 import { BARRA_ESCURA } from "@/lib/barra-sistema";
 import { RegisterServiceWorker } from "@/lib/register-sw";
 import { siteOrigin } from "@/lib/site";
@@ -31,10 +32,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
   title: { default: "Revela", template: "%s · Revela" },
   description: "Os convidados fotografam pelo celular, sem app, e as fotos se revelam juntas na hora marcada. Grátis até 10 convidados; até 150 por R$ 29,90.",
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Revela", url: "/" },
-  twitter: { card: "summary_large_image" },
+  openGraph: { type: "website", locale: "pt_BR", siteName: "Revela", url: "/", images: [WIDE_IMAGE] },
+  twitter: { card: "summary_large_image", images: [WIDE_IMAGE.url] },
   applicationName: "Revela",
-  icons: { icon: "/revela/logos/revela-mark.svg", apple: "/pwa/apple-touch-icon.png" },
+  icons: { icon: "/revela/logos/revela-icone-pequeno.svg", apple: "/pwa/revela-apple-180.png" },
   appleWebApp: { capable: true, title: "Revela", statusBarStyle: "black" },
 };
 

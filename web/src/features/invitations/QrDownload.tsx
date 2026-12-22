@@ -6,12 +6,13 @@ import { inviteUrl } from "./links";
 import { downloadQr, type QrKind } from "./qr-export";
 
 const KINDS: { kind: QrKind; label: string; help: string }[] = [
+  { kind: "png-simbolo", label: "PNG com o símbolo do Revela", help: "2048 px, pronto para imprimir." },
   { kind: "svg", label: "SVG (vetorial)", help: "Para gráfica e design: amplia sem perder qualidade." },
   { kind: "png", label: "PNG 2048 px, fundo branco", help: "Com margem de silêncio de 4 módulos." },
   { kind: "png-transparente", label: "PNG 2048 px, fundo transparente", help: "Para pôr sobre a sua arte." },
 ];
 
-/** "Baixar QR code": só o QR puro (sem logotipo nem texto), no link do evento ou da mesa, para a pessoa montar a arte fora da plataforma. */
+/** "Baixar QR code", no link do evento ou da mesa: com o símbolo do Revela, pronto para imprimir, ou puro, para a pessoa montar a arte fora da plataforma. */
 export function QrDownloadSheet({ title, code, origin, tables = [], table, onClose }: { title: string; code: string; origin: string; tables?: string[]; table?: string; onClose: () => void }) {
   const [pick, setPick] = useState(table ?? "");
   const [busy, setBusy] = useState<QrKind | undefined>();
@@ -31,7 +32,7 @@ export function QrDownloadSheet({ title, code, origin, tables = [], table, onClo
 
   return (
     <Sheet title="Baixar QR code" onClose={onClose}>
-      <p className="app-p app-muted">O QR code abre o link do evento, sem logotipo nem texto, para você usar na sua arte.</p>
+      <p className="app-p app-muted">O QR code abre o link do evento. Baixe pronto para imprimir ou puro, para usar na sua arte.</p>
       {tables.length > 0 && (
         <Select label="Para qual link" value={pick} onChange={(e) => setPick(e.target.value)} options={[{ value: "", label: "Geral (todos os convidados)" }, ...tables.map((t) => ({ value: t, label: t }))]} />
       )}

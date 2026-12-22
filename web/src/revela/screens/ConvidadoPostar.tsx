@@ -20,7 +20,7 @@ export interface RoloProps {
   onSend?: () => void;
   onClose?: () => void;
 }
-const DEFAULT_ITEMS: RoloItem[] = ["sc-brinde", "sc-bolo-natural", "sc-baloes", "sc-pista", "sc-camera", "sc-aliancas", "sc-bolo", "sc-pista", "sc-brinde"].map((n, i) => ({ src: `/revela/ref/${n}.jpg`, on: i === 0 || i === 2 || i === 8 }));
+const DEFAULT_ITEMS: RoloItem[] = ["sc-brinde", "sc-bolo-natural", "sc-baloes", "sc-pista", "sc-maquina", "sc-aliancas", "sc-bolo", "sc-pista", "sc-brinde"].map((n, i) => ({ src: `/revela/ref/${n}.jpg`, on: i === 0 || i === 2 || i === 8 }));
 
 export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEMS, busy = false, sendLabel, status, done = false, onToggle, onSend, onClose }: RoloProps = {}) {
   const n = items.filter((x) => x.on).length;

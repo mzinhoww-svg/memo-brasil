@@ -5,7 +5,7 @@ export function CamRecorte({ wrap, alt = "" }: { wrap: Wrap; alt?: string }) {
   return (
     <span className="cam-recorte">
       {/* eslint-disable-next-line @next/next/no-img-element -- render 3D do kit */}
-      <img src={`/revela/3d/cam-${wrap}-960.webp`} srcSet={`/revela/3d/cam-${wrap}-640.webp 640w, /revela/3d/cam-${wrap}-960.webp 960w`} sizes="480px" alt={alt} />
+      <img src={`/revela/3d/camera-${wrap}-960.webp`} srcSet={`/revela/3d/camera-${wrap}-640.webp 640w, /revela/3d/camera-${wrap}-960.webp 960w`} sizes="480px" alt={alt} />
     </span>
   );
 }

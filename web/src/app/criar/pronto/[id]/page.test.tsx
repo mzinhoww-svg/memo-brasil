@@ -18,7 +18,7 @@ describe("imagem da câmera", () => {
  it("evento com estilo antigo (vintage) mostra uma embalagem que existe", () => {
   m.data.event = { id: "event-1", code: "ABC123", title: "Emy e Igor", cameraStyle: "vintage" };
   const { container } = render(<Pronto />);
-  const srcs = [...container.querySelectorAll("img")].map((i) => i.getAttribute("src") ?? "").filter((s) => s.includes("/revela/3d/cam-"));
+  const srcs = [...container.querySelectorAll("img")].map((i) => i.getAttribute("src") ?? "").filter((s) => s.includes("/revela/3d/camera-"));
   expect(srcs.length).toBeGreaterThan(0);
   for (const src of srcs) {
    expect(src).not.toContain("vintage");

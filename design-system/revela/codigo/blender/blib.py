@@ -1,5 +1,5 @@
 """Biblioteca Blender do Revela 2.0: materiais, luzes, câmera descartável e objetos de festa."""
-import bpy, math, random
+import bpy, math, os, random
 import addon_utils
 from mathutils import Vector
 
@@ -123,7 +123,7 @@ def studio(warm=True, strength=1.0):
 WRAPCOL = {'festa': ('#FF4D1F', '#1A0700'), 'casamento': ('#F1E7D6', '#C9A35B'),
            'aniversario': ('#2340D8', '#0E1A66'), 'noite': ('#17392C', '#0B1F17')}
 
-def disposable(wrap='festa', root_loc=(0, 0, 0)):
+def disposable(wrap='festa', root_loc=(0, 0, 0), limpa=False):
     """Câmera 1.30 x 0.34 x 0.72; frente voltada para -Y. Retorna o empty raiz e o material do flash."""
     bpy.ops.object.empty_add(location=root_loc); root = bpy.context.object; root.name = 'CamRoot'
     parts = []
@@ -134,7 +134,7 @@ def disposable(wrap='festa', root_loc=(0, 0, 0)):
     core = box('core', (1.30, 0.34, 0.72), (0, 0, 0), plastic, 0.045); parts.append(core)
     w = box('wrap', (1.268, 0.352, 0.646), (0, 0, 0), wrapm, 0.012); parts.append(w)
     # decalque frontal e traseiro
-    tex = f'/home/claude/rv2/tex/wrap-{wrap}.png'
+    tex = f"{os.environ.get('REVELA_OBRA', '/tmp/revela-obra')}/tex/wrap-{wrap}{'-limpa' if limpa else ''}.png"
     dm = img_mat('decal', tex)
     for side, y, rz in (('front', -0.1772, 0), ('back', 0.1772, math.pi)):
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, y, 0), rotation=(math.pi/2, 0, rz))

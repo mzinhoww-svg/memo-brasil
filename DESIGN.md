@@ -1,25 +1,28 @@
 ---
 name: Revela
 colors:
-  fundo: "#0E0C0B"
-  superficie: "#191614"
-  rebaixo: "#24201D"
-  tinta: "#F6EFE6"
-  tinta-2: "#B5AA9F"
-  linha: "#3E3732"
-  acao: "#FF4D1F"
-  acao-texto: "#1A0700"
-  acao-texto-sobre-fundo: "#FF8A5E"
+  fundo: "#0B0C0F"
+  superficie: "#1A1C21"
+  superficie-2: "#2A2D34"
+  tinta: "#FFFFFF"
+  tinta-2: "#C9CCD3"
+  contorno: "#6E7480"
+  guardada: "#00A4D1"
+  revelada: "#FF5B2E"
+  sobre-fase: "#0B0C0F"
+  guardada-texto: "#4CC4E8"
+  revelada-texto: "#FF8A66"
+  acao: "#FFFFFF"
+  acao-texto: "#0B0C0F"
   carimbo: "#FFA23A"
-  champanhe: "#E8CF9E"
-  papel: "#F7F2EA"
-  ok: "#5BC98F"
-  erro: "#FF6B6B"
-  foco: "#FFB199"
-  dia-fundo: "#F6F0E7"
-  dia-superficie: "#FFFFFF"
-  dia-tinta: "#17120F"
-  dia-acao: "#E23E12"
+  papel: "#FFFFFF"
+  ok: "#5BD6A0"
+  erro: "#FF8095"
+  foco: "#4CC4E8"
+  claro-fundo: "#ECEEF1"
+  claro-superficie: "#FFFFFF"
+  claro-tinta: "#0B0C0F"
+  claro-acao: "#0B0C0F"
 ---
 
 # Design System: Revela
@@ -29,92 +32,125 @@ Partes 1–5 descrevem **o que o código tem hoje** (de onde: `web/src/styles/to
 traz **as regras que valem daqui pra frente**: onde o código diverge, a regra manda e a tela
 é ajustada quando for mexida. A Parte 7 é a rotina de verificação obrigatória.
 
-Método: skill `cara-propria` (github.com/matheusmongarde/cara-propria). Os nomes dos tokens
-são os do app (`--bg`, `--surface-1`, `--revela`…); não existe segundo sistema ao lado.
+A especificação da marca está em `specs/projects/nova-marca/`. Os nomes dos tokens são os do
+app (`--bg`, `--surface-1`, `--acao`, `--fase`…); não existe segundo sistema ao lado.
 
 ## 1. Atmosfera
 
-O mundo é **a câmera descartável em cima da mesa da festa, fotografada com flash**.
-Material: papelão impresso e papel de foto sob luz dura. Luz: fundo escuro, sombra marcada
-com deslocamento (`--shadow-print`), nunca halo sem deslocamento. Cor de ação: o laranja
-`--revela`, um bloco cheio por tela. Voz da letra: Gloock (convite impresso) + Schibsted
-Grotesk (interface) + Share Tech Mono (carimbo, datas e contadores).
+**Negativo antes da hora, positivo depois.** A festa inteira é um filme: azul é foto guardada,
+laranja, o inverso exato dele, é foto revelada. O resto é neutro frio. O laranja só aparece
+quando a festa revela, por isso ele nunca é cor de botão comum.
 
-Para quem: anfitrião (casal, cerimonial) e convidados, no celular, em salão escuro, com
-pressa e mão ocupada. O painel e o app do convidado são uma coluna mobile de 480px.
+Quem conta a história são as câmeras: a **turma** (mascotes de pelúcia, a lente é o olho) no
+site, na espera, no vazio, na revelação e na prévia de link; a **câmera 3D** com a embalagem do
+evento no assistente, na prévia do nome, no convite e na impressão. Mascote nunca aparece em
+erro de pagamento ou exclusão.
 
-Travas: sem violeta ou lilás; sem emoji; sem glow decorativo; sem prova social inventada;
-não copiar marca, textos nem artes do app de referência (Memo - Capture momentos).
+Para quem: convidado à noite, no meio da festa, com uma mão ocupada; anfitrião de dia,
+acompanhando o evento; visitante que chega pelo site.
 
-Temas: **Noite** (`data-theme="dark"`) é o app. **Dia** (`data-theme="light"`) é para
-site, e-mail e impressos.
+Travas: divertido e dinâmico, nunca genérico; sem etiqueta em caixa alta; sem degradê
+decorativo; sem violeta ou lilás; sem emoji na interface; sem prova social inventada; não
+copiar marca, textos nem artes do app de referência (Memo - Capture momentos).
+
+Tema por superfície (`components/revela/Superficie.tsx`):
+
+| Superfície | Rotas | Aparência |
+|---|---|---|
+| site | `/`, `/precos`, `/oferta`, `/ajuda`, `/exemplo`, `/termos`, `/privacidade`, `/email/sair` | clara, fixa |
+| anfitrião | `/criar`, `/entrar`, `/eventos`, `/painel`, `/conta` | segue o aparelho |
+| convidado | `/e`, `/q`, `/c` | escura, fixa |
+| sistema | `/offline`, erro, não encontrada | escura |
+| Master | `/master` | estilo próprio (`master-mongarde.css`); só símbolo e tom do laranja são da marca |
 
 ## 2. Cores e papéis
 
 Use sempre o token, nunca o hex solto. Hex só em `tokens.css` (teste `no-hex.test.ts`).
 
-| Token | Noite | Dia | Papel |
+| Token | Escuro | Claro | Papel |
 |---|---|---|---|
-| `--bg` | `#0E0C0B` | `#F6F0E7` | fundo |
-| `--surface-1` / `-2` / `-3` | `#191614` / `#24201D` / `#302A26` | `#FFFFFF` / `#EEE6DB` / `#E2D8CB` | degraus de superfície |
-| `--ink` | `#F6EFE6` | `#17120F` | tinta principal |
-| `--ink-muted` | `#B5AA9F` | `#62574F` | tinta secundária (4,5:1 sobre `--bg`) |
-| `--ink-faint` | `#776D65` | `#A3978C` | só ornamento; **nunca texto** (não passa 4,5:1) |
-| `--line` | `#3E3732` | `#D5C9BA` | linha fina |
-| `--revela` / `--on-revela` | `#FF4D1F` / `#1A0700` | `#E23E12` / `#1A0700` | ação: botão principal, obturador, seleção, bloco cheio |
-| `--revela-text` | `#FF8A5E` | `#B3300C` | laranja usado como texto ou ícone |
-| `--carimbo` | `#FFA23A` | `#9E5400` | exclusivo de datas, contadores e poses (mono, brilho suave). Não vira botão |
-| `--champanhe` | `#E8CF9E` | `#7E5F22` | casamento e plano Ouro; barras de progresso de pessoa |
-| `--paper` / `--on-paper` | `#F7F2EA` / `#17120F` | `#FFFFFF` / `#17120F` | quando algo vira papel: foto impressa, convite, QR |
-| `--success` / `--danger` | `#5BC98F` / `#FF6B6B` | `#1E7F52` / `#C42B3E` | só estado |
-| `--focus` | `#FFB199` | `#B3300C` | anel de foco |
-| `--wrap-*` | festa, casamento, aniversário, noite | igual | cores das embalagens: material, não cor de UI |
+| `--bg` | `#0B0C0F` | `#ECEEF1` | fundo |
+| `--surface-1` / `-2` / `-3` | `#1A1C21` / `#2A2D34` / `#3A3E47` | `#FFFFFF` / `#ECEEF1` / `#DDE0E6` | degraus de superfície |
+| `--ink` | `#FFFFFF` | `#0B0C0F` | texto |
+| `--ink-muted` | `#C9CCD3` | `#4A4F59` | texto secundário |
+| `--ink-faint` | `#9A9FAA` | `#5B606B` | texto fraco; não usar sobre `--surface-3` no escuro |
+| `--contorno` | `#6E7480` | `#7E8491` | contorno de controle (3:1) |
+| `--acao` / `--sobre-acao` | `#FFFFFF` / `#0B0C0F` | `#0B0C0F` / `#FFFFFF` | ação: continuar, salvar, criar, pagar |
+| `--selecao` | igual à ação | igual à ação | chip, aba, etapa, rádio, chave; sempre com visto ou outra forma |
+| `--guardado` / `--guardado-texto` | `#00A4D1` / `#4CC4E8` | `#00A4D1` / `#00617D` | foto guardada |
+| `--revelado` / `--revelado-texto` | `#FF5B2E` / `#FF8A66` | `#FF5B2E` / `#B2320C` | foto revelada, novidade, botão "Revelar agora" |
+| `--sobre-fase` | `#0B0C0F` | `#0B0C0F` | a única tinta sobre azul e laranja (6,7:1 e 6,3:1). Branco reprova |
+| `--carimbo` | `#FFA23A` | `#9E5400` | data. Na foto é sempre `--carimbo-foto` |
+| `--paper` / `--on-paper` | `#FFFFFF` / `#0B0C0F` | iguais | foto impressa, convite, QR |
+| `--success` / `--danger` | `#5BD6A0` / `#FF8095` | `#0F6B45` / `#B4123C` | estado, com ícone e texto |
+| `--focus` | `#4CC4E8` | `#00617D` | anel de foco, 3 px |
+| `--wrap-*` | festa, casamento, aniversário, noite | iguais | embalagens: material, espelha as texturas 3D. Não é cor de interface |
+
+### Regra de fase
+
+| Situação do evento | Cor | Sempre com |
+|---|---|---|
+| antes, durante e com fotos guardadas | azul | cadeado + palavra ("Guardada", "Revela às 23h") |
+| fotos reveladas, ou evento sem revelação | laranja | ícone de foto + palavra ("Revelada", "Fotos na hora") |
+
+- O contêiner do evento leva `data-fase`; o componente usa `--fase` e não decide a cor.
+- Azul e laranja têm quase a mesma luminosidade (1,07:1). Quem não distingue as cores precisa
+  entender pelo ícone e pela palavra. Nunca os dois lado a lado como única diferença.
+- Os dois são campo grande com tinta por cima. Como texto, só nas versões `-texto`.
+- Foto guardada é quadro azul liso com cadeado. Nunca o negativo da foto: ele se desfaz em segundos.
+- "Revelar agora" é o único botão laranja, porque ele causa a revelação.
 
 ## 3. Tipografia
 
-- **Gloock** (`--font-display`, peso 400, tracking −0,02em): títulos, nome do evento,
-  número gigante do resumo. O tamanho dá a hierarquia, nunca o peso.
-- **Schibsted Grotesk** (`--font-sans`, 400–800): toda a interface. Corpo 16px; leitura ≥ 15px.
-- **Share Tech Mono** (`--font-stamp`): carimbo de data nas fotos, contador de poses,
-  contagem para revelar e sobrelinha. Nada mais.
+- **Dela Gothic One** (`--font-marca`, `--font-display`): título de tela (28–34 px), título do
+  site e número de fase. Peso único. Nunca em botão, campo ou texto longo. É larga: nome de
+  evento usa `overflow-wrap: anywhere`.
+- **M PLUS 2** (`--font-sans`, variável): toda a interface. Corpo 16–17 px, legenda 13 px
+  (mínimo 12). Preço e número em cartão são M PLUS 2 800 com `tabular-nums` e `nowrap`.
+- **Share Tech Mono** (`--font-stamp`): só o carimbo de data na foto e na embalagem.
 
-Escala 1,25 a partir de 16px: 20 · 25 · 31 · 39 · 49 · 61 · 76 · 96. Rótulo 12–13px.
-Sobrelinha em mono maiúsculo com tracking +0,1em (é carimbo: a única caixa alta
-permitida). Números sempre `tabular-nums`. Títulos e botões em caixa de frase.
+Títulos, botões e etiquetas em caixa de frase. E-mail usa a letra do sistema.
 
 ## 4. Componentes
 
-- **Botão:** primário `--revela` (um por tela), papel `--paper`, discreto `--surface-3`.
-  Raio 12px (`--radius-md`). CTA da tela: 56px de altura e o maior alvo. Demais: ≥ 44px.
-  Verbo primeiro: "Tirar foto", "Baixar álbum".
-- **Foto impressa (`.rv-print`):** borda de papel, canto de 3px, carimbo, `--shadow-print`.
-  Inclinação entre −6° e 6°.
-- **Visor de poses (`.lab-poses`):** número mono com brilho de carimbo e cantos de visor
-  em `--carimbo`; fica logo acima do botão da câmera.
-- **Bloco-herói do painel (`.pr-hero`):** o número principal em Gloock sobre `--revela`.
-- **Lista de atalhos (`.pgrid` / `.pcard`):** linha de 56px, ícone, título, apoio à direita,
-  seta. Separada por `--line`. Lista é lista: não vira grade de cards.
-- **Card:** sombra **ou** borda de 1px, nunca as duas. Nunca card dentro de card.
-- **Gaveta / modal:** gaveta de baixo (`--shadow-sheet`) no celular; confirmação destrutiva
-  sempre em gaveta própria.
-- **Estado vazio:** uma frase com o que fazer, e a ação. Sem ilustração genérica.
+- **Símbolo** (`Simbolo`, `Logo`): a câmera com uma metade em negativo e a outra revelada.
+  `marca` em fundo neutro, `tinta` sobre azul ou laranja, `atual` em uma cor só. Mínimo de 24 px;
+  abaixo disso, `revela-icone-pequeno.svg`. Arquivos em `design-system/revela/logos`.
+- **Botão:** principal em `--acao`, 56 px, pílula; secundário com contorno de 1,5 px; destrutivo
+  em cor de erro com ícone. Alvo ≥ 44 px. Verbo primeiro: "Tirar foto", "Baixar álbum".
+- **Etiqueta de fase (`FaseTag`):** campo azul ou laranja, tinta, cadeado ou foto.
+- **Foto impressa (`.rv-print`):** borda de papel, canto de 3 px, carimbo, `--shadow-print`.
+- **Bloco principal do painel (`.pr-hero`):** campo cheio em `--fase`.
+- **Lista de atalhos (`.pgrid` / `.pcard`):** linha de 56 px, ícone, título, apoio, seta.
+- **Cartão:** superfície 1, 18 px, sem sombra; separação pelo fundo. Nunca cartão dentro de cartão.
+- **Folha:** superfície 1, 28 px no topo, alça e botão fechar; confirmação destrutiva em folha própria.
+- **Estado vazio:** uma frase com o próximo passo, a ação e, se couber, um mascote.
+
+### Peças fora da tela
+
+- **QR:** tinta sobre branco, margem de 4 módulos, correção H. O símbolo entra num vão branco de
+  até 24% do lado, e só com H. Teste: `qr-marca.test.ts`.
+- **Prévia de link:** `npm run gen:previas`. Azul e laranja meio a meio, turma, título em Dela, sem preço.
+- **Ícones:** `npm run gen:revela`. O mascarável tem as cores até a borda e o desenho no círculo de 80%.
+- **Imagem que muda ganha nome novo** e a antiga fica em `web/public/`: navegador e WhatsApp
+  guardam pelo endereço.
+- **Câmeras 3D:** receita em `design-system/revela/README.md`.
 
 ## 5. Layout
 
-- Coluna mobile de 480px centralizada (`.pf`, `.scr`); margem lateral 16–20px.
-- Espaço: base 8px (`--space-*`; 4px só dentro de componente pequeno).
-- Raios: foto 3px (`--radius-print`), controle e card pequeno 12px, bloco grande 18px,
-  pílula só em toggle e zoom.
-- Sombras: `--shadow-print` (foto, visor), `--shadow-object` (câmera 3D), `--shadow-sheet` (gaveta).
-- Movimento: um momento autoral por tela, nunca efeito espalhado. Disparo (clarão de 120ms),
-  revelação (impressões caem a 70ms uma da outra), confete só na abertura e no evento
-  publicado. Curva `--rv-ease-out`. Tudo some com `prefers-reduced-motion: reduce`.
+- Coluna de celular de 480 px centralizada (`.pf`, `.scr`); margem lateral 16–20 px.
+- Espaço: base 8 px (`--space-*`; 4 px só dentro de componente pequeno).
+- Raios: foto 3 px, controle pequeno 12 px, cartão 18 px, folha 28 px, botão em pílula.
+- Sombras: `--shadow-print` (foto), `--shadow-object` (câmera 3D), `--shadow-sheet` (folha).
+- Movimento: um momento autoral, a revelação (1,6 s, azul vira laranja, uma vez por evento e
+  aparelho, com "Pular"). Flash no máximo 2,5 por segundo. Abertura do app instalado até 600 ms.
+  Tudo vira esmaecimento com `prefers-reduced-motion: reduce`.
 
 ## 6. Regras daqui pra frente
 
 ### 6.1 Moldura igual em toda tela
-Sobrelinha em mono maiúsculo (`--carimbo`), título em Gloock com ponto final, uma linha de
-subtítulo, controles à direita (no celular descem).
+Título em Dela, uma linha de subtítulo, controles à direita (no celular descem). Sem sobrelinha
+em caixa alta.
 
 ### 6.2 Miolo diferente em cada tela
 Cada tela tem UMA estrutura dominante, nomeada antes de montar. Duas telas seguidas com a
@@ -123,9 +159,8 @@ mesma forma é reprovação.
 ### 6.3 Números
 Número grande, `tabular-nums`, com rótulo pequeno. Onde cabe um número, não vai parágrafo.
 
-### 6.4 Um bloco cheio por tela
-Um único bloco na cor de ação por tela: o botão principal **ou** o número herói. O resto em
-superfície.
+### 6.4 Um campo de fase por tela
+Um único bloco cheio em `--fase`, e um único botão principal em `--acao`. O resto em superfície.
 
 ### 6.5 Imagem e ícones
 Imagem real sempre que existir; sem ela, as cenas 3D de `design-system/revela/`. Ícones só do
@@ -133,11 +168,11 @@ conjunto do app (traço 1,75, `currentColor`). Emoji como ícone: proibido.
 
 ### 6.6 Pouco texto e voz
 Voz de quem organiza a festa: direta, sem exclamação em série. Vocabulário: câmera, embalagem,
-pose, revelar, anfitrião, convidados. Nunca "upload", "feed", "conteúdo".
+pose, filme (onde as fotos ficam guardadas), revelar, anfitrião, convidados. Nunca "upload", "feed", "conteúdo".
 
 ### 6.7 Acessibilidade e responsivo
-AA (4,5:1 texto, 3:1 elemento grande) nos dois temas; leitura ≥ 15px; funciona a 360px sem
-rolagem horizontal; toque ≥ 44px; foco visível de 2px; `prefers-reduced-motion`. O botão
+AA (4,5:1 texto, 3:1 elemento grande) nos dois temas; leitura ≥ 15px; funciona a 320px sem
+rolagem horizontal; toque ≥ 44px; texto a 200% sem corte; foco visível de 3px; `prefers-reduced-motion`. O botão
 principal nunca fica atrás da barra de abas.
 
 ### 6.8 Estrutura dominante de cada tela
@@ -145,7 +180,7 @@ principal nunca fica atrás da barra de abas.
 | Tela | Estrutura dominante | Por quê |
 |---|---|---|
 | Início do convidado (antes de revelar) | visor de poses + pilha de fotos trancada + contagem | quem vai fotografar precisa saber quantas poses tem e que não vê o resultado |
-| Resumo do painel (`PainelResumo`) | número de fotos guardadas, gigante, em bloco cheio | é o que o anfitrião confere ao abrir; o resto é apoio e atalho |
+| Resumo do painel (`PainelResumo`) | fase do evento em bloco cheio, com o número de fotos | é o que o anfitrião confere ao abrir; o resto é apoio e atalho |
 | Galeria revelada | mesa de impressões inclinadas | a revelação é um momento físico: fotos caindo na mesa |
 | Câmera | visor com obturador | uma ação só: fotografar |
 | Programação | linha do tempo vertical | evento é sequência de horários |
@@ -154,11 +189,10 @@ principal nunca fica atrás da barra de abas.
 
 Obrigatória em toda tarefa que mexe em tela. Só commitar depois de passar.
 
-1. Varredura: `node <pasta-da-skill>/scripts/varredura.mjs web/src` sem ERRO.
-2. Subir o app: `cd web && NEXT_PUBLIC_MM_DEV_TOOLS=1 npm run dev`.
-3. Telas de referência com dados de exemplo em `/dev/revela/<tela>` (ex.: `Painel-resumo`,
+1. Subir o app: `cd web && NEXT_PUBLIC_MM_DEV_TOOLS=1 npm run dev`.
+2. Telas de referência com dados de exemplo em `/dev/revela/<tela>` (ex.: `Painel-resumo`,
    `Convidado-laboratorio`); a festa de exemplo em `/dev/seed`.
-4. Abrir a tela mexida em 360, 390 e 1440px, Noite e Dia.
-5. Rodar `scripts/medir-no-navegador.js` da skill no console.
-6. Comparar com as regras da Parte 6 e com a lista anti-IA da skill.
-7. `npm run typecheck`, `npm run lint` e `npm test` verdes. Prints não vão para o repositório.
+3. Abrir a tela mexida em 320, 390, 768 e 1440px, no claro e no escuro que a superfície usar.
+4. Contraste em pixel, layout e capturas: `npx playwright test --config playwright.marca.config.ts`.
+5. Comparar com as regras da Parte 6 e com `specs/projects/nova-marca/ui_design.md`.
+6. `npm run typecheck`, `npm run lint` e `npm test` verdes. Prints não vão para o repositório.

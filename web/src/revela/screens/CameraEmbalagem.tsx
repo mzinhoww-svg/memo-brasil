@@ -14,7 +14,7 @@ export function CameraEmbalagem({ wrap = "casamento", busy, onPick, onBack, onNe
   return (
     <WizardSheet step={1} title="Escolha a embalagem" caption="É a cara da câmera: aparece no convite, no QR e na tela de cada convidado." onBack={onBack} onNext={onNext} busy={busy}>
       <div className="rv-stagebox" style={{ margin: "0 -20px" }}>
-        <Cam3D src={`/revela/ref/cam-${wrap}.webp`} alt={`Câmera com embalagem ${info.label}`} width={360} flip />
+        <Cam3D src={`/revela/ref/camera-${wrap}.webp`} alt={`Câmera com embalagem ${info.label}`} width={360} flip />
       </div>
       <div className="wrapname">
         <span className="rv-title">{info.label}</span>

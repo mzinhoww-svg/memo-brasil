@@ -1,7 +1,7 @@
 """Cenas 'fotografadas com flash' para servir de fotos de convidados (substitutas em 3D)."""
-import sys, time, random; sys.path.insert(0, '/home/claude/rv2')
+import os, sys, time, random; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blib import *
-OUT = '/home/claude/rv2/renders'
+OUT = os.environ.get('REVELA_OBRA', '/tmp/revela-obra') + '/renders'
 which = sys.argv[1]
 t = time.time()
 rng = random.Random(11)

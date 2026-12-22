@@ -53,7 +53,7 @@ export function PainelConviteA5({ name = CONVITE_A5_REF.name, date = CONVITE_A5_
               Fotografe a festa com a nossa câmera descartável.
             </p>
             <div style={{ "display": "flex", "justifyContent": "center" }}>
-              <QrSvg size={128} modules={qr} />
+              <QrSvg size={148} modules={qr} />
             </div>
             <div className="a5-steps">
               <span>

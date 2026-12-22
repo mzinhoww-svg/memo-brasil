@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 
+/** Prévia das páginas públicas (1200 × 630). Quem define `openGraph` numa página repete a imagem: o Next troca o objeto inteiro. Gerada por scripts/gen-previas.mjs. */
+export const WIDE_IMAGE = { url: "/og/revela-turma.jpg", width: 1200, height: 630, alt: "Revela: todo mundo fotografa, ninguém espia. Cinco câmeras de pelúcia lado a lado" };
+
 /**
  * Prévias de link (WhatsApp, iMessage, Instagram) das páginas que vão nas mensagens ao anfitrião.
- * O WhatsApp mostra a imagem num quadrado pequeno: a imagem dessas páginas já é quadrada (a câmera inteira, sem texto cortado).
+ * O WhatsApp mostra a imagem num quadrado pequeno: a imagem dessas páginas já é quadrada (símbolo, nome e duas câmeras, sem nada cortado).
  * A prévia não mostra preço, para não ficar velha quando o preço muda.
  */
-export const SQUARE_IMAGE = { url: "/og/revela-quadrado.jpg", width: 600, height: 600, alt: "Câmera do Revela" };
+export const SQUARE_IMAGE = { url: "/og/revela-turma-quadrada.jpg", width: 600, height: 600, alt: "Revela: duas câmeras de pelúcia, uma revelada e uma com cadeado" };
 
 export type LinkVariant = "qr" | "plano" | "pagamento" | "entrar";
 

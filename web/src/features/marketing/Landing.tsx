@@ -13,7 +13,7 @@ function jsonLd(tiers: Tier[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", name: "Revela", url: origin, logo: `${origin}/revela/logos/revela-mark.svg` },
+      { "@type": "Organization", name: "Revela", url: origin, logo: `${origin}/revela/logos/revela-simbolo.svg` },
       {
         "@type": "Product",
         name: "Revela: câmera descartável coletiva para casamentos",

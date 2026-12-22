@@ -1,19 +1,12 @@
-/* Gerado de design-system/revela/html/Abertura-splash.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
-import { Logo } from "@/components/revela/Logo";
+/* Abertura-splash (00): só o símbolo sobre o azul de foto guardada. No app instalado fica no ar por até 600 ms (HomeHero). */
+import { Simbolo } from "@/components/revela/Simbolo";
 export function AberturaSplash() {
   return (
-    <>
-    <div className="scr">
-      <div className="safe" style={{ "alignItems": "center", "justifyContent": "center", "textAlign": "center" }}>
-        <div className="row" style={{ "gap": "14px" }}>
-          <Logo tamanho={56} />
-        </div>
-        <p className="rv-stamp" style={{ "marginTop": "18px" }}>
-          Filme 400 · 27 poses
-        </p>
+    <div className="scr" style={{ "background": "var(--guardado)" }}>
+      <div className="safe" style={{ "alignItems": "center", "justifyContent": "center" }}>
+        <Simbolo tamanho={132} cor="tinta" titulo="Revela" />
       </div>
       <div className="home-ind" />
     </div>
-    </>
   );
 }

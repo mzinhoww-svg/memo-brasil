@@ -14,7 +14,7 @@ export function CameraMontar() {
         </div>
         <div className="grow" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center", "margin": "0 -40px" }}>
           <div className="rv-stagebox" style={{  }}>
-            <img src="/revela/ref/cam-hero.webp" alt="Câmera descartável Revela" style={{ "width": "440px" }} />
+            <img src="/revela/ref/camera-hero.webp" alt="Câmera descartável Revela" style={{ "width": "440px" }} />
           </div>
         </div>
         <h1 className="rv-title-lg">

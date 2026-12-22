@@ -63,7 +63,7 @@ export default function Pronto() {
 
   return (
     <>
-      <CameraPronta name={event.title} cam={`/revela/3d/cam-${wrapOf(event.cameraStyle)}-960.webp`} shareLabel={copied ? "Convite copiado" : "Compartilhar convite"} printHref={`/painel/${event.id}/qr`} onShare={() => void share()}
+      <CameraPronta name={event.title} cam={`/revela/3d/camera-${wrapOf(event.cameraStyle)}-960.webp`} shareLabel={copied ? "Convite copiado" : "Compartilhar convite"} printHref={`/painel/${event.id}/qr`} onShare={() => void share()}
         extra={<div style={{ textAlign: "left", marginTop: "8px" }}><WelcomeOffer eventId={event.id} mode="claim" /><HostWhatsappOptIn variant="criacao" /></div>} />
       {/* leitura por teste/automação e foco de cópia quando a área de transferência falha; fora da vista */}
       <div className="rv-sr-only">

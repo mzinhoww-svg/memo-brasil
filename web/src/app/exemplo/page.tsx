@@ -8,7 +8,7 @@ import { createExampleParty, type ExampleParty } from "@/features/demo/example";
 import { renderPhoto } from "@/features/photos/capture";
 
 /** Cenas do kit (geradas por `scripts/gen-revela-assets.mjs`): fotos de quem já está na festa e imagem do disparo sem câmera. */
-const SCENES = ["pista", "aliancas", "bolo", "brinde", "baloes", "bolo-natural", "camera"] as const;
+const SCENES = ["pista", "aliancas", "bolo", "brinde", "baloes", "bolo-natural", "maquina"] as const;
 const scene = (i: number, w: 360 | 720 = 720) => `/revela/exemplo/sc-${SCENES[((i % SCENES.length) + SCENES.length) % SCENES.length]}-${w}.webp`;
 
 const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };

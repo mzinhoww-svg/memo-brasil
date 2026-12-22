@@ -6,7 +6,7 @@ import type { CvReaction } from "./CvFotoAberta";
  * ConvidadoLaboratorio: "Ana & Leo", 418 fotos de 32 convidados, revela domingo 12:00) e as cenas de
  * public/revela/exemplo. Não é foto real.
  */
-const SCENES = ["aliancas", "bolo", "brinde", "pista", "baloes", "bolo-natural", "camera"];
+const SCENES = ["aliancas", "bolo", "brinde", "pista", "baloes", "bolo-natural", "maquina"];
 const PEOPLE = [
   { id: "l", name: "Leo", avatar: "L" },
   { id: "r", name: "Rafa", avatar: "R" },

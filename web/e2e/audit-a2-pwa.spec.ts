@@ -31,7 +31,7 @@ test("manifest e ícones", async ({ request, page }) => {
     const w = b.readUInt32BE(16), h = b.readUInt32BE(20);
     icons.push({ src: i.src, declared: i.sizes, purpose: i.purpose, status: r.status(), actual: `${w}x${h}`, bytes: b.length, ct: r.headers()["content-type"] });
   }
-  const apple = await request.get("/pwa/apple-touch-icon.png");
+  const apple = await request.get("/pwa/revela-apple-180.png");
   const ab = await apple.body();
   await page.goto("/");
   const links = await page.evaluate(() => ({ manifest: document.querySelector("link[rel=manifest]")?.getAttribute("href"), themeColors: [...document.querySelectorAll("meta[name=theme-color]")].map((m) => m.getAttribute("content") + "|" + m.getAttribute("media")), apple: document.querySelector("link[rel=apple-touch-icon]")?.getAttribute("href"), viewport: document.querySelector("meta[name=viewport]")?.getAttribute("content") }));

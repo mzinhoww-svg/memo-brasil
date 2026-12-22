@@ -12,7 +12,7 @@ export const GALERIA_REF_PRINTS: GaleriaPrint[] = [
   { src: "/revela/ref/sc-aliancas.jpg", stampLeft: "'27 03 14", stampRight: "Leo" },
   { src: "/revela/ref/sc-bolo.jpg", stampLeft: "'27 03 14", stampRight: "Rafa" },
   { src: "/revela/ref/sc-baloes.jpg", stampLeft: "'27 03 14", stampRight: "Ana" },
-  { src: "/revela/ref/sc-camera.jpg", stampLeft: "'27 03 14", stampRight: "Lu" },
+  { src: "/revela/ref/sc-maquina.jpg", stampLeft: "'27 03 14", stampRight: "Lu" },
 ];
 /** Posições em % da mesa, para a pilha encolher com a tela; a última fica abaixo das outras e não faz sombra na legenda delas. */
 const SLOTS = [

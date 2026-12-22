@@ -18,11 +18,17 @@ export function buildRevealEmail(row: RevealEmailRow, appUrl: string): { subject
     "Você recebeu este aviso porque pediu para ser avisado quando a festa revelasse. É o único e-mail que enviamos sobre ela.",
     `Não quer mais receber? ${optOutUrl}`,
   ].join("\n");
-  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;padding:24px;background:#0E0C0B;color:#F6EFE6;font-family:system-ui,sans-serif">
-<h1 style="font:400 28px Georgia,serif;margin:0 0 12px">Revelou.</h1>
-<p style="font-size:16px;line-height:24px">As fotos de <strong>${esc(title)}</strong> já estão no ar.</p>
-<p><a href="${esc(feedUrl)}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#FF4D1F;color:#1A0700;font-weight:700;text-decoration:none">Abrir o feed da festa</a></p>
-<p style="font-size:13px;line-height:18px;color:#B5AA9F">Você recebeu este aviso porque pediu para ser avisado quando a festa revelasse. É o único e-mail que enviamos sobre ela.<br><a href="${esc(optOutUrl)}" style="color:#FF8A5E">Não quero mais receber</a></p>
+  // Cores literais (o e-mail não lê os tokens): papel, tinta e o laranja de foto revelada, com tinta por cima (6,3:1). Letra do sistema, tabela e sem imagem: abre igual com as imagens bloqueadas.
+  const letra = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light only"></head><body style="margin:0;padding:0;background:#ECEEF1;color:#0B0C0F;font-family:${letra}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ECEEF1"><tr><td align="center" style="padding:24px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border-radius:18px;overflow:hidden">
+<tr><td bgcolor="#FF5B2E" style="background:#FF5B2E;color:#0B0C0F;padding:28px 24px 30px"><p style="margin:0 0 20px;font-size:18px;line-height:22px;font-weight:800">revela</p>
+<h1 style="margin:0;font-size:40px;line-height:44px;font-weight:800;letter-spacing:-1px">Revelou.</h1></td></tr>
+<tr><td style="padding:24px;color:#0B0C0F"><p style="margin:0 0 22px;font-size:17px;line-height:25px">As fotos de <strong>${esc(title)}</strong> já estão no ar.</p>
+<a href="${esc(feedUrl)}" style="display:block;padding:17px 22px;border-radius:999px;background:#0B0C0F;color:#FFFFFF;font-size:17px;line-height:22px;font-weight:700;text-align:center;text-decoration:none">Ver as fotos da festa</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:19px;color:#4A4F59">Você recebeu este aviso porque pediu para ser avisado quando a festa revelasse. É o único e-mail que enviamos sobre ela.<br><a href="${esc(optOutUrl)}" style="color:#0B0C0F;display:inline-block;padding:10px 0">Não quero mais receber</a></p></td></tr>
+</table></td></tr></table>
 </body></html>`;
   return { subject, html, text, feedUrl, optOutUrl };
 }

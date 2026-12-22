@@ -8,7 +8,7 @@ export interface PagamentoResumoProps {
 }
 
 export function PagamentoResumo({
-  cam = "/revela/ref/cam-casamento.webp", planName = "Casamento", caption = "250 convidados · 36 poses cada", price = "R$ 189", eventName = "Ana & Leo", priceExact = "R$ 189,00",
+  cam = "/revela/ref/camera-casamento.webp", planName = "Casamento", caption = "250 convidados · 36 poses cada", price = "R$ 189", eventName = "Ana & Leo", priceExact = "R$ 189,00",
   method = "pix", cardEnabled = true, askDocument = false, document: doc = "", busy, error, onMethod, onDocument, onBack, onPay,
 }: PagamentoResumoProps = {}) {
   return (

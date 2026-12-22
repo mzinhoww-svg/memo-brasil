@@ -216,7 +216,7 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
   const money = (cents: number) => (cents % 100 === 0 ? `R$ ${cents / 100}` : formatBRL(cents));
   const exact = (cents: number) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
   const shown = order?.amountCents ?? amount ?? 0;
-  const camSrc = `/revela/3d/cam-${wrapOf(wrap)}-640.webp`;
+  const camSrc = `/revela/3d/camera-${wrapOf(wrap)}-640.webp`;
   const planCaption = plan ? `${plan.maxGuests === null ? "convidados sem limite" : `${plan.maxGuests} convidados`} · ${plan.maxShots === null ? "poses livres" : `${plan.maxShots} poses cada`}` : undefined;
   const cardEnabled = !!config?.publicId;
   const methodLabel = order?.paymentMethod === "card" ? "Cartão" : "Pix";

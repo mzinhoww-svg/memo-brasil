@@ -8,7 +8,7 @@ import { useMomentOnce } from "@/lib/motion/use-moments";
 
 export interface CameraProntaProps { name?: string; cam?: string; shareLabel?: string; printHref?: string; onShare?: () => void; /** Abaixo dos botões (ex.: pergunta opcional dos avisos no WhatsApp). */ extra?: ReactNode }
 
-export function CameraPronta({ name = "Ana & Leo", cam = "/revela/ref/cam-casamento.webp", shareLabel = "Compartilhar convite", printHref = "#", onShare, extra }: CameraProntaProps = {}) {
+export function CameraPronta({ name = "Ana & Leo", cam = "/revela/ref/camera-casamento.webp", shareLabel = "Compartilhar convite", printHref = "#", onShare, extra }: CameraProntaProps = {}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   // câmera pronta: o confete estoura uma vez ao abrir a tela
   useMomentOnce(true, () => { if (canvas.current) void confetti(canvas.current, { mode: "burst", origin: { x: 0.5, y: 0.5 } }); });

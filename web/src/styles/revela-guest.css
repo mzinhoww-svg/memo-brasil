@@ -49,8 +49,8 @@ a.glass { text-decoration: none; }
 
 a.rv-btn { text-decoration: none; }
 .scr a.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-/* 00 · splash do app instalado: cobre a abertura por um instante e some */
-.rv-splash { position: fixed; inset: 0; z-index: 100; background: var(--bg); animation: rv-splash-out .4s ease 1s forwards; }
+/* 00 · splash do app instalado: cobre a abertura por no máximo 600 ms e some (o mesmo tempo está em HomeHero) */
+.rv-splash { position: fixed; inset: 0; z-index: 100; background: var(--guardado); animation: rv-splash-out .15s ease .45s forwards; }
 @keyframes rv-splash-out { to { opacity: 0; visibility: hidden; } }
 
 /* Aviso por WhatsApp: o verde da marca aparece só no botão, no ícone e no "Ativado ✓"; o resto segue o brandkit do Revela. */

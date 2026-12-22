@@ -48,6 +48,8 @@ function LoginErrorBanner() {
 }
 
 const SPLASH_KEY = "mm-abertura";
+/** Igual à soma da animação de `.rv-splash` (revela-guest.css). */
+const DURACAO_DA_ABERTURA = 600;
 export const CTA = "Criar a câmera do meu evento";
 
 /* A área observada vai muito além da tela para o lado de onde o elemento vem: assim um salto (âncora do menu) também dispara o aviso. */
@@ -81,7 +83,7 @@ function useSplash(): boolean {
       sessionStorage.setItem(SPLASH_KEY, "1");
     } catch { return; }
     const on = setTimeout(() => setShow(true), 0);
-    const off = setTimeout(() => setShow(false), 1400);
+    const off = setTimeout(() => setShow(false), DURACAO_DA_ABERTURA);
     return () => { clearTimeout(on); clearTimeout(off); };
   }, []);
   return show;

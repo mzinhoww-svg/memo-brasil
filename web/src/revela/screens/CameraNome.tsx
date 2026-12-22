@@ -40,7 +40,7 @@ export function CameraNome({ wrap = "casamento", name = "Ana & Leo", suggestions
           {Array.from({ length: 7 }, (_, i) => <i key={i} className={`rv-seg${i < 2 ? " on" : ""}`} data-on={i < 2} />)}
         </div>
         <div className="namepreview">
-          <img src={`/revela/ref/label-${wrap}.jpg`} alt="Embalagem com o nome do evento" />
+          <img src={`/revela/ref/rotulo-${wrap}.jpg`} alt="Embalagem com o nome do evento" />
           <span className="namepreview__band" aria-hidden="true" style={{ background: BAND[wrap].bg, color: BAND[wrap].ink }}>{name.trim() || "Nome do evento"}</span>
         </div>
         <label className="rv-field" style={{ marginTop: "14px" }}>

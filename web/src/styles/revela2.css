@@ -686,7 +686,7 @@ em.warn { font-style: normal; color: var(--carimbo); }
 .mmodal-card .rv-btn { white-space: nowrap; }
 
 /* fundos de textura do <style> de cada tela da referência */
-.flashfx{background-image:url(/revela/ref/fx-bloom.png)}.sw-festa{background-image:url(/revela/ref/label-festa.jpg)}.sw-casamento{background-image:url(/revela/ref/label-casamento.jpg)}.sw-aniversario{background-image:url(/revela/ref/label-aniversario.jpg)}.sw-noite{background-image:url(/revela/ref/label-noite.jpg)}
+.flashfx{background-image:url(/revela/ref/fx-bloom.png)}.sw-festa{background-image:url(/revela/ref/rotulo-festa.jpg)}.sw-casamento{background-image:url(/revela/ref/rotulo-casamento.jpg)}.sw-aniversario{background-image:url(/revela/ref/rotulo-aniversario.jpg)}.sw-noite{background-image:url(/revela/ref/rotulo-noite.jpg)}
 /* app: o indicador de home é do aparelho; só aparece nas telas de comparação (/dev/revela) */
 .scr .home-ind { display: none; }
 .dev-frame .scr .home-ind { display: block; }

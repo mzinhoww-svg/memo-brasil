@@ -1,5 +1,6 @@
-import cv2, numpy as np, json, sys
-R='/home/user/memo-brasil/design-system/revela/'
+"""Acha onde a embalagem plana cai em cada render: `H` é a base de web/src/components/revela/camera-label-h.json."""
+import cv2, numpy as np, json, os
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','')
 out={}
 for w in ['festa','casamento','aniversario','noite']:
     tex=cv2.imread(R+f'embalagens/wrap-{w}.png'); ren=cv2.imread(R+f'3d/cam-{w}.png', cv2.IMREAD_UNCHANGED)
