@@ -58,7 +58,7 @@ export default function Convidados() {
   const joined = people.length;
   const missing = event.capacity === null ? 0 : Math.max(0, event.capacity - joined);
   const revealed = computeRevealStatus(event, now) !== "pendente";
-  const summary = `${joined}${event.capacity === null ? "" : ` de ${event.capacity}`} ${joined === 1 ? "entrou" : "entraram"} · ${live.length} ${live.length === 1 ? "pose" : "poses"} ${revealed ? "reveladas" : "no filme"}`;
+  const summary = `${joined}${event.capacity === null ? "" : ` de ${event.capacity}`} ${joined === 1 ? "entrou" : "entraram"} · ${live.length} ${live.length === 1 ? "pose" : "poses"} ${revealed ? (live.length === 1 ? "revelada" : "reveladas") : "no filme"}`;
 
   return (
     <>
