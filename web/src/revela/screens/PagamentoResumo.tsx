@@ -30,7 +30,7 @@ export function PagamentoResumo({
           <div className="order-cam">
             <img src={cam} alt="" style={{ "width": "96px" }} />
           </div>
-          <div>
+          <div className="order-info">
             <span className="rv-caption">
               Plano
             </span>
@@ -40,9 +40,7 @@ export function PagamentoResumo({
             <span className="rv-caption">
               {caption}
             </span>
-          </div>
-          <div className="order-p">
-            {price}
+            <b className="order-p">{price}</b>
           </div>
         </div>
         <div className="rv-group" style={{ "marginTop": "14px" }}>

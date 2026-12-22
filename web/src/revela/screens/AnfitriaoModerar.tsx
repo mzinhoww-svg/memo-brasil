@@ -3,6 +3,7 @@
    esqueleto por foto, "não carregou" com tentar de novo e "Revelar agora" no rodapé fixo. Dados reais por props (padrão = desenho). */
 import { useEffect, useRef, useState } from "react";
 import { Chip, Chips } from "@/components/revela/Chip";
+import { FaseTag } from "@/components/revela/FaseTag";
 import { Select } from "@/components/revela/Select";
 import { PainelFoot, ScreenFoot, ScreenHeader, svgProps, useEmbedded } from "../painel-ui";
 
@@ -143,7 +144,7 @@ export function AnfitriaoModerar({
         <ScreenHeader onBack={onBack} title="Conteúdo" />
         <div className="cont-head">
           <p className="cont-count" data-testid="conteudo-contagem">{count}</p>
-          <p className="cont-status">{status}</p>
+          <FaseTag fase={canReveal ? "guardada" : "revelada"}>{status}</FaseTag>
         </div>
         <p className="rv-caption cont-intro">{intro}</p>
         {!nothingAtAll && <p className="rv-caption cont-intro">{hint}</p>}

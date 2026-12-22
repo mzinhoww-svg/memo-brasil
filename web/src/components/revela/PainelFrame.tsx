@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BackButton, PainelEmbedContext, PainelSlotsContext, type PainelSlots } from "@/revela/painel-ui";
+import type { FaseDaCor } from "./FaseTag";
 import { CountBadge } from "./CountBadge";
 
 export interface PainelTab { href: string; label: string; current: boolean; count?: number }
@@ -18,6 +19,8 @@ export interface PainelFrameProps {
   backLabel?: string;
   /** Abas do painel; sem elas (erro, sem acesso) o quadro mostra só o cabeçalho. */
   tabs?: PainelTab[];
+  /** Fase do evento (`data-fase`): dá a cor aos blocos e etiquetas das telas do painel. */
+  fase?: FaseDaCor;
   children: ReactNode;
 }
 
@@ -25,7 +28,7 @@ export interface PainelFrameProps {
  * Quadro mobile único das telas do painel: cabeçalho e abas fixos no topo (com a área segura), corpo com respiro
  * para a barra do navegador e rodapé fixo opcional (`PainelFoot`). Coluna de 480 px em qualquer largura.
  */
-export function PainelFrame({ title, eventName, backHref, backLabel = "Voltar", tabs, children }: PainelFrameProps) {
+export function PainelFrame({ title, eventName, backHref, backLabel = "Voltar", tabs, fase, children }: PainelFrameProps) {
   const router = useRouter();
   const topRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -72,7 +75,7 @@ export function PainelFrame({ title, eventName, backHref, backLabel = "Voltar", 
   }, [foot]);
 
   return (
-    <main className="pf">
+    <main className="pf" data-fase={fase}>
       <div ref={topRef} className="pf-top no-print">
         <header className="pf-head">
           <BackButton label={backLabel} onBack={() => router.push(backHref)} />

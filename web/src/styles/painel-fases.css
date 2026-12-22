@@ -1,33 +1,38 @@
 /* Painel por fases (P1): linha das fases, próximo passo e atalhos agrupados. Só tokens; nenhum hex (ver no-hex.test.ts). */
 
-/* Linha da festa: quatro fases, a atual em destaque. */
-.dz-rail { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; }
-.dz-rail::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; background: var(--line); }
-.dz-rail__f { position: relative; display: flex; flex-direction: column; gap: 2px; padding-top: 20px; min-width: 0; }
-.dz-rail__f i { position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--line); }
-.dz-rail__f b { font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
-.dz-rail__m { font: 500 0.75rem/1rem var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.dz-rail__f.is-done i { background: var(--ink-muted); box-shadow: none; }
-.dz-rail__f.is-done::after { content: ""; position: absolute; top: 6px; left: 14px; right: 0; height: 2px; background: var(--ink-muted); }
-.dz-rail__f.is-now i { background: var(--selecao); box-shadow: 0 0 0 4px var(--acao-suave); }
-.dz-rail__f.is-now b { color: var(--ink); }
-.dz-rail__f.is-now .dz-rail__m { color: var(--ink); }
+/* Linha da festa, dentro do bloco: quatro fases em tinta, a atual cheia e em negrito. */
+.dz-rail { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); color: inherit; }
+.dz-rail__f { display: flex; flex-direction: column; min-width: 0; padding-top: 14px; position: relative; }
+.dz-rail__f i { position: absolute; top: 0; left: 0; right: 0; height: 8px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px currentColor; }
+.dz-rail__f:is(.is-done, .is-now) i { background: currentColor; }
+.dz-rail__f b { font: 500 0.8125rem/1.125rem var(--font-sans); overflow-wrap: anywhere; }
+.dz-rail__m { font: 500 0.75rem/1rem var(--font-sans); font-variant-numeric: tabular-nums; }
+.dz-rail__f.is-now b { font-weight: 800; }
+.dz-rail__f.is-now .dz-rail__m { font-weight: 700; }
 
-/* Próximo passo: uma ação só, em papel (o bloco cheio da tela continua sendo o número herói). */
-.dz-next { margin-top: var(--space-5); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface-1); display: flex; flex-direction: column; gap: var(--space-2); position: relative; }
-.dz-next::before { content: ""; position: absolute; left: 0; top: var(--space-5); bottom: var(--space-5); width: 3px; border-radius: 0 3px 3px 0; background: var(--fase); }
-.dz-next--alerta::before { background: var(--carimbo); }
-.dz-next__k { font: 600 0.875rem/1.25rem var(--font-sans); color: var(--ink-muted); }
-.dz-next__t { font: 400 1.5625rem/1.1 var(--font-display); letter-spacing: -.02em; margin: 0; color: var(--ink); }
+/* Próximo passo: uma ação só, com o único botão cheio da tela. */
+.dz-next { margin-top: var(--space-4); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--cartao); display: flex; flex-direction: column; gap: var(--space-2); }
+.dz-next__k { display: flex; align-items: center; gap: var(--space-3); font: 600 0.875rem/1.25rem var(--font-sans); color: var(--ink-muted); }
+.dz-next__k i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--acao-suave); color: var(--ink); }
+.dz-next--alerta .dz-next__k i { background: var(--carimbo); color: var(--bg); }
+.dz-next__t { font: 400 1.5625rem/1.15 var(--font-display); letter-spacing: -.02em; margin: var(--space-1) 0 0; color: var(--ink); overflow-wrap: anywhere; }
 .dz-next__p { font: 400 0.9375rem/1.375rem var(--font-sans); color: var(--ink-muted); margin: 0; max-width: 46ch; }
-.dz-next__a { align-self: flex-start; margin-top: var(--space-2); text-decoration: none; }
+.dz-next__a { margin-top: var(--space-3); text-decoration: none; }
 .dz-next__a:focus-visible, .dz .pcard:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* avisos e ofertas vêm depois, com o botão em contorno: a tela tem um botão cheio só */
+.dz-extra { margin-top: var(--space-4); }
+.dz-extra:not(:has(> *)) { display: none; }
+.dz-extra :is(.rv-btn--cta, .rv-btn--primary, .rv-btn--primario) { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--contorno); }
 
+/* Atalhos em cartão, uma linha por destino */
+.dz .pgrid { background: var(--cartao); border-radius: var(--radius-lg); padding: 0 var(--space-4); }
+.dz .pcard { padding-left: 0; padding-right: 0; }
+.dz .pcard:last-child { border-bottom: 0; }
 .dz .pr-fact dt { font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
 .dz .pr-fact dd { margin: 0; display: flex; flex-direction: column; gap: 2px; }
 .dz-group-h { display: flex; align-items: center; gap: var(--space-2); }
 .dz-agora { font: 700 0.75rem/1rem var(--font-sans); color: var(--sobre-selecao); background: var(--selecao); padding: 2px 6px; border-radius: var(--radius-sm); }
-.dz .pcard:hover { background: var(--surface-1); }
+.dz .pcard:hover { background: transparent; text-decoration: underline; }
 
 /* Telas largas: o painel deixa de ser só uma coluna de celular. Estado à esquerda, atalhos à direita. */
 @media (min-width: 960px) {
@@ -49,4 +54,4 @@
 .dz-demo a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 420px) { .dz-demo { font-size: 0.75rem; } .dz-demo a { padding: 0 8px; } }
 .dz-demo ~ .dz .safe { padding-bottom: 96px; }
-@media (max-width: 380px) { .dz-rail__f b { font-size: 0.75rem; } .dz-rail__m { letter-spacing: .02em; } }
+@media (max-width: 380px) { .dz-rail__f b { font-size: 0.75rem; } }

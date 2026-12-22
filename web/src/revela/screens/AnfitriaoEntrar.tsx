@@ -5,6 +5,7 @@
  * O código vai DA pessoa para o Revela (mensagem pronta no WhatsApp), então a espera é só o tempo de ela tocar em enviar.
  */
 import type { FormEvent } from "react";
+import { CamVao } from "@/components/revela/CamRecorte";
 import { GoogleButton } from "@/components/revela/GoogleButton";
 
 const CHECK = (
@@ -141,7 +142,7 @@ export function AnfitriaoEntrar({ view = DEMO, whatsapp = true, onGoogle, onPhon
             </label>
           </>
         )}
-        <div className="grow" />
+        <CamVao wrap="festa" />
         {whatsapp && (
           <button type="submit" className="rv-btn rv-btn--block rv-btn--primary login-wa-btn" aria-disabled={v.busy || undefined}>
             {WA}{v.busy ? "Preparando…" : "Continuar no WhatsApp"}

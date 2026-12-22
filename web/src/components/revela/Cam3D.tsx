@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { useFlipSrc, useTilt } from "@/lib/motion/use-motion";
 
 /** Imagem 3D da câmera com o movimento do kit: entra com `rv-cam-in`, flutua parada com `rv-float`, inclina com o dedo (`tilt`)
@@ -8,11 +8,15 @@ export function Cam3D({ src, alt, width, flip = false }: { src: string; alt: str
   const img = useRef<HTMLImageElement>(null);
   useTilt(img);
   const flipped = useFlipSrc(img, src);
+  // o render da pasta 3d tem borda vazia: cresce para a câmera ficar do tamanho pedido
+  const tamanho = src.includes("/revela/3d/")
+    ? { className: "cam3d-render", style: { "--larga": `min(${Math.round(width * 1.55)}px, 150vw)` } as CSSProperties }
+    : { style: { width: `${width}px` } };
   return (
     <div className="rv-cam3d rv-cam-in" data-testid="cam3d">
       <div className="rv-float">
         {/* eslint-disable-next-line @next/next/no-img-element -- render 3D do kit, WebP responsivo */}
-        <img ref={img} src={flip ? flipped : src} alt={alt} style={{ width: `${width}px` }} />
+        <img ref={img} src={flip ? flipped : src} alt={alt} {...tamanho} />
       </div>
     </div>
   );

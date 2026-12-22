@@ -1,5 +1,6 @@
 "use client";
 /* Camera-revelacao.html (passo 5): mesmo markup e classes da referência; dados reais por props (padrão = desenho). */
+import { FaseIcone } from "@/components/revela/FaseTag";
 import { WizardSheet } from "../WizardSheet";
 
 export interface RevealChoiceView { id: string; label: string; small: string }
@@ -29,7 +30,7 @@ export function CameraRevelacao({
   notice = "Todo mundo recebe o aviso no domingo, 15 de março, às 12:00.", error, busy, custom = "", customMin, onPick, onCustom, onBack, onNext,
 }: CameraRevelacaoProps = {}) {
   return (
-    <WizardSheet step={step} title="Quando revelar?" caption="Depois que o filme fecha, as fotos ficam no laboratório. Ninguém vê até a revelação, nem quem tirou." onBack={onBack} onNext={onNext} busy={busy}>
+    <WizardSheet step={step} title="Quando revelar?" caption="Depois que o filme fecha, as fotos ficam guardadas no filme. Ninguém vê até a revelação, nem quem tirou." onBack={onBack} onNext={onNext} busy={busy}>
       <div className="tline">
         <div className="tl-p">
           <i />
@@ -41,8 +42,8 @@ export function CameraRevelacao({
           <b>Filme fecha</b>
           <span>{endLabel}</span>
         </div>
-        <div className="tl-p on">
-          <i />
+        <div className="tl-p on" data-fase="revelada">
+          <i><FaseIcone fase="revelada" size={16} /></i>
           <b>Revela</b>
           <span>{revealLabel}</span>
         </div>

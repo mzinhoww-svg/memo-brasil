@@ -41,4 +41,5 @@ export { ToggleRow } from "./Toggle";
 export { Abertura } from "./Abertura";
 export { GuestShell, PrintBack } from "./GuestShell";
 export { PhaseRail, type PhaseRailProps } from "./PhaseRail";
+export { FaseTag, faseDe, type FaseDaCor } from "./FaseTag";
 export { NextStep, type NextStepProps } from "./NextStep";

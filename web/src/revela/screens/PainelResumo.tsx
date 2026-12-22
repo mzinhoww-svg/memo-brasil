@@ -2,6 +2,7 @@
 "use client";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { FaseIcone } from "@/components/revela/FaseTag";
 import { ScreenHeader } from "../painel-ui";
 
 export interface PainelResumoProps {
@@ -19,7 +20,7 @@ export interface PainelResumoProps {
 }
 export const PAINEL_RESUMO_REF: Required<PainelResumoProps> = {
   name: "Ana & Leo", live: true, stamp: "Revela dom, 12:00",
-  tiles: { guests: "32", guestsOf: "de 250", photos: "418", photosNote: "+38 na última hora", reports: "2", reportsNote: "para revisar" },
+  tiles: { guests: "32", guestsOf: "de 250", photos: "418", photosNote: "38 na última hora", reports: "2", reportsNote: "para revisar" },
   gauge: { label: "Lugares usados", text: "32 de 250", pct: 13 },
   cards: [
     { sub: "32 entraram", href: "#" }, { sub: "12 links", href: "#" }, { sub: "6 momentos", href: "#" }, { sub: "1 agendado", href: "#" },
@@ -49,8 +50,8 @@ export function PainelResumo({ name = PAINEL_RESUMO_REF.name, live = PAINEL_RESU
         </div>
         {extra && <div className="stack" style={{ "marginTop": "12px" }}>{extra}</div>}
         {/* Estrutura dominante: o número de fotos guardadas (único bloco cheio na cor de ação). Convidados e denúncias são fatos de apoio. */}
-        <section className="pr-hero" aria-label="Fotos guardadas">
-          <span className="pr-hero-k">Fotos guardadas</span>
+        <section className="pr-hero" data-fase="guardada" aria-label="Fotos guardadas">
+          <span className="pr-hero-k"><FaseIcone fase="guardada" />Fotos guardadas</span>
           <b className="pr-hero-n">{tiles.photos}</b>
           <small>{tiles.photosNote}</small>
         </section>

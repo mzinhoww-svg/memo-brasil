@@ -1,0 +1,59 @@
+/* Telas do anfitrião na marca nova (fase 4). Só tokens; nenhum hex. O painel por fases está em painel-fases.css. */
+
+/* Etiqueta de fase: campo na cor da fase, letra e ícone em tinta. */
+.fase-tag { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; box-sizing: border-box; padding: 5px 12px 5px 9px; border-radius: var(--radius-pill); background: var(--fase); color: var(--sobre-fase); font: 700 0.8125rem/1.125rem var(--font-sans); }
+.fase-tag svg { flex: none; }
+
+/* Câmera 3D sem a borda vazia do render */
+.cam-recorte { position: relative; display: block; width: 100%; aspect-ratio: 1.45; overflow-x: clip; }
+.cam-recorte img { position: absolute; left: 50%; top: 50%; width: 156%; max-width: none; transform: translate(-49.9%, -50%); filter: drop-shadow(0 14px 14px var(--sombra-objeto)); pointer-events: none; } /* a borda vazia do render não pode tomar o toque dos botões */
+.rv-cam3d .cam3d-render { width: var(--larga); max-width: none; margin: calc(var(--larga) * -.27) calc(var(--larga) * -.2); clip-path: inset(20% 8%); }
+.cam-vao { flex: 1 1 0; min-height: var(--space-4); container-type: size; display: grid; place-items: center; }
+.cam-vao .cam-recorte { width: min(100%, 145cqh, 340px); }
+@container (max-height: 130px) { .cam-vao .cam-recorte { display: none; } }
+
+/* Eventos: cartão da câmera em destaque e prateleira em grade */
+.ev-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.ev-cam { margin: var(--space-2) 0 var(--space-3); }
+.ev-cam .cam-recorte { max-width: 380px; margin: 0 auto; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); gap: var(--space-3); }
+.shelf-item { padding: var(--space-3); border-radius: var(--radius-lg); background: var(--cartao); color: var(--ink); text-decoration: none; gap: var(--space-2); align-items: flex-start; min-width: 0; overflow-wrap: anywhere; }
+.shelf-item:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.hero-ev .rv-btn--block { padding-left: var(--space-3); padding-right: var(--space-3); }
+@media (max-width: 340px) { .hero-ev .row .rv-btn--block { padding-left: var(--space-2); padding-right: var(--space-2); } .hero-ev .row .rv-btn--block svg { display: none; } }
+
+/* Código do convite em destaque quando a pessoa chega por "Tenho um convite" (#codigo) */
+.otp--destaque { padding: var(--space-3); margin: 0 calc(-1 * var(--space-3)); border-radius: var(--radius-lg); background: var(--cartao); box-shadow: 0 0 0 3px var(--selecao); }
+.otp--destaque span { background: var(--bg); }
+
+/* Assistente: o ponto da revelação leva a foto na cor de revelada */
+.tl-p.on i:has(svg) { width: 28px; height: 28px; margin: -5px 0; display: grid; place-items: center; color: var(--sobre-fase); }
+
+.lk-h { gap: var(--space-2); }
+
+/* o exemplo do código de presente cabe inteiro no campo */
+.plano-codigo input::placeholder { letter-spacing: 0; font-size: 0.875rem; }
+
+/* Plano atual */
+.plano-atual { background: var(--acao-suave); }
+.plano-atual .badge { white-space: nowrap; }
+.plano-atual .gauge > i { background: var(--surface-1); }
+
+/* Resumo do pedido: a câmera à esquerda; nome, limites e preço na mesma coluna, sem quebrar o preço */
+.order { flex-wrap: nowrap; align-items: center; }
+.order-info { min-width: 0; gap: 2px; }
+.order-cam { flex: none; }
+.order-p { margin-top: var(--space-2); }
+
+/* Recusa: cartão neutro, sem cor de fase. Foto azul com cadeado é foto guardada, não pagamento. */
+.failviz--cartao { width: min(100%, 300px); height: 230px; }
+.failcard { position: absolute; left: 50%; top: 24px; width: 230px; height: 146px; margin-left: -115px; box-sizing: border-box; padding: 18px; rotate: -6deg; border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: inset 0 0 0 1.5px var(--contorno), var(--shadow-print); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.failcard i { display: block; border-radius: 6px; background: var(--surface-3); }
+.failcard i:first-child { width: 42px; height: 30px; }
+.failcard i:nth-child(2) { width: 100%; height: 14px; }
+.failcard i:last-child { width: 45%; height: 12px; }
+
+/* Aviso ou confirmação em tela inteira (3DS, excluir): o texto fica junto do ícone e os botões descem para a base */
+.tela-aviso { margin-top: var(--space-8); }
+.tela-aviso--centro { align-items: center; text-align: center; display: flex; flex-direction: column; }

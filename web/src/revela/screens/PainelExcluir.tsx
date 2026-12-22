@@ -24,21 +24,10 @@ export function PainelExcluir({ name = "Ana & Leo", photos = 418, value = "Ana &
   const Title = embedded ? "h2" : "h1";
   return (
     <>
-    <div className="scr sheet-scr">
-      {!embedded && (
-        <div className="safe">
-          <div className="row between">
-            <BackButton onBack={onBack} />
-            <span className="rv-title" style={{ "fontSize": "1.125rem" }}>
-              Ajustes
-            </span>
-            <span style={{ "width": "44px" }} />
-          </div>
-        </div>
-      )}
-      <div className="sheet-full" style={{ "top": "auto", "height": "540px" }}>
-        <div className="rv-sheet__grab" />
-        <div className="bankico" style={{ "color": "var(--danger)" }}>
+    <div className="scr">
+      <div className="safe">
+        <BackButton onBack={onBack} />
+        <div className={`bankico${embedded ? "" : " tela-aviso"}`} style={{ "color": "var(--danger)" }}>
           <svg {...svgProps}>
             <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
           </svg>

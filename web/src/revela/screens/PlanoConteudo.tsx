@@ -23,7 +23,7 @@ export function PlanoConteudo({
 }: PlanoConteudoProps = {}) {
   return (
     <>
-      <div className="hero-ev" style={{ marginTop: "14px" }}>
+      <div className="hero-ev plano-atual" style={{ marginTop: "14px" }}>
         <div className="row between">
           <span className="rv-caption">Plano atual</span>
           <span className="badge">{current}</span>
@@ -41,7 +41,7 @@ export function PlanoConteudo({
             </div>
           ))}
         </div>
-        {warning && <p className="rv-caption" style={{ marginTop: "12px", color: "var(--carimbo)" }}>{warning}</p>}
+        {warning && <p className="rv-caption" style={{ marginTop: "12px", color: "var(--ink)", fontWeight: 600 }}>{warning}</p>}
       </div>
       {extra}
       {plans.length > 0 && <h2 className="rv-group-h">Aumentar para</h2>}

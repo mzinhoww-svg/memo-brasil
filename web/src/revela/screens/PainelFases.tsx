@@ -1,15 +1,17 @@
 "use client";
 /*
  * Painel inicial do anfitrião (P1 da auditoria): o painel do anfitrião organizado pelas fases da festa.
- * - Linha da festa: Preparar · Festa · Laboratório · Revelado, com a fase atual marcada (aria-current="step").
- * - Próximo passo: UMA ação, escolhida pelos dados do evento (no lugar de lembrete + banner + lista competindo).
- * - Número herói muda com a fase (dias que faltam antes da festa; fotos guardadas depois). Continua o único bloco cheio.
+ * - Bloco principal na cor da fase (`data-fase`), sempre com ícone e palavra: número que muda com a fase e, embaixo, a linha da festa.
+ * - Linha da festa: Preparar · Festa · Filme · Revelado, com a fase atual marcada (aria-current="step").
+ * - Próximo passo: UMA ação, escolhida pelos dados do evento, e o único botão cheio da tela.
  * - Atalhos agrupados por fase, com o grupo da fase atual primeiro. Mesmos destinos do painel atual.
  * Só tokens (sem hex). Estilos em styles/painel-fases.css.
  */
 import Link from "next/link";
 import "@/styles/painel-fases.css";
 import { NextStep } from "@/components/revela/NextStep";
+import { FaseIcone, type FaseDaCor } from "@/components/revela/FaseTag";
+import type { IconName } from "@/components/revela/Icon";
 import { PhaseRail } from "@/components/revela/PhaseRail";
 import type { ReactNode } from "react";
 import { ScreenHeader, svgProps } from "../painel-ui";
@@ -23,9 +25,11 @@ export interface PainelFasesProps {
   marcos: [string, string, string, string];
   /** Evento sem revelação marcada (fotos aparecem na hora): a 3ª e a 4ª fase viram "Depois". */
   semRevelacao?: boolean;
+  /** Cor do bloco principal. Sem ela, decide pela fase: só é "guardada" quem ainda vai revelar. */
+  cor?: FaseDaCor;
   hero: { k: string; n: string; note: string };
   facts: { guests: string; guestsOf: string; reports: number };
-  proximo: { titulo: string; texto: string; acao: string; href: string; tom?: "alerta" };
+  proximo: { titulo: string; texto: string; acao: string; href: string; icone?: IconName; tom?: "alerta" };
   links: Record<Atalho, { sub: string; href: string }>;
   settingsHref: string;
   onBack?: () => void;
@@ -56,11 +60,11 @@ const GRUPOS: { fase: Fase; titulo: string; itens: Atalho[] }[] = [
 ];
 const ORDEM: Fase[] = ["preparar", "festa", "laboratorio", "revelado"];
 
-export function PainelFases({ name, fase, marcos, semRevelacao, hero, facts, proximo, links, settingsHref, onBack, extra }: PainelFasesProps) {
+export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelacao || fase === "revelado" ? "revelada" : "guardada", hero, facts, proximo, links, settingsHref, onBack, extra }: PainelFasesProps) {
   const at = semRevelacao && fase === "revelado" ? 2 : ORDEM.indexOf(fase);
-  const nomes = semRevelacao ? ["Preparar", "Festa", "Depois", ""] : ["Preparar", "Festa", "Laboratório", "Revelado"];
+  const nomes = semRevelacao ? ["Preparar", "Festa", "Depois", ""] : ["Preparar", "Festa", "Filme", "Revelado"];
   const fases = ORDEM.slice(0, semRevelacao ? 3 : 4);
-  // o grupo da fase atual sobe; laboratório e revelado usam o mesmo grupo ("Depois da festa")
+  // o grupo da fase atual sobe; filme e revelado usam o mesmo grupo ("Depois da festa")
   const atual = fase === "revelado" ? "laboratorio" : fase;
   const grupos = [...GRUPOS.filter((g) => g.fase === atual), ...GRUPOS.filter((g) => g.fase !== atual)];
   return (
@@ -68,23 +72,23 @@ export function PainelFases({ name, fase, marcos, semRevelacao, hero, facts, pro
       <div className="safe">
         <ScreenHeader onBack={onBack} title={name} action={(
           <Link href={settingsHref} className="rv-icon-btn" aria-label="Ajustes do evento">
-            <svg {...svgProps}><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>
+            <svg {...svgProps} aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
           </Link>
         )} />
 
         <div className="dz-cols">
         <div className="dz-main">
-        <PhaseRail fases={nomes.slice(0, fases.length)} marcos={marcos} atual={at} />
-
-        {extra && <div className="stack" style={{ marginTop: "12px" }}>{extra}</div>}
+        <section className="pr-hero" data-fase={cor} aria-label={hero.k}>
+          <span className="pr-hero-k"><FaseIcone fase={cor} />{hero.k}</span>
+          <b className="pr-hero-n">{hero.n}</b>
+          <small>{hero.note}</small>
+          <PhaseRail fases={nomes.slice(0, fases.length)} marcos={marcos} atual={at} />
+        </section>
 
         <NextStep {...proximo} />
 
-        <section className="pr-hero" aria-label={hero.k}>
-          <span className="pr-hero-k">{hero.k}</span>
-          <b className="pr-hero-n">{hero.n}</b>
-          <small>{hero.note}</small>
-        </section>
+        {extra && <div className="stack dz-extra">{extra}</div>}
+
         <dl className="pr-facts">
           <div className="pr-fact"><dt>Convidados</dt><dd><b>{facts.guests}</b><small>{facts.guestsOf}</small></dd></div>
           <div className={`pr-fact${facts.reports > 0 ? " pr-fact--alerta" : ""}`}><dt>Denúncias</dt><dd><b>{facts.reports}</b><small>{facts.reports > 0 ? "para revisar" : "nada a revisar"}</small></dd></div>
@@ -100,7 +104,7 @@ export function PainelFases({ name, fase, marcos, semRevelacao, hero, facts, pro
               {g.itens.map((k) => (
                 <Link key={k} href={links[k].href} className="pcard">
                   <svg {...svgProps} aria-hidden="true">{ICON[k]}</svg>
-                  <b>{LABEL[k]}</b>
+                  <b>{k === "conteudo" && cor === "revelada" ? "Fotos" : LABEL[k]}</b>
                   <span className="pcard-sub">{links[k].sub}</span>
                   <i className="pcard-go" aria-hidden="true" />
                 </Link>
@@ -136,19 +140,19 @@ export function painelFasesExemplo(fase: Fase): PainelFasesProps {
   const marcos: PainelFasesProps["marcos"] = ["hoje", "sáb, 16:30", "dom, 02:00", "dom, 12:00"];
   const comum = { name: "Ana & Leo", marcos, links, settingsHref: base, onBack: () => undefined };
   if (fase === "preparar") return { ...comum, fase,
-    hero: { k: "Faltam", n: "3 dias", note: "sábado, 14 de março, 16:30" },
+    hero: { k: "Ficam guardadas até a revelação", n: "3", note: "dias para a festa · sáb, 14 mar, 16:30" },
     facts: { guests: "0", guestsOf: "de 250", reports: 0 },
-    proximo: { titulo: "Espalhe o convite", texto: "Ninguém entrou ainda. Imprima o QR para as mesas ou mande o link no grupo da família.", acao: "Ver convites e QR", href: base } };
+    proximo: { titulo: "Espalhe o convite", texto: "Ninguém entrou ainda. Imprima o QR para as mesas ou mande o link no grupo da família.", acao: "Ver convites e QR", href: base, icone: "qr" } };
   if (fase === "festa") return { ...comum, fase,
-    hero: { k: "Fotos guardadas", n: "418", note: "+38 na última hora" },
+    hero: { k: "Fotos guardadas", n: "418", note: "38 na última hora" },
     facts: { guests: "32", guestsOf: "de 250", reports: 2 },
     proximo: { titulo: "Revise 2 denúncias", texto: "Uma foto e um comentário foram denunciados. Só você vê a denúncia; quem tirou não sabe quem denunciou.", acao: "Abrir moderação", href: base, tom: "alerta" } };
   if (fase === "laboratorio") return { ...comum, fase,
-    hero: { k: "No laboratório", n: "418", note: "revelam domingo, 12:00" },
+    hero: { k: "Fotos guardadas", n: "418", note: "Revelam domingo, 12:00" },
     facts: { guests: "32", guestsOf: "de 250", reports: 0 },
-    proximo: { titulo: "Revise antes de revelar", texto: "O filme fechou. Até domingo, 12:00, só você vê as fotos: esconda o que não deve aparecer no álbum.", acao: "Ver as 418 fotos", href: base } };
+    proximo: { titulo: "Revise antes de revelar", texto: "O filme fechou. Até domingo, 12:00, só você vê as fotos: esconda o que não deve aparecer no álbum.", acao: "Ver as 418 fotos", href: base, icone: "olho" } };
   return { ...comum, fase,
-    hero: { k: "Reveladas", n: "418", note: "de 32 convidados · domingo, 12:00" },
+    hero: { k: "Fotos reveladas", n: "418", note: "de 32 convidados · domingo, 12:00" },
     facts: { guests: "32", guestsOf: "de 250", reports: 0 },
-    proximo: { titulo: "Baixe o álbum", texto: "Todas as fotos em alta, num ZIP. Ficam guardadas por 12 meses depois da revelação.", acao: "Baixar todas as fotos", href: base } };
+    proximo: { titulo: "Baixe o álbum", texto: "Todas as fotos em alta, num ZIP. Ficam guardadas por 90 dias depois do fim da festa.", acao: "Baixar todas as fotos", href: base, icone: "baixar" } };
 }

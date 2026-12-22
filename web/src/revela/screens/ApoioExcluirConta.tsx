@@ -9,7 +9,7 @@ export interface ApoioExcluirContaProps {
 export function ApoioExcluirConta({ eventsLabel = "2 eventos serão excluídos", busy, error, onBack, onDownload, onDelete, onCancel }: ApoioExcluirContaProps = {}) {
   return (
     <>
-    <div className="scr sheet-scr">
+    <div className="scr">
       <div className="safe">
         <div className="row between">
           <button className="rv-icon-btn" aria-label="Voltar" onClick={onBack}>
@@ -22,10 +22,10 @@ export function ApoioExcluirConta({ eventsLabel = "2 eventos serão excluídos",
           </span>
           <span style={{ "width": "44px" }} />
         </div>
-      </div>
-      <div className="sheet-full" style={{ "top": "auto", "height": "500px" }}>
-        <div className="rv-sheet__grab" />
-        <h1 className="rv-title">
+        <div className="bankico tela-aviso" style={{ "color": "var(--danger)" }}>
+          <Icon name="lixeira" decorative size={26} />
+        </div>
+        <h1 className="rv-title-lg" style={{ "marginTop": "14px" }}>
           Excluir sua conta
         </h1>
         <p className="rv-caption" style={{ "marginTop": "6px" }}>

@@ -25,7 +25,7 @@
 
 /* seletor de planos (src/revela/PlanCards.tsx) */
 .cx--plans .cx-track { gap: 8px; padding-block: 2px; }
-.cx--plans .cx-track > .rv-plan { width: 112px; cursor: pointer; }
+.cx--plans .cx-track > .rv-plan { width: max-content; min-width: 112px; cursor: pointer; }
 .cx--plans .rv-plan__price { font-size: 1.5rem; }
 .cx--plans .rv-plan:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* setas dos planos: só com mouse (no toque o gesto basta), abaixo do trilho para não cobrir preço nem nome */

@@ -16,9 +16,7 @@ const deProposito = (tela: string, achado: string) => COBERTOS[tela]?.some(({ no
 }) ?? false;
 
 /** Alvos com menos de 44 px aceitos, e por quê. Ao acrescentar um, diga o motivo. */
-const PEQUENOS: Record<string, string[]> = {
-  "Painel-excluir": ["Voltar"], // botão da tela de trás: a 320 x 640 a folha aberta cobre 2 px dele
-};
+const PEQUENOS: Record<string, string[]> = {};
 const aceito = (tela: string, achado: string) => PEQUENOS[tela]?.some((nome) => achado.startsWith(`alvo pequeno: "${nome}" `)) ?? false;
 
 /** Aceite 4 da especificação e "Texto a 200%" dos casos de borda. O texto cresce pela letra base, como no ajuste do aparelho: as medidas são em rem. */

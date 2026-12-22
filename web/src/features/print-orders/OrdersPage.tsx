@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button, RowsSkeleton } from "@/components/revela";
 import { useApp } from "@/features/app/provider";
+import { CamVao } from "@/components/revela/CamRecorte";
 import { HostTabs } from "@/revela/HostTabs";
 import { usePrintedAlbumEnabled } from "./flag";
 import { cancelPrintOrder, listMyPrintOrders, printErrorText } from "./api";
@@ -62,7 +63,7 @@ export function OrdersPage() {
               ))}
             </div>
           )}
-        <div className="grow" />
+        {orders && !orders.length ? <CamVao wrap="casamento" /> : <div className="grow" />}
         <Link href="/eventos/revelados" className="rv-btn rv-btn--block">Ver revelados</Link>
       </div>
       <HostTabs current="voce" />

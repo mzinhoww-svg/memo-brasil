@@ -22,7 +22,7 @@ export function CameraPronta({ name = "Ana & Leo", cam = "/revela/ref/cam-casame
             <Cam3D src={cam} alt="Câmera do evento pronta" width={380} />
           </div>
         </div>
-        <h1 className="rv-title-lg">
+        <h1 className="rv-title-lg" style={{ "fontSize": "clamp(1.5rem, 8vw, 2rem)", "lineHeight": "1.125" }}>
           {`A câmera de ${name}`}
           <br />
           está pronta

@@ -19,7 +19,7 @@ export const DOWNLOADS_REF = {
   zip: { desc: "418 fotos · 1,2 GB · originais com filme", pct: 64, progressText: "Preparando… 64%" },
   csv: { desc: "32 pessoas · nome, mesa, fotos tiradas" },
   retro: { desc: "Disponível depois da revelação" },
-  note: "As fotos ficam guardadas por 12 meses depois da revelação.",
+  note: "As fotos ficam guardadas por 90 dias depois do fim da festa.",
 };
 
 export function PainelDownloads({ zip = DOWNLOADS_REF.zip, csv = DOWNLOADS_REF.csv, retro = DOWNLOADS_REF.retro, message, note = DOWNLOADS_REF.note, onBack, onZip, onCsv }: PainelDownloadsProps = {}) {

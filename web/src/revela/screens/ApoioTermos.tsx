@@ -4,7 +4,7 @@ export interface LegalBlockSection { title: string; blocks: (string | string[])[
 export const TERMOS_REF: LegalBlockSection[] = [
   { title: "O que guardamos", blocks: ["Seu nome, as fotos que você tira e, se você quiser, seu e-mail para o aviso de revelação."] },
   { title: "Quem vê suas fotos", blocks: ["Ninguém antes da revelação. Depois, os convidados do evento, se o anfitrião deixar o feed aberto."] },
-  { title: "Por quanto tempo", blocks: ["As fotos ficam 12 meses depois da revelação. Você pode apagar seus dados a qualquer momento em Você."] },
+  { title: "Por quanto tempo", blocks: ["As fotos ficam 90 dias depois do fim da festa. Você pode apagar seus dados a qualquer momento em Você."] },
   { title: "Fale com a gente", blocks: ["privacidade@revela.app"] },
 ];
 

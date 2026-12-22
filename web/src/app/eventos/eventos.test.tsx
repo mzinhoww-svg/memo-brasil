@@ -50,6 +50,25 @@ describe("Meus eventos (/eventos)", () => {
     expect(screen.queryByText("Festa de outra pessoa")).toBeNull();
   });
 
+  it("cada câmera leva a etiqueta de fase; sem revelação não é azul", async () => {
+    app.user = { id: "u1", name: "Ana", createdAt: 1 }; app.canCreate = true;
+    await app.repos.events.save({ ...ev("e1", "u1", NOW - HOUR, "Com revelação"), revealEnabled: true, revealAt: NOW + 47 * HOUR, revealStatus: "pendente" });
+    await app.repos.events.save(ev("e2", "u1", NOW - 50 * HOUR, "Sem revelação"));
+    render(<MeusEventos />);
+    expect(await screen.findByText("Revela em 2 dias")).toHaveAttribute("data-fase", "guardada");
+    expect(screen.getByText("Fotos na hora")).toHaveAttribute("data-fase", "revelada");
+    expect(screen.getByRole("heading", { name: "Na prateleira" })).toBeInTheDocument();
+  });
+
+  it("uma câmera só: sem título de prateleira vazia, e festa futura não está rolando", async () => {
+    app.user = { id: "u1", name: "Ana", createdAt: 1 }; app.canCreate = true;
+    await app.repos.events.save(ev("e1", "u1", NOW + 50 * HOUR, "Festa futura"));
+    render(<MeusEventos />);
+    expect(await screen.findByRole("heading", { name: "Festa futura" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Na prateleira" })).toBeNull();
+    expect(screen.queryByText("Rolando agora")).toBeNull();
+  });
+
   it("organizador sem eventos vê o convite para criar", async () => {
     app.user = { id: "u1", name: "Ana", createdAt: 1 }; app.canCreate = true;
     render(<MeusEventos />);

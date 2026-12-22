@@ -4,6 +4,7 @@ import { HostSignInButtons } from "@/features/auth/HostSignInButtons";
 import { useParams, usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, type ReactNode } from "react";
 import { Button, GoogleButton, Icon, PainelFrame, ScreenSkeleton, type PainelTab } from "@/components/revela";
+import { faseDe } from "@/components/revela/FaseTag";
 import { PainelBodySkeleton } from "@/components/revela/PainelBodySkeleton";
 import { LOCAL_ACTOR, can } from "@/domain/roles";
 import { computeRevealStatus } from "@/domain/reveal";
@@ -133,7 +134,8 @@ export function PainelShell({ children }: { children: ReactNode }) {
 
   const event = data.event;
   const ctx = { event, now, photos: data.photos, reactions: data.reactions, participants: data.participants, refresh };
-  if (FULLSCREEN.test(path)) return <AdminProvider value={ctx}><main className="painel-scope">{children}</main></AdminProvider>;
+  const fase = faseDe(event, now);
+  if (FULLSCREEN.test(path)) return <AdminProvider value={ctx}><main className="painel-scope" data-fase={fase}>{children}</main></AdminProvider>;
   const title = slug ? route.title : event.title; // a visão geral leva o nome do evento no lugar do título
-  return <AdminProvider value={ctx}><PainelFrame title={title} eventName={slug ? event.title : undefined} backHref={backHref} tabs={frameTabs(base, path, pending)}>{children}</PainelFrame></AdminProvider>;
+  return <AdminProvider value={ctx}><PainelFrame title={title} eventName={slug ? event.title : undefined} backHref={backHref} tabs={frameTabs(base, path, pending)} fase={fase}>{children}</PainelFrame></AdminProvider>;
 }
