@@ -104,7 +104,7 @@ export default function MeusEventos() {
   return (
     <main className="app-col app-col--card app-fluid">
       <div className="app-topbar">
-        <Link href="/" aria-label="Início"><Logo variant="wordmark" size={128} /></Link>
+        <Link href="/" aria-label="Início"><Logo tamanho={36} /></Link>
       </div>
       <div className="app-screen">
         <h1 className="titulo-tela app-h1">Meus eventos</h1>

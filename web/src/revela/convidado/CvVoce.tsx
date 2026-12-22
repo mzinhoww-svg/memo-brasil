@@ -72,7 +72,7 @@ export function CvVoce(p: CvVoceProps) {
       <div className="cv-block" style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
         <span className="cv-avatar" style={{ width: 56, height: 56, fontSize: "1.5rem" }} aria-hidden="true">{p.avatar}</span>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ font: "400 1.5625rem/1.1 var(--font-display)" }}>{p.name}</div>
+          <div style={{ font: "700 1.375rem/1.2 var(--font-sans)" }}>{p.name}</div>
           <div className="cv-label" style={{ marginTop: 4 }}>{p.sub}</div>
         </div>
       </div>

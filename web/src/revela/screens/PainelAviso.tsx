@@ -1,6 +1,7 @@
 "use client";
 /* Painel-aviso.html (17g): mesmo markup da referência; dados reais por props (padrão = desenho). */
 import { ScreenHeader, Chevron, RowAction, ScreenFoot, svgProps } from "../painel-ui";
+import { Simbolo } from "@/components/revela/Simbolo";
 
 export interface PainelAvisoProps {
   text?: string;
@@ -100,11 +101,7 @@ export function PainelAviso({ text = AVISO_REF.text, max = AVISO_REF.max, mode =
           Prévia
         </h2>
         <div className="lk-note" style={{ "background": "var(--surface-2)" }}>
-          <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="var(--surface-1)" />
-            <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
-            <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
-          </svg>
+          <Simbolo tamanho={40} />
           <div>
             <div className="lk-h">
               <b>

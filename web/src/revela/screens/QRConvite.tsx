@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Carousel } from "../Carousel";
 import { BackButton, PainelFoot, QrSvg, ScreenFoot, svgProps, useEmbedded } from "../painel-ui";
+import { Simbolo } from "@/components/revela/Simbolo";
 
 export interface QRConviteProps {
   name?: string;
@@ -51,11 +52,7 @@ function TableCard({ name, date, copy, stamp, qr, square, withQr }: TableCardPro
         {copy}
       </p>
       <div className="tc-foot">
-        <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="16" fill="var(--on-paper)" />
-          <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
-          <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
-        </svg>
+        <Simbolo tamanho={20} />
         <span style={{ "font": "400 0.875rem/1 var(--font-display)" }}>
           revela
         </span>

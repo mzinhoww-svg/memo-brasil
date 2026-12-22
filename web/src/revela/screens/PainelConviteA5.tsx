@@ -1,6 +1,7 @@
 "use client";
 /* Painel-convite-a5.html (17k): mesmo markup da referência; dados reais por props (padrão = desenho). */
 import { ScreenHeader, QrSvg, ScreenFoot, svgProps, PainelFoot, useEmbedded } from "../painel-ui";
+import { Simbolo } from "@/components/revela/Simbolo";
 
 export interface PainelConviteA5Props {
   name?: string;
@@ -37,11 +38,7 @@ export function PainelConviteA5({ name = CONVITE_A5_REF.name, date = CONVITE_A5_
         <div className="grow a5-stage" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center" }}>
           <div className="a5">
             <div className="row" style={{ "gap": "8px", "justifyContent": "center" }}>
-              <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
-                <rect width="64" height="64" rx="16" fill="var(--on-paper)" />
-                <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
-                <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
-              </svg>
+              <Simbolo tamanho={22} />
               <span style={{ "font": "400 0.9375rem/1 var(--font-display)" }}>
                 revela
               </span>

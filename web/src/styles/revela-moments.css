@@ -17,7 +17,7 @@
 .rvm-veiled { overflow: hidden; }
 .rvm-veiled img { will-change: filter, transform; }
 .rv-print--back .rvm-ph { position: absolute; inset: 8px 8px 30px; overflow: hidden; border-radius: 1px; z-index: 1; pointer-events: none; }
-.rv-print--back .rvm-ph > i { position: absolute; inset: 0; background: linear-gradient(135deg, var(--carimbo), var(--revela)); opacity: .4; }
+.rv-print--back .rvm-ph > i { position: absolute; inset: 0; background: var(--guardado); opacity: .4; }
 .stackviz .rvm-lock { inset: 0; z-index: 9; }
 .stackviz .rvm-lock svg { width: 40px; height: 40px; }
 

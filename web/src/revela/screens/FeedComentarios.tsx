@@ -94,7 +94,7 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
           <label className="rv-field rv-field--focus" style={{ flex: "1", height: "48px" }}>
             {onChange ? <input value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label="Comentário" maxLength={280} autoComplete="off" /> : <input defaultValue={placeholder} aria-label="Comentário" />}
           </label>
-          <button type="submit" className="rv-icon-btn" style={{ background: "var(--revela)", color: "var(--on-revela)" }} aria-label="Enviar" disabled={Boolean(onChange) && (sending || !(value ?? "").trim())}>
+          <button type="submit" className="rv-icon-btn" style={{ background: "var(--acao)", color: "var(--sobre-acao)" }} aria-label="Enviar" disabled={Boolean(onChange) && (sending || !(value ?? "").trim())}>
             <svg {...svg}>
               <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />
             </svg>

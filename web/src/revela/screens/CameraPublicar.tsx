@@ -36,7 +36,7 @@ export function CameraPublicar({
       caption={plans.length ? "Pague uma vez por evento. Sem assinatura." : "Grátis até 10 convidados. Para mais gente, escolha o tamanho no painel."} onBack={onBack} onNext={onNext} next={next} busy={busy}
       foot={(legal || codeNotice) && (
       <>
-      {codeNotice && <p className="rv-caption center" role="status" data-testid="aviso-codigo" style={{ margin: "0 0 6px", color: "var(--revela-text)" }}>{codeNotice}</p>}
+      {codeNotice && <p className="rv-caption center" role="status" data-testid="aviso-codigo" style={{ margin: "0 0 6px", color: "var(--acao)" }}>{codeNotice}</p>}
       {legal && <p className="rv-caption center" data-testid="aviso-aceite" style={{ margin: "0" }}>
         {"Ao continuar, você aceita os "}
         <Link href={legal.termsHref} className="link" target="_blank">Termos de Uso</Link>

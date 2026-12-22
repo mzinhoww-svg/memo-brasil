@@ -8,7 +8,7 @@ const HEX = /#[0-9A-Fa-f]{3,8}\b/;
 const ALLOW: Record<string, string> = {
   "styles/tokens.css": "fonte única das cores",
   "app/manifest.ts": "background_color/theme_color do PWA precisam ser literais (espelham --bg)",
-  "app/layout.tsx": "themeColor do viewport precisa ser literal (espelha --bg)",
+  "lib/barra-sistema.ts": "themeColor do viewport precisa ser literal (espelha --bg)",
   "components/revela/GoogleButton.tsx": "logotipo do Google: cores de marca de terceiro",
   "features/invitations": "convite A5 e QR são impressos em papel: valores literais exigidos pelo PDF (pdf-lib) e pelo QR",
   "features/photos/film": "kit Filme 35mm do Revela (zip do designer): cor do carimbo de data e LUT embutida, copiados sem alteração",

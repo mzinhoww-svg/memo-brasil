@@ -1,0 +1,15 @@
+/* Latino estendido das duas letras da marca: só baixa quando o texto pede (nomes como "Łukasz"). O latino comum vem de next/font (app/layout.tsx). */
+@font-face {
+  font-family: "Dela Gothic One Estendido";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/dela-gothic-one/files/dela-gothic-one-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "M PLUS 2 Estendido";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource-variable/m-plus-2/files/m-plus-2-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}

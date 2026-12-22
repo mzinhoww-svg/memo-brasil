@@ -97,11 +97,12 @@ describe("Icon, Logo, CountBadge, Progress, Notice, DataList, PostCard", () => {
     expect(screen.getByRole("img", { name: "Sem sinal" })).toBeInTheDocument();
     expect(document.querySelectorAll("svg[aria-hidden='true']")).toHaveLength(1);
   });
-  it("Logo respeita o mínimo do Revela (wordmark 88px, símbolo 24px)", () => {
-    const { container } = render(<><Logo variant="wordmark" size={40} /><Logo variant="selo" size={8} /></>);
-    const imgs = container.querySelectorAll("img");
-    expect(imgs[0]).toHaveAttribute("width", "88");
-    expect(imgs[1]).toHaveAttribute("width", "24");
+  it("Logo tem símbolo e nome, com o símbolo de no mínimo 24px", () => {
+    const { container } = render(<><Logo tamanho={40} /><Logo tamanho={8} /></>);
+    const simbolos = container.querySelectorAll("svg");
+    expect(simbolos[0]).toHaveAttribute("width", "40");
+    expect(simbolos[1]).toHaveAttribute("width", "24");
+    expect(screen.getAllByText("revela")).toHaveLength(2);
   });
   it("CountBadge some em zero", () => {
     const { container } = render(<CountBadge count={0} />);

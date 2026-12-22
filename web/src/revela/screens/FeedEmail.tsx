@@ -1,6 +1,7 @@
 "use client";
 /* Feed-email.html (24i): mesmo markup da referência; dados reais por props (padrão = desenho). */
 import Link from "next/link";
+import { Simbolo } from "@/components/revela/Simbolo";
 
 export interface MailPrint { src: string }
 export const MAIL_REF_PRINTS: MailPrint[] = [{ src: "/revela/ref/sc-bolo.jpg" }, { src: "/revela/ref/sc-aliancas.jpg" }, { src: "/revela/ref/sc-pista.jpg" }];
@@ -46,11 +47,7 @@ export function FeedEmail({ subject = "Revelou: as fotos de Ana & Leo", from = "
         </div>
         <div className="mail">
           <div className="row" style={{ gap: "10px" }}>
-            <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-              <rect width="64" height="64" rx="16" fill="var(--on-paper)" />
-              <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
-              <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
-            </svg>
+            <Simbolo tamanho={30} />
             <span style={{ font: "400 1.125rem/1 var(--font-display)" }}>revela</span>
           </div>
           <div className="table" style={{ height: "230px", margin: "16px 0 6px" }}>

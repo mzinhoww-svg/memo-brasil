@@ -24,7 +24,7 @@
 .pf-tabs[data-end="true"] { --pf-fade-end: 28px; }
 .pf-tab { flex: none; scroll-snap-align: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); font: 600 0.875rem/1.25rem var(--font-sans); color: var(--ink-muted); text-decoration: none; background: var(--surface-2); }
 .pf-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.pf-tab[aria-current="page"] { background: var(--revela); color: var(--on-revela); font-weight: 700; }
+.pf-tab[aria-current="page"] { background: var(--selecao); color: var(--sobre-selecao); font-weight: 700; }
 
 /* corpo: respiro para a barra do navegador e a área segura do iPhone */
 .pf-body { flex: 1; min-width: 0; padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom)); }

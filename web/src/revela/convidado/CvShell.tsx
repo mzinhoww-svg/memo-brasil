@@ -19,7 +19,7 @@ export interface CvTabBarProps {
   onSelect?: (tab: CvTab) => void;
   /** Evento rolando: o obturador fica ao lado das abas. É ação, não destino; some quando o evento acaba. */
   camera?: { href?: string; onOpen?: () => void; poses: number | null } | null;
-  /** Ponto laranja numa aba (ex.: fotos reveladas que a pessoa ainda não viu). */
+  /** Ponto de novidade numa aba (ex.: fotos reveladas que a pessoa ainda não viu). */
   dot?: CvTab;
 }
 
@@ -51,7 +51,7 @@ export function CvTabBar({ current, hrefs, onSelect, camera, dot }: CvTabBarProp
 }
 
 export interface CvScreenProps {
-  /** Título grande (Gloock). Ao rolar, encolhe para a barra de cima em vidro. */
+  /** Título grande (Dela). Ao rolar, encolhe para a barra de cima em vidro. */
   title: string;
   /** Sobrelinha mono (data, "ao vivo"). */
   kicker?: ReactNode;

@@ -129,7 +129,7 @@ export function AnfitriaoModerar({
   const none = items.length === 0;
   const nothingAtAll = none && Boolean(empty) && (filter === undefined || filter === "todas") && (person === undefined || person === "");
   const reveal = canReveal && (
-    <button type="button" className="rv-btn rv-btn--block rv-btn--line" onClick={onReveal}>
+    <button type="button" className="rv-btn rv-btn--block rv-btn--revelar" onClick={onReveal}>
       <svg {...svgProps}>
         <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
       </svg>

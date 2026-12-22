@@ -24,7 +24,7 @@ export function GuestTabs({ code, current }: { code?: string; current: TabId }) 
   const host = useHostNav();
   const guest = useGuestOptional();
   const tab = (id: TabId) => `rv-tab rv-press${current === id ? " rv-tab--on" : ""}`;
-  // evento rolando: botão central de câmera, laranja e em destaque; terminou o evento, a barra volta ao desenho normal
+  // evento rolando: botão central de câmera em destaque; terminou o evento, a barra volta ao desenho normal
   const live = guest ? eventStatus(guest.event, guest.now) === "ativo" : false;
   const voce = (
     <Link href={href("voce")} className={tab("voce")} aria-current={current === "voce" ? "page" : undefined}>

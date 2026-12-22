@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { PainelShell } from "./PainelShell";
+import { Superficie } from "@/components/revela/Superficie";
+import { BARRA } from "@/lib/barra-sistema";
 import { appPreview } from "@/features/share/previews";
 
 export const metadata = appPreview("Painel do evento", "QR, convidados, fotos e plano do seu evento no Revela.");
@@ -11,7 +13,9 @@ export function generateStaticParams(): { id: string }[] {
 }
 export const dynamicParams = true;
 
+export const viewport = BARRA.anfitriao;
+
 /** Painel do anfitrião: camada de servidor (estática) sobre a casca cliente. */
 export default function PainelLayout({ children }: { children: ReactNode }) {
-  return <PainelShell>{children}</PainelShell>;
+  return <Superficie tipo="anfitriao"><PainelShell>{children}</PainelShell></Superficie>;
 }

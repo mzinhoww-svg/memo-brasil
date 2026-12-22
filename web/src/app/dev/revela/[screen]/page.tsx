@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Superficie } from "@/components/revela/Superficie";
 import { devToolsEnabled } from "@/lib/dev-tools";
 import { COMPONENTS } from "@/revela/screens";
 import { SCREENS } from "@/revela/registry";
+import { superficieDaTela } from "@/revela/superficie-da-tela";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -13,5 +15,7 @@ export default async function DevRevelaScreen({ params }: { params: Promise<{ sc
   const C = COMPONENTS[screen];
   if (!C) notFound();
   const meta = SCREENS.find((s) => s.html === screen);
-  return <div className="dev-frame" data-screen={meta?.id}><C /></div>;
+  const tela = <div className="dev-frame" data-screen={meta?.id}><C /></div>;
+  const tipo = superficieDaTela(screen);
+  return tipo ? <Superficie tipo={tipo}>{tela}</Superficie> : tela;
 }

@@ -14,10 +14,10 @@
 .lp-num { font-family: var(--font-stamp); font-size: 1.75rem; color: var(--carimbo); }
 .lp-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-5); }
 .lp-tier { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius-lg); }
-.lp-tier[data-highlighted] { background: var(--surface-2); border: 2px solid var(--revela); }
+.lp-tier[data-highlighted] { background: var(--surface-2); border: 2px solid var(--selecao); }
 .lp-tier-label { font-weight: 600; color: var(--ink-muted); }
-.lp-tier[data-highlighted] .lp-tier-label { color: var(--revela-text); }
-.lp-tier-price { font-family: var(--font-display); font-size: 3rem; line-height: 1; }
+.lp-tier[data-highlighted] .lp-tier-label { color: var(--acao); }
+.lp-tier-price { white-space: nowrap; font-family: var(--font-sans); font-weight: 800; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .lp-tier-note { flex-grow: 1; font-size: 0.9375rem; }
 .lp-sales { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; padding: var(--space-5) var(--space-6); background: var(--surface-1); border-radius: var(--radius-lg); }
 .lp-sales p { margin: 0; }
@@ -47,9 +47,8 @@
 .home-legal { font-size: 1rem; line-height: 1.45; }
 
 /* Atmosfera: cada seção tem uma luz quente vinda de um canto (a cor da câmera, bem baixa), por cima do fundo do tema. */
-.lp-sec { background-color: var(--bg); background-image: radial-gradient(70% 60% at 85% 0%, color-mix(in srgb, var(--revela) 9%, transparent), transparent 70%); }
+.lp-sec { background-color: var(--bg); }
 .lp-sec--alt { background-color: var(--surface-1); background-image: radial-gradient(80% 70% at 10% 100%, color-mix(in srgb, var(--champanhe) 8%, transparent), transparent 70%); }
-.lp-final { background-image: radial-gradient(60% 80% at 50% 100%, color-mix(in srgb, var(--revela) 16%, transparent), transparent 75%); }
 .rv-rodape { background-color: var(--bg); background-image: radial-gradient(90% 120% at 50% 0%, color-mix(in srgb, var(--champanhe) 6%, transparent), transparent 70%); }
 .rv-rodape a { min-width: 44px; justify-content: center; }
 
@@ -71,5 +70,5 @@
 /* oferta de entrada do funil (home): bloco centralizado antes dos preços */
 .lp-oferta { text-align: center; }
 .lp-oferta .lp-wrap { align-items: center; }
-.lp-oferta-selo { margin: 0; font-family: var(--font-stamp); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--revela-text); }
+.lp-oferta-selo { margin: 0; font-family: var(--font-stamp); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
 .lp-oferta-nota { margin: 0; }

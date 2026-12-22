@@ -63,7 +63,7 @@ export function PagamentoResumo({
                 Pagamento único, sem assinatura
               </span>
             </div>
-            <span className="rv-row__end" style={{ "font": "400 1.5rem/1 var(--font-display)", "color": "var(--ink)" }}>
+            <span className="rv-row__end" style={{ "font": "800 1.375rem/1 var(--font-sans)", "whiteSpace": "nowrap", "fontVariantNumeric": "tabular-nums", "color": "var(--ink)" }}>
               {price}
             </span>
           </div>

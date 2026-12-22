@@ -39,7 +39,7 @@ export function ConvidadoVoce({ code, name = "Bia Moraes", sub = "Convidada de A
         <div className="row" style={{ "gap": "14px", "margin": "18px 0 6px" }}>
           <span className="avatar">{name.trim().charAt(0).toUpperCase()}</span>
           <div>
-            <b style={{ "font": "400 1.375rem/1.625rem var(--font-display)" }}>{name}</b>
+            <b style={{ "font": "700 1.25rem/1.625rem var(--font-sans)" }}>{name}</b>
             <div className="rv-caption">{sub}</div>
           </div>
         </div>

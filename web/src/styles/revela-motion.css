@@ -39,7 +39,7 @@
 .rv-step[data-dir="back"] { animation: rv-step-back 340ms var(--rv-ease-out) both; }
 /* traço do progresso enchendo */
 .rv-seg { position: relative; overflow: hidden; }
-.rv-seg::after { content: ""; position: absolute; inset: 0; background: var(--revela); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--rv-ease-out); }
+.rv-seg::after { content: ""; position: absolute; inset: 0; background: var(--selecao); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--rv-ease-out); }
 .rv-seg[data-on="true"]::after { transform: none; }
 
 /* ---------- câmera 3D ---------- */

@@ -228,18 +228,19 @@ test("pedido de remoção cai na fila do anfitrião, que oculta e depois remove 
   await expect(page.getByText("Ainda sem fotos.")).toBeVisible();
 });
 
-test("o app é só Noite: tema escuro fixo, sem alternador, igual após recarregar e nas telas internas", async ({ page }) => {
-  // Revela 2.0 removeu o tema Dia e o botão "Mudar para o tema Noite" (ver docs/qa/E2E-RETIREMENTS.md)
+test("tema por área: site sempre claro, anfitrião segue o aparelho, sem alternador", async ({ page }) => {
+  const fundo = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const [CLARO, ESCURO] = ["rgb(236, 238, 241)", "rgb(11, 12, 15)"];
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("button", { name: /Mudar para o tema/ })).toHaveCount(0);
-  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(bg);
+  await expect.poll(fundo).toBe(CLARO);
   await page.goto("/entrar");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(bg);
+  await expect.poll(fundo).toBe(ESCURO);
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect.poll(fundo).toBe(CLARO);
+  await page.reload();
+  await expect.poll(fundo).toBe(CLARO);
 });
 
 test("sem sinal: aviso na área do convidado e fotos continuam guardadas", async ({ page, context }) => {

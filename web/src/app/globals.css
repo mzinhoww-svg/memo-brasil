@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "@fontsource-variable/schibsted-grotesk/index.css";
 @import "@fontsource/share-tech-mono/400.css";
+@import "../styles/letras.css";
 @import "../styles/tokens.css";
 @import "../styles/revela-motion.css";
 @import "../styles/revela.css";
@@ -30,10 +30,15 @@
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-ink-faint: var(--ink-faint);
-  --color-revela: var(--revela);
-  --color-on-revela: var(--on-revela);
-  --color-revela-text: var(--revela-text);
-  --color-revela-soft: var(--revela-soft);
+  --color-contorno: var(--contorno);
+  --color-acao: var(--acao);
+  --color-sobre-acao: var(--sobre-acao);
+  --color-acao-suave: var(--acao-suave);
+  --color-guardado: var(--guardado);
+  --color-revelado: var(--revelado);
+  --color-fase: var(--fase);
+  --color-sobre-fase: var(--sobre-fase);
+  --color-fase-texto: var(--fase-texto);
   --color-carimbo: var(--carimbo);
   --color-champanhe: var(--champanhe);
   --color-paper: var(--paper);
@@ -49,16 +54,13 @@
 }
 
 /* O preflight do Tailwind põe line-height 1.5 no html; o Revela herda `normal`. */
-html { background: var(--bg); color: var(--ink); line-height: normal; color-scheme: dark; }
+html { background: var(--bg); color: var(--ink); line-height: normal; }
 body { margin: 0; min-height: 100dvh; font-family: var(--font-sans); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
-::selection { background: var(--revela); color: var(--on-revela); }
+::selection { background: var(--acao); color: var(--sobre-acao); }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
 :where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .rv-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.rv-skip { position: absolute; left: var(--space-4); top: -100px; padding: var(--space-3) var(--space-4); background: var(--revela); color: var(--on-revela); border-radius: var(--radius-md); z-index: 100; }
+.rv-skip { position: absolute; left: var(--space-4); top: -100px; padding: var(--space-3) var(--space-4); background: var(--acao); color: var(--sobre-acao); border-radius: var(--radius-md); z-index: 100; }
 .rv-skip:focus { top: var(--space-4); }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
-
-/* Gloock vem de next/font/local (layout.tsx): o arquivo latino é pré-carregado e o fallback tem métricas ajustadas, o que adianta o LCP (o título do topo). */
-:root, [data-theme] { --font-display: var(--font-gloock), Gloock, Georgia, serif; }

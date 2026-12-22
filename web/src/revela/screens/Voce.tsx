@@ -1,6 +1,7 @@
 "use client";
 /* Gerado de design-system/revela/html/Voce.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
 import { HostTabs } from "../HostTabs";
+import { Simbolo } from "@/components/revela/Simbolo";
 
 export interface VoceProps {
   name?: string; initial?: string; caption?: string;
@@ -116,17 +117,13 @@ export function Voce({ name = "Ana Ribeiro", initial = "A", caption = "3 câmera
           {shows("Ícone do app") && (
           <div className="rv-row" {...act("Ícone do app")}>
             <span style={{ "display": "inline-flex" }}>
-              <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true">
-                <rect width="64" height="64" rx="16" fill="var(--surface-1)" />
-                <path d="M14 34.5a18 18 0 0 0 36 0z" fill="var(--revela)" />
-                <path d="M15 29.5a17 17 0 0 1 34 0z" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
-              </svg>
+              <Simbolo tamanho={20} />
             </span>
             <div className="rv-row__text">
               Ícone do app
             </div>
             <span className="rv-row__end">
-              {"Laranja "}
+              {"Padrão "}
               {shows("Ícone do app") && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 6l6 6-6 6" />
               </svg>}

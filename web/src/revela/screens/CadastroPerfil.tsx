@@ -27,7 +27,7 @@ export function CadastroPerfil() {
           <div className="rv-caption">
             Foto de perfil
             <br />
-            <span style={{ "color": "var(--revela-text)", "fontWeight": "600" }}>
+            <span style={{ "color": "var(--acao)", "fontWeight": "600" }}>
               Adicionar
             </span>
           </div>

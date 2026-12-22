@@ -58,7 +58,7 @@ function localMatrix(h: number[][], x: number, y: number): string {
 }
 
 const FAMILY = { display: "var(--font-display)", sans: "var(--font-sans)", stamp: "var(--font-stamp)" } as const;
-const CHAR_W = { display: 0.5, sans: 0.52, stamp: 0.6 } as const;
+const CHAR_W = { display: 0.64, sans: 0.52, stamp: 0.6 } as const;
 
 export function CameraStage({ wrap, size = 640, priority = false, label, className, print }: { wrap?: CameraStyle | null; size?: 360 | 640 | 960; priority?: boolean; label?: string; className?: string; print?: CameraPrint }) {
   const w = wrapOf(wrap);

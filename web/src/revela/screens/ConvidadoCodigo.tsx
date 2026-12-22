@@ -77,7 +77,7 @@ export function ConvidadoCodigo({ code = "TX5EV", error = false, busy = false, o
             Tentar de novo
           </button>
         ) : (
-          <button type="submit" className="rv-btn rv-btn--block" aria-disabled={!ready} style={{ ...(ready ? { background: "var(--revela)", color: "var(--on-revela)" } : {}) }}>
+          <button type="submit" className="rv-btn rv-btn--block" aria-disabled={!ready} style={{ ...(ready ? { background: "var(--acao)", color: "var(--sobre-acao)" } : {}) }}>
             Entrar no evento
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />

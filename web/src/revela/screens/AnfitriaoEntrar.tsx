@@ -1,7 +1,7 @@
 "use client";
 /*
  * Entrada do anfitrião: WhatsApp primeiro, Google como segunda opção. Estrutura dominante: um campo só (o número) e um passo de espera.
- * Moldura de sempre (DESIGN.md 6.1): sobrelinha em carimbo, título em Gloock com ponto final, uma linha de apoio.
+ * Moldura de sempre (DESIGN.md 6.1): sobrelinha em carimbo, título em Dela com ponto final, uma linha de apoio.
  * O código vai DA pessoa para o Revela (mensagem pronta no WhatsApp), então a espera é só o tempo de ela tocar em enviar.
  */
 import type { FormEvent } from "react";

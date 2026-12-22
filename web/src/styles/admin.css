@@ -5,7 +5,7 @@
   --adm-status-ok: var(--success);
   --adm-status-aviso: var(--carimbo);
   --adm-status-erro: var(--danger);
-  --adm-status-info: var(--revela-text);
+  --adm-status-info: var(--revelado-texto);
   --adm-largura-nav: 248px;
 }
 .adm-shell { display: grid; grid-template-columns: var(--adm-largura-nav) minmax(0, 1fr); min-height: 100dvh; background: var(--bg); color: var(--ink); }
@@ -14,7 +14,7 @@
 .adm-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; color: inherit; font-size: 0.9375rem; }
 .adm-nav a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .adm-nav a[aria-current="page"] { background: var(--ink); color: var(--bg); font-weight: 600; }
-.adm-nav a:focus-visible { outline: 2px solid var(--revela); outline-offset: 2px; }
+.adm-nav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .adm-main { padding: 32px clamp(16px, 3vw, 48px) 64px; max-width: 1400px; width: 100%; box-sizing: border-box; }
 .adm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
 .adm-head h1 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; text-wrap: balance; }
@@ -75,9 +75,9 @@
 .adm-prices__preview { display: flex; flex-direction: column; gap: var(--space-3); position: sticky; top: var(--space-6); }
 .adm-cell { height: 44px; min-width: 88px; width: 100%; box-sizing: border-box; }
 .adm-cell.num { text-align: right; font-variant-numeric: tabular-nums; }
-.adm-radio { width: 24px; height: 24px; accent-color: var(--revela); }
-.adm-table tr[data-changed] td:first-child { box-shadow: inset 3px 0 0 var(--revela); }
-.adm-unpublished { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); border-radius: var(--radius-md); background: var(--revela-soft); color: var(--revela-text); }
+.adm-radio { width: 24px; height: 24px; accent-color: var(--revelado); }
+.adm-table tr[data-changed] td:first-child { box-shadow: inset 3px 0 0 var(--revelado); }
+.adm-unpublished { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); border-radius: var(--radius-md); background: var(--acao-suave); color: var(--revelado-texto); }
 .adm-unpublished__actions { display: inline-flex; gap: var(--space-2); }
 .adm-diff { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
 .adm-diff ul { margin: 4px 0 0; padding-left: var(--space-4); }
