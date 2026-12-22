@@ -282,7 +282,7 @@ test("downloads: baixa o álbum em ZIP e a lista de convidados em CSV", async ({
   await page.goto(`/painel/${id}/downloads`);
   const [zip] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Baixar" }).first().click()]);
   expect(zip.suggestedFilename()).toBe("revela-emy-e-igor.zip");
-  const [csv] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Baixar" }).nth(1).click()]);
+  const [csv] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Baixar lista de convidados em CSV" }).click()]);
   expect(csv.suggestedFilename()).toMatch(/convidados\.csv$/);
 });
 

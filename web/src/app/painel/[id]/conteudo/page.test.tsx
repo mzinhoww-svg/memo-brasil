@@ -51,14 +51,14 @@ describe("Conteúdo (painel)", () => {
   it("3 fotos: título único, contagem, autor e hora, dica e situação da revelação em texto", async () => {
     await seed([photo("p1", "Ana", 42), photo("p2", "Bia", 40), photo("p3", "Leo", 31, { status: "oculta" })]);
     render(<Harness ev={event()} />);
-    await screen.findByText("3 fotos · 1 removida");
+    await screen.findByTestId("conteudo-contagem"); expect(screen.getByTestId("conteudo-contagem")).toHaveTextContent("3 fotos guardadas");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Conteúdo");
     expect(screen.getByText("Toque numa foto para ver e tirar do álbum.")).toBeInTheDocument();
     expect(screen.getByText("Revela às 23:00")).toBeInTheDocument();
     expect(screen.queryByText("REVELADA")).toBeNull();
     const caps = tiles().map((li) => li.querySelector(".cont-cap")?.textContent);
-    expect(caps).toEqual(["Ana · 21:42", "Bia · 21:40", "Leo · 21:31"]);
+    expect(caps).toEqual(["Ana, 21:42", "Bia, 21:40", "Leo, 21:31"]);
     expect(screen.getByText("Removida")).toBeInTheDocument(); // marca visual em texto
     expect(screen.getByText("Denunciada")).toBeInTheDocument();
   });
@@ -79,13 +79,13 @@ describe("Conteúdo (painel)", () => {
   it("filtros por chip com contagem e por pessoa", async () => {
     await seed([photo("p1", "Ana", 42), photo("p2", "Bia", 40), photo("p3", "Leo", 31, { status: "oculta" }), photo("p4", "Ana", 20)]);
     render(<Harness ev={event()} />);
-    await screen.findByText("4 fotos · 1 removida");
+    await screen.findByTestId("conteudo-contagem");
     const chips = within(screen.getByRole("group", { name: "Filtrar fotos" }));
     expect(chips.getByRole("button", { name: /Todas\s+4/ })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(chips.getByRole("button", { name: /Removidas/ }));
     expect(tiles()).toHaveLength(1);
     fireEvent.click(chips.getByRole("button", { name: /Denunciadas/ }));
-    expect(tiles().map((li) => li.querySelector(".cont-cap")?.textContent)).toEqual(["Bia · 21:40"]);
+    expect(tiles().map((li) => li.querySelector(".cont-cap")?.textContent)).toEqual(["Bia, 21:40"]);
     fireEvent.click(chips.getByRole("button", { name: /Todas/ }));
     fireEvent.change(screen.getByLabelText("Por pessoa"), { target: { value: "ana" } });
     expect(tiles()).toHaveLength(2);
@@ -94,23 +94,23 @@ describe("Conteúdo (painel)", () => {
   it("tocar numa foto abre a visualização grande com as ações; tirar e devolver do álbum atualizam a contagem", async () => {
     await seed([photo("p1", "Ana", 42), photo("p2", "Bia", 40)]);
     render(<Harness ev={event()} />);
-    await screen.findByText("2 fotos · 0 removidas");
+    await screen.findByTestId("conteudo-contagem");
     fireEvent.click(screen.getByRole("button", { name: /Foto de Ana.*21:42/ }));
     const dlg = screen.getByRole("dialog", { name: "Foto de Ana Souza" });
     expect(within(dlg).getByRole("img", { name: "Foto de Ana Souza" }).getAttribute("src")).toContain("#full-p1");
     fireEvent.click(within(dlg).getByRole("button", { name: "Tirar do álbum" }));
-    await screen.findByText("2 fotos · 1 removida");
+    await screen.findByRole("button", { name: /Removidas\s+1/ });
     expect((await app.repos.photos.get("p1"))?.status).toBe("oculta");
     fireEvent.click(screen.getByRole("button", { name: /Foto de Ana.*removida do álbum/ }));
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Devolver ao álbum" }));
-    await screen.findByText("2 fotos · 0 removidas");
+    await waitFor(() => expect(screen.queryByRole("button", { name: /Removidas\s+1/ })).toBeNull());
     expect((await app.repos.photos.get("p1"))?.status).toBe("visivel");
   });
 
   it("destacar e excluir (com confirmação)", async () => {
     await seed([photo("p1", "Ana", 42), photo("p2", "Bia", 40)]);
     render(<Harness ev={event()} />);
-    await screen.findByText("2 fotos · 0 removidas");
+    await screen.findByTestId("conteudo-contagem");
     fireEvent.click(screen.getByRole("button", { name: /Foto de Ana/ }));
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Destacar" }));
     await waitFor(async () => expect((await app.repos.photos.get("p1"))?.highlighted).toBe(true));
@@ -119,11 +119,11 @@ describe("Conteúdo (painel)", () => {
     const confirm = screen.getByRole("dialog", { name: "Excluir esta foto?" });
     expect((await app.repos.photos.get("p1"))?.status).toBe("visivel"); // nada some antes de confirmar
     fireEvent.click(within(confirm).getByRole("button", { name: "Excluir foto" }));
-    await screen.findByText("1 foto · 0 removidas");
+    await waitFor(() => expect(screen.getByTestId("conteudo-contagem")).toHaveTextContent("1 foto guardada"));
     expect(tiles()).toHaveLength(1);
   });
 
-  it("sem fotos: estado vazio com ícone e ação para compartilhar o QR", async () => {
+  it("sem fotos: estado vazio com a câmera e ação para compartilhar o QR", async () => {
     render(<Harness ev={event()} />);
     expect(await screen.findByText(/Ainda sem fotos/)).toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Filtrar fotos" })).toBeNull();
@@ -135,7 +135,7 @@ describe("Conteúdo (painel)", () => {
     await seed([photo("p1", "Ana", 42), photo("p2", "Bia", 40)]);
     m.noUrl.add("p1");
     const { container } = render(<Harness ev={event()} />);
-    await screen.findByText("2 fotos · 0 removidas");
+    await screen.findByTestId("conteudo-contagem");
     expect(container.querySelectorAll(".cont-skel")).toHaveLength(1);
     expect(container.querySelector('img[src^="data:image/gif;base64,R0lGODlhAQAB"][src*="#thumb-p1"]')).toBeNull(); // nada de GIF transparente no lugar
     const img = within(tiles()[1]).getByRole("img");
@@ -154,10 +154,10 @@ describe("Conteúdo (painel)", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
-  it("grade de 2 colunas no celular e 3 a partir de 480 px (regra de CSS)", async () => {
+  it("grade de 2 colunas no celular e quantas couberem a partir de 480 px (regra de CSS)", async () => {
     const { readFileSync } = await import("node:fs");
     const css = readFileSync(`${process.cwd()}/src/styles/painel-frame.css`, "utf8");
     expect(css).toMatch(/\.cont-grid \{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
-    expect(css).toMatch(/@media \(min-width: 480px\) \{ \.cont-grid \{[^}]*repeat\(3,/);
+    expect(css).toMatch(/@media \(min-width: 480px\) \{ \.cont-grid \{[^}]*repeat\(auto-fill,/);
   });
 });

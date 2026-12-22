@@ -39,7 +39,7 @@ export default function Convites() {
   const meta = (n: number) => `${n} ${n === 1 ? "entrou" : "entraram"}`;
   const mesas = Array.from({ length: event.tables }, (_, i) => `Mesa ${String(i + 1).padStart(2, "0")}`);
   const rows: InviteRow[] = [
-    { id: "geral", label: "Geral (link e convite A5)", meta: meta(entered()) },
+    { id: "geral", label: "Link da festa", meta: meta(entered()) },
     ...mesas.map((l) => ({ id: `mesa:${l}`, label: l, meta: meta(entered(l)) })),
     ...invites.map((i) => ({ id: `convite:${i.id}`, label: i.label, meta: meta(entered(i.label)) })),
   ];
@@ -67,12 +67,12 @@ export default function Convites() {
       <PainelConvites rows={rows} onBack={() => router.push(`/painel/${event.id}`)} onNew={() => { setFormError(undefined); setAdding(true); }} onRow={open} onPrint={() => router.push(`/painel/${event.id}/qr`)} />
       {toast}
       {pick && (
-        <Sheet title={pick.kind === "geral" ? "Convite geral" : pick.kind === "mesa" ? pick.label : pick.invite.label} onClose={() => setPick(undefined)}>
+        <Sheet title={pick.kind === "geral" ? "Link da festa" : pick.kind === "mesa" ? pick.label : pick.invite.label} onClose={() => setPick(undefined)}>
           <p className="app-p app-muted" style={{ wordBreak: "break-all" }}>{linkOf(pick)}</p>
           <div className="app-stack-sm">
             <Button block onClick={async () => { flash((await copyText(linkOf(pick))) ? "Link copiado." : "Não conseguimos copiar o link."); setPick(undefined); }}>Copiar link</Button>
-            {pick.kind === "geral" && <Button block variant="secundario" onClick={() => router.push(`/painel/${event.id}/convite`)}>Ver convite A5</Button>}
-            {pick.kind !== "convite" && <Button block variant="secundario" onClick={() => router.push(`/painel/${event.id}/qr`)}>Cartões de mesa</Button>}
+            {pick.kind === "geral" && <Button block variant="secundario" onClick={() => router.push(`/painel/${event.id}/convite`)}>Convite para imprimir</Button>}
+            {pick.kind !== "convite" && <Button block variant="secundario" onClick={() => router.push(`/painel/${event.id}/qr`)}>Placa de mesa</Button>}
             {pick.kind === "convite" && <Button block variant="destrutivo" onClick={() => { setRevoking(pick.invite); setPick(undefined); }}>Revogar convite</Button>}
           </div>
         </Sheet>
@@ -83,7 +83,7 @@ export default function Convites() {
             <Field label="Nome do convite" value={label} onChange={(e) => setLabel(e.target.value)} maxLength={24} placeholder="Ex.: Bar, Família da noiva" error={formError} />
             <Button type="submit" block>Criar convite</Button>
           </form>
-          <Stepper label="Mesas com cartão" value={event.tables} min={0} max={60} decrementLabel="Menos uma mesa" incrementLabel="Mais uma mesa" format={(n) => String(n)} onChange={async (n) => { await updateSettings(repos, event.id, { tables: n }); await refresh(); }} />
+          <Stepper label="Quantas mesas têm placa" value={event.tables} min={0} max={60} decrementLabel="Menos uma mesa" incrementLabel="Mais uma mesa" format={(n) => String(n)} onChange={async (n) => { await updateSettings(repos, event.id, { tables: n }); await refresh(); }} />
         </Sheet>
       )}
       {revoking && (

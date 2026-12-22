@@ -35,9 +35,6 @@
 .plano-codigo input::placeholder { letter-spacing: 0; font-size: 0.875rem; }
 
 /* Plano atual */
-.plano-atual { background: var(--acao-suave); }
-.plano-atual .badge { white-space: nowrap; }
-.plano-atual .gauge > i { background: var(--surface-1); }
 
 /* Resumo do pedido: a câmera à esquerda; nome, limites e preço na mesma coluna, sem quebrar o preço */
 .order { flex-wrap: nowrap; align-items: center; }

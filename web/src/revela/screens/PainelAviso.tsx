@@ -1,6 +1,7 @@
 "use client";
 /* Painel-aviso.html (17g): mesmo markup da referência; dados reais por props (padrão = desenho). */
-import { ScreenHeader, Chevron, RowAction, ScreenFoot, svgProps } from "../painel-ui";
+import { PainelFoot, ScreenHeader, Chevron, RowAction, ScreenFoot, svgProps } from "../painel-ui";
+import { TopoAba } from "../TopoAba";
 import { Simbolo } from "@/components/revela/Simbolo";
 
 export interface PainelAvisoProps {
@@ -43,17 +44,27 @@ export function PainelAviso({ text = AVISO_REF.text, max = AVISO_REF.max, mode =
     <div className="scr">
       <div className="safe">
         <ScreenHeader onBack={onBack} title="Novo aviso" />
+        <TopoAba rotulo="Aparece assim na câmera de todos" icone="comentario" titulo="Chame a festa inteira">
+          <div className="lk-note topo__aviso">
+            <Simbolo tamanho={40} />
+            <div>
+              <div className="lk-h"><b>{previewName}</b><span>{previewTime}</span></div>
+              <div className="lk-b">{text || "Seu recado aparece aqui."}</div>
+            </div>
+          </div>
+        </TopoAba>
         {current && (
           <p className="rv-caption" style={{ "marginTop": "14px" }}>
             {current}{" "}
             <button type="button" className="rv-btn rv-btn--text" onClick={onClear}>Apagar aviso</button>
           </p>
         )}
-        <label className="rv-field area" style={{ "marginTop": "16px" }}>
-          <textarea aria-label="Mensagem" value={onText ? text : undefined} defaultValue={onText ? undefined : text} maxLength={max} onChange={onText ? (e) => onText(e.target.value) : undefined} />
+        <h2 className="rv-group-h">O recado</h2>
+        <label className="rv-field area">
+          <textarea placeholder="Ex.: O bolo vai ser cortado às 22:30." aria-label="Mensagem" value={onText ? text : undefined} defaultValue={onText ? undefined : text} maxLength={max} onChange={onText ? (e) => onText(e.target.value) : undefined} />
         </label>
         <p className="rv-caption" style={{ "textAlign": "right", "marginTop": "6px" }}>
-          {text.length}/{max}
+          {max - text.length} letras livres
         </p>
         <h2 className="rv-group-h">
           Quando enviar
@@ -97,26 +108,8 @@ export function PainelAviso({ text = AVISO_REF.text, max = AVISO_REF.max, mode =
         )}
         {whatsapp?.on && whatsapp.note && <p className="rv-caption" style={{ "marginTop": "6px" }}>{whatsapp.note}</p>}
         {whatsapp?.last && <p className="rv-caption" style={{ "marginTop": "6px" }}>{whatsapp.last}</p>}
-        <h2 className="rv-group-h">
-          Prévia
-        </h2>
-        <div className="lk-note" style={{ "background": "var(--cartao)" }}>
-          <Simbolo tamanho={40} />
-          <div>
-            <div className="lk-h">
-              <b>
-                {previewName}
-              </b>
-              <span>
-                {previewTime}
-              </span>
-            </div>
-            <div className="lk-b">
-              {text}
-            </div>
-          </div>
-        </div>
         <div className="grow" />
+        <PainelFoot>
         {error && <p className="rv-caption" role="alert" style={{ "color": "var(--danger)", "marginBottom": "8px" }}>{error}</p>}
         <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onSend} disabled={busy || disabled} aria-busy={busy || undefined}>
           <svg {...svgProps}>
@@ -125,6 +118,7 @@ export function PainelAviso({ text = AVISO_REF.text, max = AVISO_REF.max, mode =
           </svg>
           {busy ? "Enviando…" : cta}
         </button>
+        </PainelFoot>
       </div>
       <ScreenFoot />
     </div>

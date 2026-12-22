@@ -87,7 +87,7 @@ export default function Configuracoes() {
       <AnfitriaoAjustes
         name={event.title}
         cam={`/revela/turma/landing-${wrapOf(event.cameraStyle)}.webp`}
-        plan={`${planName} · ${event.capacity === null ? "convidados sem limite" : `até ${event.capacity} convidados`}`}
+        plan={`${planName}, ${event.capacity === null ? "convidados sem limite" : `até ${event.capacity} convidados`}`}
         closes={shortWhen(endAt(event), event.timezone)}
         reveals={reveals}
         film={event.filmLook === "natural" ? "natural" : "35mm"}

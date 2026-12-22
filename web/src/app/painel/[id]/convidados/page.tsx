@@ -52,18 +52,19 @@ export default function Convidados() {
   const lastPose = (id: string) => live.filter((p) => p.authorId === id).reduce((a, p) => Math.max(a, p.createdAt), 0);
   const guests: GuestRow[] = people.map(({ participant: p, photos: used }) => {
     const last = lastPose(p.userId);
-    const meta = p.blockedAt !== undefined ? "bloqueado" : event.shotsPerPerson !== null && used >= event.shotsPerPerson ? "filme acabou" : last ? `última pose ${relativeTime(last, now)}` : `entrou às ${hhmm(p.joinedAt, event.timezone)}`;
+    const meta = p.blockedAt !== undefined ? "bloqueado" : event.shotsPerPerson !== null && used >= event.shotsPerPerson ? "filme acabou" : last ? `última foto ${relativeTime(last, now)}` : `entrou às ${hhmm(p.joinedAt, event.timezone)}`;
     return { id: p.userId, initial: (p.name.trim()[0] ?? "?").toUpperCase(), name: p.name, meta, used, shots: event.shotsPerPerson, blocked: p.blockedAt !== undefined };
   });
   const joined = people.length;
   const missing = event.capacity === null ? 0 : Math.max(0, event.capacity - joined);
   const revealed = computeRevealStatus(event, now) !== "pendente";
-  const summary = `${joined}${event.capacity === null ? "" : ` de ${event.capacity}`} ${joined === 1 ? "entrou" : "entraram"} · ${live.length} ${live.length === 1 ? "pose" : "poses"} ${revealed ? (live.length === 1 ? "revelada" : "reveladas") : "no filme"}`;
+  const joinedOf = event.capacity === null ? (joined === 1 ? "convidado entrou" : "convidados entraram") : `de ${event.capacity} convidados ${joined === 1 ? "entrou" : "entraram"}`;
+  const poses = `${live.length} ${live.length === 1 ? "foto" : "fotos"} ${revealed ? (live.length === 1 ? "revelada" : "reveladas") : "no filme"}`;
 
   return (
     <>
       <AnfitriaoConvidados
-        summary={summary} pct={event.capacity ? Math.min(100, Math.round((joined / event.capacity) * 100)) : 0}
+        joined={String(joined)} joinedOf={joinedOf} photos={poses} pct={event.capacity ? Math.min(100, Math.round((joined / event.capacity) * 100)) : 0}
         guests={guests} missing={missing} heading={eventStatus(event, now) === "ativo" && now >= event.startAt ? "Fotografando agora" : "Quem entrou"}
         onBack={() => router.push(`/painel/${event.id}`)} onInvite={() => router.push(`/painel/${event.id}/compartilhar`)} onRemind={() => void invite()}
         onGuest={(id) => setTarget(people.find((r) => r.participant.userId === id)?.participant)}

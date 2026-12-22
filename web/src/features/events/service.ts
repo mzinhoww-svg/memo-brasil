@@ -23,7 +23,14 @@ export interface EventInput {
   tables?: number;
 }
 
-export const DEFAULT_MOMENTS = ["Chegada", "O sim", "Pôr do sol", "Pista"];
+/** Momentos com que o evento nasce: o anfitrião troca, tira e põe hora na Programação. */
+export const DEFAULT_MOMENTS: Record<MemoEvent["category"], string[]> = {
+  casamento: ["Chegada", "O sim", "Brinde", "Pista"],
+  festa: ["Chegada", "Parabéns", "Brinde", "Pista"],
+  empresa: ["Chegada", "Abertura", "Brinde", "Encerramento"],
+  viagem: ["Partida", "Passeio", "Jantar", "Volta"],
+  outro: ["Chegada", "Brinde", "Parabéns", "Pista"],
+};
 
 export type CreateResult = { ok: true; event: MemoEvent } | { ok: false; errors: DraftErrors & { reveal?: RevealErrors; save?: true } };
 
@@ -62,7 +69,7 @@ export async function createEvent(repos: Repositories, host: User, input: EventI
     palette: input.palette,
     eventFont: input.eventFont,
     place: input.place?.trim() || undefined,
-    moments: input.moments?.length ? input.moments : DEFAULT_MOMENTS,
+    moments: input.moments?.length ? input.moments : DEFAULT_MOMENTS[input.category],
     tables: input.tables ?? 0,
     createdAt: now,
   };

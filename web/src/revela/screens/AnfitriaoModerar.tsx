@@ -3,8 +3,8 @@
    esqueleto por foto, "não carregou" com tentar de novo e "Revelar agora" no rodapé fixo. Dados reais por props (padrão = desenho). */
 import { useEffect, useRef, useState } from "react";
 import { Chip, Chips } from "@/components/revela/Chip";
-import { FaseTag } from "@/components/revela/FaseTag";
 import { Select } from "@/components/revela/Select";
+import { TopoAba } from "../TopoAba";
 import { PainelFoot, ScreenFoot, ScreenHeader, svgProps, useEmbedded } from "../painel-ui";
 
 export interface ModItem {
@@ -26,8 +26,9 @@ export interface ModPerson { value: string; label: string }
 export interface AnfitriaoModerarProps {
   /** Situação da revelação em texto claro ("Revelada", "Revela às 12:00"). */
   status?: string;
-  /** "3 fotos · 1 removida". */
+  /** Quantas fotos ("3") e o que são ("fotos reveladas"). */
   count?: string;
+  countLabel?: string;
   intro?: string;
   hint?: string;
   items?: ModItem[];
@@ -54,7 +55,7 @@ export interface AnfitriaoModerarProps {
 }
 
 export const MODERAR_REF = {
-  status: "Revela às 12:00", count: "6 fotos · 1 removida",
+  status: "Revela às 12:00", count: "6", countLabel: "fotos guardadas",
   intro: "O resto revela para todos no domingo, às 12:00.", hint: "Toque numa foto para ver e tirar do álbum.",
   items: [
     { id: "1", src: "/revela/ref/sc-pista.jpg", name: "Bia", when: "21:42" },
@@ -92,7 +93,7 @@ function Tile({ it, onItem }: { it: ModItem; onItem?: (id: string) => void }) {
           )}
         </button>
       )}
-      <p className="cont-cap"><b>{it.name}</b>{it.when ? ` · ${it.when}` : ""}</p>
+      <p className="cont-cap"><b>{it.name}</b>{it.when ? `, ${it.when}` : ""}</p>
     </li>
   );
 }
@@ -109,7 +110,7 @@ export function ModFotoGrande({ src, alt }: { src?: string; alt: string }) {
 }
 
 export function AnfitriaoModerar({
-  status = MODERAR_REF.status, count = MODERAR_REF.count, intro = MODERAR_REF.intro, hint = MODERAR_REF.hint, items = MODERAR_REF.items,
+  status = MODERAR_REF.status, count = MODERAR_REF.count, countLabel = MODERAR_REF.countLabel, intro = MODERAR_REF.intro, hint = MODERAR_REF.hint, items = MODERAR_REF.items,
   filters, filter, onFilter, people, person, onPerson, canReveal = true, empty = "", onEmptyAction, emptyActionLabel, noMatch = "Nenhuma foto neste filtro.",
   onBack, onItem, onReveal, onMore,
 }: AnfitriaoModerarProps = {}) {
@@ -142,12 +143,14 @@ export function AnfitriaoModerar({
     <div className="scr cont">
       <div className="safe">
         <ScreenHeader onBack={onBack} title="Conteúdo" />
-        <div className="cont-head">
-          <p className="cont-count" data-testid="conteudo-contagem">{count}</p>
-          <FaseTag fase={canReveal ? "guardada" : "revelada"}>{status}</FaseTag>
-        </div>
-        {intro && <p className="rv-caption cont-intro">{intro}</p>}
-        {!nothingAtAll && <p className="rv-caption cont-intro">{hint}</p>}
+        {nothingAtAll ? (
+          <TopoAba titulo="Ainda sem fotos" texto={empty} camera={onEmptyAction ? "/revela/turma/landing-aponta.webp" : "/revela/turma/dormindo.webp"}>
+            {onEmptyAction && <button type="button" className="rv-btn rv-btn--primary rv-btn--block" onClick={onEmptyAction}>{emptyActionLabel ?? "Compartilhar o QR"}</button>}
+          </TopoAba>
+        ) : (
+          <TopoAba testId="conteudo-contagem" rotulo={status} icone={canReveal ? "cadeado" : "imagem"} numero={count} titulo={countLabel} texto={intro} />
+        )}
+        {!nothingAtAll && <p className="rv-caption cont-dica">{hint}</p>}
         {filters && onFilter && !nothingAtAll && (
           <div className="cont-filters">
             <Chips label="Filtrar fotos">
@@ -156,19 +159,6 @@ export function AnfitriaoModerar({
             {people && people.length > 1 && onPerson && (
               <Select label="Por pessoa" value={person ?? ""} onChange={(e) => onPerson(e.target.value)} options={[{ value: "", label: "Todas as pessoas" }, ...people]} />
             )}
-          </div>
-        )}
-        {nothingAtAll && (
-          <div className="cont-empty">
-            <span className="cont-empty-ico" aria-hidden="true">
-              <svg {...svgProps}>
-                <rect x="3" y="4" width="18" height="16" rx="2" />
-                <circle cx="9" cy="10" r="2" />
-                <path d="M21 16l-5-5-9 9" />
-              </svg>
-            </span>
-            <p className="rv-body">{empty}</p>
-            {onEmptyAction && <button type="button" className="rv-btn rv-btn--primary" onClick={onEmptyAction}>{emptyActionLabel ?? "Compartilhar o QR"}</button>}
           </div>
         )}
         {none && !nothingAtAll && <p className="rv-caption cont-nomatch" role="status">{noMatch}</p>}

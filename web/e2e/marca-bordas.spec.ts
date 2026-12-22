@@ -86,8 +86,6 @@ test("app de verdade: sem rolagem lateral de 320 a 1440 px, alvos de 44 px e nen
     for (const rota of rotas) {
       await page.goto(rota);
       await expect(page.locator("h1").first(), rota).toBeVisible();
-      // as abas do painel no computador são uma faixa que rola para o lado de propósito, com sombra: quem confere é painel-mobile-layout.spec.ts
-      await page.addStyleTag({ content: ".pf-tabs { visibility: hidden; overflow: clip !important; }" });
       for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]) {
         await page.setViewportSize({ width, height });
         await assentar(page);

@@ -7,7 +7,7 @@ describe("PlanoConteudo (miolo do painel)", () => {
   it("traz plano atual, medidores, aviso, 'Aumentar para', cartões e a nota de pagamento", () => {
     render(<PlanoConteudo />);
     expect(screen.getByText("Plano atual")).toBeInTheDocument();
-    expect(screen.getByText("Festa · R$ 29")).toBeInTheDocument();
+    expect(screen.getByTestId("plano-atual")).toHaveTextContent(/Festa\s*R\$ 29/);
     expect(screen.getByText("28 de 30")).toBeInTheDocument();
     expect(screen.getByText(/Faltam 2 lugares/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Aumentar para" })).toBeInTheDocument();

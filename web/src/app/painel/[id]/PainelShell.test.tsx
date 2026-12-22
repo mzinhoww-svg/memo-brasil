@@ -35,23 +35,23 @@ describe("PainelShell: rotas migradas para o PainelFrame", () => {
     expect(screen.getByText("Nosso casamento")).toBeInTheDocument(); // nome do evento como subtítulo
   });
 
-  it("a aba da seção atual leva aria-current; telas sem aba (Moderação) não marcam nenhuma", () => {
+  it("a parte atual leva aria-current; a sub-tela marca a parte de onde veio (QR em Convites)", () => {
     m.path = "/painel/e1/conteudo";
     const { unmount } = render(<PainelShell><p>x</p></PainelShell>);
     const current = screen.getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page");
     expect(current.map((a) => a.getAttribute("href"))).toEqual(["/painel/e1/conteudo"]);
-    expect(screen.getByLabelText("1 pendentes")).toBeInTheDocument(); // foto denunciada na aba Conteúdo
+    expect(screen.getByLabelText("1 pendentes")).toBeInTheDocument(); // foto denunciada em Moderação
     unmount();
-    m.path = "/painel/e1/moderacao";
+    m.path = "/painel/e1/qr";
     render(<PainelShell><p>x</p></PainelShell>);
-    expect(screen.getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page")).toHaveLength(0);
+    expect(screen.getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.getAttribute("href"))).toEqual(["/painel/e1/convites"]);
   });
 
-  it("rótulos curtos nas abas (QR em vez de QR Code Studio)", () => {
+  it("o menu lateral traz todas as partes do painel, na ordem da festa", () => {
     m.path = "/painel/e1/conteudo";
     render(<PainelShell><p>x</p></PainelShell>);
     const labels = within(screen.getByRole("navigation", { name: "Seções do painel" })).getAllByRole("link").map((a) => a.textContent?.replace(/\d+$/, ""));
-    expect(labels).toEqual(["Geral", "Plano", "Conteúdo", "Convidados", "Programação", "QR", "Aparência", "Ajustes", "Downloads"]);
+    expect(labels).toEqual(["Resumo", "Convites e QR", "Programação", "Aparência", "Convidados", "Avisos", "Moderação", "Fotos", "Downloads", "Plano", "Ajustes"]);
   });
 
   it.each([
@@ -91,7 +91,7 @@ describe("PainelShell: rotas migradas para o PainelFrame", () => {
     expect(screen.getByText("pagamento")).toBeInTheDocument();
   });
 
-  it("visão geral: no quadro, h1 único com o nome do evento, aba Geral atual e seta para Meus eventos", () => {
+  it("visão geral: no quadro, h1 único com o nome do evento, Resumo atual e seta para Meus eventos", () => {
     m.path = "/painel/e1";
     const { container } = render(<PainelShell><p>corpo</p></PainelShell>);
     expect(container.querySelector(".pf")).not.toBeNull();
@@ -129,7 +129,7 @@ describe("PainelShell: estados do shell no quadro", () => {
     m.path = "/painel/e1/conteudo";
     m.data = { ...loaded, loading: true };
     const { container } = render(<PainelShell><p>x</p></PainelShell>);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Conteúdo");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Fotos");
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
     expect(screen.getByRole("status")).toHaveTextContent("Abrindo o painel…");
   });
