@@ -76,7 +76,7 @@ export function MasterSaudeCompletaView({ caption = "Situação dos serviços ag
         </MCard>
         <MCard style={{ paddingBottom: "8px" }}>
           <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Jobs agendados</h2>
-          <MTable cols="1.8fr 1.15fr .6fr 1.15fr .9fr" head={["Job", "Última execução", "Status", "Falhas seguidas", "Últimas 8"]} rows={jobs.map((j) => ({
+          <MTable cols="1.7fr 1.15fr .8fr 1.15fr .9fr" head={["Job", "Última execução", "Status", "Falhas seguidas", "Últimas 8"]} rows={jobs.map((j) => ({
             key: j.key, cells: [j.name, j.last ?? "—", <St key="s" tone={j.tone}>{j.label}</St>, String(j.fails),
               <span key="r" className="runs">{j.dots.map((bad, i) => <i key={i} className={bad ? "bad" : ""} />)}</span>],
           }))} />
