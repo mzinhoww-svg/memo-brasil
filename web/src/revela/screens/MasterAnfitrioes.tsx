@@ -1,9 +1,9 @@
 /* CRM dos anfitriões (Master, só leitura): lista com WhatsApp, caixa de ofertas, desconto, mensagens da régua e pagamentos; e a ficha
    de um anfitrião. Mesmas peças do resto do console. Sem `live` (telas de /dev/revela) usa os dados de exemplo e não tem links.
    Nenhum botão aqui envia mensagem: envio continua só pela fila do gateway, no ritmo de sempre. */
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Ico, MCard, MHead, MNote, MTable, MasterFrame, type MRow } from "../master-kit";
+import { LinkFicha, TituloFicha, VoltarLista } from "../master/ficha";
 import { MASTER_NAV_APP } from "../master-icons";
 import { Status, fmt, pageWindow } from "./MasterPessoasKit";
 import { fullDay, relWhen } from "@/app/master/format";
@@ -101,14 +101,14 @@ export function MasterAnfitrioesView({ rows = CRM_REF_ROWS, summary = CRM_REF_SU
   const table: MRow[] = rows.map((r) => ({
     key: r.id,
     cells: [
-      two(live ? <a className="app-link" href={`/master/anfitrioes/${encodeURIComponent(r.id)}`}>{r.name}</a> : r.name, r.email),
+      two(live ? <LinkFicha className="app-link" href={`/master/anfitrioes/${encodeURIComponent(r.id)}`} titulo={r.name} /> : r.name, r.email),
       two(r.event, r.plan ? `${r.eventWhen} · ${r.plan}` : r.eventWhen),
       two(<Status tone={r.wa.tone}>{r.wa.label}</Status>, r.phone),
       r.offersOptin ? <Status key="o" tone="ok">Sim</Status> : <Status key="o" tone="mute">Não</Status>,
       r.offerKind ? two(<Status tone={r.offerTone}>{r.offer}</Status>, r.offerKind) : "—",
       r.lastMessage ? two(r.messages, r.lastMessage) : r.messages,
       r.paid,
-      live ? <a href={`/master/anfitrioes/${encodeURIComponent(r.id)}`} aria-label={`Abrir a ficha de ${r.name}`}><Ico n="chevron" /></a> : <Ico n="chevron" />,
+      live ? <LinkFicha href={`/master/anfitrioes/${encodeURIComponent(r.id)}`} titulo={r.name} aria-label={`Abrir a ficha de ${r.name}`}><Ico n="chevron" /></LinkFicha> : <Ico n="chevron" />,
     ],
   }));
   return (
@@ -166,7 +166,7 @@ export function MasterAnfitriaoView({ host = CRM_REF_DETAIL, live, now }: { host
     key: e.id,
     cells: [
       <span key="t" className="stack" style={{ gap: "2px" }}>
-        <span>{live ? <a className="app-link" href={`/master/eventos/${encodeURIComponent(e.id)}`}>{e.title}</a> : e.title}{e.isTest ? <> <Status tone="mute">teste</Status></> : null}</span>
+        <span>{live ? <LinkFicha className="app-link" href={`/master/eventos/${encodeURIComponent(e.id)}`} titulo={e.title} /> : e.title}{e.isTest ? <> <Status tone="mute">teste</Status></> : null}</span>
         <small className="rv-caption"><code>{e.code}</code> · {fullDay(e.startAt)}{e.active ? " · no ar" : ""}</small>
       </span>,
       <Status key="p" tone={e.source === "gratis" ? "mute" : "info"}>{planText(e)}</Status>,
@@ -187,8 +187,8 @@ export function MasterAnfitriaoView({ host = CRM_REF_DETAIL, live, now }: { host
   });
   return (
     <>
-      <MHead title={host.name ?? "Anfitrião"} caption={`${host.email ?? "sem e-mail"} · entrou com ${PROVIDER[host.provider] ?? host.provider} · conta desde ${fullDay(host.accountAt)}`}>
-        {live ? <Link className="rv-btn rv-btn--sm" href="/master/anfitrioes"><Ico n="back" />Anfitriões</Link> : <span className="rv-btn rv-btn--sm"><Ico n="back" />Anfitriões</span>}
+      <MHead title={live ? <TituloFicha id={host.userId}>{host.name ?? "Anfitrião"}</TituloFicha> : host.name ?? "Anfitrião"} caption={`${host.email ?? "sem e-mail"} · entrou com ${PROVIDER[host.provider] ?? host.provider} · conta desde ${fullDay(host.accountAt)}`}>
+        {live ? <VoltarLista href="/master/anfitrioes"><Ico n="back" />Anfitriões</VoltarLista> : <span className="rv-btn rv-btn--sm"><Ico n="back" />Anfitriões</span>}
       </MHead>
       {host.deletionRequested && <MNote style={{ marginBottom: "14px" }}>Esta pessoa pediu a exclusão da conta (LGPD). Não ofereça nada até o pedido ser processado.</MNote>}
       <div className="mgrid3">

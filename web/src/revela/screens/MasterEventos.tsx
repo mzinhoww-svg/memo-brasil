@@ -1,5 +1,6 @@
 /* Master-eventos.html (M02): markup e classes da referência via master-kit; dados por props (padrão = desenho). */
 import { BtnLink, Chips, MHead, MRow, MTable, MasterFrame, St, type Tone } from "../master-kit";
+import { LinkFicha } from "../master/ficha";
 
 export interface EventoRow { key: string; title: string; host: string; category: string; plan: string; guests: string; photos: string; reveal: string; tone: Tone; status: string; href?: string }
 export interface EventosProps {
@@ -27,7 +28,7 @@ const REF_CHIPS = ["Todos", "Rolando", "Aguardando revelação", "Revelados", "C
 export function MasterEventosView({ caption = "263 eventos · 41 rolando agora", chips = REF_CHIPS, rows = REF_ROWS, pager, exportHref, exportAction }: EventosProps = {}) {
   const mrows: MRow[] = rows.map((r) => ({
     key: r.key,
-    cells: [r.href ? <a key="t" href={r.href}>{r.title}</a> : r.title, r.host, r.category, r.plan, r.guests, r.photos, r.reveal, <St key="s" tone={r.tone}>{r.status}</St>],
+    cells: [r.href ? <LinkFicha key="t" href={r.href} titulo={r.title} /> : r.title, r.host, r.category, r.plan, r.guests, r.photos, r.reveal, <St key="s" tone={r.tone}>{r.status}</St>],
   }));
   return (
     <>

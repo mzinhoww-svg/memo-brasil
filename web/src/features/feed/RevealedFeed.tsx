@@ -13,6 +13,7 @@ import { createCloudComments, createLocalComments, type CommentsApi } from "@/fe
 import { CommentsOverlay, Overlay } from "@/features/feed/CommentsOverlay";
 import { commentsText, firstName, initialOf, likesText, photoMoment, poseLabel, printStamp, reactionItems } from "@/features/feed/format";
 import { useGuest } from "@/features/events/guest-context";
+import { comPrimeiras, usePrimeiras } from "@/features/reveal/primeiras";
 import { CreateYourOwn } from "@/features/reveal/CreateYourOwn";
 import { MoreSheet } from "@/features/photos/components";
 import { photoReasonAt } from "@/features/moderation/report-reasons";
@@ -88,7 +89,8 @@ export function RevealedFeed() {
   }, [all]);
   // autor guardado que já não tem foto visível (removida, moderada): volta a "Todas"
   const author = pickedAuthor === "t" || all.some((p) => p.authorId === pickedAuthor) ? pickedAuthor : "t";
-  const shown = useMemo(() => (author === "t" ? all : all.filter((p) => p.authorId === author)), [all, author]);
+  const primeiras = usePrimeiras(event.code);
+  const shown = useMemo(() => (author === "t" ? comPrimeiras(all, primeiras) : all.filter((p) => p.authorId === author)), [all, author, primeiras]);
   const scroller = useRef<HTMLDivElement>(null);
   const pos = useRef({ top: saved?.top ?? 0, limit, author });
   const frame = useRef<number | null>(null);

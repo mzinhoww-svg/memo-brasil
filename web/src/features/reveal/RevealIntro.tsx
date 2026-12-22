@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { visiblePhotos } from "@/domain/photo";
 import { usePhotoUrls } from "@/features/app/hooks";
 import { useGuest } from "@/features/events/guest-context";
 import { firstName, photoMoment, printDate } from "@/features/feed/format";
 import { hhmm, stampDay } from "@/features/guest/format";
+import { abrirAsFotos, guardarPrimeiras } from "./primeiras";
 import { FeedAviso } from "@/revela/screens/FeedAviso";
 import { FeedRevelou } from "@/revela/screens/FeedRevelou";
 
@@ -29,14 +30,17 @@ export function RevealIntro({ stage, onOpen, onTurn }: { stage: "aviso" | "revel
     return [...(own ? [own] : []), ...others]; // a da própria pessoa é a primeira a surgir
   }, [event, photos, viewer, now, user.id]);
   const urls = usePhotoUrls(picks);
+  const cena = stage === "revelou", ids = picks.map((p) => p.id).join();
+  // a lista por baixo já se arruma com as três na frente, enquanto a cena cobre a tela
+  useEffect(() => { if (cena && ids) guardarPrimeiras(event.code, ids.split(",")); }, [cena, ids, event.code]);
   const at = event.revealedAt ?? event.revealAt ?? now;
   if (stage === "aviso") {
     return <FeedAviso stamp={stampDay(at, event.timezone)} time={hhmm(now, event.timezone)} body={revealText(event.title, counts.total, counts.mine, "na festa")} background={urls[picks[0]?.id ?? ""]} onOpen={onOpen} />;
   }
   return (
     <FeedRevelou
-      stamp={`${stampDay(at, event.timezone)} · ${hhmm(at, event.timezone)}`} text={revealText(event.title, counts.total, counts.mine, "prontas")} vazia={counts.total === 0} onOpen={onOpen} onTurn={onTurn}
-      prints={picks.filter((p) => urls[p.id]).map((p) => ({ src: urls[p.id], stampLeft: printDate(photoMoment(p), event.timezone), stampRight: p.authorId === user.id ? "você" : firstName(p.authorName) }))}
+      stamp={`${stampDay(at, event.timezone)} · ${hhmm(at, event.timezone)}`} text={revealText(event.title, counts.total, counts.mine, "prontas")} vazia={counts.total === 0} onOpen={() => void abrirAsFotos(picks.map((p) => p.id), onOpen)} onSkip={onOpen} onTurn={onTurn}
+      prints={picks.filter((p) => urls[p.id]).map((p) => ({ id: p.id, src: urls[p.id], stampLeft: printDate(photoMoment(p), event.timezone), stampRight: p.authorId === user.id ? "você" : firstName(p.authorName) }))}
     />
   );
 }

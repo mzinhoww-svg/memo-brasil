@@ -86,7 +86,7 @@ export function MasterFrame({ current, children, links = false, user, env, q, vi
   );
 }
 
-export function MHead({ title, caption, children }: { title: string; caption?: string; children?: ReactNode }) {
+export function MHead({ title, caption, children }: { title: ReactNode; caption?: string; children?: ReactNode }) {
   return (
     <div className="mhead">
       <div>

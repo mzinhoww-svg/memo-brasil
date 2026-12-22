@@ -2,6 +2,7 @@
    dados por props (padrão = desenho). Seleção e botões do lote chegam por `selected`, `onToggle` e `bar` (só o master vê a seleção). */
 import type { ReactNode } from "react";
 import { Chips, Ico, MHead, MNote, MTable, MasterFrame, St, type MRow } from "../master-kit";
+import { LinkFicha } from "../master/ficha";
 
 export interface EventoTesteRow { key: string; title: string; host: string; plan: string; payment: string; photos: string; createdAt: string; href?: string }
 export interface EventosTesteProps {
@@ -52,7 +53,7 @@ export function MasterEventosTesteView({
     const box = onToggle
       ? <button key="x" type="button" role="checkbox" aria-checked={on} aria-label={`Selecionar ${r.title}`} className={on ? "cbx cbx--sm on" : "cbx cbx--sm"} style={{ border: 0, padding: 0, cursor: "pointer" }} onClick={() => onToggle(r.key)}>{on && <Check />}</button>
       : <i key="x" className={on ? "cbx cbx--sm on" : "cbx cbx--sm"}>{on && <Check />}</i>;
-    return { key: r.key, cells: [...(selectable ? [box] : []), r.href ? <a key="t" href={r.href}>{r.title}</a> : r.title, r.host, r.plan, r.payment, r.photos, r.createdAt, <St key="s" tone="wait">teste</St>] };
+    return { key: r.key, cells: [...(selectable ? [box] : []), r.href ? <LinkFicha key="t" href={r.href} titulo={r.title} /> : r.title, r.host, r.plan, r.payment, r.photos, r.createdAt, <St key="s" tone="wait">teste</St>] };
   });
   return (
     <>

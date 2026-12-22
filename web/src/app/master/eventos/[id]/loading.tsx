@@ -1,6 +1,6 @@
-import { MasterStatePage } from "@/revela/master";
+import { FichaCarregando } from "@/revela/master/ficha";
 
-/** M21 · carregando. Ainda não se sabe o nome do evento: o título é o da área. */
+/** M21 · carregando. Vindo da lista, o título já é o nome tocado; por link direto, o da área. */
 export default function Loading() {
-  return <MasterStatePage area="Eventos" variant="loading" cols={3} />;
+  return <FichaCarregando area="Eventos" cols={3} />;
 }

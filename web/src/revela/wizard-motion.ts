@@ -1,6 +1,8 @@
 "use client";
 import { createContext, useContext } from "react";
 
-/** Direção da última troca de passo do assistente ("next" ao avançar, "back" ao voltar); `undefined` no primeiro passo. */
-export const WizardDirection = createContext<"next" | "back" | undefined>(undefined);
+/** "next" ao avançar, "back" ao voltar, "rotulo" quando a câmera vira o rótulo (ou o contrário): aí quem anima é a transição da tela e o corpo do passo fica parado. */
+export type WizardDir = "next" | "back" | "rotulo";
+/** Direção da última troca de passo do assistente; `undefined` no primeiro passo. */
+export const WizardDirection = createContext<WizardDir | undefined>(undefined);
 export const useWizardDirection = () => useContext(WizardDirection);

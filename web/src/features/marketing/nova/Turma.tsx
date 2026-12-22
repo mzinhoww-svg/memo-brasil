@@ -1,8 +1,9 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- mascotes em WebP estático com medidas declaradas */
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Icon } from "@/components/revela/Icon";
+import { decolar } from "@/lib/motion/voo-mascote";
 import { imagemDaMascote, PISO, TURMA, type Mascote } from "./turma-dados";
 import type { Desfile } from "./turma3d";
 
@@ -40,7 +41,7 @@ export function Turma() {
         // sem 3D a seção continua inteira com as imagens
         if (process.env.NODE_ENV !== "production") console.warn("Turma sem 3D:", e);
       });
-    }, { rootMargin: "600px" });
+    }, { rootMargin: "450px" });
     // 1 px para dentro: encostada na borda da tela o navegador já diz que cruza, e o 3D rodaria sem ninguém ver
     const vista = new IntersectionObserver(([e]) => { vendo = e.isIntersecting; ligar(); }, { rootMargin: "-1px" });
     chega.observe(el);
@@ -61,6 +62,16 @@ export function Turma() {
     if (desfile.current) return desfile.current.vizinho(passo);
     const i = escolhida ? TURMA.indexOf(escolhida) : passo > 0 ? -1 : 0;
     setEscolhida(TURMA[(i + passo + TURMA.length) % TURMA.length]);
+  }
+
+  /** A câmera escolhida vai junto para a criação. */
+  function levar(e: MouseEvent) {
+    const p = palco.current?.getBoundingClientRect();
+    if (!escolhida || !p || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const el = palco.current!.querySelector(desfile.current ? '[data-v="escolhida"]' : '[aria-pressed="true"] img')?.getBoundingClientRect();
+    decolar(escolhida.id, imagemDaMascote(escolhida.id), {
+      x: el ? el.left + el.width / 2 : p.left + p.width / 2, y: el && !desfile.current ? el.top + el.height / 2 : p.top + p.height / 2, largura: el && !desfile.current ? el.width : 220,
+    });
   }
 
   return (
@@ -87,7 +98,7 @@ export function Turma() {
           <b>{escolhida?.nome ?? "Quatro câmeras, quatro festas"}</b>
           <span>{escolhida?.texto ?? "Toque em uma para conhecer."}</span>
         </div>
-        <Link href={`/criar?embalagem=${escolhida?.id ?? TURMA[0].id}`} prefetch={false} className="rv-btn rv-btn--primary nv-usar" data-cta data-on={escolhida ? "1" : "0"} onPointerEnter={() => escolhida && desfile.current?.festejar(escolhida.id)}>Usar esta</Link>
+        <Link href={`/criar?embalagem=${escolhida?.id ?? TURMA[0].id}`} prefetch={false} className="rv-btn rv-btn--primary nv-usar" data-cta data-on={escolhida ? "1" : "0"} onClick={levar} onPointerEnter={() => escolhida && desfile.current?.festejar(escolhida.id)}>Usar esta</Link>
         <button type="button" className="nv-seta" aria-label="Próxima câmera" onClick={() => vizinha(1)}><Icon name="seguir" decorative size={22} /></button>
       </div>
     </section>

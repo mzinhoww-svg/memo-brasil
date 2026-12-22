@@ -165,6 +165,12 @@
 .nv-copia:nth-child(2) { right: 6%; top: 5%; rotate: 6deg; }
 .nv-copia:nth-child(3) { left: 28%; top: 38%; rotate: -2deg; }
 
+/* A cena passa uma vez (cena-festa.ts). Parado, sem script ou com menos movimento, os três quadros já estão completos. */
+.nv-qr { position: relative; }
+.nv-leitura { position: absolute; inset: -4px; opacity: 0; border-radius: 12px; outline: 5px solid var(--guardado); }
+.nv-tel .nv-tel-clarao { position: absolute; z-index: 2; inset: 0; background: var(--white-1); opacity: 0; }
+.nv-rolo[data-cena="espera"] .nv-tel, .nv-rolo[data-cena] .nv-quadro .nv-copia { opacity: 0; }
+
 /* ── Preço pelo número de convidados ── */
 .nv-preco { background: var(--bg); }
 .nv-preco .nv-cab { grid-template-columns: minmax(0, 1fr); }
@@ -247,8 +253,18 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
 @media (max-width: 700px) {
   .nv-furos { height: 36px; }
   .nv-furos::before { inset: 10px 0; mask-size: 36px 100%; }
-  .nv-cam { padding-top: 98px; }
-  .nv-bicho { width: 138px; }
+  /* a câmera de teste cabe na primeira tela: título, uma frase, o botão e a foto; o resto do texto vem depois dela */
+  .nv-topo { padding-top: calc(10px + env(safe-area-inset-top)); }
+  .nv-cena { gap: 0; padding-top: 10px; }
+  .nv-promessa { display: contents; }
+  .nv-titulo { font-size: min(9.4vw, 3.5rem); }
+  .nv-promessa .nv-sub { margin: 10px 0 14px; font-size: 1.0625rem; line-height: 1.35; }
+  .nv-acoes { gap: 8px; }
+  .nv-acoes .rv-btn { min-height: 52px; }
+  .nv-acoes .nv-nota { font-size: .875rem; line-height: 1.35; }
+  .nv-promessa > :is(.nv-nota, .nv-avisos) { order: 1; }
+  .nv-cam { padding-top: 62px; }
+  .nv-bicho { width: 92px; right: 18px; }
   .nv-lugares { gap: 4px; }
   .nv-acoes .rv-btn { width: 100%; }
   .nv .nv-disparo .rv-btn { min-width: 9.5rem; }
@@ -269,6 +285,9 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
   .nv-rolo > li > :not(.nv-quadro) { padding-inline: 2px; }
   .nv-rolo p { color: inherit; }
 }
+
+/* celular com a barra do navegador aberta: o visor fica mais baixo para a foto aparecer inteira */
+@media (max-width: 700px) and (max-height: 740px) { .nv-visor { aspect-ratio: 16 / 10; } .nv-corpo { padding-top: 12px; } }
 
 /* Botão fixo do celular: aparece depois que o topo sai da tela e some quando o fim da página chega, para nunca cobrir o rodapé. */
 .home-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface-1); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .2s ease; }

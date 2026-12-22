@@ -1,7 +1,8 @@
 /* Master-visao-atividade.html (M20) e Master-visao-atividade--tabela.html (M20-t): Visão geral com "Atividade por dia".
    Markup e classes da referência via master-kit; dados por props (padrão = desenho). Substitui a M01 (receita por dia, vendas por plano, últimos pagamentos). */
 import type { ReactNode } from "react";
-import { MCard, MHead, MTable, MasterFrame, St, Tiles, type MRow } from "../master-kit";
+import { MHead, MasterFrame, Tiles } from "../master-kit";
+import { AtividadeCartao } from "../master/atividade";
 
 export interface AtividadeBar { pct: number; label?: string; on?: boolean }
 export interface AtividadeSerie { label: string; total: string; bars: AtividadeBar[]; warn?: boolean }
@@ -11,9 +12,8 @@ export interface VisaoAtividadeProps {
   tiles?: { label: string; value: string; note?: string }[];
   days?: 7 | 30;
   mode?: "barras" | "tabela";
-  /** Links dos controles "7 dias | 30 dias" e "Barras | Tabela" (sem eles ficam como no desenho, sem ação). */
-  periodHref?: (d: 7 | 30) => string;
-  modeHref?: (m: "barras" | "tabela") => string;
+  /** Liga os controles "7 dias | 30 dias" e "Barras | Tabela" (sem isso ficam como no desenho, sem ação). */
+  live?: boolean;
   series?: AtividadeSerie[];
   rows?: AtividadeRow[];
   /** Botão de exportação real (abre a folha Exportar); `null` = sem botão (papel que não exporta); sem a prop, o botão do desenho. */
@@ -56,18 +56,9 @@ const REF_TILES = [
 ];
 
 export function MasterVisaoAtividadeView({
-  caption = "Novembro de 2026 · atualizado às 08:42", tiles = REF_TILES, days, mode = "barras", periodHref, modeHref, series = REF_SERIES, rows = REF_ROWS, exportAction, notice, activityState,
+  caption = "Novembro de 2026 · atualizado às 08:42", tiles = REF_TILES, days, mode = "barras", live, series = REF_SERIES, rows = REF_ROWS, exportAction, notice, activityState,
 }: VisaoAtividadeProps = {}) {
   const d = days ?? (mode === "tabela" ? 7 : 30);
-  const seg = <T extends string | number>(items: { value: T; label: string; href?: string }[], on: T) => (
-    <div className="seg">
-      {items.map((s) => (s.href ? <a key={s.label} className={s.value === on ? "on" : ""} href={s.href}>{s.label}</a> : <span key={s.label} className={s.value === on ? "on" : ""}>{s.label}</span>))}
-    </div>
-  );
-  const trows: MRow[] = rows.map((r) => ({
-    key: r.key,
-    cells: [r.cells[0], r.cells[1], r.cells[2], r.cells[3], r.failuresBad ? <St key="f" tone="bad">{r.cells[4]}</St> : r.cells[4]],
-  }));
   return (
     <>
       <MHead title="Visão geral" caption={caption}>
@@ -77,34 +68,7 @@ export function MasterVisaoAtividadeView({
       </MHead>
       {notice}
       <Tiles items={tiles} />
-      <MCard style={mode === "tabela" ? { paddingBottom: "6px" } : undefined}>
-        <div className="row between">
-          <h2 className="rv-title" style={{ fontSize: "1.125rem" }}>Atividade por dia</h2>
-          <div className="row" style={{ gap: "8px" }}>
-            <div style={{ width: "170px" }}>{seg([{ value: 7 as 7 | 30, label: "7 dias", href: periodHref?.(7) }, { value: 30 as 7 | 30, label: "30 dias", href: periodHref?.(30) }], d)}</div>
-            <div style={{ width: "170px" }}>{seg([{ value: "barras" as const, label: "Barras", href: modeHref?.("barras") }, { value: "tabela" as const, label: "Tabela", href: modeHref?.("tabela") }], mode)}</div>
-          </div>
-        </div>
-        {activityState ?? (mode === "tabela" ? (
-          <MTable cols="1.2fr 1fr 1.2fr 1fr 1fr" head={["Dia", "Eventos criados", "Entradas de convidados", "Fotos", "Falhas de upload"]} rows={trows} empty="Sem atividade no período." />
-        ) : (
-          <div className="mminis">
-            {series.map((s) => (
-              <div className={s.warn ? "mmini mmini--warn" : "mmini"} key={s.label}>
-                <div className="row between"><span>{s.label}</span><b>{s.total}</b></div>
-                <div className="bars">
-                  {s.bars.map((b, i) => (
-                    <div key={i}>
-                      <i style={{ height: `${b.pct}%` }} className={b.on ? "on" : undefined} />
-                      <span>{b.label}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        ))}
-      </MCard>
+      <AtividadeCartao days={d} mode={mode} live={live} series={series} rows={rows} state={activityState} />
     </>
   );
 }

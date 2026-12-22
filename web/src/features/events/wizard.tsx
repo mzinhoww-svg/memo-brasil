@@ -14,7 +14,10 @@ import { recordEventOrigin } from "@/lib/access/first-touch";
 import { REVEAL_ERROR_TEXT, resolveReveal } from "./reveal-input";
 import { buildRevealInput, type RevealChoice } from "./reveal-choice";
 import { WINDOW_ERROR_TEXT, REVEAL_BEFORE_END_TEXT, defaultWindow, longDay, noticeLine, resolveWindow, revealOptions, shortWhen, type WindowInput } from "./wizard-time";
-import { WizardDirection } from "@/revela/wizard-motion";
+import { WizardDirection, type WizardDir } from "@/revela/wizard-motion";
+import { embalagemEmVoo } from "@/lib/motion/voo-mascote";
+import { Cam3D } from "@/components/revela/Cam3D";
+import { podeTransitar, withTransition } from "@/revela/convidado/transition";
 import { CameraEmbalagem } from "@/revela/screens/CameraEmbalagem";
 import { CameraNome } from "@/revela/screens/CameraNome";
 import { CameraFiltro } from "@/revela/screens/CameraFiltro";
@@ -58,8 +61,10 @@ export function CreateWizard() {
   const router = useRouter();
   const { repos, user, signIn, now, ready, backend, canCreate } = useApp();
   const [step, setStep] = useState(0);
-  const [dir, setDir] = useState<"next" | "back">();
-  const [wrap, setWrap] = useState<Wrap>(DEFAULT_WRAP);
+  const [dir, setDir] = useState<WizardDir>();
+  const [wrap, setWrap] = useState<Wrap>(() => embalagemEmVoo() ?? DEFAULT_WRAP);
+  /** Embalagem trazida do site (`?embalagem=`): aparece também na entrada de quem ainda não tem conta. */
+  const [trazida, setTrazida] = useState<Wrap | undefined>(embalagemEmVoo);
   const [film, setFilm] = useState<FilmLook>(DEFAULT_FILM);
   const [everyoneSeesAll, setEveryoneSeesAll] = useState(true);
   const [title, setTitle] = useState("");
@@ -116,7 +121,7 @@ export function CreateWizard() {
   useEffect(() => {
     const t = setTimeout(() => {
       const embalagem = new URLSearchParams(window.location.search).get("embalagem"); // vem de "Usar esta", na home
-      if (embalagem) setWrap(wrapOf(embalagem));
+      if (embalagem) { setWrap(wrapOf(embalagem)); setTrazida(wrapOf(embalagem)); }
       const pc = readPendingCode();
       setPendingCode(pc);
       if (pc) void peekCode(pc).then((g) => {
@@ -136,6 +141,13 @@ export function CreateWizard() {
   const [customDate, customTime] = revCustom.split("T");
   const revealInput = () => buildRevealInput(choice, endMs(), { date: customDate ?? "", time: customTime ?? "", timezone });
 
+  /** Entre a embalagem e o nome a câmera aproxima até o rótulo (e volta); nos outros passos o corpo desliza. */
+  function irPara(alvo: number) {
+    const rotulo = step + alvo === 1 && podeTransitar();
+    const troca = () => { setDir(rotulo ? "rotulo" : alvo > step ? "next" : "back"); setStep(alvo); };
+    if (rotulo) void withTransition(troca); else troca();
+  }
+
   function next() {
     const e: typeof errors = {};
     if (step === 1 && !title.trim()) e.title = "Escolha o nome do evento. Todos os convidados vão ver.";
@@ -147,7 +159,7 @@ export function CreateWizard() {
       if (r.enabled && r.at < endMs()) return setErrors({ ...e, reveal: REVEAL_BEFORE_END_TEXT });
     }
     setErrors(e);
-    if (Object.keys(e).length === 0) { setDir("next"); setStep((x) => Math.min(LAST_STEP, x + 1)); }
+    if (Object.keys(e).length === 0) irPara(Math.min(LAST_STEP, step + 1));
   }
 
   async function create() {
@@ -263,6 +275,7 @@ export function CreateWizard() {
     return (
       <div className="app-screen">
         <Breadcrumbs items={[{ label: "Início", href: "/" }, { label: "Criar evento" }]} />
+        {trazida && <Cam3D key={trazida} src={`/revela/ref/camera-${trazida}.webp`} alt={`Câmera com embalagem ${WRAP_INFO[trazida].label}`} width={240} />}
         <h1 className="titulo-tela app-h1">Entre para criar o seu evento.</h1>
         <p className="corpo app-p app-muted">Quem organiza entra com o WhatsApp ou o Google. Convidados entram só com o código, sem conta.</p>
         <HostSignInButtons next={nextDoAssistente(window.location.search)} />
@@ -270,7 +283,7 @@ export function CreateWizard() {
     );
   }
 
-  const back = () => { setDir("back"); setStep((x) => Math.max(0, x - 1)); };
+  const back = () => irPara(Math.max(0, step - 1));
   const renderStep = () => {
     if (step === 0) return <CameraEmbalagem wrap={wrap} busy={busy} onPick={setWrap} onNext={next} onBack={() => router.push("/")} />;
     if (step === 1) {
