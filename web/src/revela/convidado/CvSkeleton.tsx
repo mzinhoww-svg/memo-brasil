@@ -23,9 +23,9 @@ export function CvSkeleton({ variant, label = "Carregando" }: { variant: CvSkele
         </div>
         {variant === "festa" && (
           <>
-            <Bone h={330} r="var(--radius-lg)" />
-            <Bone h={88} r="var(--radius-lg)" style={{ marginTop: "var(--space-3)" }} />
-            <Bone h={64} r="var(--radius-lg)" style={{ marginTop: "var(--space-3)" }} />
+            <Bone h={218} r="24px" />
+            <Bone h={136} r="var(--radius-lg)" style={{ marginTop: "var(--space-3)" }} />
+            <Bone h={150} r="var(--radius-lg)" style={{ marginTop: "var(--space-3)" }} />
           </>
         )}
         {variant === "fotos" && (

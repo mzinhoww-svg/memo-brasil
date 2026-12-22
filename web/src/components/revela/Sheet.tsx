@@ -8,7 +8,8 @@ const DRAG_BLOCK = 'input, textarea, select, [role="slider"], [contenteditable="
 
 /** Visível de fato: `checkVisibility` onde existe (esconde display:none/visibility), senão o atributo `hidden` em algum ancestral. */
 const visible = (el: HTMLElement) => (typeof el.checkVisibility === "function" ? el.checkVisibility({ visibilityProperty: true }) : !el.closest("[hidden]"));
-const focusables = (panel: HTMLElement) => Array.from(panel.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((el) => !el.hasAttribute("disabled") && visible(el));
+/** O que recebe foco dentro de uma folha, na ordem do Tab. */
+export const focusables = (panel: HTMLElement) => Array.from(panel.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((el) => !el.hasAttribute("disabled") && visible(el));
 
 /** O toque começou dentro de algo que rola por conta própria (lista, carrossel)? Então o gesto é desse conteúdo e não da folha. */
 function scrollsOnItsOwn(from: HTMLElement, panel: HTMLElement): boolean {

@@ -3,6 +3,7 @@
    Não é uma tela: as telas Convidado-camera/-flash/-permissao/-consentimento a compõem. */
 import Link from "next/link";
 import { useImperativeHandle, useRef, type ReactNode, type Ref } from "react";
+import { IcCadeado } from "../convidado/icons";
 import { Odo } from "../Odo";
 
 const CLOSE = (
@@ -31,7 +32,7 @@ export interface CameraFrameProps {
   fx?: Ref<CameraFx | null>;
   /** Nome do evento no topo do visor. */
   title?: string;
-  /** Embalagem da câmera (cor e textura do corpo). */
+  /** Embalagem da câmera do evento (`data-wrap`); o corpo na tela é sempre grafite. */
   wrap?: "festa" | "casamento" | "aniversario" | "noite";
   /** Poses restantes; `null` = rolo livre. */
   left?: number | null;
@@ -118,7 +119,7 @@ export function CameraFrame({
         {stamp && <span className="rv-cam__date" aria-hidden="true">{stamp}</span>}
       </div>
       {overlay}
-      <div className={`body${wrap === "casamento" ? "" : ` body--${wrap}`}`}>
+      <div className="body">
         <div className="body-row">
           <div className="rv-counter" ref={counter}>
             <Odo value={left} minDigits={2} />
@@ -132,10 +133,10 @@ export function CameraFrame({
         <div className="body-foot">
           <button type="button" className="filmstack" ref={roll} aria-label={rollLabel} onClick={onRoll}>
             <i />
-            <i>{lastShot && <img key={lastShot} className="filmstack-shot" src={lastShot} alt="" data-testid="ultima-pose" />}</i>
+            <i>{!lastShot && <IcCadeado />}{lastShot && <img key={lastShot} className="filmstack-shot" src={lastShot} alt="" data-testid="ultima-pose" />}</i>
           </button>
           <span />
-          <button type="button" className="rv-icon-btn" style={{ background: "color-mix(in srgb, currentColor 14%, transparent)", color: wrap === "casamento" ? "var(--ink)" : `var(--wrap-${wrap}-ink)` }} aria-label="Virar câmera" disabled={flipDisabled} onClick={onFlip}>{FLIP}</button>
+          <button type="button" className="rv-icon-btn" style={{ background: "color-mix(in srgb, currentColor 14%, transparent)" }} aria-label="Virar câmera" disabled={flipDisabled} onClick={onFlip}>{FLIP}</button>
         </div>
         {band && <div className="rv-cam__band body-band" aria-hidden="true">{band}</div>}
         {status && <p className="body-status" role={statusRole}>{status}</p>}

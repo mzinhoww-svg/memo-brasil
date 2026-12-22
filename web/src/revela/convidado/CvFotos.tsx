@@ -1,7 +1,10 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { CvScreen, CvSegmented, type CvTabBarProps } from "./CvShell";
+import { Mascote } from "../Mascote";
 import { CvPrint, type CvPhoto } from "./CvPrint";
+import { EtiquetaFase } from "./EtiquetaFase";
+import { QuadroGuardado } from "./QuadroGuardado";
 import { IcRolo, IcRosto } from "./icons";
 
 export type CvFotosSeg = "tirei" | "apareco";
@@ -14,7 +17,7 @@ export interface CvFotosProps {
   /** poses usadas e total (null = sem limite) */
   used: number;
   total: number | null;
-  /** antes da revelação: só os horários das poses (o papel fica trancado) */
+  /** antes da revelação: só os horários das poses */
   takenAt: string[];
   /** depois da revelação: as fotos da pessoa */
   mine: CvPhoto[];
@@ -34,7 +37,7 @@ export function CvFotos(p: CvFotosProps) {
   const left = p.total === null ? null : Math.max(0, p.total - p.used);
   const sub = p.total === null ? `${p.used} ${p.used === 1 ? "pose tirada" : "poses tiradas"}` : `${p.used} de ${p.total} poses · ${left === 1 ? "sobra 1" : `sobram ${left}`}`;
   return (
-    <CvScreen title="Fotos." sub={<><b>{p.revealLine}</b><br /><span className="cv-num">{sub}</span></>} tabs={p.tabs} id="cv-fotos-titulo">
+    <CvScreen title="Fotos." sub={<><EtiquetaFase fase={p.revealed ? "revelada" : "guardada"} /> <b>{p.revealLine}</b><br /><span className="cv-num">{sub}</span></>} tabs={p.tabs} id="cv-fotos-titulo">
       {p.face && (
         <CvSegmented<CvFotosSeg> label="Quais fotos" value={seg} onChange={setSeg} items={[{ id: "tirei", label: "Que eu tirei" }, { id: "apareco", label: "Em que apareço" }]} />
       )}
@@ -51,17 +54,17 @@ export function CvFotos(p: CvFotosProps) {
 
 function Tirei(p: CvFotosProps) {
   if (!p.revealed) {
-    if (p.takenAt.length === 0) return <div className="cv-empty"><h3>Nenhuma pose ainda.</h3><p>Cada foto que você tirar aparece aqui, trancada até a revelação.</p></div>;
+    if (p.takenAt.length === 0) return <div className="cv-empty"><Mascote nome="guardada" largura={200} /><h3>Nenhuma pose ainda.</h3><p>Cada foto que você tirar aparece aqui, guardada até a revelação.</p></div>;
     return (
       <>
-        <p className="cv-label" style={{ marginBottom: "var(--space-3)" }}>No laboratório. Você vê na revelação, junto com todo mundo.</p>
-        <ul className="cv-grid" role="list" aria-label="Suas poses">
-          {p.takenAt.map((t, i) => <li key={i} style={{ listStyle: "none" }}><CvPrint alt={t ? `Pose ${i + 1}, tirada às ${t}, trancada` : `Pose ${i + 1}, trancada`} capLeft={t} locked flat /></li>)}
+        <p className="cv-label" style={{ marginBottom: "var(--space-3)" }}>Você vê na revelação, junto com todo mundo.</p>
+        <ul className="quadros" role="list" aria-label="Suas poses">
+          {p.takenAt.map((t, i) => <li key={i}><QuadroGuardado pose={i + 1} hora={t} /></li>)}
         </ul>
       </>
     );
   }
-  if (p.mine.length === 0) return <div className="cv-empty"><h3>Você não tirou fotos.</h3><p>As fotos de todo mundo estão na aba Festa.</p></div>;
+  if (p.mine.length === 0) return <div className="cv-empty"><Mascote nome="revelada" largura={180} /><h3>Você não tirou fotos.</h3><p>As fotos de todo mundo estão na aba Festa.</p></div>;
   return (
     <ul className="cv-grid" role="list" aria-label="Suas fotos">
       {p.mine.map((x, i) => <li key={x.id} style={{ listStyle: "none" }}><CvPrint id={x.id} src={x.thumb} alt={`Abrir sua ${x.pose}`} capLeft={x.stamp.split("· ")[1] ?? ""} onOpen={() => p.onOpen(x.id)} flat eager={i < 9} /></li>)}
@@ -80,7 +83,7 @@ function Apareco({ face, revealed, onOpen }: { face: NonNullable<CvFotosProps["f
       </div>
     );
   }
-  if (!revealed) return <div className="cv-empty"><h3>Na revelação.</h3><p>As fotos em que você aparece chegam aqui quando o laboratório abrir.</p></div>;
+  if (!revealed) return <div className="cv-empty"><Mascote nome="dormindo" largura={190} /><h3>Na revelação.</h3><p>As fotos em que você aparece chegam aqui quando o filme for revelado.</p></div>;
   if (face.photos.length === 0) return <div className="cv-empty"><h3>Nenhuma ainda.</h3><p>Quando a busca achar você numa foto revelada, ela aparece aqui. Sugestão automática: pode não ser você.</p></div>;
   return (
     <ul className="cv-grid" role="list" aria-label="Fotos em que você aparece">

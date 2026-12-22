@@ -19,7 +19,7 @@ import { photoReasonAt } from "@/features/moderation/report-reasons";
 import { reportPhoto } from "@/features/photos/service";
 import { canDownloadOriginal, DOWNLOAD_DENIED_TEXT, downloadPhoto, DownloadNotAllowedError, reactorsOf } from "@/features/photos/share";
 import { stampDay } from "@/features/guest/format";
-import { DENUNCIA_MOTIVOS_FOTO, FeedDenunciar } from "@/revela/screens/FeedDenunciar";
+import { DENUNCIA_MOTIVOS_FOTO, DenunciaFoto, FeedDenunciar } from "@/revela/screens/FeedDenunciar";
 import type { FeedPostData, FeedStory, FeedView } from "@/revela/screens/FeedEvento";
 import { revealFeed } from "@/lib/motion/revela-motion";
 import { useFirstOpen } from "@/lib/motion/use-moments";
@@ -132,7 +132,7 @@ export function RevealedFeed() {
   const near = useMemo(() => (open >= 0 ? [shown[open], shown[open - 1], shown[open + 1]].filter((p) => p !== undefined) : []), [open, shown]);
   const fullUrls = usePhotoUrls(near, "full");
 
-  // virada da revelação: se o feed nasceu da passagem pendente → revelada, as primeiras fotos chegam borradas e viram fotos reais
+  // virada da revelação: se o feed nasceu da passagem pendente → revelada, as primeiras fotos chegam cobertas de azul e o azul sai de cima
   const [veil, setVeil] = useState<{ ids: string[]; done: boolean } | null>(null);
   const [unveiled, setUnveiled] = useState<ReadonlySet<string>>(new Set());
   if (veil === null && developed && !TURNED.has(event.id) && page.length > 0) setVeil({ ids: page.slice(0, 4).map((p) => p.id), done: false });
@@ -148,12 +148,12 @@ export function RevealedFeed() {
     if (!veilWaited && veil.ids.some((id) => !urls[id])) return; // espera as fotos reais chegarem
     const items = veil.ids.flatMap((id) => {
       const post = document.querySelector(`article.post[data-post-id="${id}"], article.cv-post[data-post-id="${id}"]`);
-      const photo = post?.querySelector<HTMLElement>(".rv-print img, .cv-print img");
-      return photo ? [{ id, photo, lock: post?.querySelector<HTMLElement>(".rvm-lock") ?? undefined }] : [];
+      const veu = post?.querySelector<HTMLElement>(".rvm-lock");
+      return veu ? [{ id, veu }] : [];
     });
     turning.current = true;
     TURNED.add(event.id);
-    void revealFeed(items, (i) => setUnveiled((s) => new Set(s).add(items[i].id))).then(() => setVeil((v) => v && { ...v, done: true }));
+    void revealFeed(items.map((x) => x.veu), (i) => setUnveiled((s) => new Set(s).add(items[i].id))).then(() => setVeil((v) => v && { ...v, done: true }));
   }, [veil, celebrating, veilWaited, urls, event.id]);
 
   const likeCount = (id: string) => reactions.filter((r) => r.photoId === id).length;
@@ -236,6 +236,7 @@ export function RevealedFeed() {
     return (
       <>
         <CvFestaRevelada
+          guardada={revealStatus === "pendente"}
           stamp={stampDay(event.startAt, event.timezone)} title={event.title} live={eventStatus(event, now) === "ativo"} revealLine={revealShort(event, revealed)}
           notice={cvNotice} agenda={agenda.resumo} onAgenda={agenda.onAgenda} tabs={cvTabs}
           hostBar={viewer.host ? (
@@ -283,7 +284,7 @@ export function RevealedFeed() {
         {reportFor && reportPhotoRow && (
           <Overlay label="Denunciar foto">
             <FeedDenunciar
-              title={event.title} reasons={DENUNCIA_MOTIVOS_FOTO} selected={reportFor.reason} onSelect={(i) => setReportFor({ ...reportFor, reason: i })}
+              title={event.title} alvo={urls[reportFor.id] ? <DenunciaFoto src={urls[reportFor.id]} /> : null} reasons={DENUNCIA_MOTIVOS_FOTO} selected={reportFor.reason} onSelect={(i) => setReportFor({ ...reportFor, reason: i })}
               onBack={() => setReportFor(undefined)} onSubmit={reportFor.sent ? () => setReportFor(undefined) : () => void sendPhotoReport()}
               cta={reportFor.sent ? "Fechar" : reportFor.busy ? "Enviando…" : "Enviar denúncia"} disabled={reportFor.busy}
               message={reportFor.sent ? "Denúncia enviada. O anfitrião vai analisar." : reportFor.error ? "Não deu para enviar a denúncia. Tente de novo." : undefined}
@@ -354,7 +355,7 @@ export function RevealedFeed() {
       {reportFor && reportPhotoRow && (
         <Overlay label="Denunciar foto">
           <FeedDenunciar
-            title={event.title} reasons={DENUNCIA_MOTIVOS_FOTO} selected={reportFor.reason} onSelect={(i) => setReportFor({ ...reportFor, reason: i })}
+            title={event.title} alvo={urls[reportFor.id] ? <DenunciaFoto src={urls[reportFor.id]} /> : null} reasons={DENUNCIA_MOTIVOS_FOTO} selected={reportFor.reason} onSelect={(i) => setReportFor({ ...reportFor, reason: i })}
             onBack={() => setReportFor(undefined)} onSubmit={reportFor.sent ? () => setReportFor(undefined) : () => void sendPhotoReport()}
             cta={reportFor.sent ? "Fechar" : reportFor.busy ? "Enviando…" : "Enviar denúncia"} disabled={reportFor.busy}
             message={reportFor.sent ? "Denúncia enviada. O anfitrião vai analisar." : reportFor.error ? "Não deu para enviar a denúncia. Tente de novo." : undefined}

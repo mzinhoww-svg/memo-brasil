@@ -10,7 +10,7 @@ import { FeedAviso } from "@/revela/screens/FeedAviso";
 import { FeedRevelou } from "@/revela/screens/FeedRevelou";
 
 /** "As 418 fotos de Ana & Leo estão prontas. 27 são suas." com singular e sem "0 são suas". */
-export function revealText(title: string, total: number, mine: number, where: "prontas" | "no feed"): string {
+export function revealText(title: string, total: number, mine: number, where: "prontas" | "na festa"): string {
   const head = where === "prontas"
     ? `${total === 1 ? "A foto" : `As ${total.toLocaleString("pt-BR")} fotos`} de ${title} ${total === 1 ? "está pronta" : "estão prontas"}.`
     : `${total === 1 ? "A foto" : `As ${total.toLocaleString("pt-BR")} fotos`} de ${title} ${total === 1 ? "está" : "estão"} na Festa.`;
@@ -19,22 +19,22 @@ export function revealText(title: string, total: number, mine: number, where: "p
 }
 
 /** 24b (a notificação) e 24c (Revelou.) com as fotos e contagens reais do evento. */
-export function RevealIntro({ stage, onOpen }: { stage: "aviso" | "revelou"; onOpen: () => void }) {
+export function RevealIntro({ stage, onOpen, onTurn }: { stage: "aviso" | "revelou"; onOpen: () => void; onTurn?: () => void }) {
   const { event, user, viewer, now, photos, counts } = useGuest();
   const picks = useMemo(() => {
     const all = visiblePhotos(event, photos, viewer, now).sort((a, b) => photoMoment(b) - photoMoment(a));
     const own = all.find((p) => p.authorId === user.id);
     const others = all.filter((p) => p.id !== own?.id && p.authorId !== user.id).slice(0, own ? 2 : 3);
-    return [...others, ...(own ? [own] : [])];
+    return [...(own ? [own] : []), ...others]; // a da própria pessoa é a primeira a surgir
   }, [event, photos, viewer, now, user.id]);
   const urls = usePhotoUrls(picks);
   const at = event.revealedAt ?? event.revealAt ?? now;
   if (stage === "aviso") {
-    return <FeedAviso stamp={stampDay(at, event.timezone)} time={hhmm(now, event.timezone)} body={revealText(event.title, counts.total, counts.mine, "no feed")} background={urls[picks[0]?.id ?? ""]} onOpen={onOpen} />;
+    return <FeedAviso stamp={stampDay(at, event.timezone)} time={hhmm(now, event.timezone)} body={revealText(event.title, counts.total, counts.mine, "na festa")} background={urls[picks[0]?.id ?? ""]} onOpen={onOpen} />;
   }
   return (
     <FeedRevelou
-      stamp={`${stampDay(at, event.timezone)} · ${hhmm(at, event.timezone)}`} text={revealText(event.title, counts.total, counts.mine, "prontas")} expected={picks.length} onOpen={onOpen}
+      stamp={`${stampDay(at, event.timezone)} · ${hhmm(at, event.timezone)}`} text={revealText(event.title, counts.total, counts.mine, "prontas")} expected={picks.length} onOpen={onOpen} onTurn={onTurn}
       prints={picks.filter((p) => urls[p.id]).map((p) => ({ src: urls[p.id], stampLeft: printDate(photoMoment(p), event.timezone), stampRight: p.authorId === user.id ? "você" : firstName(p.authorName) }))}
     />
   );

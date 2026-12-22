@@ -87,10 +87,11 @@ export function CommentsOverlay({ api, photoId, post, title, me, now, onClose, o
   }
 
   if (report) {
+    const alvo = list?.find((c) => c.id === report.id);
     return (
       <Overlay label="Denunciar comentário">
         <FeedDenunciar
-          title={title} heading="Denunciar este comentário" caption="Só os anfitriões veem a denúncia. Quem comentou não sabe quem foi."
+          title={title} alvo={alvo ? <blockquote className="denuncia__fala"><b>{firstName(alvo.authorName)}</b><p>{alvo.body}</p></blockquote> : null} heading="Denunciar este comentário" caption="Só os anfitriões veem a denúncia. Quem comentou não sabe quem foi."
           reasons={DENUNCIA_MOTIVOS_COMENTARIO} selected={report.reason} onSelect={(i) => setReport({ ...report, reason: i })}
           onBack={() => setReport(undefined)} onSubmit={report.sent ? () => setReport(undefined) : () => void sendReport()}
           cta={report.sent ? "Fechar" : report.busy ? "Enviando…" : "Enviar denúncia"} disabled={report.busy}

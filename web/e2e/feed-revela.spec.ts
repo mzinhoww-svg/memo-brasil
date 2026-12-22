@@ -52,7 +52,7 @@ test("24i abre pelo link do e-mail com a folha do aviso; 24j mostra link inváli
   const sheet = page.getByRole("dialog", { name: "Aviso por e-mail" });
   await expect(sheet).toContainText("o único e-mail que enviamos");
   await expect(page.getByText("Revelou, Ana.")).toBeVisible();
-  await sheet.getByRole("button", { name: "Voltar ao feed" }).click();
+  await sheet.getByRole("button", { name: "Voltar à Festa" }).click();
   await page.waitForURL(/agora$/);
 
   await page.goto("/email/sair?t=0b9a5c2e-6f0e-4e7e-9f55-1d8c2d2f7a10");

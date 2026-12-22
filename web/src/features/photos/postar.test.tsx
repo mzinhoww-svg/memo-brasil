@@ -56,7 +56,7 @@ describe("envio resiliente na tela", () => {
     render(<Postar />);
     fireEvent.click(await screen.findByRole("button", { name: "Retomar foto" }));
     fireEvent.click(await screen.findByRole("button", { name: "Tentar agora" }));
-    await screen.findByText("Foi para o laboratório");
+    await screen.findByText("Foi para o filme");
     expect((await repos.photos.listByEvent(fixture.event.id))[0].id).toBe(photoId);
     expect((await loadPhotoDraft(fixture.event.id, fixture.user.id, now)).draft).toBeUndefined();
   });
@@ -86,20 +86,20 @@ describe("envio resiliente na tela", () => {
   it("rejeição inesperada volta a estado recuperável e refresh falho não desfaz sucesso", async () => {
     vi.spyOn(repos.events, "counts").mockRejectedValueOnce(new Error("unexpected"));
     render(<Postar />); await choose();
-    fireEvent.click(screen.getByRole("button", { name: "Mandar para o laboratório" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mandar para o filme" }));
     await screen.findByText("Não deu para enviar a foto. Tente de novo.");
     ctx.guest.refresh = async () => { throw new RepositoryError("unavailable", "offline"); };
-    fireEvent.click(screen.getByRole("button", { name: "Mandar para o laboratório" }));
-    await screen.findByText("Foi para o laboratório");
+    fireEvent.click(screen.getByRole("button", { name: "Mandar para o filme" }));
+    await screen.findByText("Foi para o filme");
   });
   it("bloqueio do organizador encerra o envio sem agendar retry", async () => {
     const denial = new RepositoryError("forbidden", "blocked");
     Object.defineProperty(denial, "code", { value: "blocked" });
     vi.spyOn(repos.photos, "begin").mockRejectedValue(denial);
     render(<Postar />); await choose();
-    fireEvent.click(screen.getByRole("button", { name: "Mandar para o laboratório" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mandar para o filme" }));
     await screen.findByText("Seu acesso para postar foi bloqueado pelo organizador.");
-    expect(screen.queryByRole("button", { name: "Mandar para o laboratório" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Mandar para o filme" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Tentar agora" })).toBeNull();
     await waitFor(async () => expect((await loadPhotoDraft(fixture.event.id, fixture.user.id, now)).draft?.denial).toMatch(/bloqueado/));
   });
@@ -147,7 +147,7 @@ describe("envio resiliente na tela", () => {
       throw new RepositoryError("unavailable", "resposta perdida");
     });
     const view = render(<Postar />); await choose();
-    fireEvent.click(screen.getByRole("button", { name: "Mandar para o laboratório" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mandar para o filme" }));
     await screen.findByText("Sem sinal");
     const photoId = (await repos.photos.listByEvent(fixture.event.id))[0].id;
     if (path !== "tirar outra") {
@@ -180,18 +180,18 @@ describe("envio resiliente na tela", () => {
     });
     const begin = vi.spyOn(repos.photos, "begin");
     render(<Postar />); await choose();
-    fireEvent.click(screen.getByRole("button", { name: "Mandar para o laboratório" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mandar para o filme" }));
     await screen.findByText("Não deu para enviar a foto. Tente de novo.");
     const originalId = begin.mock.calls[0][0].id;
-    fireEvent.click(screen.getByRole("button", { name: "Mandar para o laboratório" }));
-    await screen.findByText("Foi para o laboratório");
+    fireEvent.click(screen.getByRole("button", { name: "Mandar para o filme" }));
+    await screen.findByText("Foi para o filme");
     expect(begin.mock.calls[1][0].id).toBe(originalId);
     expect(await repos.photos.listByEvent(fixture.event.id)).toHaveLength(1);
   });
   it("revoga a prévia depois de publicar", async () => {
     render(<Postar />); await choose();
-    fireEvent.click(screen.getByRole("button", { name: "Mandar para o laboratório" }));
-    await screen.findByText("Foi para o laboratório");
+    fireEvent.click(screen.getByRole("button", { name: "Mandar para o filme" }));
+    await screen.findByText("Foi para o filme");
     await waitFor(() => expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:preview"));
   });
   it("falha de armazenamento é honesta e guarda recarga de foto não enviada", async () => {
@@ -214,7 +214,7 @@ describe("aviso falso de pose sem confirmação", () => {
     const finalize = repos.photos.finalize;
     vi.spyOn(repos.photos, "finalize").mockImplementation(async (id) => { await gate; return finalize(id); });
     const view = render(<Postar />); await choose();
-    fireEvent.click(screen.getByRole("button", { name: "Mandar para o laboratório" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mandar para o filme" }));
     await waitFor(async () => expect((await loadPhotoDraft(fixture.event.id, fixture.user.id, now)).draft?.attempted).toBe(true));
     view.unmount();
     release();

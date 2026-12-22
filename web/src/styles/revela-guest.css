@@ -23,10 +23,6 @@ a.glass { text-decoration: none; }
 .rv-notice:focus { outline: none; }
 .shutter:focus-visible, .filmstack:focus-visible, .glass:focus-visible, .rv-icon-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .body-status { position: relative; margin: 8px 20px 0; text-align: center; font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
-.body--festa { background: var(--wrap-festa); }
-.body--aniversario { background: var(--wrap-aniversario); }
-.body--noite { background: var(--wrap-noite); }
-.body--festa .rv-icon-btn, .body--aniversario .rv-icon-btn, .body--noite .rv-icon-btn { color: var(--black-1); }
 
 /* aviso sobre a câmera (23 e 20d): cabe em telas baixas e aceita mais de duas ações */
 .camscr .notice-wrap .rv-notice { max-height: calc(100dvh - 260px); overflow-y: auto; }

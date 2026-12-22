@@ -7,17 +7,12 @@
 .countdown .rvm-odo i { height: 2.375rem; line-height: 2.375rem; }
 .rv-odo > span > span { will-change: transform; }
 
-/* camada de confete e clarão por cima da tela: nunca recebe toque */
+/* camada de confete por cima da tela: nunca recebe toque */
 .rvm-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
-.rvm-flash { position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; z-index: 31; }
 
-/* cadeado do feed antes da revelação */
+/* cadeado sobre a pilha guardada e o azul que cobre a foto na virada do feed */
 .rvm-lock { position: absolute; inset: 0 0 26px; display: grid; place-items: center; color: var(--sobre-fase); z-index: 2; pointer-events: none; }
 .rvm-lock svg { width: 28px; height: 28px; }
-.rvm-veiled { overflow: hidden; }
-.rvm-veiled img { will-change: filter, transform; }
-.rv-print--back .rvm-ph { position: absolute; inset: 8px 8px 30px; overflow: hidden; border-radius: 1px; z-index: 1; pointer-events: none; }
-.rv-print--back .rvm-ph > i { position: absolute; inset: 0; background: var(--guardado); opacity: .4; }
 .stackviz .rvm-lock { inset: 0; z-index: 9; }
 .stackviz .rvm-lock svg { width: 40px; height: 40px; }
 

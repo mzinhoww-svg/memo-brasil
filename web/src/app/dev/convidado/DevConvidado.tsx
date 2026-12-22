@@ -45,7 +45,7 @@ export function DevConvidado() {
   const toggleLike = (id: string) => setLiked((m) => ({ ...m, [id]: !m[id] }));
 
   return (
-    <div className="cv-stage" data-testid="dev-convidado">
+    <div className="cv-stage" data-fase={revealed ? "revelada" : "guardada"} data-testid="dev-convidado">
       {tab === "festa" && (revealed ? (
         <CvFestaRevelada stamp={E.stamp} title={E.title} live={live} revealLine={reveal} notice={E.notice} agenda={live ? E.agenda : undefined} onAgenda={() => undefined} tabs={tabs}
           photos={photos} total={empty ? 0 : E.photos} people={SAMPLE_PEOPLE} onOpen={shared.open} onLike={toggleLike} onComments={() => undefined} onShare={() => undefined} onDownload={() => undefined} onMore={() => undefined} />

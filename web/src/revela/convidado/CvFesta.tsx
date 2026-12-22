@@ -4,7 +4,9 @@ import { popHeart } from "@/lib/motion/use-moments";
 import { Odo } from "../Odo";
 import { CvScreen, type CvTabBarProps } from "./CvShell";
 import { CvPrint, type CvPhoto } from "./CvPrint";
-import { IcAgenda, IcAviso, IcBaixar, IcComentario, IcCompartilhar, IcCoracao, IcGrade, IcLista, IcMais, IcSeta } from "./icons";
+import { Mascote } from "../Mascote";
+import { EtiquetaFase } from "./EtiquetaFase";
+import { IcAgenda, IcAviso, IcBaixar, IcCadeado, IcComentario, IcCompartilhar, IcCoracao, IcGrade, IcLista, IcMais, IcSeta } from "./icons";
 
 export interface CvFestaBase {
   /** "Sáb, 14 mar" */
@@ -67,41 +69,45 @@ export interface CvFestaLabProps extends CvFestaBase {
   extra?: ReactNode;
 }
 
-/** Festa antes da revelação. Estrutura dominante (DESIGN 6.8): pilha trancada + contagem + visor de poses junto do obturador. */
+/** Festa antes da revelação. Estrutura dominante (DESIGN 6.8): quantidade no azul + contagem + poses da pessoa. */
 export function CvFestaLab(p: CvFestaLabProps) {
   return (
-    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<b>{p.revealLine}</b>} tabs={p.tabs}>
+    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<><EtiquetaFase fase="guardada" /> <b>{p.revealLine}</b></>} tabs={p.tabs}>
       {p.hostBar}
-      <section className="cv-block cv-lab" aria-labelledby="cv-lab-n">
-        <div className="cv-lab__stack" aria-hidden="true">
-          <div className="rv-print rv-print--back" style={{ left: 8, top: 18, rotate: "-9deg", zIndex: 1 }}><i className="rvm-ph"><i className="rv-blurred" /></i></div>
-          <div className="rv-print rv-print--back" style={{ left: 116, top: 6, rotate: "6deg", zIndex: 2 }}><i className="rvm-ph"><i className="rv-blurred" /></i></div>
-          <div className="rv-print rv-print--back" style={{ left: 62, top: 30, rotate: "-2deg", zIndex: 3 }}><i className="rvm-ph"><i className="rv-blurred" /></i></div>
-          <div className="rvm-lock" style={{ zIndex: 9 }}><span className="rv-lock-nudge" style={{ display: "inline-flex" }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span></div>
-        </div>
-        <p className="cv-lab__stamp">No laboratório</p>
-        <h2 id="cv-lab-n" className="cv-lab__n cv-num">{`${p.photos} ${p.photos === 1 ? "foto" : "fotos"} de ${p.guests} ${p.guests === 1 ? "convidado" : "convidados"}`}</h2>
-        <p className="cv-lab__p">Ninguém vê antes. Nem quem tirou.</p>
-        {p.countdown && (
+      <section className="festa-filme" aria-labelledby="cv-lab-n">
+        <span className="festa-filme__k">No filme da festa</span>
+        <h2 id="cv-lab-n" className="festa-filme__h">
+          <span className="festa-filme__n cv-num">{p.photos.toLocaleString("pt-BR")}</span>
+          <span>{` ${p.photos === 1 ? "foto" : "fotos"} de ${p.guests} ${p.guests === 1 ? "convidado" : "convidados"}`}</span>
+        </h2>
+        <p>Ninguém vê antes. Nem quem tirou.</p>
+        <Mascote nome="guardada" largura={138} />
+      </section>
+      {p.countdown && (
+        <section className="cv-block festa-hora" aria-label="Quando revela">
+          <p className="cv-label">O filme abre em</p>
           <div className="cv-count" role="timer" aria-label={`Revela em ${p.countdown.h} horas e ${p.countdown.m} minutos`}>
             <div><Odo value={p.countdown.h} padText /><span>horas</span></div>
             <div><Odo value={p.countdown.m} padText /><span>min</span></div>
             <div><Odo value={p.countdown.s} padText /><span>seg</span></div>
           </div>
-        )}
-      </section>
-      {p.poses !== null && (p.poses > 0 ? (
-        <div className="cv-poses" style={{ marginTop: "var(--space-3)" }}>
-          <b className="cv-num" aria-hidden="true">{p.poses}</b>
-          <span>{p.poses === 1 ? "pose restante" : "poses restantes"}<small className="cv-num">{p.total !== null ? `${p.total - p.poses} de ${p.total} tiradas` : ""}</small></span>
-          <span className="rv-sr-only">{`${p.poses} ${p.poses === 1 ? "pose restante" : "poses restantes"}`}</span>
-        </div>
-      ) : (
-        <div className="cv-poses" style={{ marginTop: "var(--space-3)" }}>
-          <b className="cv-num" aria-hidden="true">0</b>
-          <span>Filme acabou.<small>Suas {p.total} poses estão no laboratório. Agora é esperar a revelação.</small></span>
-        </div>
-      ))}
+        </section>
+      )}
+      {p.poses !== null && (
+        <section className="cv-block festa-poses" aria-label="Seu filme">
+          {p.poses > 0 ? (
+            <p className="festa-poses__h"><b className="cv-num">{p.poses}</b> {p.poses === 1 ? "pose restante" : "poses restantes"}{p.total !== null && <small className="cv-num">{`${p.total - p.poses} de ${p.total} ${p.total - p.poses === 1 ? "tirada" : "tiradas"}`}</small>}</p>
+          ) : (
+            <p className="festa-poses__h">Acabou o filme.<small>{p.total === 1 ? "Sua pose está guardada" : `Suas ${p.total} poses estão guardadas`} no filme. Agora é esperar a revelação.</small></p>
+          )}
+          {/* um quadro por pose: azul com cadeado na que já foi, vazio na que falta. Rolo muito grande fica só no número */}
+          {p.total !== null && p.total <= 40 && (
+            <div className="tira" aria-hidden="true">
+              {Array.from({ length: p.total }, (_, i) => (i < p.total! - p.poses! ? <i key={i} className="tira__cheio"><IcCadeado /></i> : <i key={i} />))}
+            </div>
+          )}
+        </section>
+      )}
       {p.queue ? (
         <div className="cv-block cv-queue" role="status" style={{ marginTop: "var(--space-3)" }}>
           <span className="cv-queue__n cv-num" aria-hidden="true">{p.queue}</span>
@@ -125,6 +131,8 @@ export interface CvFestaReveladaProps extends CvFestaBase {
   onShare: (id: string) => void;
   onDownload?: (id: string) => void;
   onMore: (id: string) => void;
+  /** o anfitrião vê as fotos antes da hora: para os convidados elas continuam guardadas */
+  guardada?: boolean;
   /** botão da retrospectiva, quando aberta */
   retro?: ReactNode;
   /** filtro por pessoa controlado de fora (as fotos já chegam filtradas) */
@@ -151,7 +159,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
   const setView = p.onView ?? setViewState;
   const shown = p.onWho || who === "t" ? p.photos : p.photos.filter((x) => x.author === p.people.find((y) => y.id === who)?.name);
   return (
-    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<b>{p.revealLine}</b>} tabs={p.tabs} scrollRef={p.scrollRef} onScroll={p.onScroll}>
+    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<><EtiquetaFase fase={p.guardada ? "guardada" : "revelada"} /> <b>{p.revealLine}</b></>} tabs={p.tabs} scrollRef={p.scrollRef} onScroll={p.onScroll}>
       {p.hostBar}
       <Notice text={p.notice} />
       <AgendaRow agenda={p.agenda} onAgenda={p.onAgenda} />
@@ -197,7 +205,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
           </article>
         ))}
         {shown.length === 0 && (
-          <div className="cv-empty"><h3>Ainda sem fotos.</h3><p>Viu alguma coisa boa? Fotografe. Ela entra aqui na hora.</p></div>
+          <div className="cv-empty"><Mascote nome="festa" largura={300} /><h3>Ainda sem fotos.</h3><p>Viu alguma coisa boa? Fotografe. Ela entra aqui na hora.</p></div>
         )}
         {p.after}
       </section>

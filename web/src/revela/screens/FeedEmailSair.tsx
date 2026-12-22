@@ -16,7 +16,7 @@ export interface FeedEmailSairProps {
   busy?: boolean;
 }
 
-export function FeedEmailSair({ heading = ["Pronto, sem mais", "e-mails"], message = "bia.moraes@email.com não recebe mais avisos de Ana & Leo. As fotos continuam no feed.", feedHref, feedLabel = "Abrir o feed", onResubscribe, resubscribeLabel = "Voltar a receber", busy }: FeedEmailSairProps = {}) {
+export function FeedEmailSair({ heading = ["Pronto, sem mais", "e-mails"], message = "bia.moraes@email.com não recebe mais avisos de Ana & Leo. As fotos continuam na Festa.", feedHref, feedLabel = "Abrir o feed", onResubscribe, resubscribeLabel = "Voltar a receber", busy }: FeedEmailSairProps = {}) {
   return (
     <>
     <div className="scr">

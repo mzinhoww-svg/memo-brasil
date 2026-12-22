@@ -1,5 +1,6 @@
 "use client";
 /* Feed-comentarios.html (24e): mesmo markup da referência; dados reais por props (padrão = desenho). */
+import { usePrendeFoco } from "@/components/revela/usePrendeFoco";
 import { popHeart } from "@/lib/motion/use-moments";
 import { FeedPost, FEED_REF_POSTS, type FeedPostData } from "./FeedEvento";
 
@@ -48,6 +49,7 @@ export interface FeedComentariosProps {
 }
 
 export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0], count = 14, comments = COMMENTS_REF, meAvatar = "B", placeholder = "Comente como Bia", value, onChange, onSend, sending, message, onClose, onLike, onReply, onReport, onDelete }: FeedComentariosProps = {}) {
+  const folha = usePrendeFoco<HTMLDivElement>(onClose);
   const act = (fn?: () => void) => fn && { role: "button" as const, tabIndex: 0, style: { cursor: "pointer" }, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } };
   return (
     <>
@@ -58,8 +60,8 @@ export function FeedComentarios({ title = "Ana & Leo", post = FEED_REF_POSTS[0],
         </div>
         <FeedPost post={post} />
       </div>
-      <div className="sheet-full" style={{ top: "150px" }} role={onClose ? "dialog" : undefined} aria-label={onClose ? "Comentários" : undefined}>
-        <div className="rv-sheet__grab" {...act(onClose)} />
+      <div ref={folha} tabIndex={-1} className="sheet-full" style={{ top: "150px" }} role={onClose ? "dialog" : undefined} aria-modal={onClose ? true : undefined} aria-label={onClose ? "Comentários" : undefined}>
+        <div className="rv-sheet__grab" aria-label={onClose ? "Fechar comentários" : undefined} {...act(onClose)} />
         <div className="row between" style={{ margin: "8px 0 4px" }}>
           <h2 className="rv-title">Comentários</h2>
           <span className="rv-stamp" style={{ fontSize: "0.8125rem" }}>{count}</span>

@@ -1,0 +1,95 @@
+/* Convidado: a fase do evento na tela. Azul com cadeado enquanto o filme está guardado, laranja com ícone de foto depois.
+   `--fase` vem de `data-fase` (EventTheme); aqui só entra quem usa a cor. */
+
+.mascote { display: block; height: auto; max-width: 100%; flex: none; }
+.cv-empty .mascote { margin: 0 auto var(--space-4); }
+
+.etiqueta-fase { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; margin-right: 6px; border-radius: var(--radius-pill); color: var(--sobre-fase); font: 700 0.9375rem/1.25rem var(--font-sans); vertical-align: middle; }
+.etiqueta-fase svg { width: 18px; height: 18px; flex: none; }
+.etiqueta-fase--guardada { background: var(--guardado); }
+.etiqueta-fase--revelada { background: var(--revelado); }
+
+/* ---------- foto guardada: azul liso, cadeado, pose e hora ---------- */
+.quadros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(7rem, 40%), 1fr)); gap: 10px; }
+.rv-caption + .quadros { margin-top: 18px; }
+.quadro-guardado { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg); background: var(--guardado); color: var(--sobre-fase); }
+.quadro-guardado > svg { position: relative; width: 30px; height: 30px; }
+/* um círculo liso, como a lente do símbolo, muda de canto a cada pose para a parede não ficar igual */
+.quadro-guardado__lente { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--guardado) 80%, var(--paper)); left: -14%; top: -26%; }
+:is(.quadros > li, .quadros > .quadro-guardado):nth-child(4n + 2) .quadro-guardado__lente { left: auto; right: -18%; top: 34%; }
+:is(.quadros > li, .quadros > .quadro-guardado):nth-child(4n + 3) .quadro-guardado__lente { left: 19%; top: 8%; }
+:is(.quadros > li, .quadros > .quadro-guardado):nth-child(4n) .quadro-guardado__lente { left: 48%; top: -44%; width: 84%; }
+.quadro-guardado__pe { position: absolute; left: 12px; right: 12px; bottom: 8px; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); font: 600 0.875rem/1.25rem var(--font-sans); font-variant-numeric: tabular-nums; }
+.quadro-guardado__pe b { font: 400 1.25rem/1.25rem var(--font-display); }
+
+/* azul que cobre a foto na virada do feed; `revealFeed` tira */
+.cv-print__veu { inset: 0; background: var(--guardado); }
+.rvm-lock--veu { inset: 8px 8px 30px; background: var(--guardado); }
+.rv-print--feed:has(.rvm-lock--veu) { overflow: hidden; }
+
+/* ---------- Festa guardada ---------- */
+.festa-filme { position: relative; padding: var(--space-5) var(--space-5) var(--space-4); border-radius: 24px; background: var(--guardado); color: var(--sobre-fase); overflow: hidden; }
+.festa-filme__h { margin: 0; font: 600 1.125rem/1.4 var(--font-sans); }
+.festa-filme__k { display: block; font: 600 1rem/1.4 var(--font-sans); }
+.festa-filme__n { display: block; margin: 6px 0 2px; font: 400 clamp(4.5rem, 24vw, 6.5rem)/.9 var(--font-display); letter-spacing: -.03em; }
+.festa-filme p { margin: 2px 0 0; max-width: calc(100% - 118px); font: 400 1rem/1.4 var(--font-sans); }
+.festa-filme .mascote { position: absolute; right: -14px; bottom: -10px; max-width: 36%; }
+.festa-filme :is(h2, p, .festa-filme__k) { position: relative; z-index: 1; }
+.festa-hora { margin-top: var(--space-3); }
+.festa-hora .cv-label { margin: 0; font-size: 0.9375rem; }
+.festa-hora .cv-count { margin-top: var(--space-3); }
+.festa-poses { margin-top: var(--space-3); }
+.festa-poses__h { margin: 0; font: 700 1.125rem/1.35 var(--font-sans); }
+.festa-poses__h b { font: 400 1.75rem/1 var(--font-display); }
+.festa-poses__h small { display: block; margin-top: 2px; font: 400 0.9375rem/1.4 var(--font-sans); color: var(--ink-muted); }
+.tira { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; margin-top: var(--space-3); }
+.tira i { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--surface-3); color: var(--sobre-fase); }
+.tira .tira__cheio { background: var(--guardado); }
+.tira svg { width: 14px; height: 14px; }
+
+/* ---------- câmera: corpo grafite, obturador na cor da fase com aro de papel ---------- */
+.camscr .shutter { background: var(--paper); }
+.camscr .shutter i { width: 82px; height: 82px; transition: background-color var(--rv-t-base) linear; }
+.camscr .filmstack i { display: grid; place-items: center; color: var(--sobre-fase); }
+.camscr .filmstack svg { width: 20px; height: 20px; }
+
+/* ---------- espera e fim ---------- */
+.fim__mascote { margin: 26px 0 18px; }
+.carregando__mascote { animation: respira 2.8s var(--rv-ease-inout) infinite; transform-origin: 50% 100%; }
+@keyframes respira { 50% { transform: scale(1.02, .97); } }
+
+/* ---------- denúncia: a folha encosta embaixo e o que foi denunciado ocupa o resto ---------- */
+.denuncia > .safe { padding-bottom: var(--space-4); min-height: 104px; }
+.denuncia__alvo { flex: 1 1 0; min-height: 0; margin-top: var(--space-4); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; }
+.denuncia__foto { margin: 0; width: auto; height: 94%; max-height: 260px; aspect-ratio: 5 / 6; padding-bottom: 22px; transform: rotate(-2deg); box-shadow: none; }
+.denuncia__fala { margin: 0; padding: var(--space-4); max-width: 100%; border-radius: var(--radius-lg); background: var(--surface-1); }
+.denuncia__fala p { margin: 4px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.denuncia > .sheet-full { position: relative; top: auto; flex: none; max-height: calc(100% - 104px); }
+.sheet-full:focus { outline: none; }
+
+/* ---------- o momento da revelação ---------- */
+.revelou { background: var(--revelado); color: var(--sobre-fase); --focus: var(--sobre-fase); }
+.revelou .safe { align-items: center; text-align: center; }
+.revelou__hora { margin: 6px 0 0; font: 700 1rem/1.4 var(--font-sans); }
+.revelou .rv-display { margin: 4px 0 0; font-size: clamp(3rem, 15vw, 4.25rem); line-height: 1; }
+.revelou__texto { margin: 10px 0 0; max-width: 300px; font: 500 1rem/1.45 var(--font-sans); }
+.revelou .rv-btn { background: var(--sobre-fase); color: var(--white-1); box-shadow: none; }
+.revelou__mesa { flex: 1 0 390px; width: 330px; max-width: 100%; margin: 14px auto 12px; display: grid; place-items: center; }
+.revelou__mesa .rv-print { position: absolute; z-index: 1; width: 140px; height: 176px; left: 6px; top: 26px; transform: rotate(-9deg); }
+.revelou__mesa .rv-print:nth-child(1) { z-index: 3; width: 196px; height: 246px; left: calc(50% - 98px); top: 118px; transform: rotate(-2deg); }
+.revelou__mesa .rv-print:nth-child(3) { z-index: 2; left: auto; right: 6px; top: 6px; transform: rotate(7deg); }
+/* as de trás ficam meio cobertas: legenda cortada na sombra da foto da frente não se lê */
+.revelou__mesa .rv-print:nth-child(n + 2) .rv-print__cap > span { visibility: hidden; }
+.revelou__capa { position: fixed; inset: 0; z-index: 29; display: grid; place-items: center; background: var(--guardado); }
+.revelou__cor { position: absolute; inset: 0; background: var(--revelado); clip-path: inset(0 100% 0 0); }
+.revelou__capa svg { position: relative; }
+.revelou .revelou__pular { position: absolute; right: var(--space-5); bottom: calc(34px + env(safe-area-inset-bottom)); background: transparent; color: var(--sobre-fase); box-shadow: inset 0 0 0 2px var(--sobre-fase); }
+
+@media (prefers-reduced-motion: reduce) {
+  .carregando__mascote { animation: none; }
+  .cv-shutter, .camscr .shutter i { transition: none; }
+}
+
+/* título e contador em linhas separadas quando não cabem lado a lado, em vez de quebrar a palavra */
+.safe--tabs > .row.between:has(> h1 + .rv-counter) { flex-wrap: wrap; row-gap: var(--space-2); }
+.safe--tabs > .row.between:has(> h1 + .rv-counter) > h1 { flex: 1 1 min-content; overflow-wrap: normal; }

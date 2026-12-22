@@ -8,6 +8,10 @@ import type { MemoEvent } from "./event";
  */
 export type RevealStatus = "desativada" | "pendente" | "revelada";
 
+/** Cor da tela do convidado: azul só enquanto há revelação por vir. Evento sem revelação já nasce revelado. */
+export type Fase = "guardada" | "revelada";
+export const faseDe = (status: RevealStatus): Fase => (status === "pendente" ? "guardada" : "revelada");
+
 export const MIN_REVEAL_LEAD_MS = 60_000;
 export const DAY_MS = 86_400_000;
 

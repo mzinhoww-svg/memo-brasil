@@ -1,6 +1,6 @@
 "use client";
 /* Gerado de design-system/revela/html/Convidado-postar.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
-/** `enviando`: subindo agora · `ok`: já está no laboratório · `erro`: não subiu (dá para tentar de novo) */
+/** `enviando`: subindo agora · `ok`: já está no filme · `erro`: não subiu (dá para tentar de novo) */
 export type RoloEnvio = "fila" | "enviando" | "ok" | "erro";
 export interface RoloItem { src: string; on: boolean; state?: RoloEnvio }
 export interface RoloProps {

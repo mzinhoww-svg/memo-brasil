@@ -21,30 +21,30 @@ export interface CvPhoto {
   likes: number;
   comments: number;
   liked: boolean;
-  /** virada da revelação: chega borrada e com cadeado, e a animação troca pela real */
+  /** virada da revelação: chega coberta de azul e com cadeado, e a animação descobre a foto */
   veiled?: boolean;
 }
 
 /**
  * Foto impressa: papel com borda, proporção 3:4 reservada (nada pula quando a imagem chega), entrada com fade.
- * O quadro é neutro enquanto a imagem não chega; `locked` e `veiled` põem o azul de foto guardada e o cadeado.
+ * O quadro é neutro enquanto a imagem não chega. Foto guardada não passa por aqui (ver `QuadroGuardado`).
+ * `veiled` só existe depois da revelação: a foto já pode ser vista e está inteira debaixo do azul, que sai de cima dela.
  */
-export function CvPrint({ id, src, alt, capLeft, capRight, onOpen, locked, flat, eager, veiled, develop }: { id?: string; src?: string; alt: string; capLeft?: string; capRight?: string; onOpen?: () => void; locked?: boolean; flat?: boolean; eager?: boolean; veiled?: boolean; develop?: boolean }) {
+export function CvPrint({ id, src, alt, capLeft, capRight, onOpen, flat, eager, veiled, develop }: { id?: string; src?: string; alt: string; capLeft?: string; capRight?: string; onOpen?: () => void; flat?: boolean; eager?: boolean; veiled?: boolean; develop?: boolean }) {
   const [loaded, setLoaded] = useState(false);
   const body = (
     <>
       <span className="cv-print__img" data-cv-photo={id}>
-        {src && <img src={src} alt={onOpen ? "" : alt} loading={eager ? "eager" : "lazy"} decoding="async" className={veiled ? "rv-blurred" : develop ? "rv-develop" : undefined} data-loaded={loaded} onLoad={() => setLoaded(true)} ref={(el) => { if (el?.complete && el.naturalWidth > 0 && !loaded) setLoaded(true); }} />}
-        {locked && <span className="cv-print__lock"><IcCadeado /></span>}
-        {veiled && <span className="rvm-lock" style={{ inset: 0 }}><IcCadeado /></span>}
+        {src && <img src={src} alt={onOpen ? "" : alt} loading={eager ? "eager" : "lazy"} decoding="async" className={develop ? "rv-develop" : undefined} data-loaded={loaded} onLoad={() => setLoaded(true)} ref={(el) => { if (el?.complete && el.naturalWidth > 0 && !loaded) setLoaded(true); }} />}
+        {veiled && <span className="rvm-lock cv-print__veu"><IcCadeado /></span>}
       </span>
       {(capLeft || capRight) && <span className="cv-print__cap" aria-hidden="true"><span>{capLeft}</span>{capRight && <span>{capRight}</span>}</span>}
     </>
   );
-  const cls = `cv-print${flat ? " cv-print--flat" : ""}${locked || veiled ? " cv-print--guardada" : ""}`;
+  const cls = `cv-print${flat ? " cv-print--flat" : ""}`;
   return onOpen ? (
     <button type="button" className={`${cls} rv-press`} onClick={onOpen} aria-label={alt}>{body}</button>
   ) : (
-    <span className={cls} role={locked ? "img" : undefined} aria-label={locked ? alt : undefined} style={{ cursor: "default" }}>{body}</span>
+    <span className={cls} style={{ cursor: "default" }}>{body}</span>
   );
 }

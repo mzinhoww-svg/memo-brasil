@@ -1,17 +1,14 @@
 /* Gerado de design-system/revela/html/Convidado-carregando.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
-import { CameraStage } from "@/components/revela";
-import type { CameraStyle } from "@/domain/options";
+import { Mascote } from "../Mascote";
 
-/** 20g: a câmera do evento com o nome impresso; `name` ausente (convite ainda carregando) omite o "de …". */
-export function ConvidadoCarregando({ name = "Ana & Leo", wrap = "casamento" }: { name?: string | null; wrap?: CameraStyle } = {}) {
+/** 20g: a câmera de pelúcia dormindo enquanto a festa abre; `name` ausente (convite ainda carregando) omite o "de …". */
+export function ConvidadoCarregando({ name = "Ana & Leo" }: { name?: string | null } = {}) {
   return (
     <>
     <div className="scr">
       <div className="safe" style={{ "alignItems": "center", "textAlign": "center" }}>
         <div className="grow" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center" }}>
-          <div style={{ "filter": "brightness(.85)", "width": "300px", "transform": "scale(1.6)" }}>
-            <CameraStage wrap={wrap} size={640} priority label="" print={{ name: name ?? undefined }} />
-          </div>
+          <Mascote nome="dormindo" largura={270} className="carregando__mascote" />
         </div>
         <p className="rv-stamp">
           Carregando o filme

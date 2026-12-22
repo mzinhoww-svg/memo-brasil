@@ -110,25 +110,13 @@ export function dealPrints(prints: Iterable<HTMLElement>, gap = 130): Promise<vo
   })).then(() => undefined);
 }
 
-/**
- * Revelação do feed: cada foto borrada perde o borrão em sequência e o cadeado some.
- * `swap` é chamado no meio, para você trocar a miniatura borrada pela foto real.
- */
-export async function revealFeed(items: Iterable<{ photo: HTMLElement; lock?: HTMLElement }>, swap?: (index: number) => void): Promise<void> {
-  const list = [...items];
-  if (reduced()) { list.forEach((_, i) => swap?.(i)); list.forEach((it) => { if (it.lock) it.lock.style.display = "none"; }); return; }
-  await Promise.all(list.map(async (it, i) => {
-    const delay = i * 180;
-    const lock = it.lock?.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(1.3)" }], { duration: 260, delay, easing: EASE.in, fill: "forwards" });
-    const flashUp = it.photo.animate([{ filter: "blur(18px) saturate(1.2) brightness(1)" }, { filter: "blur(10px) saturate(1.4) brightness(1.9)" }], { duration: 300, delay, easing: EASE.in, fill: "forwards" });
-    await done(flashUp);
+/** Revelação do feed: o azul sai de cima de cada foto em sequência. `swap` tira o azul da tela quando ele já sumiu. */
+export async function revealFeed(veus: Iterable<HTMLElement>, swap?: (index: number) => void): Promise<void> {
+  const list = [...veus];
+  if (reduced()) { list.forEach((_, i) => swap?.(i)); return; }
+  await Promise.all(list.map(async (veu, i) => {
+    await done(veu.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: i * 140, easing: EASE.inout, fill: "both" }));
     swap?.(i);
-    it.photo.classList.remove("rv-blurred");
-    await done(it.photo.animate(
-      [{ filter: "blur(10px) sepia(.6) saturate(1.5) brightness(1.9)", transform: "scale(1.08)" }, { filter: "blur(2px) sepia(.2) brightness(1.1)", transform: "scale(1.02)", offset: 0.55 }, { filter: "none", transform: "none" }],
-      { duration: 900, easing: EASE.out, fill: "forwards" },
-    ));
-    await done(lock);
   }));
 }
 
@@ -196,7 +184,8 @@ export type ConfettiOptions = {
   /** Duração máxima em ms. */
   duration?: number;
 };
-const PAPER = ["#FF4D1F", "#FFA23A", "#E8CF9E", "#F7F2EA", "#5BA4E6", "#FF7FA8"];
+/** Azul, laranja e papel: as duas cores da marca e a borda da foto (espelha --guardado, --revelado e --paper). */
+const PAPER = ["#00A4D1", "#FF5B2E", "#FFFFFF"];
 type Piece = { x: number; y: number; vx: number; vy: number; w: number; h: number; rot: number; vr: number; flip: number; vf: number; color: string; shape: 0 | 1 | 2; life: number };
 /**
  * Confete de papel em canvas: gravidade, arrasto, giro e o papel virando de lado.
@@ -252,14 +241,28 @@ export function confetti(canvas: HTMLCanvasElement, o: ConfettiOptions = {}): Pr
   });
 }
 
-/* ------------------------------------------------------------------ o momento "Revelou." */
-export type RevealMomentParts = { title: HTMLElement; prints: Iterable<HTMLElement>; canvas: HTMLCanvasElement; flash?: HTMLElement };
-/** A cena inteira da revelação: clarão, título sobe, fotos caem na mesa, confete. */
+/* ------------------------------------------------------------------ o momento da revelação */
+export type RevealMomentParts = {
+  /** Tela azul por cima de tudo. */
+  capa: HTMLElement;
+  /** Campo laranja dentro da capa, que cobre o azul da esquerda para a direita. */
+  cor: HTMLElement;
+  title: HTMLElement;
+  canvas: HTMLCanvasElement;
+  /** O laranja chegou ao fim: a primeira foto já pode aparecer. */
+  aoAbrir?: () => void;
+};
+/** 1,6 s: azul parado (300 ms), laranja cobre o azul (600 ms), a foto surge com confete (700 ms). Com "reduzir movimento", 200 ms do azul para a foto. */
 export async function revealMoment(p: RevealMomentParts): Promise<void> {
   haptic([20, 60, 30]);
-  if (reduced()) return;
-  p.flash?.animate([{ opacity: 0 }, { opacity: 0.95, offset: 0.1 }, { opacity: 0 }], { duration: 700, easing: "linear" });
-  p.title.animate([{ opacity: 0, transform: "translateY(24px) scale(.92)", letterSpacing: "-0.04em" }, { opacity: 1, transform: "none", letterSpacing: "normal" }], { duration: 700, delay: 120, easing: EASE.spring, fill: "backwards" });
-  void confetti(p.canvas, { mode: "burst", origin: { x: 0.5, y: 0.42 } });
-  await dealPrints(p.prints);
+  const animar = (el: HTMLElement, quadros: Keyframe[], o: KeyframeAnimationOptions) => done(typeof el.animate === "function" ? el.animate(quadros, o) : undefined);
+  if (reduced()) {
+    p.aoAbrir?.();
+    return animar(p.capa, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "linear", fill: "forwards" });
+  }
+  await animar(p.cor, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 600, delay: 300, easing: EASE.inout, fill: "both" });
+  p.aoAbrir?.();
+  void confetti(p.canvas, { mode: "burst", origin: { x: 0.5, y: 0.45 } });
+  void animar(p.capa, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "linear", fill: "forwards" });
+  await animar(p.title, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: EASE.out, fill: "backwards" });
 }

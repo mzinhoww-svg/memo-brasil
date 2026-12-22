@@ -16,10 +16,10 @@ describe("vibração (disparo e revelação)", () => {
     Object.defineProperty(window, "matchMedia", { value: () => ({ matches: true }), configurable: true });
     const el = document.createElement("div");
     const canvas = document.createElement("canvas");
-    await revealMoment({ title: el, prints: [], canvas });
+    await revealMoment({ capa: el, cor: el, title: el, canvas });
     expect(vibrate).toHaveBeenCalledTimes(1);
     setVibrarLigado(false);
-    await revealMoment({ title: el, prints: [], canvas });
+    await revealMoment({ capa: el, cor: el, title: el, canvas });
     expect(vibrate).toHaveBeenCalledTimes(1);
   });
 });

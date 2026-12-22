@@ -13,7 +13,7 @@ import { RollPickerProvider } from "@/features/photos/roll-picker";
 import { UploadQueueProvider } from "@/features/photos/upload-queue-provider";
 import { normalizeShareCode } from "@/domain/share-code";
 import { notificationPlan } from "@/domain/notifications";
-import { computeRevealStatus } from "@/domain/reveal";
+import { computeRevealStatus, faseDe } from "@/domain/reveal";
 import { expirePending } from "@/features/photos/service";
 import { RevealTransition } from "@/features/reveal/RevealTransition";
 import { copyFor } from "@/features/app/copy";
@@ -55,11 +55,14 @@ export default function GuestLayout({ children }: { children: ReactNode }) {
   const [prevStatus, setPrevStatus] = useState(status);
   const [celebrate, setCelebrate] = useState(false);
   const [developed, setDeveloped] = useState(false);
+  const [virando, setVirando] = useState(false); // a animação ainda está na tela: a cor só troca quando ela acaba
+  const [pulou, setPulou] = useState(false);
   if (status !== prevStatus) {
     setPrevStatus(status);
     if (prevStatus === "pendente" && status === "revelada") {
       setCelebrate(true);
       setDeveloped(true);
+      setVirando(true);
     }
   }
 
@@ -123,8 +126,10 @@ export default function GuestLayout({ children }: { children: ReactNode }) {
   const base = `/e/${code}`;
   return (
     <GuestProvider value={ctx}>
-      <EventTheme wrap={data.event.cameraStyle}>
-        {celebrate && <RevealTransition title={data.event.title} onClose={() => setCelebrate(false)} />}
+      <EventTheme wrap={data.event.cameraStyle} fase={virando ? "guardada" : faseDe(status)}>
+        {celebrate && <RevealTransition onTurn={() => setVirando(false)} onClose={() => { setPulou(virando); setVirando(false); setCelebrate(false); }} />}
+        {/* quem pula a animação fecha a tela que faria o aviso falado: ele sai daqui */}
+        <p role="status" className="rv-sr-only">{pulou ? "As fotos foram reveladas" : ""}</p>
         {offline.mounted && (direcao ? (
           <div className={`cv-offline ${offline.leaving ? "rv-toast-out" : "rv-toast-in"}`} role="status">
             <Icon name="sem-sinal" label="Sem sinal" />

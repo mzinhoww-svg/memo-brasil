@@ -27,7 +27,7 @@ export interface FeedEmailProps {
   onOptOut?: () => void;
 }
 
-export function FeedEmail({ subject = "Revelou: as fotos de Ana & Leo", from = "Revela <avisos@revela.app> · dom 12:00", greeting = "Revelou, Bia.", body = "As 418 fotos do casamento estão no feed. 27 são suas. Curta, comente e baixe as que quiser.", prints = MAIL_REF_PRINTS, backHref, onBack, openHref, onOptOut }: FeedEmailProps = {}) {
+export function FeedEmail({ subject = "Revelou: as fotos de Ana & Leo", from = "Revela <avisos@revela.app> · dom 12:00", greeting = "Revelou, Bia.", body = "As 418 fotos do casamento estão na Festa. 27 são suas. Curta, comente e baixe as que quiser.", prints = MAIL_REF_PRINTS, backHref, onBack, openHref, onOptOut }: FeedEmailProps = {}) {
   return (
     <>
     <div className="scr">
@@ -59,7 +59,7 @@ export function FeedEmail({ subject = "Revelou: as fotos de Ana & Leo", from = "
           </div>
           <h2 style={{ font: "400 1.875rem/2.125rem var(--font-display)", margin: "0" }}>{greeting}</h2>
           <p style={{ font: "400 0.9375rem/1.375rem var(--font-sans)", color: "var(--paper-ink)", margin: "8px 0 16px" }}>{body}</p>
-          {openHref ? <Link href={openHref} className="rv-btn rv-btn--primary rv-btn--block">Abrir o feed</Link> : <span className="rv-btn rv-btn--primary rv-btn--block">Abrir o feed</span>}
+          {openHref ? <Link href={openHref} className="rv-btn rv-btn--primary rv-btn--block">Ver as fotos</Link> : <span className="rv-btn rv-btn--primary rv-btn--block">Ver as fotos</span>}
           <p style={{ font: "400 0.75rem/1.125rem var(--font-sans)", color: "var(--paper-ink)", margin: "14px 0 0" }}>
             {"Você recebeu este aviso porque deixou seu e-mail ao entrar no evento. "}
             <u {...(onOptOut ? { role: "button", tabIndex: 0, style: { cursor: "pointer" }, onClick: onOptOut, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOptOut(); } } } : {})}>Não quero mais avisos</u>

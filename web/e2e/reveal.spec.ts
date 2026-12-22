@@ -67,24 +67,24 @@ test("convidado fotografa, não vê fotos bloqueadas, espera com contagem e a ga
   await expect(page.getByTestId("guardada-no-escuro")).toBeVisible();
 
   await page.goto(`/e/${code}/agora`);
-  await expect(page.getByText("NO LABORATÓRIO")).toBeVisible();
+  await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toBeVisible();
   await expect(page.getByText("Ninguém vê antes. Nem quem tirou.")).toBeVisible();
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(page.locator("article.cv-post")).toHaveCount(0); // nenhuma foto bloqueada na galeria
   await expect(page.locator("article.cv-post .cv-print img")).toHaveCount(0);
 
   await page.goto(`/e/${code}/explorar`);
-  await expect(page.getByText("NO LABORATÓRIO")).toBeVisible();
+  await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toBeVisible();
 
   // chega a hora com o app aberto e SEM rede: a revelação não depende de rede nem de recarregar
   await page.goto(`/e/${code}/agora`);
-  await expect(page.getByText("NO LABORATÓRIO")).toBeVisible();
+  await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toBeVisible();
   await context.setOffline(true);
   await page.clock.fastForward("04:00");
   await expect(page.getByTestId("transicao-revelacao")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Revelou." })).toBeVisible({ timeout: 6000 });
   await page.getByRole("button", { name: "Ver as fotos" }).click();
-  await expect(page.getByText("NO LABORATÓRIO")).toHaveCount(0);
+  await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toHaveCount(0);
   await expect(page.locator("article.cv-post")).toHaveCount(1);
   await expect(page.locator("article.cv-post .cv-print img").first()).toBeVisible();
   await context.setOffline(false);
@@ -95,7 +95,7 @@ test("modo sem revelação: a foto aparece na hora, sem tela de espera", async (
   await switchPerson(page, code, "Ana");
   await postViaFile(page, code);
   await page.goto(`/e/${code}/agora`);
-  await expect(page.getByText("NO LABORATÓRIO")).toHaveCount(0);
+  await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toHaveCount(0);
   await expect(page.locator("article.cv-post b", { hasText: /^Ana$/ }).first()).toBeVisible();
 });
 
@@ -201,7 +201,7 @@ test("BG-102: com o relógio do aparelho recuado, a revelação já ocorrida nã
 
   await page.clock.setFixedTime(t0 - 60 * MIN); // relógio do aparelho recuado para uma hora antes do evento
   await page.reload();
-  await expect(page.getByText("NO LABORATÓRIO")).toHaveCount(0);
+  await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toHaveCount(0);
   await expect(page.locator("article.cv-post")).toHaveCount(1);
   const revealedAt = await page.evaluate(async (eid) => {
     const db: IDBDatabase = await new Promise((res) => { const r = indexedDB.open("memoriesmt"); r.onsuccess = () => res(r.result); });

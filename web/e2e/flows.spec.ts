@@ -137,7 +137,7 @@ test("convidado entra, posta com a câmera de teste, gasta o rolo e reage uma ve
   await expect(page.locator(".rv-counter b")).toHaveText("5");
   await expect(page.getByRole("button", { name: "Tirar foto" })).toBeVisible({ timeout: 15_000 });
   await page.getByRole("button", { name: "Tirar foto" }).click();
-  // 22 · Disparo: a pose vai direto para o laboratório e o visor continua aberto, com uma pose a menos
+  // 22 · Disparo: a pose vai direto para o filme e o visor continua aberto, com uma pose a menos
   await expect(page.locator(".rv-counter b")).toHaveText("4", { timeout: 20_000 });
   // o envio segue em segundo plano (fila): espera a fila esvaziar antes de sair da página
   await expect(page.getByTestId("contador-rolo")).toHaveAttribute("data-fila", "0", { timeout: 20_000 });
@@ -156,8 +156,8 @@ test("convidado entra, posta com a câmera de teste, gasta o rolo e reage uma ve
 
   for (let i = 0; i < 4; i++) await postViaFile(page, code);
   await page.goto(`/e/${code}/postar`);
-  await expect(page.getByRole("heading", { name: "Seu filme acabou" })).toBeVisible();
-  await expect(page.getByText(/Suas 5 fotos (estão no laboratório|já estão na Festa)/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Acabou o filme" })).toBeVisible();
+  await expect(page.getByText(/Suas 5 fotos (estão guardadas no filme|já estão na Festa)/)).toBeVisible();
   await page.goto(`/e/${code}/voce`);
   await expect(page.getByText("5 de 5", { exact: true })).toBeVisible();
 });
@@ -168,7 +168,7 @@ test("revelação: outras pessoas só veem depois do fim do evento (relógio de 
   await postViaFile(page, code);
   await switchPerson(page, code, "Beto");
   await page.goto(`/e/${code}/agora`);
-  await expect(page.getByText("NO LABORATÓRIO")).toBeVisible();
+  await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toBeVisible();
   await expect(page.getByText("Ainda sem fotos.")).toBeHidden();
 
   const after = Date.now() + 7 * 3_600_000; // evento dura 6 h
@@ -412,8 +412,8 @@ test.describe("jornada do convidado (Task 13)", () => {
 
     await gallery.setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "O sim", exact: true }).click();
-    await page.getByRole("button", { name: "Mandar para o laboratório", exact: true }).click();
-    await expect(page.getByText("Foi para o laboratório")).toBeVisible();
+    await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
+    await expect(page.getByText("Foi para o filme")).toBeVisible();
   });
 
   test("pré-permissão: 'Agora não' leva à galeria, que abre o seletor de fotos", async ({ page }) => {
@@ -448,7 +448,7 @@ test.describe("jornada do convidado (Task 13)", () => {
     await expect(page.locator(".rv-counter b")).toHaveText("5");
     await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "O sim", exact: true }).click();
-    await page.getByRole("button", { name: "Mandar para o laboratório", exact: true }).click();
+    await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
 
     await expect(page.getByText("Sem sinal", { exact: true })).toBeVisible();
     await expect(page.getByText("Sua pose ainda não foi confirmada. Tente de novo com a mesma foto ou descarte.")).toBeVisible();
@@ -456,7 +456,7 @@ test.describe("jornada do convidado (Task 13)", () => {
     await expect(page.getByRole("button", { name: "Tentar agora" })).toBeVisible();
     await expect(page.getByText(/Verifique o espaço livre/)).toHaveCount(0);
 
-    await expect(page.getByText("Foi para o laboratório")).toBeVisible({ timeout: 20_000 }); // 2 s + 5 s
+    await expect(page.getByText("Foi para o filme")).toBeVisible({ timeout: 20_000 }); // 2 s + 5 s
     const ready = await page.evaluate(() => new Promise<number>((resolve) => {
       const q = indexedDB.open("memoriesmt");
       q.onsuccess = () => { const all = q.result.transaction("photos").objectStore("photos").getAll(); all.onsuccess = () => resolve(all.result.filter((p: { uploadStatus: string }) => p.uploadStatus === "pronta").length); };
@@ -472,10 +472,10 @@ test.describe("jornada do convidado (Task 13)", () => {
     await page.goto(`/e/${code}/postar`);
     await page.getByLabel("Escolher foto do aparelho").setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "O sim", exact: true }).click();
-    await page.getByRole("button", { name: "Mandar para o laboratório", exact: true }).click();
+    await page.getByRole("button", { name: "Mandar para o filme", exact: true }).click();
     await expect(page.getByText(/Tentativa 2 de 3 · próxima em \d+ s/)).toBeVisible({ timeout: 10_000 }); // a 2ª falha abre a espera de 5 s
     await page.getByRole("button", { name: "Tentar agora" }).click();
-    await expect(page.getByText("Foi para o laboratório")).toBeVisible({ timeout: 2500 }); // bem antes dos 5 s
+    await expect(page.getByText("Foi para o filme")).toBeVisible({ timeout: 2500 }); // bem antes dos 5 s
   });
 
   test("join rate-limited mostra 'Muita gente entrando agora' e 'Tentar agora' entra na festa", async ({ page }) => {
@@ -514,11 +514,11 @@ test.describe("jornada do convidado (Task 13)", () => {
     await expect(page.getByText("Esse código não abre nenhuma festa.")).toHaveCount(0);
   });
 
-  test("espera: 'no laboratório' com a contagem e o dia da revelação quando é no dia seguinte", async ({ page }) => {
+  test("espera: 'no filme' com a contagem e o dia da revelação quando é no dia seguinte", async ({ page }) => {
     const date = dateIn(TZ, 1);
     const { code } = await createViaWizard(page, { reveal: { date, time: "10:00", tz: TZ }, shots: "5" });
     await switchPerson(page, code, "Ana");
-    await expect(page.getByText("NO LABORATÓRIO")).toBeVisible();
+    await expect(page.getByTestId("etiqueta-fase").filter({ hasText: "No filme" })).toBeVisible();
     await expect(page.getByText("Ninguém vê antes. Nem quem tirou.")).toBeVisible();
     await expect(page.getByRole("timer")).toBeVisible();
     // P2: linha curta embaixo do título ("Revela qui, 10:00")

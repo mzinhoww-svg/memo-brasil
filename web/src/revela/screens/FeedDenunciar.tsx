@@ -1,5 +1,8 @@
 "use client";
 /* Feed-denunciar.html (24g): mesmo markup da referência; serve à foto e ao comentário (dados reais por props, padrão = desenho). */
+import type { ReactNode } from "react";
+import { usePrendeFoco } from "@/components/revela/usePrendeFoco";
+
 const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
 export const DENUNCIA_MOTIVOS_FOTO = ["Não quero aparecer nesta foto", "Foto constrangedora", "Conteúdo impróprio", "Outro motivo"];
@@ -18,14 +21,23 @@ export interface FeedDenunciarProps {
   /** texto do botão principal */
   cta?: string;
   disabled?: boolean;
+  /** o que está sendo denunciado, à vista acima da folha */
+  alvo?: ReactNode;
   /** mensagem de estado (enviado / erro) */
   message?: string;
 }
 
-export function FeedDenunciar({ title = "Ana & Leo", heading = "Denunciar esta foto", caption = "Só os anfitriões veem a denúncia. Quem tirou não sabe quem foi.", reasons = DENUNCIA_MOTIVOS_FOTO, selected = 1, onSelect, onBack, onSubmit, cta = "Enviar denúncia", disabled, message }: FeedDenunciarProps = {}) {
+/** A foto denunciada, impressa. */
+export function DenunciaFoto({ src }: { src: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- blob local ou URL assinada
+  return <figure className="rv-print denuncia__foto"><img src={src} alt="A foto que você está denunciando" /></figure>;
+}
+
+export function FeedDenunciar({ title = "Ana & Leo", heading = "Denunciar esta foto", caption = "Só os anfitriões veem a denúncia. Quem tirou não sabe quem foi.", reasons = DENUNCIA_MOTIVOS_FOTO, selected = 1, onSelect, onBack, onSubmit, cta = "Enviar denúncia", disabled, message, alvo = <DenunciaFoto src="/revela/ref/sc-bolo.jpg" /> }: FeedDenunciarProps = {}) {
+  const folha = usePrendeFoco<HTMLDivElement>(onBack);
   return (
     <>
-    <div className="scr sheet-scr">
+    <div className="scr sheet-scr denuncia">
       <div className="safe">
         <div className="row between">
           <button type="button" className="rv-icon-btn" aria-label="Voltar" onClick={onBack}>
@@ -36,8 +48,9 @@ export function FeedDenunciar({ title = "Ana & Leo", heading = "Denunciar esta f
           <span className="rv-title" style={{ fontSize: "1.125rem" }}>{title}</span>
           <span style={{ width: "44px" }} />
         </div>
+        {alvo && <div className="denuncia__alvo">{alvo}</div>}
       </div>
-      <div className="sheet-full" style={{ top: "auto", height: "min(560px, 100% - 120px)" }} role={onBack ? "dialog" : undefined} aria-label={onBack ? heading : undefined}>
+      <div ref={folha} tabIndex={-1} className="sheet-full" role={onBack ? "dialog" : undefined} aria-modal={onBack ? true : undefined} aria-label={onBack ? heading : undefined}>
         <div className="rv-sheet__grab" />
         <h1 className="rv-title">{heading}</h1>
         <p className="rv-caption" style={{ marginTop: "4px" }}>{caption}</p>
