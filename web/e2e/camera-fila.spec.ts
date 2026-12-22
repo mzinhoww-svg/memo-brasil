@@ -75,7 +75,7 @@ test("rede cai no envio: a câmera continua, avisa a fila e envia sozinha quando
   await expect(page.getByTestId("contador-rolo")).toHaveAttribute("data-fila", "0", { timeout: 20_000 });
   await expect(page.locator(".rv-counter b")).toHaveText("4");
   await page.goto(`/e/${code}/voce`);
-  await expect(page.getByText("1 de 5", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 de 5 usadas", { exact: true })).toBeVisible();
 });
 
 test("obturador redondo e com folga nas larguras de celular", async ({ page }) => {

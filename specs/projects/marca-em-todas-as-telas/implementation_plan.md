@@ -13,7 +13,7 @@ Cada fase publica sozinha. A ordem é o que mais trava a pessoa primeiro.
 - [x] Fase 5: Entrada e assistente de criação, os sete passos
 - [x] Fase 6: Abas do painel: Plano, Conteúdo, Convidados, Programação, Aparência, Ajustes, Downloads, Convites, Avisos, Moderação, Excluir
 - [x] Fase 7: Convidado, pagamento, revelados, eventos e conta
-- [ ] Fase 8: Master
+- [x] Fase 8: Master
 - [ ] Fase 9: Conferência de todas as telas no celular e no computador, antes e depois
 
 ## Pronto quando

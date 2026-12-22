@@ -18,7 +18,7 @@ const SO_NA_LISTA = {
 /** O Master mantém o estilo próprio (especificação, seção 6): `master-*.css` e as classes `.m*` de revela2.css. */
 const PERMITIDO: Record<string, Partial<Record<keyof typeof SO_NA_LISTA, number>>> = {
   "styles/master-base.css": { "caixa alta": 1 },
-  "styles/master-mongarde.css": { "degradê": 2, "vidro": 4, "caixa alta": 2 },
+  "styles/master-mongarde.css": { "degradê": 2, "vidro": 4, "caixa alta": 1 },
   "styles/master-responsivo.css": { "degradê": 4 },
   "styles/revela-motion.css": { "degradê": 1 }, // vinheta do filme na prévia da câmera: efeito na foto
   "styles/revela.css": { "caixa alta": 1 }, // o código do convite é digitado em maiúsculas

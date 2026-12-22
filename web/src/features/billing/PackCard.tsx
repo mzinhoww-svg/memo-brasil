@@ -22,8 +22,8 @@ export const packMeta = (pack: PosePack): string => `+${packExtraShots(pack)} po
 export function PackCard({ pack, amountCents, busy, native, onAdd }: { pack: PosePack; amountCents?: number; busy: boolean; native?: boolean; onAdd: () => void }) {
   const price = money(amountCents ?? pack.extraCents);
   return (
-    <section className={native ? "hero-ev" : "plano-cartao"} style={native ? { marginTop: "14px" } : undefined} aria-labelledby="mais-poses-h" data-testid="cartao-mais-poses">
-      <h2 id="mais-poses-h" className={native ? "rv-group-h" : "titulo-card app-h1"} style={native ? { marginTop: 0 } : undefined}>{PACK_TEXT.titulo}</h2>
+    <section className={native ? "plano-extra" : "plano-cartao"} aria-labelledby="mais-poses-h" data-testid="cartao-mais-poses">
+      <h2 id="mais-poses-h" className="titulo-card app-h1">{PACK_TEXT.titulo}</h2>
       <p className="app-p">Cada convidado ganha {packExtraShots(pack)} poses a mais: de {pack.baseMaxShots} para {pack.maxShots} por pessoa.</p>
       <p className="app-p app-muted">{PACK_TEXT.nota}</p>
       <Button variant="secundario" block disabled={busy} aria-busy={busy || undefined} onClick={onAdd}>

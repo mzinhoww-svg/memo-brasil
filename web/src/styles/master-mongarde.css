@@ -4,12 +4,10 @@
    Cores: tokens.css (claro por padrão, escuro com html[data-mtheme="dark"]). Regras do estilo:
    - preto, branco e cinza; cor só para status; o laranja do Revela é o único acento (barras, progresso, "agora");
    - ação principal em pílula preta (branca no escuro); cartões de 22 px com borda fina e sombra larga e suave;
-   - Plus Jakarta Sans; títulos grandes e leves com tracking negativo; números tabulares com o contexto pequeno e cinza ao lado;
+   - letras da marca: títulos em Dela Gothic One, o resto em M PLUS 2; números tabulares com o contexto pequeno e cinza ao lado;
    - menu lateral flutuante e arredondado; o item ativo é um bloco sólido escuro. */
 
 :is(.dsk, .mmodal) {
-  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-sans);
   --font-stamp: var(--font-sans);
   --radius-sm: 10px;
   --radius-md: 14px;
@@ -58,11 +56,11 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 @media (max-width: 559.98px) { .dsk .mtop .envb { margin-left: 0; } .dsk .mtop .mtheme { margin-left: auto; } }
 
 /* ---- títulos e textos ---- */
-.dsk .rv-title-lg, .mmodal .rv-title-lg { font: 400 2.125rem/2.5rem var(--font-sans); letter-spacing: -.035em; }
-.dsk .rv-title, .mmodal .rv-title { font-family: var(--font-sans); font-weight: 500; letter-spacing: -.02em; }
+.dsk .rv-title-lg, .mmodal .rv-title-lg { font: 400 1.875rem/2.375rem var(--font-display); letter-spacing: -.01em; }
+.dsk .rv-title, .mmodal .rv-title { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
 .dsk .rv-caption, .mmodal .rv-caption { color: var(--ink-muted); }
 .dsk .mcard h2, .dsk .mcard h3 { font-family: var(--font-sans); letter-spacing: -.015em; }
-@media (max-width: 1023.98px) { .dsk .rv-title-lg { font-size: 1.75rem; line-height: 34px; } }
+@media (max-width: 1023.98px) { .dsk .rv-title-lg { font-size: 1.5rem; line-height: 1.25; } }
 
 /* ---- cartões: brancos, borda fina, sombra larga e suave ---- */
 .dsk :is(.mcard, .mtable, .mtiles .tile) { border-radius: var(--radius-lg); background-color: var(--surface-1); box-shadow: var(--mg-shadow), inset 0 0 0 1px var(--line); }
@@ -70,11 +68,11 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 .dsk .mtiles { gap: 14px; }
 .dsk .mtiles .tile { padding: 18px 20px; gap: 6px; }
 .dsk .mtiles .tile span { font: 500 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
-.dsk .mtiles .tile b { font-family: var(--font-sans); font-weight: 400; letter-spacing: -.035em; color: var(--ink); }
+.dsk .mtiles .tile b { font: 600 clamp(1rem, 11.5cqi, 1.75rem)/1.25 var(--font-sans); letter-spacing: -.035em; color: var(--ink); }
 .dsk .mtiles .tile small { font: 400 0.75rem/1rem var(--font-sans); color: var(--ink-faint); }
 
 /* ---- tabelas: cabeçalho discreto, linhas finas ---- */
-.dsk .mth { background: transparent; color: var(--ink-faint); font: 600 0.75rem/1rem var(--font-sans); letter-spacing: .06em; text-transform: uppercase; }
+.dsk .mth { background: transparent; color: var(--ink-faint); font: 600 0.75rem/1rem var(--font-sans); }
 .dsk .mtr:not(.mth):hover { background: var(--surface-2); }
 .dsk .mtable .mtr:not(.mth) { transition: background-color .12s; }
 .dsk .prow.changed { background: var(--acao-suave); }
@@ -115,7 +113,7 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 .dsk .bars i { border-radius: 8px 8px 3px 3px; background: var(--surface-3); }
 .dsk .bars i.on { background: var(--revelado); }
 .dsk .bars span, .dsk .bars--retro small { font-family: var(--font-sans); }
-.dsk .bars:not(.bars--retro) span { font-size: 0.75rem; color: var(--ink-faint); overflow: visible; max-width: none; } /* a Jakarta é mais larga que a mono: o rótulo (a cada 5 dias) passa da largura da barra sem cortar */
+.dsk .bars:not(.bars--retro) span { font-size: 0.75rem; color: var(--ink-faint); overflow: visible; max-width: none; } /* a letra é mais larga que a mono: o rótulo (a cada 5 dias) passa da largura da barra sem cortar */
 .dsk .hbar i { border-radius: var(--mg-pill); }
 .dsk .hbar i s { border-radius: var(--mg-pill); }
 .dsk .meter { border-radius: var(--mg-pill); }
@@ -154,7 +152,7 @@ html[data-mtheme="dark"] :is(.dsk, .mmodal) { color-scheme: dark; }
 .dsk .mlogin-word { display: flex; align-items: center; gap: 10px; }
 .dsk .mlogin-tag { font: 600 0.75rem/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted);
   padding: 6px 9px; border-radius: var(--mg-pill); background: var(--surface-2); }
-.dsk .mlogin-title { font: 600 1.75rem/1.15 var(--font-sans); letter-spacing: -.025em; margin: 26px 0 8px; text-wrap: balance; }
+.dsk .mlogin-title { font: 400 1.625rem/1.2 var(--font-display); margin: 26px 0 8px; text-wrap: balance; }
 .dsk .mlogin-caption { font: 400 0.9375rem/1.45 var(--font-sans); color: var(--ink-muted); margin: 0 auto 26px; max-width: 30ch; text-wrap: balance; }
 .dsk .mlogin-action { display: grid; gap: 10px; text-align: left; }
 .dsk .mlogin-action .rv-google { width: 100%; height: 54px; border-radius: var(--mg-pill); font: 600 1rem/1 var(--font-sans); letter-spacing: -.01em;
@@ -247,3 +245,9 @@ html[data-mtheme="dark"] .dsk .mlogin-action .rv-google svg { background: var(--
 :is(.dsk, .mmodal) .pplan b { font-size: 1.25rem; }
 :is(.dsk, .mmodal) .otp span.on { box-shadow: inset 0 0 0 2px var(--revelado); }
 :is(.dsk, .mmodal) .rv-plan--on .rv-plan__tier { color: var(--revelado-texto); }
+
+/* números dos gráficos pequenos na letra de texto: a de título é larga demais para a coluna */
+.dsk .mmini > .row b { font: 600 1.25rem/1.5rem var(--font-sans); letter-spacing: -.02em; }
+.dsk .mgrid-plans .mtr { gap: 8px; }
+.dsk .mfilters { flex-wrap: wrap; gap: 10px; }
+.dsk .mmini > .row { flex-wrap: nowrap; align-items: baseline; }

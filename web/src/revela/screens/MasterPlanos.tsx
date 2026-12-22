@@ -90,7 +90,7 @@ export interface PlanosViewProps extends PlanosHandlers {
   modal?: ReactNode;
 }
 
-const COLS = "1.2fr 1fr .8fr .8fr .7fr .7fr .9fr .3fr";
+const COLS = "1.3fr 1.3fr .7fr .7fr .8fr .8fr .95fr .3fr";
 
 export function MasterPlanosView({
   caption = "Altere o valor direto na tabela. A prévia mostra o paywall como o anfitrião vai ver.", rows = REF_ROWS, preview = REF_PREVIEW, previewCta, previewShift, payNote, provider, historyHref,
