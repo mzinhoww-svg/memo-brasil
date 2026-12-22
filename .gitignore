@@ -16,3 +16,6 @@ supabase/.branches/
 .DS_Store
 .claude/worktrees/
 .next/
+
+# Estado local do fluxo /spec
+.specs_skill_state/
