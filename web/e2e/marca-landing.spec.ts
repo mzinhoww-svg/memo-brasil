@@ -40,18 +40,20 @@ test("quatro poses ficam guardadas, revelam juntas e o filme novo troca de festa
 test("toque em rajada no mesmo lugar para em cada etapa: não revela nem recomeça sem a pessoa ver", async ({ page }) => {
   await page.goto("/");
   await fotografa(page, 3);
-  await page.waitForTimeout(450);
-  // tudo no mesmo instante, com a tela atualizada entre um toque e outro
+  // a hora de cada toque é dita aqui: numa máquina lenta o relógio real passaria dos 600 ms sozinho
   const fases = await page.evaluate(async () => {
-    const topo = document.querySelector<HTMLElement>('[data-testid="topo"]')!, saida: string[] = [];
-    const toca = async (nome: string) => {
-      [...topo.querySelectorAll("button")].find((b) => b.textContent?.trim() === nome)?.click();
+    const topo = document.querySelector<HTMLElement>('[data-testid="topo"]')!, saida: string[] = [], inicio = performance.now() + 60_000;
+    const toca = async (nome: string, ms: number) => {
+      const toque = new MouseEvent("click", { bubbles: true, cancelable: true });
+      Object.defineProperty(toque, "timeStamp", { value: inicio + ms });
+      const alvo = [...topo.querySelectorAll("button")].find((b) => b.textContent?.trim() === nome);
+      if (!alvo) throw new Error(`sem o botão ${nome}`);
+      alvo.dispatchEvent(toque);
       await new Promise((r) => setTimeout(r, 60));
       saida.push(`${topo.dataset.fase} ${topo.querySelectorAll('[data-pose="vazia"]').length}`);
     };
-    await toca("Fotografar"); await toca("Revelar agora");
-    await new Promise((r) => setTimeout(r, 700));
-    await toca("Revelar agora"); await toca("Novo filme");
+    await toca("Fotografar", 0); await toca("Revelar agora", 60);
+    await toca("Revelar agora", 700); await toca("Novo filme", 760);
     return saida;
   });
   expect(fases).toEqual(["guardada 0", "guardada 0", "revelada 0", "revelada 0"]);
@@ -91,8 +93,9 @@ test("frase legal e convite no topo; nada é pedido fora do próprio domínio e 
   await expect(page.getByTestId("topo").getByText(/você aceita os Termos e a Privacidade/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Tenho um convite" })).toHaveAttribute("href", "/entrar#codigo");
   await page.waitForLoadState("networkidle");
-  // só as fotos da festa escolhida
-  expect(pedidos.filter((u) => /demo\/landing-(aniversario|formatura|carnaval)/.test(u))).toEqual([]);
+  // a demo baixa só as fotos da festa escolhida; as outras seções têm as suas, que o navegador adianta conforme a rede
+  const deOutraSecao = await page.locator('img[src*="/demo/"]').evaluateAll((l) => l.filter((i) => !i.closest('[data-testid="topo"]')).map((i) => (i as HTMLImageElement).currentSrc || (i as HTMLImageElement).src));
+  expect(pedidos.filter((u) => /demo\/landing-(aniversario|formatura|carnaval)/.test(u) && !deOutraSecao.includes(u))).toEqual([]);
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
   await page.waitForLoadState("networkidle");
   const fora = pedidos.filter((u) => !u.startsWith("data:") && !u.startsWith("blob:") && new URL(u).origin !== new URL(baseURL!).origin);
