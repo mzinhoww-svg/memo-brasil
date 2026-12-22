@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Fundação: tokens, letras, tema e símbolo

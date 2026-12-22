@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Plano de execução: nova marca

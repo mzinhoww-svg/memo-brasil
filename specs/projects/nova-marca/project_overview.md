@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Nova marca do Revela

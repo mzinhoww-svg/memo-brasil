@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Revisão Apple da proposta
