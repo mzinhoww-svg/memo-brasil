@@ -8,7 +8,7 @@ for (const [w, h] of [[390, 844], [360, 640]] as const) {
     const cam = page.getByTestId("cam3d");
     await expect(cam).toBeVisible();
     await page.waitForTimeout(1200); // entrada da câmera
-    const body = (await page.locator(".sheet-body").first().boundingBox())!;
+    const body = (await page.locator(".wz__corpo").first().boundingBox())!;
     // a caixa de recorte da folha vai de borda a borda (a câmera sangra 20px de cada lado)
     expect(body.x).toBeLessThanOrEqual(0.5);
     expect(body.width).toBeGreaterThanOrEqual(w - 0.5);

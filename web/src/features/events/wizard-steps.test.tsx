@@ -11,21 +11,21 @@ beforeEach(() => { vi.clearAllMocks(); sessionStorage.clear(); mocks.signIn.mock
 describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => {
   it("1 · embalagem: amostras do desenho; escolher troca a câmera, o nome e o texto", async () => {
     render(<CreateWizard />);
-    expect(screen.getByRole("heading", { name: "Escolha a embalagem" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Escolha a câmera" })).toBeInTheDocument();
     expect(screen.getByText("1/7")).toBeInTheDocument();
     expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual(["Festa", "Casamento", "Aniversário", "Noite"]);
     fireEvent.click(screen.getByRole("radio", { name: "Casamento" }));
     expect(screen.getByRole("radio", { name: "Casamento" })).toBeChecked();
-    expect(screen.getByText("Marfim com faixa dourada. O nome do casal sai impresso.")).toBeInTheDocument();
+    expect(screen.getByText("Branca e dourada, para o grande dia.")).toBeInTheDocument();
     // a imagem gira (flipWrap) e só então assume o novo arquivo
-    await waitFor(() => expect(screen.getByAltText("Câmera com embalagem Casamento")).toHaveAttribute("src", "/revela/ref/camera-casamento.webp"));
+    await waitFor(() => expect(screen.getByAltText("Câmera com embalagem Casamento")).toHaveAttribute("src", "/revela/turma/landing-casamento.webp"));
   });
   it("2 · nome: prévia da embalagem, chips preenchem o campo real, sem teclado desenhado e nome vazio não avança", () => {
     render(<CreateWizard />);
     fireEvent.click(screen.getByRole("radio", { name: "Casamento" }));
     next();
     expect(screen.getByRole("heading", { name: "Nome do evento" })).toBeInTheDocument();
-    expect(screen.getByAltText("Embalagem com o nome do evento")).toHaveAttribute("src", "/revela/ref/rotulo-casamento.jpg");
+    expect(screen.getByAltText("Câmera Casamento")).toHaveAttribute("src", "/revela/turma/landing-casamento.webp");
     expect(screen.queryByText("espaço")).toBeNull();
     next();
     expect(screen.getByRole("alert")).toHaveTextContent("Escolha o nome do evento");
@@ -80,8 +80,8 @@ describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => 
     for (let i = 0; i < 3; i++) next(); // nome → festa → revelar → filme
     expect(screen.getByRole("heading", { name: "Qual filme?" })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Filme 35mm" })).toBeChecked();
-    expect(screen.getByAltText("Sem filme")).toHaveAttribute("src", "/revela/ref/sc-bolo-natural.jpg");
-    expect(screen.getByAltText("Com filme 35mm")).toHaveAttribute("src", "/revela/ref/sc-bolo.jpg");
+    expect(screen.getByAltText("Sem filme")).toHaveAttribute("src", "/revela/demo/filme-natural.webp");
+    expect(screen.getByAltText("Com filme 35mm")).toHaveAttribute("src", "/revela/demo/filme-35.webp");
     fireEvent.click(screen.getByRole("radio", { name: "Natural" }));
     expect(screen.getByText(/^Natural: a foto como/)).toBeInTheDocument();
     next();

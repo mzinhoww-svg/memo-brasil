@@ -85,7 +85,7 @@ export function PagamentoCartao({ amount = "R$ 189", values = CARD_REF, busy, er
           </svg>
           O número vira um token no seu aparelho. Seu banco pode pedir uma confirmação.
         </p>
-        <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onPay} disabled={busy}>
+        <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onPay} disabled={busy} aria-busy={busy || undefined}>
           {busy ? "Processando…" : `Pagar ${amount}`}
         </button>
       </div>

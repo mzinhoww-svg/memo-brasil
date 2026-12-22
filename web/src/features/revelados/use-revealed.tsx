@@ -47,6 +47,6 @@ export function HostNote({ title, text, action, tabs = true, vazio = false }: { 
 
 /** Carregando: esqueleto no quadro da tela (com as abas do anfitrião quando a tela final as tem). */
 export const LoadingNote = ({ tabs = false, label = "Carregando os revelados…" }: { tabs?: boolean; label?: string }) => (
-  <ScreenSkeleton variant="grade" label={label} tabs={tabs ? <HostTabs current="revelados" /> : undefined} />
+  <ScreenSkeleton label={label} tabs={tabs ? <HostTabs current="revelados" /> : undefined} />
 );
 export const GoHome = () => <Link href="/eventos" className="rv-btn rv-btn--block rv-btn--primary">Ver minhas câmeras</Link>;

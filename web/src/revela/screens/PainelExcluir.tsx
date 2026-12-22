@@ -47,7 +47,7 @@ export function PainelExcluir({ name = "Ana & Leo", photos = 418, value = "Ana &
         {error && <p className="rv-caption" role="alert" style={{ "color": "var(--danger)", "marginTop": "8px" }}>{error}</p>}
         <div className="grow" />
         <div className="stack">
-          <button type="button" className="rv-btn rv-btn--block rv-btn--destrutivo-final" aria-disabled={!enabled || busy ? true : undefined} onClick={enabled && !busy ? onDelete : undefined}>
+          <button type="button" className="rv-btn rv-btn--block rv-btn--destrutivo-final" aria-disabled={!enabled || busy ? true : undefined} aria-busy={busy || undefined} onClick={enabled && !busy ? onDelete : undefined}>
             <Icon name="lixeira" decorative size={20} />
             {busy ? "Excluindo…" : "Excluir para sempre"}
           </button>

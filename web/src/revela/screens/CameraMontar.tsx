@@ -14,7 +14,7 @@ export function CameraMontar() {
         </div>
         <div className="grow" style={{ "display": "flex", "alignItems": "center", "justifyContent": "center", "margin": "0 -40px" }}>
           <div className="rv-stagebox" style={{  }}>
-            <img src="/revela/ref/camera-hero.webp" alt="Câmera descartável Revela" style={{ "width": "440px" }} />
+            <img src="/revela/turma/festa.webp" alt="Câmera descartável Revela" style={{ "width": "440px" }} />
           </div>
         </div>
         <h1 className="rv-title-lg">
@@ -23,7 +23,7 @@ export function CameraMontar() {
           do seu evento
         </h1>
         <p className="rv-body muted" style={{ "margin": "12px 0 26px", "maxWidth": "300px" }}>
-          Escolha a embalagem, o número de poses e quando revelar. Leva um minuto.
+          Escolha a câmera, o número de poses e quando revelar. Leva um minuto.
         </p>
         <button className="rv-btn rv-btn--block rv-btn--primary" style={{  }}>
           Montar câmera

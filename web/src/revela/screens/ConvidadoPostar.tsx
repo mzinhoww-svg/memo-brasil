@@ -76,7 +76,7 @@ export function ConvidadoPostar({ perPerson = 10, cap = 10, items = DEFAULT_ITEM
         </p>
         <div className="grow" />
         {status && <p className="rv-caption pick-status" role="status" aria-live="polite">{status}</p>}
-        <button type="button" className="rv-btn rv-btn--block rv-btn--primary" aria-disabled={done || n === 0 || busy} onClick={() => { if (!done && n > 0 && !busy) onSend?.(); }}>
+        <button type="button" className="rv-btn rv-btn--block rv-btn--primary" aria-disabled={done || n === 0 || busy} aria-busy={busy || undefined} onClick={() => { if (!done && n > 0 && !busy) onSend?.(); }}>
           {sendLabel ?? (busy ? "Enviando…" : `Enviar ${n} ${n === 1 ? "foto" : "fotos"}`)}
         </button>
       </div>

@@ -36,8 +36,10 @@ export function Button(props: AsButton | AsLink) {
   }
   const { variant: _v, small: _s, block: _b, icon: _i, children: _c, className: _cn, href: _h, ...rest } = props;
   void [_v, _s, _b, _i, _c, _cn, _h];
+  // rótulo que termina em reticências ("Salvando…") é espera: ganha o giro
+  const esperando = rest.disabled && typeof children === "string" && children.endsWith("…");
   return (
-    <button type="button" {...rest} className={classes(variant, small, block, className)}>
+    <button type="button" aria-busy={esperando || undefined} {...rest} className={classes(variant, small, block, className)}>
       {inner}
     </button>
   );

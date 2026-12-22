@@ -203,11 +203,11 @@ span.rv-toggle[role="switch"] { width: 64px; height: 44px; margin: -6px; border:
 .cmts-vazio { margin: var(--space-6) 0; text-align: center; font: 400 1rem/1.5rem var(--font-sans); color: var(--ink-muted); }
 .kb { background: var(--surface-3); margin: 0 calc(-1 * var(--space-5)) -34px; padding: 8px 4px 34px; display: flex; flex-direction: column; gap: 10px; }
 .kb .r { display: flex; justify-content: center; gap: 6px; }
-.kb span { width: 32px; height: 42px; border-radius: 6px; background: var(--surface-1); display: flex; align-items: center; justify-content: center; font: 400 1.1875rem/1 var(--font-sans); color: var(--ink); }
+.kb span { flex: 0 1 32px; min-width: 0; height: 42px; border-radius: 6px; background: var(--surface-1); display: flex; align-items: center; justify-content: center; font: 400 1.1875rem/1 var(--font-sans); color: var(--ink); }
 .kb span svg { width: 16px; height: 16px; }
-.kb .wide { width: 46px; background: var(--surface-2); font-size: 0.875rem; }
-.kb .space { width: 180px; font-size: 0.875rem; }
-.kb .ok { width: 80px; background: var(--acao); color: var(--sobre-acao); font: 700 0.875rem/1 var(--font-sans); }
+.kb .wide { flex-basis: 46px; background: var(--surface-2); font-size: 0.875rem; }
+.kb .space { flex-basis: 180px; font-size: 0.875rem; }
+.kb .ok { flex-basis: 80px; background: var(--acao); color: var(--sobre-acao); font: 700 0.875rem/1 var(--font-sans); }
 .posesviz .rv-counter { flex-wrap: wrap; justify-content: center; padding: 12px 24px; }
 .posesviz .rv-counter b { font-size: min(3.5rem, 18vw); }
 .posesviz .rv-counter > span:not(.rvm-odo) { font-size: 1.125rem; }

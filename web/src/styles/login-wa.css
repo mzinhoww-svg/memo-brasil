@@ -10,7 +10,3 @@
 .login-wa-ou { margin: 14px 0; text-align: center; font: 600 0.8125rem/1.125rem var(--font-sans); color: var(--ink-muted); }
 @media (prefers-reduced-motion: reduce) { .login-wa-dot { animation: none; opacity: 1; } }
 
-/* Presente de boas-vindas (WelcomeOffer): sobrelinha em carimbo, preço em Dela pelo .titulo-card */
-.presente-card { text-align: left; }
-.presente-over { margin: 0; font: 600 0.9375rem/1.25rem var(--font-sans); color: var(--ink-muted); }
-.presente-de { display: block; margin-top: 4px; font: 400 0.9375rem/1.25rem var(--font-sans); color: var(--ink-muted); text-decoration: line-through; }

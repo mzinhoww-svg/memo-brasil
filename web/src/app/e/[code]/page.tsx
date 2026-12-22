@@ -219,7 +219,7 @@ export default function Convite() {
   if (sessionFailed || waiting) {
     return (
       <GuestShell closeHref="/" top={top} action={<Button variant="secundario" block icon="agora" onClick={retryNow}>{sessionFailed ? "Tentar de novo" : "Tentar agora"}</Button>}>
-        <CameraStage wrap={event?.cameraStyle} size={640} className="rv-camera--off" print={{ name: event?.title, poses: event?.shotsPerPerson }} />
+        <CameraStage wrap={event?.cameraStyle} className="rv-camera--off" name={event?.title} />
         <div className="rv-guest__center">
           <h1 className="titulo-pagina app-h1">Muita gente entrando agora</h1>
           <p className="corpo app-muted" style={{ margin: 0 }}>{sessionFailed ? "Não conseguimos abrir o convite agora. Toque em Tentar de novo." : "Tentamos de novo sozinhos em 30 segundos. Pode deixar esta tela aberta."}</p>

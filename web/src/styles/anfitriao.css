@@ -6,12 +6,6 @@
 .app-card > .fase-tag { align-self: flex-start; }
 
 /* Câmera 3D sem a borda vazia do render */
-.cam-recorte { position: relative; display: block; width: 100%; aspect-ratio: 1.45; overflow-x: clip; }
-.cam-recorte img { position: absolute; left: 50%; top: 50%; width: 156%; max-width: none; transform: translate(-49.9%, -50%); filter: drop-shadow(0 14px 14px var(--sombra-objeto)); pointer-events: none; } /* a borda vazia do render não pode tomar o toque dos botões */
-.rv-cam3d .cam3d-render { width: var(--larga); max-width: none; margin: calc(var(--larga) * -.27) calc(var(--larga) * -.2); clip-path: inset(20% 8%); }
-.cam-vao { flex: 1 1 0; min-height: var(--space-4); container-type: size; display: grid; place-items: center; }
-.cam-vao .cam-recorte { width: min(100%, 145cqh, 340px); }
-@container (max-height: 130px) { .cam-vao .cam-recorte { display: none; } }
 
 /* Vazio: a mascote no espaço que sobra */
 .vazio-mascote { display: grid; place-items: center; }

@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { ScreenSkeleton } from "@/components/revela";
 import { useApp } from "@/features/app/provider";
 import {
   loadPending, LoginWhatsappError, loginWhatsappAvailable, maskBrPhone, normalizeBrPhone, parseWaLink, pollLogin, savePending, startLogin, type Pending,
@@ -99,7 +100,7 @@ function Entrar() {
     setView({ step: "numero", phone: maskBrPhone(phone), marketing: false });
   }
 
-  if (available === null) return <main aria-busy="true" />;
+  if (available === null) return <main className="app-col"><ScreenSkeleton label="Abrindo a entrada…" /></main>;
   return (
     <main>
       <AnfitriaoEntrar

@@ -1,15 +1,8 @@
 "use client";
 /* Camera-nome.html (passo 2): mesmo markup da referência. O teclado do desenho é só ilustração: na rota real (`keyboard={false}`) vale o teclado nativo e a barra de ação toma o lugar dele. */
-import type { Wrap } from "@/domain/options";
+import { WRAP_INFO, type Wrap } from "@/domain/options";
+import { CamRecorte } from "@/components/revela/CamRecorte";
 import { WizardSheet } from "../WizardSheet";
-
-/** Faixa de baixo de cada embalagem (cor do fundo e do texto), para escrever o nome digitado por cima do texto de exemplo. */
-const BAND: Record<Wrap, { bg: string; ink: string }> = {
-  aniversario: { bg: "var(--wrap-aniversario-name-bg)", ink: "var(--wrap-aniversario-name-ink)" },
-  casamento: { bg: "var(--wrap-casamento-name-bg)", ink: "var(--wrap-casamento-name-ink)" },
-  festa: { bg: "var(--wrap-festa-name-bg)", ink: "var(--wrap-festa-name-ink)" },
-  noite: { bg: "var(--wrap-noite-name-bg)", ink: "var(--wrap-noite-name-ink)" },
-};
 
 export interface CameraNomeProps {
   wrap?: Wrap; name?: string; suggestions?: string[]; error?: string; busy?: boolean;
@@ -32,12 +25,10 @@ const TECLADO = (
 export function CameraNome({ wrap = "casamento", name = "Ana & Leo", suggestions = ["Casamento de Ana & Leo", "A&L 14.03"], error, busy, keyboard = true, onName, onSuggest, onBack, onNext }: CameraNomeProps = {}) {
   const escrito = name.trim() || "Nome do evento";
   return (
-    <WizardSheet step={2} title="Nome do evento" caption="Sai impresso na embalagem." onBack={onBack} onNext={onNext} busy={busy} stretch bar={keyboard ? TECLADO : undefined}>
-      <div className="namepreview">
-        <img src={`/revela/ref/rotulo-${wrap}.jpg`} alt="Embalagem com o nome do evento" />
-        {/* o rótulo de casamento traz um casal de exemplo impresso: o nome digitado entra no lugar dele */}
-        {wrap === "casamento" && <span className="namepreview__casal" aria-hidden="true"><b>{escrito}</b></span>}
-        <span className="namepreview__band" aria-hidden="true" style={{ background: BAND[wrap].bg, color: BAND[wrap].ink }}>{escrito}</span>
+    <WizardSheet step={2} title="Nome do evento" caption="É o que os convidados leem quando abrem a câmera." onBack={onBack} onNext={onNext} busy={busy} stretch bar={keyboard ? TECLADO : undefined}>
+      <div className="wz-palco wz-convite namepreview" data-fase="guardada" data-testid="previa-nome">
+        <b className="namepreview__nome">{escrito}</b>
+        <CamRecorte wrap={wrap} alt={`Câmera ${WRAP_INFO[wrap].label}`} />
       </div>
       <label className="rv-field">
         {tecla("M4 20h4L19 9l-4-4L4 16z")}

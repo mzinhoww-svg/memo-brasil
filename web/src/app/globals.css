@@ -23,6 +23,7 @@
 @import "../styles/login-wa.css";
 @import "../styles/anfitriao.css";
 @import "../styles/movimento.css";
+@import "../styles/telas.css";
 
 /* Nenhuma tela usa classe de cor do Tailwind: a cor vem de tokens.css. Só o que o preflight precisa fica. */
 @theme inline {

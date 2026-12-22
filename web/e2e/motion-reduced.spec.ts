@@ -58,7 +58,7 @@ test("home: botões e entradas sem movimento", async ({ page }) => {
 
 test("assistente: passos, traços e câmera 3D sem movimento", async ({ page }) => {
   await page.goto("/criar");
-  await page.getByRole("heading", { level: 1, name: "Escolha a embalagem" }).waitFor();
+  await page.getByRole("heading", { level: 1, name: "Escolha a câmera" }).waitFor();
   await expectCalm(page, "passo 1 (câmera 3D, rv-cam-in, rv-float)", 3);
   expect(await page.locator(".rv-cam-in").count()).toBeGreaterThan(0);
   expect(await page.locator(".rv-float").count()).toBeGreaterThan(0);

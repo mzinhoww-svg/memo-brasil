@@ -23,16 +23,8 @@ export interface CameraPrivacidadeProps {
 export function CameraPrivacidade({ feed = true, download = true, showDownload = true, busy, onFeed, onDownload, onBack, onNext }: CameraPrivacidadeProps = {}) {
   return (
     <WizardSheet step={6} title="Quem vê o quê" caption="Você vê tudo e pode tirar qualquer foto antes da revelação." onBack={onBack} onNext={onNext} busy={busy}>
-      <div className="privviz">
-        <div className="rv-print" style={{ position: "absolute", left: "30px", top: "10px", width: "120px", height: "150px", transform: "rotate(-7deg)", zIndex: 1 }}>
-          <img src="/revela/ref/sc-baloes.jpg" alt="Foto de convidado" />
-        </div>
-        <div className="rv-print" style={{ position: "absolute", left: "130px", top: "0px", width: "120px", height: "150px", transform: "rotate(4deg)", zIndex: 2 }}>
-          <img src="/revela/ref/sc-aliancas.jpg" alt="Foto de convidado" />
-        </div>
-        <div className="rv-print" style={{ position: "absolute", left: "232px", top: "16px", width: "120px", height: "150px", transform: "rotate(-2deg)", zIndex: 1 }}>
-          <img src="/revela/ref/sc-maquina.jpg" alt="Foto de convidado" />
-        </div>
+      <div className="wz-fotos" aria-hidden="true">
+        {["casamento-1", "aniversario-4", "casamento-2"].map((f) => <img key={f} src={`/revela/demo/landing-${f}-480.webp`} alt="" />)}
       </div>
       <div className="rv-group">
         <div className="rv-row">

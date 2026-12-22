@@ -30,7 +30,7 @@ export function PainelProgramacao({ place = PROGRAMACAO_REF.place, moments = PRO
     <div className="scr">
       <div className="safe">
         <ScreenHeader onBack={onBack} title="Programação" action={(
-          <button type="button" className="rv-btn rv-btn--sm rv-btn--primary" onClick={onSave} disabled={!canSave || saving}>
+          <button type="button" className="rv-btn rv-btn--sm rv-btn--primary" onClick={onSave} disabled={!canSave || saving} aria-busy={saving || undefined}>
             {saving ? "Salvando…" : "Salvar"}
           </button>
         )} />

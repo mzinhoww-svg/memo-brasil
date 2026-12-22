@@ -79,7 +79,7 @@ export function AppearanceStudio({ event, onSave, onSaveLook, images }: { event:
             {images?.coverUrl && <img className="studio-capa" src={images.coverUrl} alt="" />}
             {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada do Storage, sem otimizador */}
             {images?.logoUrl && <img className="studio-logo" src={images.logoUrl} alt="Logotipo do evento" />}
-            <div className="studio-stage"><CameraStage wrap={wrap} size={360} /></div>
+            <div className="studio-stage"><CameraStage wrap={wrap} /></div>
             <p className="rv-title" style={{ color: "var(--ink)" }}>{event.title}</p>
             {draft.welcomeMessage && <p className="app-p">{draft.welcomeMessage}</p>}
             <small className="rv-caption">Feito com Revela</small>

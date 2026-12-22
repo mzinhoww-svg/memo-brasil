@@ -1,11 +1,12 @@
 import type { Wrap } from "@/domain/options";
+import { pelucia } from "./pelucia";
 
-/** Câmera 3D da embalagem sem a borda vazia do arquivo: a câmera ocupa só 59% da largura e 37% da altura do render. */
+/** Pelúcia da embalagem, na largura de quem a recebe. */
 export function CamRecorte({ wrap, alt = "" }: { wrap: Wrap; alt?: string }) {
   return (
     <span className="cam-recorte">
-      {/* eslint-disable-next-line @next/next/no-img-element -- render 3D do kit */}
-      <img src={`/revela/3d/camera-${wrap}-960.webp`} srcSet={`/revela/3d/camera-${wrap}-640.webp 640w, /revela/3d/camera-${wrap}-960.webp 960w`} sizes="480px" alt={alt} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- pelúcia da turma, WebP até 60 KB */}
+      <img src={pelucia(wrap)} alt={alt} />
     </span>
   );
 }

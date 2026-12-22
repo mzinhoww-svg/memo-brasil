@@ -28,7 +28,7 @@ export interface AjustesProps {
 }
 
 export const AJUSTES_REF: Required<AjustesProps> = {
-  name: "Ana & Leo", cam: "/revela/ref/camera-casamento.webp", plan: "Casamento · até 250 convidados", closes: "sáb, 14 mar, 23:59", reveals: "dom, 15 mar, 12:00", film: "35mm", poses: "27 por pessoa", feedOn: true, canEnd: true,
+  name: "Ana & Leo", cam: "/revela/turma/landing-casamento.webp", plan: "Casamento · até 250 convidados", closes: "sáb, 14 mar, 23:59", reveals: "dom, 15 mar, 12:00", film: "35mm", poses: "27 por pessoa", feedOn: true, canEnd: true,
   onClose: () => undefined, onMore: () => undefined, onWrap: () => undefined, onName: () => undefined, onPlan: () => undefined, onCloses: () => undefined, onReveals: () => undefined, onFilm: () => undefined, onPoses: () => undefined, onFeed: () => undefined, onEnd: () => undefined,
 };
 

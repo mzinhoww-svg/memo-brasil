@@ -83,7 +83,7 @@ describe("imagens da marca anterior", () => {
       "/revela/ref/sc-brinde-natural.jpg", // scripts/film-before-after.mjs
     ];
 /** Pedidas pela versão anterior, que fica aberta em alguns aparelhos na troca (pecas.md): saem 90 dias depois da publicação. */
-const VERSAO_ANTERIOR = /^\/revela\/(?:3d\/cam-|embalagens\/(?:wrap|label)-|fx\/|video\/|logos\/revela-(?:app-icon|lockup-dark|mark-light|wordmark-(?:ink|paper))\.svg|ref\/(?:(?:cam|label)-(?:festa|casamento|aniversario|noite)|sc-camera|body-casamento|fx-grain)\.)/;
+const VERSAO_ANTERIOR = /^\/revela\/(?:3d\/cam-|embalagens\/(?:wrap|label)-|3d\/(?:camera|obj)-|embalagens\/capa-|ref\/camera-|fx\/|video\/|logos\/revela-(?:app-icon|lockup-dark|mark-light|wordmark-(?:ink|paper))\.svg|ref\/(?:(?:cam|label)-(?:festa|casamento|aniversario|noite)|sc-camera|body-casamento|fx-grain)\.)/;
     const padroes = [...new Set(codigo.flatMap(([, t]) => [...t.matchAll(/\/revela\/(?:[\w./-]|\$\{[^}]*\})+/g)].map((m) => m[0])))]
       .map((u) => new RegExp(`^${u.split(/\$\{[^}]*\}/).map((p) => p.replace(/[.]/g, "\\.")).join("[\\w-]+")}${/\.\w+$/.test(u) ? "" : "[\\w.-]*"}$`)); // sem extensão: começo do nome, completado em outra linha
     const soltos = [...arquivos(join(PUBLIC, "revela"))].map((f) => f.slice(PUBLIC.length)).filter((u) => !FORA_DAS_TELAS.includes(u) && !VERSAO_ANTERIOR.test(u) && !padroes.some((p) => p.test(u)));

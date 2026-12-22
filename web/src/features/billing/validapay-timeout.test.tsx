@@ -35,14 +35,14 @@ describe("withTimeout", () => {
 });
 
 describe("carregamento do pagamento que trava", () => {
-  it("passa de ~8 s: mostra 'Está demorando mais que o normal' no mesmo layout, com Tentar de novo e Voltar aos planos", async () => {
+  it("passa de ~8 s: mostra 'Está demorando mais que o normal' no mesmo layout, com Tentar de novo e Voltar", async () => {
     api.config.mockImplementation(never);
     render(<ValidaPayCheckout eventId="ev" planCode="festa" />);
     await tick(7_000);
     expect(screen.queryByText("Está demorando mais que o normal")).toBeNull();
     await tick(1_500);
     expect(screen.getByText("Está demorando mais que o normal")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Voltar aos planos" }));
+    fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
     expect(api.push).toHaveBeenCalledWith("/painel/ev/plano");
   });
 
@@ -56,14 +56,14 @@ describe("carregamento do pagamento que trava", () => {
     expect(screen.getByRole("radio", { name: "Pix" })).toBeInTheDocument();
   });
 
-  it("chamada que passa de 12 s falha com a causa em texto claro e oferece Tentar novamente e Voltar aos planos", async () => {
+  it("chamada que passa de 12 s falha com a causa em texto claro e oferece Tentar novamente e Voltar", async () => {
     api.config.mockImplementation(never);
     render(<ValidaPayCheckout eventId="ev" planCode="festa" />);
     await tick(12_100);
     expect(screen.getByText("Checkout indisponível")).toBeInTheDocument();
     expect(screen.getByText(/A conexão com o pagamento demorou demais/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tentar novamente" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Voltar aos planos" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Voltar" })).toBeInTheDocument();
   });
 
   it("a cotação travada também vence em 12 s", async () => {
@@ -74,12 +74,12 @@ describe("carregamento do pagamento que trava", () => {
     expect(screen.getByText(/demorou demais/)).toBeInTheDocument();
   });
 
-  it("checkout desligado: a causa e as duas saídas (Tentar de novo e Voltar aos planos)", async () => {
+  it("checkout desligado: a causa e as duas saídas (Tentar de novo e Voltar)", async () => {
     api.config.mockResolvedValue({ enabled: false, environment: "sandbox", publicId: null, requires3DS: true });
     render(<ValidaPayCheckout eventId="ev" planCode="festa" />);
     await tick(50);
     expect(screen.getByText("Esta forma de pagamento ainda não está disponível.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tentar de novo" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Voltar aos planos" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Voltar" })).toBeInTheDocument();
   });
 });

@@ -239,7 +239,7 @@ export function CreateWizard() {
   const revealChoiceViews: RevealChoiceView[] = options.map((o) => ({ id: o.id, label: o.label, small: o.at !== undefined ? shortWhen(o.at, tz) : (choice === "dia" && Number.isFinite(customAt) ? shortWhen(customAt, tz) : " ") }));
   const wrapLabelUi = WRAP_INFO[wrap].label;
 
-  if (!ready) return <ScreenSkeleton variant="camera" label="Abrindo o assistente…" />;
+  if (!ready) return <ScreenSkeleton label="Abrindo o assistente…" />;
 
   if (codeOutcome) {
     const { eventId, eventTitle, code, applied, error } = codeOutcome;
@@ -275,7 +275,7 @@ export function CreateWizard() {
     return (
       <div className="app-screen">
         <Breadcrumbs items={[{ label: "Início", href: "/" }, { label: "Criar evento" }]} />
-        {trazida && <Cam3D key={trazida} src={`/revela/ref/camera-${trazida}.webp`} alt={`Câmera com embalagem ${WRAP_INFO[trazida].label}`} width={240} />}
+        {trazida && <Cam3D key={trazida} src={`/revela/turma/landing-${trazida}.webp`} alt={`Câmera com embalagem ${WRAP_INFO[trazida].label}`} width={240} />}
         <h1 className="titulo-tela app-h1">Entre para criar o seu evento.</h1>
         <p className="corpo app-p app-muted">Quem organiza entra com o WhatsApp ou o Google. Convidados entram só com o código, sem conta.</p>
         <HostSignInButtons next={nextDoAssistente(window.location.search)} />
@@ -335,7 +335,7 @@ export function CreateWizard() {
       return (
         <>
           <CameraPublicar
-            image={`/revela/3d/camera-${wrap}-640.webp`} wrapLabel={wrapLabelUi} posesLabel={`${giftView && gift?.maxShots ? gift.maxShots : shots} por pessoa`} revealLabel={revealShort}
+            image={`/revela/turma/landing-${wrap}.webp`} wrapLabel={wrapLabelUi} posesLabel={`${giftView && gift?.maxShots ? gift.maxShots : shots} por pessoa`} revealLabel={revealShort}
             plans={giftView ? [giftView] : []} selected={giftView?.code ?? "gratis"} next={cta} busy={busy} error={errors.create}
             onBack={back}
             legal={{ termsHref: "/termos", privacyHref: "/privacidade" }}

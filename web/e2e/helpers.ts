@@ -26,7 +26,7 @@ export type RevealOpt = "ao-terminar" | "desligada" | { date: string; time: stri
  * então o teste planta a identidade do aparelho (a mesma que `signIn` grava) e recarrega a tela.
  */
 export async function seedHost(page: Page, name: string): Promise<void> {
-  await page.getByRole("heading", { level: 1, name: "Escolha a embalagem" }).waitFor();
+  await page.getByRole("heading", { level: 1, name: "Escolha a câmera" }).waitFor();
   type Result = "planted" | "has-user" | "retry";
   const attempt = () => page.evaluate((n) => new Promise<Result>((res) => {
     // nunca cria o banco (abrir sem versão criaria um v1 vazio e travaria a migração do app): só usa o que o app já abriu
@@ -60,7 +60,7 @@ export async function seedHost(page: Page, name: string): Promise<void> {
     if (out === "retry") await page.waitForTimeout(250);
   }
   if (out === "retry") throw new Error("seedHost: o banco local do app não abriu");
-  if (out === "planted") { await page.reload(); await page.getByRole("heading", { level: 1, name: "Escolha a embalagem" }).waitFor(); }
+  if (out === "planted") { await page.reload(); await page.getByRole("heading", { level: 1, name: "Escolha a câmera" }).waitFor(); }
 }
 
 /**

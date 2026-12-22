@@ -58,12 +58,8 @@ export function ConvidadoEntrar({
           </span>
           <span style={{ "width": "44px" }} />
         </div>
-        <div style={{ "display": "flex", "justifyContent": "center", "margin": "4px 0 0" }}>
-          <div style={{ "width": "220px", "margin": "-38px 0 -40px", "transform": "scale(1.62)", "filter": "drop-shadow(0 11px 9px var(--sombra-objeto))" }}>
-            <CameraStage wrap={wrap} size={640} priority print={{ name: title, poses, date: printDate }} />
-          </div>
-        </div>
-        <h1 className="rv-display" style={{ "fontSize": "2.75rem", "lineHeight": "1.06", "textAlign": "center", "marginTop": "4px", "overflowWrap": "anywhere", "position": "relative", "zIndex": "1" }}>
+        <div className="entrar-camera"><CameraStage wrap={wrap} priority name={title} /></div>
+        <h1 className="rv-display" style={{ "fontSize": "2.25rem", "lineHeight": "1.06", "textAlign": "center", "marginTop": "4px", "overflowWrap": "anywhere", "position": "relative", "zIndex": "1" }}>
           {title}
         </h1>
         {welcome && <p className="rv-body muted" data-testid="mensagem-evento" style={{ "margin": "8px 0 0", "textAlign": "center" }}>{welcome}</p>}
