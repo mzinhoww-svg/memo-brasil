@@ -7,6 +7,7 @@ import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
 export interface PrecoView { code: string; name: string; line: string; price: string; on?: boolean }
 export const PRECOS_REF: PrecoView[] = [
   { code: "gratis", name: "Até 10 convidados", line: "10 poses por convidado", price: "Grátis" },
+  { code: "ate50", name: "Até 50 convidados", line: "36 poses por convidado", price: "R$ 9,90" },
   { code: "ate150", name: "Até 150 convidados", line: "36 poses por convidado", price: "R$ 29,90", on: true },
   { code: "ate300", name: "Até 300 convidados", line: "36 poses por convidado", price: "R$ 53,90" },
 ];

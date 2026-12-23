@@ -205,7 +205,7 @@ test("preço: a régua troca de faixa e o cartão acompanha", async ({ page }) =
   await expect(precos.getByRole("link", { name: "Escolher até 150 convidados" })).toBeVisible();
   await expect(async () => { await regua.fill("90"); await expect(precos.getByRole("link", { name: "Escolher até 300 convidados" })).toBeVisible({ timeout: 300 }); }).toPass();
   await precos.getByTestId("faixa-ate50").click();
-  await expect(precos.locator("[data-on]").getByRole("link", { name: "Ver a oferta de R$ 9,90" })).toHaveAttribute("href", /\/oferta\?utm_source=site&utm_medium=home&utm_campaign=oferta50$/);
+  await expect(precos.locator("[data-on]").getByRole("link", { name: "Escolher até 50 convidados" })).toHaveAttribute("href", /\/criar\?plano=ate50$/);
 });
 
 test("endereço que não existe tem a mascote, a marca nova e dois caminhos", async ({ page }) => {

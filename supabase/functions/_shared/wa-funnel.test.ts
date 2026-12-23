@@ -4,7 +4,7 @@ import { buildOfferText, handleFunnelLead, leadSubjectId, LEAD_MESSAGE_TEMPLATE,
 import { handleWaWebhook } from "./wa-webhook.ts";
 
 const LEAD = "11111111-2222-4333-8444-555555555555";
-const TERMS = { priceCents: 990, maxGuests: 50, minutes: 30 };
+const TERMS = { priceCents: 990, maxGuests: 50 };
 const deps = (over: Partial<FunnelLeadDeps> = {}): FunnelLeadDeps => ({
   rateLimit: async () => true,
   createLead: async () => ({ leadId: LEAD, expiresAt: "2026-11-23T12:30:00Z" }),
@@ -31,10 +31,11 @@ describe("lead do funil", () => {
     }
   });
 
-  it("o texto da oferta traz preço, convidados, prazo, link com origem e a saída, dentro do limite do gateway", () => {
+  it("o texto da oferta traz preço, convidados, link com origem e a saída, dentro do limite do gateway", () => {
     const t = buildOfferText({ origin: "https://fotosdocasamento.online", leadId: LEAD, quiz: "sinais", guests: 130, terms: TERMS });
     expect(t).toContain("até 50 convidados por R$ 9,90 no Pix");
-    expect(t).toContain("Vale por 30 minutos");
+    expect(t).toContain("pagamento único");
+    expect(t).not.toMatch(/minutos|Oferta de/); // sem prazo
     expect(t).toContain("festa de 130 convidados");
     expect(t).toContain("pagando só a diferença"); // festa maior que a oferta
     expect(t).toContain(offerLink("https://fotosdocasamento.online", LEAD, "sinais"));

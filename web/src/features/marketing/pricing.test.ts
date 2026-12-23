@@ -16,7 +16,7 @@ describe("faixas de preço da página pública", () => {
   });
   it("fallback fixo bate com o catálogo decidido", () => {
     expect(PRICING_FALLBACK.map((x) => [x.label, x.price, x.highlighted])).toEqual([
-      ["Até 10 convidados", "Grátis", false], ["Até 150 convidados", "R$ 29,90", true], ["Até 300 convidados", "R$ 53,90", false],
+      ["Até 10 convidados", "Grátis", false], ["Até 50 convidados", "R$ 9,90", false], ["Até 150 convidados", "R$ 29,90", true], ["Até 300 convidados", "R$ 53,90", false],
     ]);
   });
   it("loadPublicTiers: catálogo fora do ar → fallback (a página nunca fica sem preço)", async () => {

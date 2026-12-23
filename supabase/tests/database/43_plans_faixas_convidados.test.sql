@@ -1,11 +1,13 @@
--- pgTAP · catálogo por faixa de convidados: Grátis (até 10), Até 150 (R$ 147), Até 300 (R$ 297); planos antigos desligados, não apagados.
+-- pgTAP · catálogo por faixa de convidados: Grátis (até 10), Até 50 (R$ 9,90), Até 150 (R$ 29,90), Até 300 (R$ 53,90); planos antigos desligados, não apagados.
 begin;
-select plan(9);
+select plan(11);
 
 select is((select array_agg(code order by sort) from public.plans where production_active and pack_of is null and not offer_only),
-  array['gratis', 'ate150', 'ate300'], 'produção: só três planos visíveis');
+  array['gratis', 'ate50', 'ate150', 'ate300'], 'produção: quatro planos visíveis');
 select is((select array_agg(code order by sort) from public.plans where sandbox_active and pack_of is null and not offer_only),
-  array['gratis', 'ate150', 'ate300'], 'sandbox: os mesmos três');
+  array['gratis', 'ate50', 'ate150', 'ate300'], 'sandbox: os mesmos quatro');
+select is((select price_cents from public.plans where code = 'ate50'), 990, 'até 50 = R$ 9,90');
+select is((select max_guests from public.plans where code = 'ate50'), 50, 'até 50 convidados');
 select is((select price_cents from public.plans where code = 'ate150'), 2990, 'até 150 = R$ 29,90');
 select is((select price_cents from public.plans where code = 'ate300'), 5390, 'até 300 = R$ 53,90');
 select is((select max_guests from public.plans where code = 'ate300'), 300, 'até 300 convidados');

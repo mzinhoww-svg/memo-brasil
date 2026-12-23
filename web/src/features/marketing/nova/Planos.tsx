@@ -1,12 +1,11 @@
-import { OFFER_FALLBACK } from "@/features/funnel/offer-terms";
 import { salesContactHref } from "@/lib/contact";
 import type { Tier } from "../pricing";
 import { Calculadora } from "./Calculadora";
 import { montarFaixas } from "./faixas";
 
-/** Preços: tudo vem do catálogo recebido e da oferta de `offer-terms.ts`; aqui não há valor escrito. */
+/** Preços: tudo vem do catálogo recebido; aqui não há valor escrito. */
 export function Planos({ tiers }: { tiers: Tier[] }) {
-  const faixas = montarFaixas(tiers), destaque = tiers.find((t) => t.highlighted)?.maxGuests ?? OFFER_FALLBACK.maxGuests;
+  const faixas = montarFaixas(tiers), destaque = tiers.find((t) => t.highlighted)?.maxGuests ?? 50;
   return (
     <section id="precos" className="nv nv-sec nv-preco" aria-labelledby="nv-precos">
       <div className="nv-larg">

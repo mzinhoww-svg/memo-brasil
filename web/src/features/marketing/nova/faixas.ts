@@ -1,4 +1,3 @@
-import { OFFER_FALLBACK, OFFER_MINUTES } from "@/features/funnel/offer-terms";
 import { salesContactHref } from "@/lib/contact";
 import type { Tier } from "../pricing";
 
@@ -14,22 +13,13 @@ export interface Faixa {
   externo?: boolean;
 }
 
-export const OFERTA_PRECO = `R$ ${(OFFER_FALLBACK.priceCents / 100).toFixed(2).replace(".", ",")}`;
-/** A página da oferta cria o prazo ao abrir (30 minutos de verdade, conferidos no servidor); a origem marca que veio da home. */
-export const OFERTA_HREF = "/oferta?utm_source=site&utm_medium=home&utm_campaign=oferta50";
-
-/** Linhas da calculadora: o catálogo público, a oferta de entrada no lugar dela e, acima do maior plano, o contato de vendas. */
+/** Linhas da calculadora: o catálogo público e, acima do maior plano, o contato de vendas. */
 export function montarFaixas(tiers: Tier[]): Faixa[] {
   const linhas: Faixa[] = tiers.map((t) => ({
     id: t.code, ate: t.maxGuests, rotulo: t.label, preco: t.price, texto: t.note,
     acao: t.priceCents > 0 ? `Escolher ${t.label.toLowerCase()}` : "Criar evento grátis",
     href: t.priceCents > 0 ? `/criar?plano=${encodeURIComponent(t.code)}` : "/criar",
   }));
-  if (!linhas.some((l) => l.ate === OFFER_FALLBACK.maxGuests)) linhas.push({
-    id: OFFER_FALLBACK.planCode, ate: OFFER_FALLBACK.maxGuests, rotulo: `Até ${OFFER_FALLBACK.maxGuests} convidados`, preco: OFERTA_PRECO,
-    texto: `Oferta de entrada, no Pix. Vale ${OFFER_MINUTES} minutos a partir do momento em que você abre. São ${OFFER_FALLBACK.maxShots} poses por convidado.`,
-    acao: `Ver a oferta de ${OFERTA_PRECO}`, href: OFERTA_HREF,
-  });
   linhas.sort((a, b) => (a.ate ?? Infinity) - (b.ate ?? Infinity));
   const maior = linhas.at(-1)?.ate;
   if (maior) linhas.push({ id: "sob-medida", ate: null, rotulo: `Mais de ${maior}`, preco: "Sob medida", texto: "Conte como é a festa e a gente responde com o preço no WhatsApp.", acao: "Falar no WhatsApp", href: salesContactHref(), externo: true });

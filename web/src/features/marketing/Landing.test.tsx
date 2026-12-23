@@ -25,14 +25,15 @@ describe("Landing (seções de texto da home para o Google)", () => {
     expect(within(precos).getByRole("link", { name: /Falar no WhatsApp/ })).toHaveAttribute("href", salesContactHref());
     // os links das outras faixas já estão no HTML, para quem lê a página sem JavaScript
     const hrefs = [...precos.querySelectorAll("a[data-cta]")].map((a) => a.getAttribute("href"));
-    for (const h of ["/criar", "/criar?plano=ate150", "/criar?plano=ate300"]) expect(hrefs).toContain(h);
+    for (const h of ["/criar", "/criar?plano=ate50", "/criar?plano=ate150", "/criar?plano=ate300"]) expect(hrefs).toContain(h);
   });
-  it("oferta de entrada: preço que vale no banco, prazo dito com clareza e link para a página da oferta", () => {
+  it("até 50 convidados é um plano como os outros: R$ 9,90, sem prazo", () => {
     render(<Landing tiers={PRICING_FALLBACK} />);
     fireEvent.click(screen.getByTestId("faixa-ate50"));
-    const oferta = screen.getByTestId("cartao-ate50");
-    expect(within(oferta).getByText(/Vale 30 minutos a partir do momento em que você abre/)).toBeInTheDocument();
-    expect(within(oferta).getByRole("link", { name: "Ver a oferta de R$ 9,90" })).toHaveAttribute("href", "/oferta?utm_source=site&utm_medium=home&utm_campaign=oferta50");
+    const cartao = screen.getByTestId("cartao-ate50");
+    expect(cartao).toHaveTextContent("R$ 9,90");
+    expect(cartao.textContent).not.toMatch(/minutos|oferta/i);
+    expect(within(cartao).getByRole("link", { name: "Escolher até 50 convidados" })).toHaveAttribute("href", "/criar?plano=ate50");
   });
   it("escolher a câmera troca a imagem e o link do assistente; o nome digitado aparece na placa", () => {
     render(<Landing tiers={PRICING_FALLBACK} />);
@@ -69,6 +70,6 @@ describe("Landing (seções de texto da home para o Google)", () => {
     expect(product.image).toMatch(/^https:.*\/og\/revela-turma\.jpg$/);
     const org = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "Organization"), site = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "WebSite");
     expect(site).toMatchObject({ name: "Revela", publisher: { "@id": org["@id"] } });
-    expect(product.offers.map((o: { price: string; priceCurrency: string }) => [o.price, o.priceCurrency])).toEqual([["29.90", "BRL"], ["53.90", "BRL"]]);
+    expect(product.offers.map((o: { price: string; priceCurrency: string }) => [o.price, o.priceCurrency])).toEqual([["9.90", "BRL"], ["29.90", "BRL"], ["53.90", "BRL"]]);
   });
 });

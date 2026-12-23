@@ -1,7 +1,7 @@
 /**
  * Faixas de preço da página pública (home e /precos). Na home, o servidor lê o catálogo (`list_public_plans`) e revalida a cada
  * hora; qualquer falha, ou um catálogo sem plano pago, cai no fallback fixo, para que o Google nunca indexe a página sem preço.
- * O fallback espelha a migration 20261120000100_plans_faixas_convidados.sql.
+ * O fallback espelha as migrations 20261218000200_precos_novos.sql e 20261223000100_ate50_plano_normal.sql.
  */
 import type { PublicPlan } from "@/features/billing/types";
 import { supabaseConfig } from "@/lib/supabase/env";
@@ -10,6 +10,7 @@ export type Tier = { code: string; label: string; price: string; priceCents: num
 
 const NOTES: Record<string, string> = {
   gratis: "Para testar ou para um encontro pequeno. 10 poses por convidado.",
+  ate50: "Para aniversário, chá e casamento íntimo. 36 poses por convidado.",
   ate150: "O tamanho da maioria dos casamentos. Menos de 20 centavos por convidado.",
   ate300: "Para festas grandes, com pista cheia até o fim.",
 };
@@ -30,6 +31,7 @@ export function tiersFromPlans(plans: PublicPlan[]): Tier[] {
 
 export const PRICING_FALLBACK: Tier[] = tiersFromPlans([
   { code: "gratis", name: "Grátis", maxGuests: 10, maxShots: 10, priceCents: 0, isFree: true, features: [] },
+  { code: "ate50", name: "Até 50 convidados", maxGuests: 50, maxShots: 36, priceCents: 990, isFree: false, features: [] },
   { code: "ate150", name: "Até 150 convidados", maxGuests: 150, maxShots: 36, priceCents: 2990, isFree: false, features: [], highlighted: true },
   { code: "ate300", name: "Até 300 convidados", maxGuests: 300, maxShots: 36, priceCents: 5390, isFree: false, features: [] },
 ]);
