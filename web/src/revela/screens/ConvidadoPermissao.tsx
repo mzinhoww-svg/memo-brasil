@@ -13,6 +13,8 @@ export interface ConvidadoPermissaoProps extends Omit<CameraFrameProps, "overlay
   help?: { browser: string; steps: string[] };
   /** Aberto dentro do Instagram/WhatsApp: mostra como abrir no navegador. */
   embedded?: boolean;
+  /** Evento sem revelação: as fotos entram na Festa na hora. */
+  naHora?: boolean;
   onLater?: () => void;
   onAllow?: () => void;
   onGallery?: () => void;
@@ -27,12 +29,14 @@ const TITLE: Record<PermissaoEstado, string> = {
   interrompida: "A câmera não iniciou desta vez",
 };
 
-export function ConvidadoPermissao({ estado = "pedir", left = 27, help, embedded, onLater, onAllow, onGallery, onDeviceCamera, ...frame }: ConvidadoPermissaoProps = {}) {
+export function ConvidadoPermissao({ estado = "pedir", left = 27, help, embedded, naHora, onLater, onAllow, onGallery, onDeviceCamera, ...frame }: ConvidadoPermissaoProps = {}) {
   const panel = useRef<HTMLDivElement>(null);
   const open = useOpen();
   useEffect(() => { panel.current?.focus({ preventScroll: true }); }, [estado]);
   const pedir = estado === "pedir";
-  const body: ReactNode = pedir
+  const body: ReactNode = pedir && naHora
+    ? `${left === null ? "Fotografe à vontade." : left === 1 ? "Você tem 1 pose." : `Você tem ${left} poses.`} Cada foto aparece na Festa na hora, para todo mundo.`
+    : pedir
     ? (left === null ? "As poses que o anfitrião liberou ficam guardadas até a revelação. Ninguém vê antes, nem você." : left === 1 ? "A pose que o anfitrião liberou fica guardada até a revelação. Ninguém vê antes, nem você." : `As ${left} poses que o anfitrião liberou ficam guardadas até a revelação. Ninguém vê antes, nem você.`)
     : estado === "negada"
       ? "Escolha fotos que você tirou hoje na festa. Elas contam nas suas poses como as da câmera."

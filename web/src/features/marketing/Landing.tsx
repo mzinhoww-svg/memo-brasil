@@ -5,7 +5,7 @@ import { Duvidas } from "./nova/Duvidas";
 import { Festa } from "./nova/Festa";
 import { Fim } from "./nova/Fim";
 import { Planos } from "./nova/Planos";
-import { Turma } from "./nova/Turma";
+import { TurmaComNome } from "./nova/TurmaComNome";
 import type { Tier } from "./pricing";
 
 /** Dados estruturados (Google): organização, produto com as faixas pagas em reais e as dúvidas frequentes. */
@@ -35,7 +35,7 @@ function jsonLd(tiers: Tier[]) {
 export function Landing({ tiers }: { tiers: Tier[] }) {
   return (
     <>
-      <Turma />
+      <TurmaComNome />
       <Festa />
       <Planos tiers={tiers} />
       <Duvidas />

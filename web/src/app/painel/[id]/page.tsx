@@ -5,7 +5,7 @@ import { UpgradeBanner, limitState } from "@/features/billing/UpgradeBanner";
 import { WelcomeOffer } from "@/features/billing/WelcomeOffer";
 import { FunnelOfferBanner } from "@/features/funnel/FunnelOfferBanner";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { endAt, eventStatus } from "@/domain/event";
 import { computeRevealStatus, faseDe } from "@/domain/reveal";
@@ -16,6 +16,7 @@ import { useModerationComments } from "@/features/admin/comments";
 import { weekdayTime } from "@/features/admin/panel-format";
 import { usePlanInfo } from "@/features/admin/PlanInfo";
 import { capacityState } from "@/features/billing/capacity";
+import { usePhotoUrls } from "@/features/app/hooks";
 import { useApp } from "@/features/app/provider";
 import { blocoPrincipal, type EtapaPainel } from "@/features/admin/bloco-principal";
 import { plural } from "@/lib/plural";
@@ -50,6 +51,9 @@ export default function VisaoGeral() {
   const shotsBy = new Map<string, number>();
   for (const p of live) if (p.authorId && p.authorId !== event.hostId) shotsBy.set(p.authorId, (shotsBy.get(p.authorId) ?? 0) + 1);
   const posesFull = event.shotsPerPerson !== null && [...shotsBy.values()].some((n) => n >= (event.shotsPerPerson as number));
+
+  const recentes = useMemo(() => photos.filter((p) => p.status === "visivel").sort((a, b) => b.createdAt - a.createdAt).slice(0, 8), [photos]);
+  const urls = usePhotoUrls(recentes, "thumb");
 
   const extra = <>
     <FunnelOfferBanner eventId={event.id} />
@@ -86,11 +90,12 @@ export default function VisaoGeral() {
       name={event.title} fase={fase} marcos={marcos} semRevelacao={!event.revealEnabled} cor={cor} hero={hero}
       facts={{ guests: nf(guests), guestsOf: event.capacity === null ? "sem limite" : `de ${nf(event.capacity)}`, reports }}
       proximo={proximo}
+      recentes={recentes.map((p) => ({ id: p.id, src: cor === "revelada" ? urls[p.id] : undefined }))}
       links={{
         convites: { sub: `${nf(links)} ${plural(links, "link", "links")}`, href: `${base}/convites` },
         programacao: { sub: `${nf(moments)} ${plural(moments, "momento", "momentos")}`, href: `${base}/momentos` },
         aparencia: { sub: CATEGORY_LABEL[event.category], href: `${base}/aparencia` },
-        convidados: { sub: guests ? `${nf(guests)} ${plural(guests, "entrou", "entraram")}` : "ninguém ainda", href: `${base}/convidados` },
+        convidados: { sub: guests ? `${nf(guests)}${event.capacity === null ? "" : ` de ${nf(event.capacity)}`} ${plural(guests, "entrou", "entraram")}` : "ninguém ainda", href: `${base}/convidados` },
         avisos: { sub: notice ? "1 ativo" : "nenhum", href: `${base}/aviso` },
         moderacao: { sub: reports ? `${nf(reports)} ${plural(reports, "denúncia", "denúncias")}` : "nada a revisar", href: `${base}/moderacao` },
         conteudo: { sub: `${nf(live.length)} ${plural(live.length, "foto", "fotos")}`, href: `${base}/conteudo` },

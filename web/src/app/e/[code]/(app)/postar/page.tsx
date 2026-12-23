@@ -597,7 +597,7 @@ function PostarSession() {
   const fila = queueStatus(queue.entries);
   if (phase === "permissao") {
     return (
-      <ConvidadoPermissao {...frame} estado="pedir" onLater={() => setPhase("negada")} onAllow={allowCamera}>
+      <ConvidadoPermissao {...frame} estado="pedir" naHora={!event.revealEnabled} onLater={() => setPhase("negada")} onAllow={allowCamera}>
         {counter}
         {inputs}
       </ConvidadoPermissao>

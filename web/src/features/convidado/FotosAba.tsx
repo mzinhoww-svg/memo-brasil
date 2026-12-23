@@ -85,7 +85,7 @@ export function FotosAba({ initial }: { initial?: CvFotosSeg }) {
   const render = (face: { state: FaceState; ids: string[] } | null) => {
     return (
       <CvFotos
-        tabs={tabs} revealLine={revealShort(event, isRevealed(event, now))} revealed={revealed}
+        tabs={tabs} revealLine={revealShort(event, isRevealed(event, now))} revealed={revealed} guardada={!isRevealed(event, now)}
         used={used} total={event.shotsPerPerson} takenAt={takenAt} mine={revealed ? mine.map(toCv) : []}
         face={face ? { state: face.state, photos: facePhotos.map(toCv), onSetup: () => router.push(`/e/${event.code}/minhas-fotos`) } : null}
         onOpen={shared.open} onRoll={roll.open} canShoot={canShoot} initial={initial}

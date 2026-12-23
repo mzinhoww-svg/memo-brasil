@@ -14,6 +14,8 @@ export interface CvFotosProps {
   /** P2 */
   revealLine: string;
   revealed: boolean;
+  /** o anfitrião vê antes da hora: a etiqueta continua "No filme" */
+  guardada?: boolean;
   /** poses usadas e total (null = sem limite) */
   used: number;
   total: number | null;
@@ -37,7 +39,7 @@ export function CvFotos(p: CvFotosProps) {
   const left = p.total === null ? null : Math.max(0, p.total - p.used);
   const sub = p.total === null ? `${p.used} ${p.used === 1 ? "pose tirada" : "poses tiradas"}` : `${p.used} de ${p.total} poses · ${left === 1 ? "sobra 1" : `sobram ${left}`}`;
   return (
-    <CvScreen title="Fotos." sub={<><FaseTag fase={p.revealed ? "revelada" : "guardada"} /> <b>{p.revealLine}</b><br /><span className="cv-num">{sub}</span></>} tabs={p.tabs} id="cv-fotos-titulo">
+    <CvScreen title="Fotos." sub={<><FaseTag fase={p.revealed && !p.guardada ? "revelada" : "guardada"} /> <b>{p.revealLine}</b><br /><span className="cv-num">{sub}</span></>} tabs={p.tabs} id="cv-fotos-titulo">
       {p.face && (
         <CvSegmented<CvFotosSeg> label="Quais fotos" value={seg} onChange={setSeg} items={[{ id: "tirei", label: "Que eu tirei" }, { id: "apareco", label: "Em que apareço" }]} />
       )}

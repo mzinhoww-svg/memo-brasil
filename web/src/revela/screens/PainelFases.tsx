@@ -34,6 +34,8 @@ export interface PainelFasesProps {
   proximo: { titulo: string; texto: string; acao: string; href: string; icone?: IconName; tom?: "alerta" };
   links: Record<Atalho, { sub: string; href: string }>;
   settingsHref: string;
+  /** PROPOSTA: últimas fotos. Sem `src`, o quadro fica guardado (azul com cadeado): o anfitrião só vê antes da hora se quiser. */
+  recentes?: { id: string; src?: string }[];
   onBack?: () => void;
   extra?: ReactNode;
 }
@@ -88,7 +90,7 @@ function Linha({ href, icone, nome, sub }: { href: string; icone: ReactNode; nom
   );
 }
 
-export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelacao || fase === "revelado" ? "revelada" : "guardada", hero, facts, proximo, links, settingsHref, onBack, extra }: PainelFasesProps) {
+export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelacao || fase === "revelado" ? "revelada" : "guardada", hero, facts, proximo, links, settingsHref, recentes = [], onBack, extra }: PainelFasesProps) {
   const at = semRevelacao && fase === "revelado" ? 2 : ORDEM.indexOf(fase);
   const nomes = semRevelacao ? ["Preparar", "Festa", "Depois", ""] : ["Preparar", "Festa", "Filme", "Revelado"];
   const fases = ORDEM.slice(0, semRevelacao ? 3 : 4);
@@ -117,18 +119,25 @@ export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelac
         <section className="pr-hero" data-fase={cor} aria-label={hero.k}>
           <span className="pr-hero-k"><FaseIcone fase={cor} />{hero.k}</span>
           <Numero n={hero.n} />
-          <small>{hero.note}</small>
+          <small>{hero.note}<span className="dz-so-largo">{`, ${facts.guests} ${facts.guestsOf} convidados`}</span></small>
           <PhaseRail fases={nomes.slice(0, fases.length)} marcos={marcos} atual={at} />
         </section>
 
-        <NextStep {...proximo} />
+        <div className="dz-passo"><NextStep {...proximo} /></div>
+
+        {recentes.length > 0 && (
+          <section className="pr-tira" aria-labelledby="pr-tira-h">
+            <div className="pr-tira__h"><h2 id="pr-tira-h" className="rv-group-h">{cor === "guardada" ? "No filme" : "Últimas fotos"}</h2><Link href={links.conteudo.href}>Ver todas</Link></div>
+            <Link href={links.conteudo.href} className="pr-tira__filme" aria-hidden="true" tabIndex={-1}>
+              {recentes.map((r) => <span key={r.id} data-fase={cor}>{r.src
+                // eslint-disable-next-line @next/next/no-img-element -- blob local ou URL assinada
+                ? <img src={r.src} alt="" /> : <FaseIcone fase="guardada" />}</span>)}
+            </Link>
+          </section>
+        )}
 
         {extra && <div className="stack dz-extra">{extra}</div>}
 
-        <dl className="pr-facts">
-          <div className="pr-fact"><dt>Convidados</dt><dd><b>{facts.guests}</b><small>{facts.guestsOf}</small></dd></div>
-          <div className={`pr-fact${facts.reports > 0 ? " pr-fact--alerta" : ""}`}><dt>Denúncias</dt><dd><b>{facts.reports}</b><small>{facts.reports > 0 ? "para revisar" : "nada a revisar"}</small></dd></div>
-        </dl>
         </div>
         <div className="dz-side">
         {grupos.map((g, gi) => (
