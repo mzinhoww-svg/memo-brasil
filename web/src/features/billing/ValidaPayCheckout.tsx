@@ -9,6 +9,9 @@ import { Pagamento3ds } from "@/revela/screens/Pagamento3ds";
 import { PagamentoProcessando } from "@/revela/screens/PagamentoProcessando";
 import { PagamentoAprovado } from "@/revela/screens/PagamentoAprovado";
 import { PagamentoFalhou } from "@/revela/screens/PagamentoFalhou";
+import { PopupOferta } from "./PopupOferta";
+import { fotosDoEvento, textosDoPopup } from "./upsell-copy";
+import { useUpsell } from "./useUpsell";
 import { listPosePacks, listPublicPlans } from "./api";
 import { lookupPlans } from "./pose-packs";
 import type { PublicPlan } from "./types";
@@ -22,11 +25,34 @@ import { wrapOf } from "@/domain/options";
 
 const SLOW_AFTER_MS = Math.min(8_000, LOAD_TIMEOUT_MS);
 
-/** Native checkout. The Edge Function and database authorize payment operations. */
-export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa", wrap = "festa", backHref = `/painel/${eventId}/plano` }: { eventId: string; planCode: string; eventTitle?: string; wrap?: string; /** Para onde vai quem desiste do pagamento. */ backHref?: string }) {
+/** O único plano que ganha a oferta de um maior antes de pagar. */
+const UPSELL_FROM = "ate50";
+
+export interface ValidaPayCheckoutProps {
+  eventId: string;
+  planCode: string;
+  eventTitle?: string;
+  wrap?: string;
+  /** Para onde vai quem desiste do pagamento. */
+  backHref?: string;
+  /** Abre este pagamento com outro plano. Sem ela, o popup de oferta não existe. */
+  onSwitchPlan?: (planCode: string) => void;
+  /** Fuso do evento, para o prazo do popup. */
+  timezone?: string;
+  category?: string;
+}
+
+/** Native checkout. The Edge Function and database authorize payment operations. Cada plano começa do zero: nada (valor, erro, chave de idempotência) passa de um para o outro. */
+export function ValidaPayCheckout(props: ValidaPayCheckoutProps) {
+  return <PlanCheckout key={`${props.eventId}:${props.planCode}`} {...props} />;
+}
+
+function PlanCheckout({ eventId, planCode, eventTitle = "sua festa", wrap = "festa", backHref = `/painel/${eventId}/plano`, onSwitchPlan, timezone = "America/Cuiaba", category = "festa" }: ValidaPayCheckoutProps) {
   const [config, setConfig] = useState<SandboxConfig | null>(null);
   const [amount, setAmount] = useState<number | null>(null);
   const [order, setOrder] = useState<SandboxReceipt | null>(null);
+  /** O evento já tinha pedido ao abrir, mesmo vencido, recusado ou de outro plano: não é a hora de oferecer outro. */
+  const [hadOrder, setHadOrder] = useState(false);
   const [method, setMethod] = useState<"pix" | "card">("pix");
   const [email, setEmail] = useState("");
   const [accountName, setAccountName] = useState("");
@@ -49,6 +75,7 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
   const refundRequest = useRef<string | null>(null);
   const submitting = useRef(false);
   const key = useRef<string | null>(null);
+  const upsell = useUpsell(eventId, "antes_de_pagar", planCode === UPSELL_FROM && !!onSwitchPlan && !loading && !loadFailed && config?.enabled === true && order === null && !hadOrder && amount !== null && step === "resumo" && !busy);
 
   const fail = useCallback((cause: unknown, fallback: string) => {
     if (cause instanceof ValidaPayEnvironmentConflictError) { setConfig(null); setError(cause.message); }
@@ -70,7 +97,7 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
         if (stopped) return;
         if (previous) validateReceiptEnvironment(previous, cfg.environment);
         const restore = previous && (previous.planCode === planCode || ["pendente", "criado"].includes(previous.status)) ? previous : null;
-        setOrder(restore); setEmail(visibleEmail(user.data.user?.email) ?? "");
+        setHadOrder(previous !== null); setOrder(restore); setEmail(visibleEmail(user.data.user?.email) ?? "");
         const meta = user.data.user?.user_metadata as { full_name?: string; name?: string } | undefined;
         setAccountName(String(meta?.full_name ?? meta?.name ?? visibleEmail(user.data.user?.email)?.split("@")[0] ?? "").trim());
         setMethod(restore?.paymentMethod === "card" ? "card" : "pix");
@@ -350,6 +377,8 @@ export function ValidaPayCheckout({ eventId, planCode, eventTitle = "sua festa",
         method={method} cardEnabled={cardEnabled} askDocument document={doc} busy={busy} error={error ?? (order ? "O pagamento anterior não foi concluído. Você pode tentar novamente." : undefined)}
         onMethod={(m) => { setMethod(m); setError(null); }} onDocument={setDoc} onBack={back}
         onPay={() => { if (method === "card") setStep("cartao"); else void submit(); }} />
+      {upsell.offer && <PopupOferta textos={textosDoPopup(upsell.offer, timezone)} fotos={fotosDoEvento(wrap, category)} busy={upsell.busy} error={upsell.error}
+        onStay={upsell.stay} onAccept={() => upsell.go("aceitou", () => onSwitchPlan?.(upsell.offer!.to.code))} />}
     </>
   );
 }

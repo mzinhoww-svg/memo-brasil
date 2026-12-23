@@ -11,7 +11,7 @@ import { EDIT, FLAG, SETTING_KEY, fieldError, jsonOf, rawOf, type ConfigOverview
 type Sheet = { kind: "edit"; key: ConfigEditKey } | { kind: "flag"; key: ConfigFlagKey; next: boolean } | null;
 
 /** M31 no app: a tela do desenho com os valores reais. Cada alteração abre a folha (valor antigo, novo e motivo) e grava pela RPC, que audita. */
-export function ConfigPanel({ overview, view }: { overview: ConfigOverview; view: Pick<MasterConfigRevisadaViewProps, "env" | "flags" | "values" | "webhook"> }) {
+export function ConfigPanel({ overview, view }: { overview: ConfigOverview; view: Pick<MasterConfigRevisadaViewProps, "env" | "flags" | "values" | "webhook" | "popup"> }) {
   const router = useRouter();
   const [sheet, setSheet] = useState<Sheet>(null);
   const [value, setValue] = useState("");

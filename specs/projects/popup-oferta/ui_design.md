@@ -49,7 +49,7 @@ Referência visual: https://claude.ai/artifact/5wLVC2NffxzMwBgd3BT2Qb. Regras de
 
 ```
 Popup de oferta                                          ( o)
-Chave popup_oferta. Mostra "Espera aí!" a quem escolheu 50.
+Chave popup_oferta. Mostra "Espera aí!" a quem escolheu 50 e a quem encheu o grátis.
 Apareceu 12 vezes em 30 dias. 4 quiseram 150. 3 pagaram 150, 6 pagaram algum plano.
 ```
 

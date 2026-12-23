@@ -45,6 +45,8 @@ export async function abrir(page: Page, tela: Tela, opcoes: { largura?: number; 
   await page.emulateMedia({ colorScheme: tema === "claro" ? "light" : "dark", reducedMotion: "reduce" });
   const r = await page.goto(new URL(tela.rota, test.info().project.use.baseURL).href, { waitUntil: "load" });
   if (r?.status() !== 200) throw new Error(`${tela.rota} respondeu ${r?.status()}`);
+  // a folha vem do servidor fechada e transparente: só abre depois que o React assume a página
+  await page.waitForFunction(() => !document.querySelector('.rv-backdrop[data-open="false"], .rv-sheet-motion[data-open="false"]'));
   await soltarMoldura(page, tela.id);
   await assentar(page);
 }
