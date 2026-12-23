@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { useOpen } from "@/lib/motion/use-motion";
+import { cx } from "./cx";
 
 /** Toques que começam aqui nunca arrastam a folha (campos, controles deslizantes). */
 const DRAG_BLOCK = 'input, textarea, select, [role="slider"], [contenteditable="true"]';
@@ -88,8 +89,9 @@ function onPop() {
 /**
  * Folha modal: foco entra ao abrir e volta ao fechar; Esc, toque fora e arrastar para baixo fecham; Tab fica dentro; rola por dentro,
  * trava a rolagem do fundo e acompanha o teclado virtual. `footer` fica fixo embaixo (ações sempre à vista).
+ * `topo` vem antes do título e `className` vai no painel: servem à folha com cabeçalho próprio.
  */
-export function Sheet({ title, onClose, children, footer, history = false }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; history?: boolean }) {
+export function Sheet({ title, onClose, children, footer, history = false, topo, className }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; history?: boolean; topo?: ReactNode; className?: string }) {
   const id = useId();
   const open = useOpen();
   const backdrop = useRef<HTMLDivElement>(null);
@@ -214,8 +216,9 @@ export function Sheet({ title, onClose, children, footer, history = false }: { t
   });
   return (
     <div ref={backdrop} className="app-dialog rv-backdrop" data-open={open} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={ref} className="app-dialog-panel rv-sheet-motion" data-open={open} data-footer={footer ? "" : undefined} role="dialog" aria-modal="true" aria-labelledby={id} tabIndex={-1}>
+      <div ref={ref} className={cx("app-dialog-panel rv-sheet-motion", className)} data-open={open} data-footer={footer ? "" : undefined} role="dialog" aria-modal="true" aria-labelledby={id} tabIndex={-1}>
         <div className="app-sheet-handle" aria-hidden="true" />
+        {topo}
         <h2 id={id} className="titulo-card app-h1">{title}</h2>
         {children}
         {footer && <div className="app-dialog-foot">{footer}</div>}

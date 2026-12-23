@@ -85,7 +85,7 @@ RLS ligada, sem policy, sem acesso para `anon` e `authenticated`. Só as funçõ
 
 ## Popup do painel (fase 4)
 
-- `upsell_open` ganha o ramo `limite`: origem do direito `gratis`, convidados (sem o anfitrião) maior ou igual a `max_guests`, evento não encerrado, sem pedido `criado` ou `pendente`. `from` é o de 50 e `to` é o de 150. Não chama `claim_welcome_offer`: a oferta de limite já é criada por `upgrade_offer_check`.
+- `upsell_open` ganha o ramo `limite`: origem do direito `gratis`, convidados (sem o anfitrião) maior ou igual a `max_guests`, evento não encerrado, sem pedido `criado` ou `pendente`. `from` é o de 50 e `to` é o de 150, e a resposta traz também `current: { maxGuests, maxShots }`, do plano grátis. Não chama `claim_welcome_offer`: a oferta de limite já é criada por `upgrade_offer_check`.
 - O ramo `limite` entra na mesma migração da fase 2, para o Mazinho confirmar uma vez só no Supabase. A mesma chave `popup_oferta` liga os dois.
 - Monta em `app/painel/[id]/page.tsx`, com `limitState(...) === "cheio"` e convidados no limite. Os botões são links para o checkout de cada plano. Quem sai do painel pelo botão de 50 não vê o popup de pagamento em seguida: em `upsell_open`, uma linha `limite` do mesmo evento também bloqueia `antes_de_pagar`.
 

@@ -23,6 +23,7 @@ import { PagamentoProcessando } from "./PagamentoProcessando";
 import { PagamentoAprovado } from "./PagamentoAprovado";
 import { PagamentoFalhou } from "./PagamentoFalhou";
 import { PagamentoTrocarPlano } from "./PagamentoTrocarPlano";
+import { PopupOferta } from "./PopupOferta";
 import { AnfitriaoInicio } from "./AnfitriaoInicio";
 import { AnfitriaoAjustes } from "./AnfitriaoAjustes";
 import { AnfitriaoConvidados } from "./AnfitriaoConvidados";
@@ -207,6 +208,7 @@ export const COMPONENTS: Record<string, () => import("react").JSX.Element> = {
   "Pagamento-aprovado": PagamentoAprovado,
   "Pagamento-falhou": PagamentoFalhou,
   "Pagamento-trocar-plano": PagamentoTrocarPlano,
+  "Popup-oferta": PopupOferta,
   "Anfitriao-inicio": AnfitriaoInicio,
   "Anfitriao-ajustes": AnfitriaoAjustes,
   "Anfitriao-convidados": AnfitriaoConvidados,

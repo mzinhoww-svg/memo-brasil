@@ -194,6 +194,14 @@ export const SCREENS: ScreenMeta[] = [
   "master": false
  },
  {
+  "id": "14i",
+  "title": "Popup de oferta",
+  "webp": "",
+  "html": "Popup-oferta",
+  "name": "PopupOferta",
+  "master": false
+ },
+ {
   "id": "16",
   "title": "Câmeras (anfitrião)",
   "webp": "telas/05-anfitriao/16-cameras-anfitriao.webp",

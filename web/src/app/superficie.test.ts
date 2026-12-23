@@ -44,7 +44,7 @@ describe("superfície", () => {
   });
 
   it("as telas de /dev/revela usam a superfície da matriz dos testes visuais", () => {
-    const daMatriz = TELAS.filter((t) => t.rota.startsWith("/dev/revela/")).map((t) => [t.id, t.superficie === "sistema" ? null : t.superficie]);
+    const daMatriz = TELAS.filter((t) => t.rota.startsWith("/dev/revela/") && !t.rota.includes("?")).map((t) => [t.id, t.superficie === "sistema" ? null : t.superficie]);
     expect(SCREENS.filter((s) => !s.master).map((s) => [s.html, superficieDaTela(s.html)])).toEqual(daMatriz);
     expect(SCREENS.filter((s) => s.master && superficieDaTela(s.html))).toEqual([]);
   });

@@ -14,7 +14,7 @@ const BASE = process.env.BASE ?? "http://localhost:3190";
 const reg = readFileSync(join(root, "web/src/revela/registry.ts"), "utf8");
 const SCREENS = JSON.parse(reg.slice(reg.indexOf("= [") + 2, reg.lastIndexOf("];") + 1));
 const ids = process.argv.slice(2);
-const list = SCREENS.filter((s) => !ids.length || ids.includes(s.id));
+const list = SCREENS.filter((s) => s.webp && (!ids.length || ids.includes(s.id)));
 const OUT = join(root, "docs/evidence/revela-fiel");
 mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM ?? "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });

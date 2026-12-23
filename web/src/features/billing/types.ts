@@ -80,6 +80,20 @@ export type UpgradeOffer = {
   amountCents?: number;
 };
 
+/** O popup de oferta, como `upsell_open` devolve. Todos os números são do banco; `listCents` e `expiresAt` só vêm com desconto. */
+export type UpsellOffer = {
+  from: { code: string; amountCents: number; maxGuests: number; maxShots: number | null };
+  to: { code: string; amountCents: number; listCents?: number; maxGuests: number; maxShots: number | null };
+  /** Quanto custa passar de `from` para `to` depois de pagar `from`. */
+  laterCents: number;
+  /** O desconto é o presente de boas-vindas. */
+  gift?: boolean;
+  expiresAt?: string;
+} & (
+  | { kind: "antes_de_pagar" }
+  | { kind: "limite"; /** O plano grátis que encheu. */ current: { maxGuests: number; maxShots: number | null } }
+);
+
 export type PaymentsEnv = "desligado" | "sandbox" | "production";
 
 export type PublicSettings = {
