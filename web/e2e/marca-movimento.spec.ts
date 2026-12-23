@@ -57,21 +57,24 @@ test.describe("site no celular", () => {
     await expect(page.getByTestId("rolo")).not.toHaveAttribute("data-cena", /./);
   });
 
-  test("a câmera escolhida no site chega marcada na criação, sem sobrar imagem voando", async ({ page }) => {
+  test("a câmera e o nome escolhidos no site chegam na criação, sem sobrar imagem voando", async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { voou: string | null };
+      w.voou = null;
+      new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach((n) => { if (n instanceof HTMLImageElement && n.dataset.testid === "mascote-em-voo") w.voou = n.src; }))).observe(document, { childList: true, subtree: true });
+    });
     await page.goto("/", { waitUntil: "networkidle" });
-    const turma = page.getByTestId("turma"), usar = turma.locator(".nv-usar");
-    await turma.scrollIntoViewIfNeeded();
-    // sem o 3D pronto, a primeira "próxima" escolhe a própria câmera de abertura: a segunda sempre troca
-    const proxima = page.getByRole("button", { name: "Próxima câmera" });
-    await proxima.click();
-    await expect(usar).toHaveAttribute("data-on", "1");
-    const antes = await usar.getAttribute("href");
-    await proxima.click();
-    await expect(usar).not.toHaveAttribute("href", antes!);
+    const turma = page.getByTestId("turma"), usar = turma.getByRole("link", { name: "Usar esta câmera" });
+    await turma.getByRole("button", { name: "Noite" }).click();
+    await turma.getByRole("textbox", { name: "Nome da festa" }).fill("Bia faz 30");
     await usar.click();
-    await page.waitForURL(/\/criar/);
+    await page.waitForURL(/\/criar\?embalagem=noite$/);
+    expect(await page.evaluate(() => (window as unknown as { voou: string | null }).voou)).toMatch(/landing-noite\.webp$/);
+    await expect(page.getByRole("radio", { name: "Noite" })).toBeChecked();
     await expect(page.getByTestId("mascote-em-voo")).toHaveCount(0, { timeout: 10_000 });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.getByRole("button", { name: "Próximo" }).click();
+    await expect(page.getByLabel("Nome do evento")).toHaveValue("Bia faz 30");
   });
 });
 
@@ -89,6 +92,35 @@ test.describe("no app", () => {
     await page.waitForURL(new RegExp(`/painel/${id}$`));
     await expect(linha).toBeFocused();
     await expect(linha).toBeInViewport();
+  });
+
+  test("no computador a volta devolve o foco ao item do menu lateral", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const { id } = await createViaWizard(page, { title: "Ida e volta larga" });
+    await page.goto(`/painel/${id}`);
+    const item = page.getByRole("navigation", { name: "Seções do painel" }).locator(`a[href="/painel/${id}/convidados"]`);
+    await expect(page.locator(".dz-side")).toBeHidden();
+    await item.click();
+    await page.waitForURL(/\/convidados$/);
+    await page.getByRole("button", { name: /^Voltar/ }).first().click();
+    await page.waitForURL(new RegExp(`/painel/${id}$`));
+    await expect(item).toBeFocused();
+  });
+
+  test("Festa revelada: com recado de uma linha, a primeira foto já aparece na primeira tela", async ({ page }) => {
+    const { code, id } = await createViaWizard(page, { title: "Foto primeiro", reveal: "desligada" });
+    await page.goto(`/painel/${id}/aviso`);
+    await page.getByLabel("Mensagem").fill("Bolo às 21h, na varanda.");
+    await page.getByRole("button", { name: "Enviar aviso" }).click();
+    await page.waitForURL(new RegExp(`/painel/${id}$`));
+    await switchPerson(page, code, "Ana");
+    await postViaFile(page, code);
+    await page.goto(`/e/${code}/agora`);
+    await expect(page.getByText("Bolo às 21h, na varanda.")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "1 foto de 1 pessoa" })).toBeVisible();
+    const foto = (await page.locator("article.cv-post .cv-print").first().boundingBox())!;
+    expect(foto.y).toBeLessThanOrEqual(450);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
   test("as fotos da revelação são as primeiras da lista, na mesma ordem", async ({ page }) => {

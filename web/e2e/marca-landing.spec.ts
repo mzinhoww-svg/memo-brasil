@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** Landing nova: câmera de teste, turma em 3D sob demanda, botão fixo e nenhum pedido para fora do próprio domínio. */
+/** Landing nova: câmera de teste, turma com o nome da festa, botão fixo e nenhum pedido para fora do próprio domínio. */
 const H1 = "A câmera dos convidados para o seu evento.";
 const botao = (page: Page, name: string) => page.getByTestId("topo").getByRole("button", { name, exact: true });
 const pose = (page: Page, estado: string) => page.getByTestId("demo-filme").locator(`[data-pose="${estado}"]`);
@@ -85,7 +85,7 @@ test("tudo na câmera de teste funciona pelo teclado", async ({ page }) => {
   await expect(page.getByTestId("topo")).toHaveAttribute("data-fase", "revelada");
 });
 
-test("frase legal e convite no topo; nada é pedido fora do próprio domínio e o 3D só baixa perto da turma", async ({ page, baseURL }) => {
+test("frase legal e convite no topo; nada é pedido fora do próprio domínio", async ({ page, baseURL }) => {
   const pedidos: string[] = [];
   page.on("request", (r) => pedidos.push(r.url()));
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -105,17 +105,6 @@ test("frase legal e convite no topo; nada é pedido fora do próprio domínio e 
 test.describe("celular", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("o pedaço do 3D só é pedido quando a turma chega perto", async ({ page }) => {
-    const js: string[] = [];
-    page.on("request", (r) => { if (r.resourceType() === "script") js.push(r.url()); });
-    await page.goto("/", { waitUntil: "networkidle" });
-    const inicio = new Set(js);
-    const temThree = async (urls: string[]) => (await Promise.all(urls.map(async (u) => (await (await page.request.get(u)).text()).includes("WebGLRenderer")))).some(Boolean);
-    expect(await temThree([...inicio])).toBe(false);
-    await page.getByTestId("palco").scrollIntoViewIfNeeded();
-    await expect.poll(async () => temThree(js.filter((u) => !inicio.has(u))), { timeout: 20_000 }).toBe(true);
-  });
-
   test("o botão fixo aparece depois do topo e sai antes de cobrir o fim e o rodapé", async ({ page }) => {
     await page.goto("/");
     const fixo = page.getByTestId("cta-fixo");
@@ -127,52 +116,6 @@ test.describe("celular", () => {
     const ultimo = page.getByRole("contentinfo").getByRole("link").last();
     expect(await ultimo.evaluate((a) => { const r = a.getBoundingClientRect(); return a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })).toBe(true);
   });
-});
-
-test("o 3D só desenha com a turma na tela, mesmo quando ela encosta na borda de baixo", async ({ page }) => {
-  await page.addInitScript(() => {
-    const w = window as unknown as { desenhos: number }, original = WebGL2RenderingContext.prototype.clear;
-    w.desenhos = 0;
-    WebGL2RenderingContext.prototype.clear = function (m) { w.desenhos++; original.call(this, m); };
-  });
-  await page.goto("/");
-  const palco = page.getByTestId("palco"), desenhos = () => page.evaluate(() => (window as unknown as { desenhos: number }).desenhos);
-  const topo = await palco.evaluate((e) => Math.round(e.getBoundingClientRect().top + scrollY));
-  await page.setViewportSize({ width: 1280, height: topo });
-  await expect(palco).toHaveAttribute("data-3d", "true");
-  await page.waitForTimeout(500);
-  const antes = await desenhos();
-  await page.waitForTimeout(700);
-  expect(await desenhos()).toBe(antes);
-  await palco.scrollIntoViewIfNeeded();
-  await expect.poll(desenhos).toBeGreaterThan(antes);
-});
-
-test("aparelho que não aguenta o 3D volta para as imagens e continua escolhendo", async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = window.requestAnimationFrame.bind(window);
-    window.requestAnimationFrame = (f) => original((t) => f(t * 40)); // cada quadro parece levar mais de 600 ms
-  });
-  await page.goto("/");
-  const palco = page.getByTestId("palco");
-  await palco.scrollIntoViewIfNeeded();
-  // o canvas só sai dos 300 px de fábrica quando o 3D chegou a desenhar; a desistência vem poucos quadros depois.
-  // Sem placa de vídeo o primeiro quadro já leva de 1 a 3 s com a máquina livre; com a CI cheia, os 5 s de fábrica não bastam
-  await expect.poll(() => palco.locator("canvas").evaluate((c: HTMLCanvasElement) => c.width), { timeout: 30_000 }).toBeGreaterThan(300);
-  await expect(palco).not.toHaveAttribute("data-3d", "true");
-  await palco.getByRole("button", { name: "Casamento" }).click();
-  await expect(page.getByTestId("guia")).toContainText("Vestida de branco.");
-});
-
-test("a turma ocupa a mesma altura com as imagens e com o 3D", async ({ page }) => {
-  for (const width of [320, 390, 700, 701, 1024, 1280]) {
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto("/");
-    const palco = page.getByTestId("palco"), altura = () => palco.evaluate((e) => Math.round(e.getBoundingClientRect().height));
-    const comImagem = await altura();
-    await palco.evaluate((e) => e.setAttribute("data-3d", "true")); // o 3D de verdade só troca este atributo no palco
-    expect(await altura(), `${width} px`).toBe(comImagem);
-  }
 });
 
 test("folha aberta dentro do topo fica acima das seções e do botão fixo", async ({ page }) => {
@@ -189,26 +132,69 @@ test("folha aberta dentro do topo fica acima das seções e do botão fixo", asy
   expect(encobertos).toEqual([]);
 });
 
-test("sem WebGL e com movimento reduzido, a turma fica nas imagens e continua escolhendo", async ({ browser }) => {
-  for (const reducedMotion of ["no-preference", "reduce"] as const) {
-    const ctx = await browser.newContext({ reducedMotion, serviceWorkers: "block" }), page = await ctx.newPage();
-    if (reducedMotion === "no-preference") await page.addInitScript(() => {
-      const original = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, tipo: string, ...r: unknown[]) { return tipo.startsWith("webgl") ? null : (original as (...a: unknown[]) => unknown).call(this, tipo, ...r); } as typeof original;
-    });
+test("turma: trocar de câmera troca a imagem e o endereço, sem mudar a altura da seção", async ({ page }) => {
+  for (const width of [320, 390, 700, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    const palco = page.getByTestId("palco");
-    await palco.scrollIntoViewIfNeeded();
-    await palco.getByRole("button", { name: "Casamento" }).click();
-    await expect(page.getByTestId("guia")).toContainText("Vestida de branco.");
-    await expect(page.getByRole("link", { name: "Usar esta" })).toHaveAttribute("href", "/criar?embalagem=casamento");
-    await expect(palco.getByRole("button")).toHaveCount(4);
-    await expect(palco).not.toHaveAttribute("data-3d", "true");
-    await ctx.close();
+    const turma = page.getByTestId("turma"), usar = turma.getByRole("link", { name: "Usar esta câmera" }), altura = () => turma.evaluate((e) => Math.round(e.getBoundingClientRect().height));
+    const antes = await altura();
+    for (const [nome, id] of [["Festa", "festa"], ["Aniversário", "aniversario"], ["Noite", "noite"], ["Casamento", "casamento"]]) {
+      await expect(async () => { await turma.getByRole("button", { name: nome }).click(); await expect(usar).toHaveAttribute("href", `/criar?embalagem=${id}`, { timeout: 300 }); }).toPass();
+      await expect(turma.getByRole("img", { name: `Câmera ${nome}` })).toBeVisible();
+      expect(await altura(), `${nome} em ${width} px`).toBe(antes);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
 
-test("'Usar esta' abre o assistente com a embalagem escolhida", async ({ page }) => {
+test("turma: nome de 60 letras cabe na placa em até três linhas, dentro da cena", async ({ page }) => {
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const placa = page.locator(".nv-tn__placa"), nome = "Bodas de ouro da Maria Aparecida e do Francisco de Oliveira!";
+    await page.getByRole("textbox", { name: "Nome da festa" }).fill(nome);
+    await expect(placa).toHaveText(nome);
+    const m = await placa.evaluate((e) => {
+      const r = document.createRange(); r.selectNodeContents(e);
+      const c = e.parentElement!.getBoundingClientRect(), p = e.getBoundingClientRect(), estilo = getComputedStyle(e);
+      return { linhas: Math.round((e.clientHeight - parseFloat(estilo.paddingTop) - parseFloat(estilo.paddingBottom)) / parseFloat(estilo.lineHeight)), dentro: p.left >= 0 && p.right <= innerWidth && p.top >= c.top, cortado: e.scrollWidth > e.clientWidth };
+    });
+    expect(m.linhas, `${width} px`).toBeLessThanOrEqual(3);
+    expect(m, `${width} px`).toMatchObject({ dentro: true, cortado: false });
+  }
+});
+
+test("turma: pelo teclado a ordem é a da tela, câmeras, nome e botão", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const turma = page.getByTestId("turma"), alvos = [...["Festa", "Casamento", "Aniversário", "Noite"].map((name) => turma.getByRole("button", { name })), turma.getByRole("textbox"), turma.getByRole("link", { name: "Usar esta câmera" })];
+  await alvos[0].focus();
+  let anterior = 0;
+  for (const [i, alvo] of alvos.entries()) {
+    if (i) await page.keyboard.press("Tab");
+    await expect(alvo).toBeFocused();
+    const y = await alvo.evaluate((e) => e.getBoundingClientRect().top + scrollY);
+    expect(y).toBeGreaterThanOrEqual(anterior - 1);
+    anterior = y;
+  }
+});
+
+for (const [width, height] of [[390, 844], [360, 740]]) {
+  test(`topo em ${width}×${height}: "Grátis até 10" à vista, sem cobrir o botão, a mascote nem a câmera de teste`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const topo = page.getByTestId("topo"), caixa = async (l: ReturnType<Page["locator"]>) => (await l.boundingBox())!;
+    const gratis = await caixa(topo.getByText("Grátis até 10 convidados."));
+    expect(gratis.y + gratis.height).toBeLessThanOrEqual(height);
+    for (const l of [topo.locator(".nv-acoes"), topo.locator(".nv-bicho"), topo.locator(".nv-corpo")]) {
+      const o = await caixa(l);
+      const livre = gratis.y >= o.y + o.height || gratis.y + gratis.height <= o.y || gratis.x + gratis.width <= o.x || gratis.x >= o.x + o.width;
+      expect(livre, JSON.stringify([gratis, o])).toBe(true);
+    }
+  });
+}
+
+test("'Usar esta câmera' abre o assistente com a embalagem escolhida", async ({ page }) => {
   await page.goto("/criar?embalagem=noite");
   await expect(page.getByRole("radio", { name: "Noite" })).toBeChecked();
 });

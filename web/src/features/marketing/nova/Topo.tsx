@@ -71,7 +71,7 @@ export function Topo({ inviteHref = "/entrar#codigo", banner, actions, gratisAte
             </div>
             <p className="nv-sub">A câmera descartável <span>{evento.frase}</span>, no celular de cada convidado, sem app.</p>
             <div className="nv-acoes">{actions}</div>
-            {gratisAte ? <p className="nv-nota">Grátis até {gratisAte} convidados.</p> : null}
+            {gratisAte ? <p className="nv-nota nv-gratis">Grátis até {gratisAte} convidados.</p> : null}
             {!hideLegal && <p className="nv-nota">Ao continuar, você aceita os <Link href="/termos">Termos</Link> e a <Link href="/privacidade">Privacidade</Link>.</p>}
             {extra && <div className="nv-avisos">{extra}</div>}
           </div>

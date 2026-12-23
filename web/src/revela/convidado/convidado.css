@@ -370,3 +370,13 @@
 .cv-sa .rv-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; padding: 3px; border: 0; border-radius: var(--radius-md); background: var(--surface-2); box-shadow: none; }
 .cv-sa .rv-tabs .rvl-tab { min-height: 38px; margin: 0; padding: 0 var(--space-2); border: 0; border-radius: calc(var(--radius-md) - 3px); background: transparent; box-shadow: none; color: var(--ink-muted); font: 600 0.875rem/1.2 var(--font-sans); }
 .cv-sa .rv-tabs .rvl-tab[aria-selected="true"] { background: var(--surface-3); color: var(--ink); box-shadow: 0 2px 6px var(--shade); }
+
+/* Festa abre na foto. Recado em uma linha, contagem no título da lista e filtro por nome. */
+.festa-recado { display: flex; align-items: center; gap: var(--space-2); margin: 0; font: 600 1rem/1.4 var(--font-sans); }
+.festa-recado svg { flex: none; width: 20px; height: 20px; }
+.cv-section.festa-fotos { margin-top: var(--space-3); }
+.festa-fotos .cv-section__h { margin-bottom: 0; }
+.festa-fotos .cv-section__h small { display: block; }
+.cv-people--nomes { gap: var(--space-2); margin-bottom: var(--space-3); }
+.cv-people--nomes .cv-person { width: auto; min-height: 44px; justify-content: center; padding: 0 16px; border-radius: var(--radius-pill); background: var(--surface-1); color: var(--ink); font: 600 0.9375rem/1 var(--font-sans); }
+.cv-people--nomes .cv-person[aria-pressed="true"] { background: var(--selecao); color: var(--sobre-selecao); }

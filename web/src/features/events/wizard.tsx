@@ -9,6 +9,7 @@ import { DEFAULT_FILM, DEFAULT_WRAP, WRAP_INFO, wrapOf, type EventCategory, type
 import { useApp } from "@/features/app/provider";
 import { CONSENT_FAILED } from "@/features/consent/ConsentCheck";
 import { currentConsent, recordConsent } from "@/lib/consent";
+import { apagarNome, lerNome } from "./nome-do-site";
 import { createEvent } from "./service";
 import { recordEventOrigin } from "@/lib/access/first-touch";
 import { REVEAL_ERROR_TEXT, resolveReveal } from "./reveal-input";
@@ -120,8 +121,10 @@ export function CreateWizard() {
 
   useEffect(() => {
     const t = setTimeout(() => {
-      const embalagem = new URLSearchParams(window.location.search).get("embalagem"); // vem de "Usar esta", na home
+      const embalagem = new URLSearchParams(window.location.search).get("embalagem"); // vem de "Usar esta câmera", na home
       if (embalagem) { setWrap(wrapOf(embalagem)); setTrazida(wrapOf(embalagem)); }
+      const nome = lerNome(); // digitado na home; a pessoa pode trocar no passo 2
+      if (nome) setTitle((atual) => atual || nome);
       const pc = readPendingCode();
       setPendingCode(pc);
       if (pc) void peekCode(pc).then((g) => {
@@ -189,6 +192,7 @@ export function CreateWizard() {
         return setErrors({ create: "Não deu para criar o evento. Confira os campos e tente de novo." });
       }
       const eventId = r.event.id;
+      apagarNome(); // o próximo evento desta aba começa sem o nome deste
       void recordEventOrigin(eventId); // de onde veio quem criou (primeiro toque); não segura a criação
       // A identidade salva é terminal: retomar a saída nunca repete a criação. Sem pagamento aqui: o plano é escolhido no painel.
       // faixa escolhida na home (/criar?plano=ate150): o evento nasce no Grátis e segue para essa faixa no painel. Lida da URL na hora

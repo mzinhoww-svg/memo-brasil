@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BackButton, PainelEmbedContext, PainelSlotsContext, type PainelSlots } from "@/revela/painel-ui";
-import { LinhaTitulo, voltarParaLista } from "@/revela/linha-titulo";
+import { LinhaTitulo, sairDaLista, voltarParaLista } from "@/revela/linha-titulo";
 import type { Fase } from "@/domain/reveal";
 import { CountBadge } from "./CountBadge";
 import { Icon, type IconName } from "./Icon";
@@ -67,7 +67,8 @@ export function PainelFrame({ title, nome, eventName, backHref, backLabel = "Vol
           <Link href="/eventos" className="pf-lado__marca" aria-label="revela: meus eventos"><Logo /></Link>
           <nav aria-label="Seções do painel">
           {tabs.map((t) => (
-            <Link key={t.href} href={t.href} className="pf-lado__item" aria-current={t.current ? "page" : undefined}>
+            <Link key={t.href} href={t.href} className="pf-lado__item" aria-current={t.current ? "page" : undefined}
+              onClick={() => { if (tabs[0].current && !t.current) sairDaLista(tabs[0].href, t.href); }}>
               <Icon name={t.icon} decorative size={22} />
               <span>{t.label}</span>
               {t.count ? <CountBadge count={t.count} /> : null}

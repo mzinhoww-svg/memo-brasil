@@ -5,22 +5,24 @@ import { UpgradeBanner, limitState } from "@/features/billing/UpgradeBanner";
 import { WelcomeOffer } from "@/features/billing/WelcomeOffer";
 import { FunnelOfferBanner } from "@/features/funnel/FunnelOfferBanner";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { endAt, eventStatus } from "@/domain/event";
 import { computeRevealStatus, faseDe } from "@/domain/reveal";
-import { moderationQueue } from "@/domain/photo";
+import { moderationQueue, type Photo } from "@/domain/photo";
 import { CATEGORY_LABEL } from "@/domain/options";
 import { useAdmin } from "@/features/admin/context";
 import { useModerationComments } from "@/features/admin/comments";
 import { weekdayTime } from "@/features/admin/panel-format";
 import { usePlanInfo } from "@/features/admin/PlanInfo";
 import { capacityState } from "@/features/billing/capacity";
+import { usePhotoUrls } from "@/features/app/hooks";
 import { useApp } from "@/features/app/provider";
 import { blocoPrincipal, type EtapaPainel } from "@/features/admin/bloco-principal";
 import { plural } from "@/lib/plural";
 import { PainelFases, type PainelFasesProps } from "@/revela/screens/PainelFases";
 
+const SEM_FOTOS: Photo[] = [];
 const nf = (n: number) => n.toLocaleString("pt-BR");
 
 /** Painel inicial (P1 da auditoria): a fase do evento, um próximo passo, o número da fase e os atalhos agrupados por fase. */
@@ -51,6 +53,12 @@ export default function VisaoGeral() {
   for (const p of live) if (p.authorId && p.authorId !== event.hostId) shotsBy.set(p.authorId, (shotsBy.get(p.authorId) ?? 0) + 1);
   const posesFull = event.shotsPerPerson !== null && [...shotsBy.values()].some((n) => n >= (event.shotsPerPerson as number));
 
+  const recentes = useMemo(() => photos.filter((p) => p.status === "visivel").sort((a, b) => b.createdAt - a.createdAt).slice(0, 8), [photos]);
+  const reveal = computeRevealStatus(event, now);
+  const cor = faseDe(reveal);
+  // antes da revelação a faixa é azul: a imagem nem é pedida
+  const urls = usePhotoUrls(cor === "revelada" ? recentes : SEM_FOTOS, "thumb");
+
   const extra = <>
     <FunnelOfferBanner eventId={event.id} />
     <UpgradeBanner eventId={event.id} isFree={info.loaded && (info.current?.isFree ?? true)} guests={guests} capacity={event.capacity}
@@ -61,12 +69,10 @@ export default function VisaoGeral() {
     <HostWhatsappOptIn />
   </>;
 
-  const reveal = computeRevealStatus(event, now);
   const ended = eventStatus(event, now) === "encerrado";
   const fase: EtapaPainel = now < event.startAt ? "preparar" : !ended ? "festa" : reveal === "pendente" ? "laboratorio" : "revelado";
   const tz = event.timezone;
   const end = endAt(event);
-  const cor = faseDe(reveal);
   const hero = blocoPrincipal({ event, fase, cor, now, photos: live.length, lastHour, guests });
   const proximo: PainelFasesProps["proximo"] =
     reports > 0 && fase !== "preparar" ? { titulo: `Revise ${nf(reports)} ${plural(reports, "denúncia", "denúncias")}`, texto: "Só você vê as denúncias. Mantenha ou esconda cada uma.", acao: "Abrir moderação", href: `${base}/moderacao`, tom: "alerta" }
@@ -86,11 +92,12 @@ export default function VisaoGeral() {
       name={event.title} fase={fase} marcos={marcos} semRevelacao={!event.revealEnabled} cor={cor} hero={hero}
       facts={{ guests: nf(guests), guestsOf: event.capacity === null ? "sem limite" : `de ${nf(event.capacity)}`, reports }}
       proximo={proximo}
+      recentes={recentes.map((p) => ({ id: p.id, src: urls[p.id] }))}
       links={{
         convites: { sub: `${nf(links)} ${plural(links, "link", "links")}`, href: `${base}/convites` },
         programacao: { sub: `${nf(moments)} ${plural(moments, "momento", "momentos")}`, href: `${base}/momentos` },
         aparencia: { sub: CATEGORY_LABEL[event.category], href: `${base}/aparencia` },
-        convidados: { sub: guests ? `${nf(guests)} ${plural(guests, "entrou", "entraram")}` : "ninguém ainda", href: `${base}/convidados` },
+        convidados: { sub: guests ? `${nf(guests)}${event.capacity === null ? "" : ` de ${nf(event.capacity)}`} ${plural(guests, "entrou", "entraram")}` : "ninguém ainda", href: `${base}/convidados` },
         avisos: { sub: notice ? "1 ativo" : "nenhum", href: `${base}/aviso` },
         moderacao: { sub: reports ? `${nf(reports)} ${plural(reports, "denúncia", "denúncias")}` : "nada a revisar", href: `${base}/moderacao` },
         conteudo: { sub: `${nf(live.length)} ${plural(live.length, "foto", "fotos")}`, href: `${base}/conteudo` },

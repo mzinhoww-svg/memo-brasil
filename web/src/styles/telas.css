@@ -204,8 +204,6 @@
 .voce-topo .topo__p { overflow-wrap: anywhere; }
 .voce-versao { margin: var(--space-5) 0 0; text-align: center; }
 .cv .topo { margin-block: var(--space-3); }
-.festa-filme--aberto { margin-top: var(--space-3); background: var(--fase); }
-.festa-filme--aberto p { max-width: none; }
 
 /* o cartão principal de cada tela veste a cor da festa: câmera em "Suas câmeras", poses do convite, resumo do pedido */
 .hero-ev, .scr .quota, .scr .order { background: var(--fase); color: var(--sobre-fase); }

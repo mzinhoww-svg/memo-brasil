@@ -55,3 +55,26 @@
 @media (max-width: 420px) { .dz-demo { font-size: 0.75rem; } .dz-demo a { padding: 0 8px; } }
 .dz-demo ~ .painel-scope .dz .safe { padding-bottom: 96px; }
 @media (max-width: 380px) { .dz-rail__f b { font-size: 0.75rem; } }
+
+/* Fotos no painel; no computador, o menu lateral já lista as áreas e a segunda lista sai. */
+.pr-tira { margin-top: var(--space-5); }
+.pr-tira__h { display: flex; align-items: baseline; justify-content: space-between; }
+.pr-tira__h .rv-group-h { margin: 0; }
+.pr-tira__h a { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); font: 600 0.9375rem/1 var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
+.pr-tira__filme { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.pr-tira__filme span { aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-print); background: var(--surface-3); }
+.pr-tira__filme span[data-fase="guardada"] { background: var(--guardado); color: var(--sobre-fase); }
+.pr-tira__filme img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 767px) { .pr-tira__filme span:nth-child(n + 5) { display: none; } }
+@media (min-width: 1080px) {
+  .dz .dz-cols { display: block; }
+  .dz .dz-side { display: none; visibility: hidden; }
+  .dz .dz-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-4); }
+  .dz .dz-main > .pr-hero { margin-top: 0; }
+  .dz .dz-passo, .dz .dz-passo > * { margin-top: 0; height: 100%; box-sizing: border-box; }
+  .dz .dz-passo .dz-next__a { margin-top: auto; }
+  .dz .dz-main > :is(.pr-tira, .dz-extra) { grid-column: 1 / -1; }
+}
+/* `visibility` junto do `display`: é por ela que o medidor de contraste sabe que o texto não está na tela */
+.dz-so-largo { display: none; visibility: hidden; }
+@media (min-width: 1080px) { .dz-so-largo { display: inline; visibility: visible; } }
