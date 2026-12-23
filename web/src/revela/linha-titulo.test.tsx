@@ -43,6 +43,24 @@ describe("da linha ao título, e de volta à mesma linha", () => {
     expect(rolar).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
   });
+  it("pelo menu lateral da visão geral, a volta devolve o foco ao item dele", () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    const quadro = (atual: string, corpo: React.ReactNode, titulo = "Painel") => (
+      <PainelFrame title={titulo} backHref={base} tabs={[base, area, `${base}/plano`].map((href) => ({ href, label: href, icon: "qr", current: href === atual }))}>{corpo}</PainelFrame>
+    );
+    const item = () => screen.getByRole("navigation", { name: "Seções do painel" }).querySelector<HTMLElement>(`a[href="${area}"]`)!;
+    // no computador a lista de áreas não está na tela: aqui ela nem é desenhada
+    const p = painelFasesExemplo("festa"), resumo = <PainelFases {...p} settingsHref={`${base}/configuracoes`} />;
+    const { rerender } = render(quadro(base, resumo));
+    item().addEventListener("click", (e) => e.preventDefault());
+    fireEvent.click(item());
+    window.history.replaceState(null, "", area);
+    rerender(quadro(area, <p>x</p>));
+    fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
+    expect(push).toHaveBeenCalledWith(base, { scroll: false });
+    rerender(quadro(base, resumo));
+    expect(item()).toHaveFocus();
+  });
   it("quem saiu por outra linha, ou chegou por link direto, volta para o alto", () => {
     expect(voltarParaLista(base, area)).toBe(false);
     sairDaLista(base, `${base}/convites`);

@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { endAt, eventStatus } from "@/domain/event";
 import { computeRevealStatus, faseDe } from "@/domain/reveal";
-import { moderationQueue } from "@/domain/photo";
+import { moderationQueue, type Photo } from "@/domain/photo";
 import { CATEGORY_LABEL } from "@/domain/options";
 import { useAdmin } from "@/features/admin/context";
 import { useModerationComments } from "@/features/admin/comments";
@@ -22,6 +22,7 @@ import { blocoPrincipal, type EtapaPainel } from "@/features/admin/bloco-princip
 import { plural } from "@/lib/plural";
 import { PainelFases, type PainelFasesProps } from "@/revela/screens/PainelFases";
 
+const SEM_FOTOS: Photo[] = [];
 const nf = (n: number) => n.toLocaleString("pt-BR");
 
 /** Painel inicial (P1 da auditoria): a fase do evento, um próximo passo, o número da fase e os atalhos agrupados por fase. */
@@ -53,7 +54,10 @@ export default function VisaoGeral() {
   const posesFull = event.shotsPerPerson !== null && [...shotsBy.values()].some((n) => n >= (event.shotsPerPerson as number));
 
   const recentes = useMemo(() => photos.filter((p) => p.status === "visivel").sort((a, b) => b.createdAt - a.createdAt).slice(0, 8), [photos]);
-  const urls = usePhotoUrls(recentes, "thumb");
+  const reveal = computeRevealStatus(event, now);
+  const cor = faseDe(reveal);
+  // antes da revelação a faixa é azul: a imagem nem é pedida
+  const urls = usePhotoUrls(cor === "revelada" ? recentes : SEM_FOTOS, "thumb");
 
   const extra = <>
     <FunnelOfferBanner eventId={event.id} />
@@ -65,12 +69,10 @@ export default function VisaoGeral() {
     <HostWhatsappOptIn />
   </>;
 
-  const reveal = computeRevealStatus(event, now);
   const ended = eventStatus(event, now) === "encerrado";
   const fase: EtapaPainel = now < event.startAt ? "preparar" : !ended ? "festa" : reveal === "pendente" ? "laboratorio" : "revelado";
   const tz = event.timezone;
   const end = endAt(event);
-  const cor = faseDe(reveal);
   const hero = blocoPrincipal({ event, fase, cor, now, photos: live.length, lastHour, guests });
   const proximo: PainelFasesProps["proximo"] =
     reports > 0 && fase !== "preparar" ? { titulo: `Revise ${nf(reports)} ${plural(reports, "denúncia", "denúncias")}`, texto: "Só você vê as denúncias. Mantenha ou esconda cada uma.", acao: "Abrir moderação", href: `${base}/moderacao`, tom: "alerta" }
@@ -90,7 +92,7 @@ export default function VisaoGeral() {
       name={event.title} fase={fase} marcos={marcos} semRevelacao={!event.revealEnabled} cor={cor} hero={hero}
       facts={{ guests: nf(guests), guestsOf: event.capacity === null ? "sem limite" : `de ${nf(event.capacity)}`, reports }}
       proximo={proximo}
-      recentes={recentes.map((p) => ({ id: p.id, src: cor === "revelada" ? urls[p.id] : undefined }))}
+      recentes={recentes.map((p) => ({ id: p.id, src: urls[p.id] }))}
       links={{
         convites: { sub: `${nf(links)} ${plural(links, "link", "links")}`, href: `${base}/convites` },
         programacao: { sub: `${nf(moments)} ${plural(moments, "momento", "momentos")}`, href: `${base}/momentos` },

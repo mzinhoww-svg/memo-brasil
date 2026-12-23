@@ -103,7 +103,10 @@ export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelac
     const volta = chegarNaLista(base);
     if (!volta) return;
     window.scrollTo(0, volta.y);
-    lista.current?.querySelector<HTMLElement>(`a[href="${CSS.escape(volta.destino)}"]`)?.focus({ preventScroll: true });
+    // no computador a lista some e o mesmo atalho está no menu lateral
+    const href = `[href="${CSS.escape(volta.destino)}"]`, linha = lista.current?.querySelector<HTMLElement>(`.pcard${href}`);
+    linha?.focus({ preventScroll: true });
+    if (!linha || document.activeElement !== linha) document.querySelector<HTMLElement>(`.pf-lado__item${href}`)?.focus({ preventScroll: true });
   }, [base]);
   return (
     <div className="scr dz" ref={lista}>
@@ -131,7 +134,7 @@ export function PainelFases({ name, fase, marcos, semRevelacao, cor = semRevelac
             <Link href={links.conteudo.href} className="pr-tira__filme" aria-hidden="true" tabIndex={-1}>
               {recentes.map((r) => <span key={r.id} data-fase={cor}>{r.src
                 // eslint-disable-next-line @next/next/no-img-element -- blob local ou URL assinada
-                ? <img src={r.src} alt="" /> : <FaseIcone fase="guardada" />}</span>)}
+                ? <img src={r.src} alt="" /> : cor === "guardada" && <FaseIcone fase="guardada" />}</span>)}
             </Link>
           </section>
         )}
