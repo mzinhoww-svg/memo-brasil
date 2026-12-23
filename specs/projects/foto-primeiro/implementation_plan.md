@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Plano de implementação
