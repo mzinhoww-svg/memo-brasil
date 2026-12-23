@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Arquitetura
@@ -83,10 +83,10 @@ RLS ligada, sem policy, sem acesso para `anon` e `authenticated`. Só as funçõ
 
 **Fotos.** `fotosDoEvento(cameraStyle, category)`: casamento usa `landing-casamento-{1..3}-480`, o resto usa `landing-aniversario-{1..3}-480`. `loading="lazy"`, tamanho declarado e `onError` que esconde a fileira.
 
-## Popup do painel (fase 4, opcional)
+## Popup do painel (fase 4)
 
 - `upsell_open` ganha o ramo `limite`: origem do direito `gratis`, convidados (sem o anfitrião) maior ou igual a `max_guests`, evento não encerrado, sem pedido `criado` ou `pendente`. `from` é o de 50 e `to` é o de 150. Não chama `claim_welcome_offer`: a oferta de limite já é criada por `upgrade_offer_check`.
-- Exige uma segunda migração pequena, só da função. A tabela já aceita o tipo.
+- O ramo `limite` entra na mesma migração da fase 2, para o Mazinho confirmar uma vez só no Supabase. A mesma chave `popup_oferta` liga os dois.
 - Monta em `app/painel/[id]/page.tsx`, com `limitState(...) === "cheio"` e convidados no limite. Os botões são links para o checkout de cada plano. Quem sai do painel pelo botão de 50 não vê o popup de pagamento em seguida: em `upsell_open`, uma linha `limite` do mesmo evento também bloqueia `antes_de_pagar`.
 
 ## Testes

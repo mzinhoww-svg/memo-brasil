@@ -1,15 +1,15 @@
 ---
-status: draft
+status: complete
 ---
 
 # Plano de implementação
 
-Fases 1 a 3 em um PR, um commit por fase. A fase 4 é outro PR e só existe se o Mazinho escolher os dois popups. Nada é juntado sem o ok dele, e juntar **não liga** o popup.
+As quatro fases ficam no PR 91, um commit por fase. Nada é juntado sem o ok do Mazinho, e juntar **não liga** o popup.
 
 - [ ] Fase 1: O popup desenhado (functional 1, textos; ui_design). `upsell-copy`, `PopupOferta`, `Sheet` com `topo`, prévia em `/dev/revela`. Nenhum cliente vê
-- [ ] Fase 2: Banco (architecture, Banco). Migração, funções e pgTAP 62. Escrita, **não aplicada**
+- [ ] Fase 2: Banco (architecture, Banco). Migração com os dois tipos de popup, funções e pgTAP 62. Escrita, **não aplicada**
 - [ ] Fase 3: No pagamento e no Master (functional 1 e 2). `useUpsell`, troca de plano, chave e números
-- [ ] Fase 4, opcional: Popup do painel quando o grátis enche (functional 3)
+- [ ] Fase 4: Popup do painel quando o grátis enche (functional 3)
 
 ## Cada fase termina com
 

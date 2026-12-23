@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # O que muda
@@ -70,9 +70,9 @@ O popup **nunca** cobra. Quem cobra é a tela de pagamento, com o valor que o ba
 - Para comparar: só decidir se fica depois de umas **30 aparições**. Antes disso o número engana. O sinal ruim é cair a parte de quem paga **algum** plano, porque aí o popup está atrapalhando.
 - A comparação entre os planos de 50 e 150, combinada para 6/1, precisa separar os eventos que viram o popup, se ele estiver ligado até lá.
 
-## 3. Popup no painel, quando o grátis enche (opcional)
+## 3. Popup no painel, quando o grátis enche
 
-Só se ele escolher os dois. Aparece ao abrir o painel com 10 de 10 convidados, uma vez por evento, antes de a festa acabar e sem pagamento em aberto.
+Escolhido pelo Mazinho em 23/12 ("Pagamento e painel"). Aparece ao abrir o painel com 10 de 10 convidados, uma vez por evento, antes de a festa acabar e sem pagamento em aberto.
 
 | Parte | Texto |
 |---|---|
@@ -83,8 +83,8 @@ Só se ele escolher os dois. Aparece ao abrir o painel com 10 de 10 convidados, 
 
 - O X só fecha. O aviso que já existe no painel continua lá.
 - Nunca diz que ninguém mais entra: há uma folga e o 11º convidado ainda consegue.
-- Por que ficou para depois: o painel já mostra esse aviso com o mesmo desconto, e o WhatsApp de limite também sai. Seria o terceiro aviso da mesma coisa.
+- Risco aceito: o painel já mostra esse aviso com o mesmo desconto, e o WhatsApp de limite também sai. Seria o terceiro aviso da mesma coisa.
 
 ## Fica igual
 
-Preços, regras de desconto, tela de pagamento, WhatsApp, painel (enquanto o item 3 não for feito), convidado e site.
+Preços, regras de desconto, tela de pagamento, WhatsApp, o aviso que já existe no painel, convidado e site.

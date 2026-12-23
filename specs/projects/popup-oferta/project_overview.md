@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 ---
 
 # Popup "Espera aí!"
@@ -31,4 +31,4 @@ Antes de pagar R$ 9,90, o anfitrião vê uma vez, com preço real, quanto custa 
 
 ## Tamanho da aposta
 
-São poucos casos: 9 eventos de clientes nos 14 dias até 23/12 e nenhum pedido de pagamento desde 13/11. O popup não traz gente nova, só pode aumentar o valor de quem já ia pagar. Por isso a primeira entrega é pequena, e a versão do painel fica para depois.
+São poucos casos: 9 eventos de clientes nos 14 dias até 23/12 e nenhum pedido de pagamento desde 13/11. O popup não traz gente nova, só pode aumentar o valor de quem já ia pagar. Por isso a primeira entrega é pequena, e nasce desligada. Em 23/12 ele escolheu fazer também a versão do painel, na fase 4.
