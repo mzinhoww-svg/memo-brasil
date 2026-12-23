@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EDIT, FLAG, fieldError, jsonOf, rawOf, viewOf, type ConfigOverview } from "./config";
+import { EDIT, FLAG, fieldError, jsonOf, popupText, rawOf, viewOf, type ConfigOverview } from "./config";
 
 const o: ConfigOverview = {
   paymentsEnv: "production",
@@ -40,6 +40,14 @@ describe("M31 · configurações", () => {
     expect(viewOf({ ...o, webhook: { lastAt: null, pending: 0, failing: 0 } }, "u", () => "").webhook).toMatchObject({ label: "Sem eventos", tone: "info" });
     expect(viewOf({ ...o, webhook: { lastAt: "x", pending: 2, failing: 1 } }, "u", () => "x").webhook).toMatchObject({ label: "Com falhas", tone: "bad" });
     expect(viewOf({ ...o, paymentsEnv: "qualquer" }, "u", () => "").env).toEqual({ label: "Desligado", tone: "info" });
+  });
+  it("popup de oferta: a linha de números, no singular e no plural", () => {
+    expect(popupText({ shown: 0, accepted: 0, paidUp: 0, paidAny: 0 })).toBe("Ainda não apareceu para ninguém nos últimos 30 dias.");
+    expect(popupText({ shown: 1, accepted: 1, paidUp: 0, paidAny: 1 })).toBe("Apareceu 1 vez em 30 dias. 1 quis 150. 0 pagaram 150, 1 pagou algum plano.");
+    expect(popupText({ shown: 1200, accepted: 4, paidUp: 3, paidAny: 6 })).toBe("Apareceu 1.200 vezes em 30 dias. 4 quiseram 150. 3 pagaram 150, 6 pagaram algum plano.");
+  });
+  it("servidor sem a migração do popup: a tela abre, sem a linha de números", () => {
+    expect(viewOf(o, "u", () => "")).toMatchObject({ popup: undefined, flags: { printed_album: false } });
   });
   it("toda chave e todo campo têm folha; desligar é vermelho e ligar é cheio", () => {
     expect(Object.keys(EDIT)).toHaveLength(6);

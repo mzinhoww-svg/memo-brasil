@@ -4,7 +4,7 @@ const PORT = Number(process.env.E2E_PORT ?? 3187);
 
 export default defineConfig({
   testDir: "./e2e",
-  testIgnore: [/audit-.*\.spec\.ts/, /public-surface\.spec\.ts/, /marca-.*\.spec\.ts/], // auditoria: playwright.audit.config.ts; marca: playwright.marca.config.ts
+  testIgnore: [/audit-.*\.spec\.ts/, /public-surface\.spec\.ts/, /marca-.*\.spec\.ts/, /popup-oferta-.*\.spec\.ts/], // auditoria: playwright.audit.config.ts; marca: playwright.marca.config.ts; popup: playwright.popup.config.ts
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,

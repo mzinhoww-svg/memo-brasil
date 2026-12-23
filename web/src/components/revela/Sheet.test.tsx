@@ -31,6 +31,16 @@ describe("Sheet", () => {
     expect(panel.querySelector(".app-dialog-foot")?.textContent).toBe("Salvar");
   });
 
+  it("`topo` vem antes do título e `className` vai no painel; sem eles nada sobra", () => {
+    const { rerender } = render(<Sheet title="T" onClose={() => undefined} topo={<p>antes</p>} className="minha"><p>corpo</p></Sheet>);
+    const panel = screen.getByRole("dialog", { name: "T" });
+    expect(panel).toHaveClass("app-dialog-panel", "rv-sheet-motion", "minha");
+    expect(screen.getByRole("heading", { name: "T" }).previousElementSibling).toHaveTextContent("antes");
+    rerender(<Sheet title="T" onClose={() => undefined}><p>corpo</p></Sheet>);
+    expect(panel.className).toBe("app-dialog-panel rv-sheet-motion");
+    expect(screen.getByRole("heading", { name: "T" }).previousElementSibling).toHaveClass("app-sheet-handle");
+  });
+
   it("Esc fecha só a folha de cima", async () => {
     const inner = vi.fn();
     render(<Stack onInner={inner} />);

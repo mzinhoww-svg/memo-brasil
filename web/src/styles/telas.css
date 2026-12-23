@@ -223,3 +223,36 @@
 .plano-extra .app-p { margin: 0 0 var(--space-2); }
 .plano-extra .rv-btn { margin-top: var(--space-3); }
 .plano-nat .plano-whatsapp { margin-top: var(--space-4); }
+
+/* popup de oferta: a folha com a câmera falando, três cópias e as duas escolhas */
+/* o véu comum clareia a tela no tema escuro; aqui a tela de trás fica apagada nos dois */
+.app-dialog.rv-backdrop:has(> .popup-oferta) { background: var(--scrim); }
+.popup-oferta > .app-sheet-handle { flex: none; }
+.popup-oferta__topo { display: flex; align-items: center; gap: var(--space-3); }
+.popup-oferta__topo .mascote { flex: none; width: 84px; height: 72px; object-fit: contain; }
+.popup-oferta__balao { min-width: 0; margin: 0; padding: 10px 14px; border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 4px; background: var(--surface-2); font: 700 1rem/1.25 var(--font-sans); overflow-wrap: anywhere; }
+.popup-oferta__topo .rv-icon-btn { align-self: flex-start; margin-left: auto; }
+.popup-oferta > h2 { font-size: 1.5625rem; line-height: 1.2; white-space: pre-line; text-wrap: balance; overflow-wrap: break-word; }
+@media (max-width: 340px) { .popup-oferta > h2 { font-size: 1.3125rem; } }
+.popup-oferta__fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-inline: 2px; }
+.popup-oferta__fotos .rv-print { display: flex; aspect-ratio: 1; padding: 5px 5px 14px; }
+.popup-oferta__fotos img { min-height: 0; }
+.popup-oferta__fotos .rv-print:first-child { transform: rotate(-3deg); }
+.popup-oferta__fotos .rv-print:last-child { transform: rotate(3deg); }
+.popup-oferta__itens { position: relative; /* por cima da sombra das fotos */ display: flex; flex-direction: column; gap: 10px; margin: var(--space-1) 0 0; padding: 0; list-style: none; font: 400 1rem/1.4 var(--font-sans); }
+.popup-oferta__itens li { display: flex; gap: var(--space-3); }
+.popup-oferta__itens i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--guardado); color: var(--sobre-fase); }
+.popup-oferta__itens strong { font-weight: 700; }
+.popup-oferta__precos { display: flex; flex-direction: column; gap: 2px; text-align: center; font: 400 1rem/1.5 var(--font-sans); color: var(--ink-muted); }
+.popup-oferta__precos p { margin: 0; font-variant-numeric: tabular-nums; }
+.popup-oferta__precos :is(s, strong) { white-space: nowrap; }
+.popup-oferta__precos strong { font-weight: 700; color: var(--ink); }
+.popup-oferta__precos .popup-oferta__nota { font-size: 0.9375rem; line-height: 1.4; }
+.popup-oferta__erro { margin: 0; text-align: center; font: 600 0.9375rem/1.4 var(--font-sans); color: var(--danger); }
+.popup-oferta__acoes { display: flex; flex-direction: column; gap: 10px; }
+.app-dialog-panel .popup-oferta__acoes .rv-btn { min-height: 56px; padding-inline: var(--space-4); font-size: 1.0625rem; }
+.app-dialog-panel .popup-oferta__acoes .rv-btn--secundario { min-height: 48px; }
+/* sem campo, não há teclado para abrir espaço: as ações ficam no pé também com a tela baixa */
+.app-dialog[data-compact] .popup-oferta .app-dialog-foot { position: sticky; }
+/* a altura da folha pode ser quebrada: cobre o último pixel, por onde o texto rolado aparecia */
+.popup-oferta .app-dialog-foot { box-shadow: 0 1px 0 var(--surface-1); }

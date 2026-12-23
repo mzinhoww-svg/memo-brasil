@@ -13,7 +13,7 @@ const POR_SUPERFICIE: Record<Superficie, string[]> = {
   anfitriao: [
     "Cadastro-telefone", "Cadastro-codigo", "Cadastro-perfil", "Cadastro-ocasiao",
     "Camera-montar", "Camera-embalagem", "Camera-nome", "Camera-data", "Camera-poses", "Camera-revelacao", "Camera-filtro", "Camera-privacidade", "Camera-publicar", "Camera-pronta",
-    "Pagamento-resumo", "Pagamento-pix", "Pagamento-cartao", "Pagamento-3ds", "Pagamento-processando", "Pagamento-aprovado", "Pagamento-falhou", "Pagamento-trocar-plano",
+    "Pagamento-resumo", "Pagamento-pix", "Pagamento-cartao", "Pagamento-3ds", "Pagamento-processando", "Pagamento-aprovado", "Pagamento-falhou", "Pagamento-trocar-plano", "Popup-oferta",
     "Anfitriao-inicio", "Anfitriao-ajustes", "Anfitriao-convidados", "Anfitriao-moderar",
     "Painel-resumo", "Painel-convites", "Painel-programacao", "Painel-aviso", "Painel-downloads", "Painel-moderacao", "Painel-excluir", "Painel-convite-a5",
     "Revelados-galeria", "Revelados-foto", "Revelados-album", "QR-convite", "QR-compartilhar", "Voce", "Apoio-excluir-conta",
@@ -39,4 +39,6 @@ export const TELAS: Tela[] = [
     if (!superficie) throw new Error(`Tela ${s.html} sem superfície em e2e/marca/telas.ts`);
     return { id: s.html, rota: `/dev/revela/${s.html}`, superficie, temas: TEMAS[superficie] };
   }),
+  // o popup sem desconto e o do painel cheio; sem `caso` é o com presente
+  ...["cheio", "limite"].map((caso): Tela => ({ id: `Popup-oferta-${caso}`, rota: `/dev/revela/Popup-oferta?caso=${caso}`, superficie: "anfitriao", temas: TEMAS.anfitriao })),
 ];

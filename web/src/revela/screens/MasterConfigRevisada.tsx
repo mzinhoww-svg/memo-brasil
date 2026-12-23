@@ -11,18 +11,20 @@ const PEOPLE = <svg {...SV}><circle cx="9" cy="8" r="3.5" /><path d="M2 20c0-3.5
 
 /** Chaves e valores que a tela edita (a mesma chave vai para a RPC). */
 export type ConfigEditKey = "pix" | "support_email" | "support_phone" | "company_legal_name" | "company_cnpj" | "capacity_grace_pct";
-export type ConfigFlagKey = "validapay_checkout" | "validapay_card" | "printed_album";
+export type ConfigFlagKey = "validapay_checkout" | "validapay_card" | "printed_album" | "popup_oferta";
 
 export interface MasterConfigRevisadaViewProps {
   /** "Produção" / "Sandbox" / "Desligado" e o tom do selo. */
   env?: { label: string; tone: "ok" | "wait" | "info" };
-  flags?: { validapay_checkout: boolean; validapay_card: boolean; printed_album?: boolean };
+  flags?: { validapay_checkout: boolean; validapay_card: boolean; printed_album?: boolean; popup_oferta?: boolean };
   values?: { pix: string; support_email: string; support_phone: string; company_legal_name: string; company_cnpj: string; capacity_grace_pct: string };
   webhook?: { meta: string; label: string; tone: "ok" | "wait" | "info" | "bad" };
+  /** Números do popup de oferta, em uma linha. */
+  popup?: string;
   /** Sem estes, os botões e as chaves são só desenho. */
   onToggle?: (key: ConfigFlagKey) => void;
   onEdit?: (key: ConfigEditKey) => void;
-  /** Mostra o cartão "Recursos" com a chave `printed_album` (só no app; o desenho não a tem). */
+  /** Mostra o cartão "Recursos" com as chaves `printed_album` e `popup_oferta` (só no app; o desenho não as tem). */
   showPrinted?: boolean;
   dim?: boolean;
 }
@@ -43,7 +45,7 @@ function Switch({ on, label, onClick }: { on: boolean; label: string; onClick?: 
     : <span className={cls} />;
 }
 
-export function MasterConfigRevisadaView({ env = REF.env, flags = REF.flags, values = REF.values, webhook = REF.webhook, onToggle, onEdit, showPrinted, dim }: MasterConfigRevisadaViewProps) {
+export function MasterConfigRevisadaView({ env = REF.env, flags = REF.flags, values = REF.values, webhook = REF.webhook, popup, onToggle, onEdit, showPrinted, dim }: MasterConfigRevisadaViewProps) {
   const edit = (key: ConfigEditKey, label: string) => <button type="button" className="rv-btn rv-btn--sm" aria-label={`Alterar ${label}`} onClick={onEdit ? () => onEdit(key) : undefined}>Alterar</button>;
   const body = (
     <div className="mgrid2" style={{ gridTemplateColumns: "1.15fr 1fr" }}>
@@ -124,6 +126,14 @@ export function MasterConfigRevisadaView({ env = REF.env, flags = REF.flags, val
                 <div className="rv-row__text">Álbum impresso<span className="rv-row__meta">Chave printed_album. Mostra Impressões no menu e o pedido de impressão ao anfitrião.</span></div>
                 <Switch on={flags.printed_album === true} label="Álbum impresso" onClick={onToggle ? () => onToggle("printed_album") : undefined} />
               </div>
+              {/* sem a migração o banco não devolve a chave: mostrá-la deixaria ligar sem ver que ligou */}
+              {flags.popup_oferta !== undefined && (
+              <div className="rv-row">
+                <Ico n="coin" />
+                <div className="rv-row__text">Popup de oferta<span className="rv-row__meta">Chave popup_oferta. Mostra &quot;Espera aí!&quot; a quem escolheu 50 e a quem encheu o grátis.</span>{popup && <span className="rv-row__meta">{popup}</span>}</div>
+                <Switch on={flags.popup_oferta} label="Popup de oferta" onClick={onToggle ? () => onToggle("popup_oferta") : undefined} />
+              </div>
+              )}
             </div>
           </section>
         )}

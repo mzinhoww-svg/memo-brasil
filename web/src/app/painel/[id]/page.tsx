@@ -3,6 +3,8 @@
 import { HostWhatsappOptIn } from "@/features/host-whatsapp/HostWhatsappOptIn";
 import { UpgradeBanner, limitState } from "@/features/billing/UpgradeBanner";
 import { WelcomeOffer } from "@/features/billing/WelcomeOffer";
+import { PopupLimite } from "@/features/billing/PopupLimite";
+import { validapayCheckoutEnabled } from "@/features/billing/checkout-provider";
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -68,6 +70,9 @@ export default function VisaoGeral() {
   </>;
 
   const ended = eventStatus(event, now) === "encerrado";
+  // uma leitura que falhou também cai no Grátis e sem pedido: quem garante é o banco, que confere tudo de novo
+  const encheu = info.loaded && info.current?.isFree === true && !ended && event.capacity !== null && guests >= event.capacity
+    && !(info.order && ["criado", "pendente"].includes(info.order.status)) && validapayCheckoutEnabled();
   const fase: EtapaPainel = now < event.startAt ? "preparar" : !ended ? "festa" : reveal === "pendente" ? "laboratorio" : "revelado";
   const tz = event.timezone;
   const end = endAt(event);
@@ -86,6 +91,7 @@ export default function VisaoGeral() {
     "criado", weekdayTime(event.startAt, tz), weekdayTime(end, tz), event.revealAt ? weekdayTime(event.revealAt, tz) : "no fim",
   ];
   return (
+    <>
     <PainelFases
       name={event.title} fase={fase} marcos={marcos} semRevelacao={!event.revealEnabled} cor={cor} hero={hero}
       facts={{ guests: nf(guests), guestsOf: event.capacity === null ? "sem limite" : `de ${nf(event.capacity)}`, reports }}
@@ -106,5 +112,7 @@ export default function VisaoGeral() {
       onBack={() => router.push("/eventos")}
       extra={extra}
     />
+    <PopupLimite eventId={event.id} quando={encheu} timezone={event.timezone} cameraStyle={event.cameraStyle} category={event.category} />
+    </>
   );
 }
