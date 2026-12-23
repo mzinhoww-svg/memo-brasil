@@ -36,20 +36,6 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
-test("economia de dados: a turma fica nas imagens e o 3D não é baixado", async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true, addEventListener() {}, removeEventListener() {} } }));
-  const js: string[] = [];
-  page.on("request", (r) => { if (r.resourceType() === "script") js.push(r.url()); });
-  await page.goto("/", { waitUntil: "load" });
-  const palco = page.getByTestId("palco");
-  await palco.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1500);
-  await expect(palco).not.toHaveAttribute("data-3d", "true");
-  await expect(palco.getByRole("button")).toHaveCount(4);
-  expect(await palco.locator("img").evaluateAll((l) => (l as HTMLImageElement[]).every((i) => i.complete && i.naturalWidth > 0))).toBe(true);
-  for (const u of js) expect(await (await page.request.get(u)).text(), u).not.toContain("WebGLRenderer");
-});
-
 test("nome com emoji e latim estendido, e o nome mais longo: nada cortado, nada vira quadrado", async ({ page }) => {
   test.setTimeout(150_000);
   await page.emulateMedia({ reducedMotion: "reduce" });

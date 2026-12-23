@@ -34,7 +34,7 @@ export interface PainelFasesProps {
   proximo: { titulo: string; texto: string; acao: string; href: string; icone?: IconName; tom?: "alerta" };
   links: Record<Atalho, { sub: string; href: string }>;
   settingsHref: string;
-  /** PROPOSTA: últimas fotos. Sem `src`, o quadro fica guardado (azul com cadeado): o anfitrião só vê antes da hora se quiser. */
+  /** Últimas fotos. Sem `src`, o quadro fica guardado (azul com cadeado): o anfitrião só vê antes da hora se quiser. */
   recentes?: { id: string; src?: string }[];
   onBack?: () => void;
   extra?: ReactNode;

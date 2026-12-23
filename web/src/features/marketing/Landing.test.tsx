@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { apagarNome, lerNome } from "@/features/events/nome-do-site";
 import { describe, expect, it } from "vitest";
 import { salesContactHref } from "@/lib/contact";
 import { FAQ } from "./faq";
@@ -43,6 +44,19 @@ describe("Landing (seções de texto da home para o Google)", () => {
     expect(within(turma).getByRole("img", { name: "Câmera Noite" })).toBeInTheDocument();
     fireEvent.change(within(turma).getByRole("textbox", { name: "Nome da festa" }), { target: { value: "Bia faz 30" } });
     expect(within(turma).getByText("Bia faz 30")).toBeInTheDocument();
+  });
+  it("o nome digitado vai para a criação sem entrar no endereço; o exemplo nunca vai", () => {
+    render(<Landing tiers={PRICING_FALLBACK} />);
+    const turma = screen.getByTestId("turma"), usar = within(turma).getByRole("link", { name: "Usar esta câmera" });
+    usar.addEventListener("click", (e) => e.preventDefault());
+    expect(within(turma).getByText("Ana & Leo")).toBeInTheDocument();
+    fireEvent.click(usar);
+    expect(lerNome()).toBe("");
+    fireEvent.change(within(turma).getByRole("textbox", { name: "Nome da festa" }), { target: { value: " Bia faz 30 " } });
+    fireEvent.click(usar);
+    expect(lerNome()).toBe("Bia faz 30");
+    expect(usar).toHaveAttribute("href", "/criar?embalagem=casamento");
+    apagarNome();
   });
   it("dúvidas visíveis e JSON-LD com FAQPage e as ofertas em reais", () => {
     const { container } = render(<Landing tiers={PRICING_FALLBACK} />);

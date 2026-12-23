@@ -56,7 +56,7 @@
 .dz-demo ~ .painel-scope .dz .safe { padding-bottom: 96px; }
 @media (max-width: 380px) { .dz-rail__f b { font-size: 0.75rem; } }
 
-/* PROPOSTA: fotos no painel; no computador, o menu lateral já lista as áreas e a segunda lista sai. */
+/* Fotos no painel; no computador, o menu lateral já lista as áreas e a segunda lista sai. */
 .pr-tira { margin-top: var(--space-5); }
 .pr-tira__h { display: flex; align-items: baseline; justify-content: space-between; }
 .pr-tira__h .rv-group-h { margin: 0; }

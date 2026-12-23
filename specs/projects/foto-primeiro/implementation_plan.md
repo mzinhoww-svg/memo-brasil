@@ -6,11 +6,11 @@ status: complete
 
 Fases 1 a 5 ficam no PR 89, um commit por fase, para dar para desfazer uma sem mexer nas outras. A fase 6 é outro PR. Nada é juntado sem o ok do Mazinho.
 
-- [ ] Fase 1: Avisos sobre a revelação (functional 1). Pode ir ao ar sozinha, se ele quiser os erros corrigidos antes
-- [ ] Fase 2: Festa do convidado (functional 2)
-- [ ] Fase 3: Painel com as últimas fotos (functional 3)
-- [ ] Fase 4: Câmera com o nome, voo e saída do 3D (functional 4)
-- [ ] Fase 5: Topo no celular e preços (functional 5 e 6), mais a conferência geral
+- [x] Fase 1: Avisos sobre a revelação (functional 1). Pode ir ao ar sozinha, se ele quiser os erros corrigidos antes
+- [x] Fase 2: Festa do convidado (functional 2)
+- [x] Fase 3: Painel com as últimas fotos (functional 3)
+- [x] Fase 4: Câmera com o nome, voo e saída do 3D (functional 4)
+- [x] Fase 5: Topo no celular e preços (functional 5 e 6), mais a conferência geral
 - [ ] Fase 6: R$ 9,90 sem contador (functional 7). **Só com aprovação própria**: muda preço público e banco
 
 ## Cada fase termina com

@@ -14,8 +14,6 @@ const ALLOW: Record<string, string> = {
   "features/photos/film": "kit Filme 35mm do Revela (zip do designer): cor do carimbo de data e LUT embutida, copiados sem alteração",
   "lib/motion": "kit de animações do Revela (zip do designer): cores do confete, copiado sem alteração",
   "styles/revela-motion.css": "kit de animações do Revela (zip do designer): cores do confete e do carimbo, copiado sem alteração",
-  "features/marketing/nova/turma-dados.ts": "cores dos bonecos 3D: vão para o material do three.js, que não lê variável de CSS",
-  "features/marketing/nova/turma3d.ts": "luzes, lente e flash da cena 3D: material do three.js, que não lê variável de CSS",
   "lib/event-theme": "dados legados de paleta por evento (não usados pela UI do Revela)",
   "lib/event-theme.ts": "dados legados de paleta por evento (não usados pela UI do Revela)",
 };

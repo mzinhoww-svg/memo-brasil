@@ -4,6 +4,7 @@ const mocks = vi.hoisted(() => ({ signIn: vi.fn(), lookup: vi.fn(), save: vi.fn(
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: mocks.push }), usePathname: () => "/criar" }));
 vi.mock("@/features/app/provider", () => ({ useApp: () => ({ repos: { events: { getByCode: mocks.lookup, save: mocks.save } }, user: { id: "u", name: "Ana" }, signIn: mocks.signIn, now: () => 1800000000000, ready: true, backend: "local", canCreate: true }) }));
 vi.mock("@/features/billing/api", async (orig) => ({ ...(await orig<typeof import("@/features/billing/api")>()), listPublicPlans: async () => [{ code: "gratis", name: "Grátis", isFree: true, maxShots: 10, maxGuests: 10, priceCents: 0, features: [] }], getPublicSettings: async () => ({}), peekCode: async (c: string) => (mocks.peek(c) ?? null) }));
+import { guardarNome, lerNome } from "./nome-do-site";
 import { CreateWizard } from "./wizard";
 const next = () => fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
 beforeEach(() => { vi.clearAllMocks(); sessionStorage.clear(); mocks.signIn.mockResolvedValue({ id: "u", name: "Ana" }); mocks.lookup.mockResolvedValue(null); mocks.save.mockImplementation(async (e) => e); });
@@ -37,6 +38,20 @@ describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => 
     fireEvent.change(screen.getByLabelText("Nome do evento"), { target: { value: "Ana & Leo" } });
     next();
     expect(screen.getByRole("heading", { name: "Quando é a festa?" })).toBeInTheDocument();
+  });
+  it("2 · nome digitado na home já vem escrito, pode ser trocado, e some quando o evento é criado", async () => {
+    guardarNome("Bia faz 30");
+    render(<CreateWizard />);
+    next();
+    const campo = await screen.findByLabelText("Nome do evento");
+    await waitFor(() => expect(campo).toHaveValue("Bia faz 30"));
+    fireEvent.change(campo, { target: { value: "Bia faz 31" } });
+    for (let i = 0; i < 5; i++) next();
+    expect(lerNome()).toBe("Bia faz 30");
+    fireEvent.click(await screen.findByRole("button", { name: /Criar câmera|Continuar ·/ }));
+    await waitFor(() => expect(mocks.push).toHaveBeenCalled());
+    expect(mocks.save.mock.calls[0][0].title).toBe("Bia faz 31");
+    expect(lerNome()).toBe("");
   });
   it("8 · com código de cortesia guardado no aparelho, o passo do plano avisa que ele será aplicado", async () => {
     localStorage.setItem("mm-codigo-pendente", JSON.stringify({ c: "MMT-7KQ4-AB12", t: Date.now() }));

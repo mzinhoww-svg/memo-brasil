@@ -111,32 +111,8 @@
 .nv .nv-bt-obturador { background: var(--guardado); color: var(--sobre-fase); box-shadow: none; }
 .nv .nv-bt-papel { background: var(--paper); color: var(--on-paper); box-shadow: none; }
 
-/* ── A turma ── */
+/* ── A turma: fundo escuro ── */
 .nv-turma { background: var(--bg); padding: var(--nv-vao) 0 clamp(48px, 6vw, 88px); --focus: var(--white-1); }
-.nv-turma .nv-cab { width: calc(100% - 2 * var(--nv-margem)); }
-.nv-palco { position: relative; height: clamp(330px, 44vw, 500px); overflow: hidden; }
-.nv-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .6s; touch-action: pan-y; cursor: grab; }
-.nv-palco[data-3d] canvas { opacity: 1; pointer-events: auto; }
-.nv-palco[data-3d] .nv-reserva { visibility: hidden; } /* segue ocupando o lugar: o palco tem a mesma altura com imagem e com 3D */
-.nv-palco:not([data-3d]) .nv-rotulos { display: none; }
-.nv-reserva { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 250px)); justify-content: center; align-items: center; gap: 3vw; padding: 0 var(--nv-margem); }
-.nv-reserva button { border: 0; background: none; padding: 0; display: grid; justify-items: center; gap: 10px; border-radius: var(--radius-xl); transition: transform .2s var(--nv-sai); }
-.nv-reserva button:hover, .nv-reserva [aria-pressed="true"] { transform: translateY(-8px); }
-.nv-reserva img { width: 100%; height: auto; }
-.nv-reserva span, .nv-rotulo { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--radius-pill); font-weight: 600; }
-.nv-reserva [aria-pressed="true"] span { background: var(--selecao); color: var(--sobre-selecao); }
-.nv-rotulo { position: absolute; left: 0; top: 0; border: 0; background: none; white-space: nowrap; }
-.nv-rotulo:hover { background: var(--surface-2); }
-.nv-rotulo[data-v="fora"] { visibility: hidden; }
-.nv-rotulo[data-v="escolhida"] { background: var(--selecao); color: var(--sobre-selecao); z-index: 2; }
-.nv-guia { display: flex; align-items: center; gap: 16px; width: min(760px, 100% - 36px); margin: 0 auto; padding: 14px; border-radius: 28px; background: var(--surface-1); }
-.nv-guia > div { flex: 1; min-width: 0; }
-.nv-guia b { display: block; font: 400 1.4375rem/1.15 var(--font-display); }
-.nv-guia div span { color: var(--ink-muted); font-size: 1rem; line-height: 1.35; display: block; margin-top: 4px; }
-.nv-seta { flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; }
-.nv-seta:hover { background: var(--surface-3); }
-.nv-usar { flex: none; }
-.nv-usar[data-on="0"] { visibility: hidden; }
 
 /* ── Da mesa ao álbum: três quadros de um filme, com a legenda embaixo de cada um ── */
 .nv-rolo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; margin-top: clamp(28px, 4vw, 52px) !important; position: relative; isolation: isolate; }
@@ -260,17 +236,19 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
   .nv-acoes { gap: 8px; }
   .nv-acoes .rv-btn { min-height: 52px; }
   .nv-acoes .nv-nota { font-size: .875rem; line-height: 1.35; }
-  .nv-promessa > :is(.nv-nota, .nv-avisos) { order: 1; }
-  .nv-cam { padding-top: 62px; }
+  /* "Grátis até 10" divide a linha com a mascote, logo abaixo do botão */
+  .nv-promessa > :not(.rv-sr-only), .nv-cam { grid-column: 1; }
+  .nv-titulo { grid-row: 1; }
+  .nv-promessa .nv-sub { grid-row: 2; }
+  .nv-acoes { grid-row: 3; }
+  .nv-promessa > .nv-gratis { grid-row: 4; align-self: start; margin: 10px 0 0; max-width: calc(100% - 124px); }
+  .nv-cam { grid-row: 4; padding-top: 62px; }
+  .nv-promessa > .nv-nota:not(.nv-gratis) { grid-row: 5; }
+  .nv-avisos { grid-row: 6; }
   .nv-bicho { width: 92px; right: 18px; }
   .nv-lugares { gap: 4px; }
   .nv-acoes .rv-btn { width: 100%; }
   .nv .nv-disparo .rv-btn { min-width: 9.5rem; }
-  .nv-palco { height: auto; padding-block: 32px 28px; }
-  .nv-reserva { position: static; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 20px 24px; }
-  .nv-guia { flex-wrap: wrap; justify-content: space-between; }
-  .nv-guia > div { order: -1; flex: 0 0 100%; min-height: 84px; padding: 4px 6px; }
-  .nv-guia .rv-btn { flex: 1; }
   /* em pé, o filme corre ao lado dos quadros e cada legenda fica com o quadro dela */
   .nv-rolo { --alto: 270px; grid-template-columns: minmax(0, 1fr); padding: 16px 40px !important; background: var(--sobre-fase); border-radius: 28px; gap: 30px; color: var(--white-1); }
   .nv-rolo > li { grid-row: auto; grid-template-rows: none; }
@@ -298,7 +276,7 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
   .nv :is(.nv-bicho, .nv-plano, .nv-copias span, .nv-quadros > div, .nv-quadros img) { animation: none !important; }
 }
 
-/* ── PROPOSTA: turma com nome, preços sem repetição e dúvidas em lista ── */
+/* ── A turma com o nome da festa ── */
 .nv-tn { padding: var(--nv-vao) var(--nv-margem); }
 .nv-tn__cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
 .nv-tn__lado { display: grid; gap: 28px; justify-items: start; }
@@ -317,7 +295,11 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
 .nv-tn__foto:nth-child(2) { right: 0; top: 0; rotate: 4deg; }
 .nv-tn__foto:nth-child(3) { right: 1%; bottom: 7%; rotate: -3deg; }
 .nv-tn__cam { position: absolute; left: 3%; bottom: 11%; width: 54%; height: auto; }
-.nv-tn__placa { position: absolute; left: 8%; bottom: 1%; max-width: 62%; padding: 12px 20px 14px !important; border-radius: 3px; background: var(--paper); color: var(--on-paper); font: 400 clamp(1.25rem, 2.6vw, 2.125rem)/1.1 var(--font-display); rotate: -2deg; overflow-wrap: anywhere; }
+.nv-tn__placa { position: absolute; left: 8%; bottom: 1%; max-width: 62%; padding: 12px 20px 14px !important; border-radius: 3px; background: var(--paper); color: var(--on-paper); font: 400 clamp(1.25rem, 2.6vw, 2.125rem)/1.1 var(--font-display); rotate: -2deg; overflow-wrap: anywhere; text-wrap: balance; }
+/* nome longo: letra menor e placa mais larga, até três linhas e sem cortar */
+.nv-tn__placa[data-longo] { left: 3%; max-width: 88%; font-size: clamp(1rem, 1.7vw, 1.375rem); line-height: 1.2; }
+
+/* ── Dúvidas em lista ── */
 .nv-faq { border-radius: 0; background: none; margin: 0; border-bottom: 1px solid var(--line); }
 .nv-faq:first-child { border-top: 1px solid var(--line); }
 .nv-faq summary { padding-inline: 0; border-radius: 0; }
@@ -330,5 +312,3 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
   .nv-tn :is(.nv-nome, .rv-btn) { order: 2; }
 }
 @media (max-width: 460px) { .nv-tn__opcoes button { font-size: .8125rem; overflow-wrap: normal; } }
-/* o "grátis" fica junto do botão, na primeira tela do celular */
-@media (max-width: 700px) { .nv-promessa > .nv-acoes + .nv-nota { order: 0; margin: 10px 0 -44px; max-width: 62%; } }
