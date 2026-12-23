@@ -208,6 +208,22 @@ test("preço: a régua troca de faixa e o cartão acompanha", async ({ page }) =
   await expect(precos.locator("[data-on]").getByRole("link", { name: "Escolher até 50 convidados" })).toHaveAttribute("href", /\/criar\?plano=ate50$/);
 });
 
+test("preço: o trilho da régua é da caixa, que o Safari desenha, e termina no centro da bolinha", async ({ page }) => {
+  await page.goto("/");
+  const caixa = page.locator(".nv-trilho"), regua = page.locator("#nv-gente");
+  for (const pos of [0, 60, 100]) {
+    await regua.fill(String(pos));
+    const m = await caixa.evaluate((e) => {
+      const inteiro = getComputedStyle(e, "::before"), andado = getComputedStyle(e, "::after"), i = e.querySelector("input")!;
+      return { largura: e.getBoundingClientRect().width, inteiro: parseFloat(inteiro.width), andado: parseFloat(andado.width), cor: inteiro.backgroundColor, alto: inteiro.height, noInput: getComputedStyle(i, "::before").content };
+    });
+    expect(m).toMatchObject({ alto: "14px", noInput: "none" });
+    expect(Math.abs(m.inteiro - m.largura)).toBeLessThan(1);
+    expect(m.cor).not.toBe("rgba(0, 0, 0, 0)");
+    expect(Math.abs(m.andado - (26 + (m.largura - 52) * pos / 100))).toBeLessThan(1);
+  }
+});
+
 test("endereço que não existe tem a mascote, a marca nova e dois caminhos", async ({ page }) => {
   const r = await page.goto("/nao-existe-mesmo");
   expect(r?.status()).toBe(404);

@@ -27,8 +27,11 @@ export function Calculadora({ faixas, inicial }: { faixas: Faixa[]; inicial: num
     <div className="nv-calc">
       <div>
         <label className="nv-gente" htmlFor="nv-gente"><output htmlFor="nv-gente">{numero}</output><span>convidados</span></label>
-        <input id="nv-gente" className="nv-regua" type="range" min={0} max={100} step={1} value={pos} onChange={(e) => setPos(Number(e.target.value))}
-          aria-valuetext={gente === null ? `mais de ${maior} convidados` : `${gente} convidados`} style={{ "--p": pos / 100 } as CSSProperties} />
+        {/* o trilho é da caixa, não do input: o Safari não desenha ::before nem ::after em <input> */}
+        <div className="nv-trilho" style={{ "--p": pos / 100 } as CSSProperties}>
+          <input id="nv-gente" className="nv-regua" type="range" min={0} max={100} step={1} value={pos} onChange={(e) => setPos(Number(e.target.value))}
+            aria-valuetext={gente === null ? `mais de ${maior} convidados` : `${gente} convidados`} />
+        </div>
         <ul className="nv-faixas">
           {faixas.map((f, i) => (
             <li key={f.id}>
