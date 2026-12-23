@@ -11,7 +11,7 @@ Fases 1 a 5 ficam no PR 89, um commit por fase, para dar para desfazer uma sem m
 - [x] Fase 3: Painel com as últimas fotos (functional 3)
 - [x] Fase 4: Câmera com o nome, voo e saída do 3D (functional 4)
 - [x] Fase 5: Topo no celular e preços (functional 5 e 6), mais a conferência geral
-- [ ] Fase 6: R$ 9,90 sem contador (functional 7). **Só com aprovação própria**: muda preço público e banco
+- [x] Fase 6: R$ 9,90 sem contador (functional 7), no branch `claude/foto-primeiro-preco`. Muda preço público e banco: escrito, **não aplicado**. Ordem para publicar: migração, web, função `funnel-lead`
 
 ## Cada fase termina com
 

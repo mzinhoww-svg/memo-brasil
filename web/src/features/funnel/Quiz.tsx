@@ -72,7 +72,7 @@ export function Quiz({ quiz, create = createLead }: QuizProps) {
         <div className="app-stack">
           <p className="funil-etapa">Resultado pronto</p>
           <h1 className="titulo-tela app-h1">Para onde eu mando o seu resultado?</h1>
-          <p className="app-p app-muted">Toque no botão e envie a mensagem que já vem escrita. O resultado chega na hora, com uma oferta que vale por 30 minutos.</p>
+          <p className="app-p app-muted">Toque no botão e envie a mensagem que já vem escrita. O resultado chega na hora.</p>
         </div>
         <div className="app-stack">
           <a className="rv-btn rv-btn--block rv-btn--primary" href={lead.waLink} target="_blank" rel="noopener noreferrer" onClick={() => setSent(true)} data-testid="funil-whatsapp">

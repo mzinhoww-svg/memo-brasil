@@ -50,6 +50,9 @@ function wantedPlanFromUrl(): string | null {
   }
 }
 
+/** Plano que pula a escolha no painel e abre o pagamento. */
+const DIRETO_AO_PIX = "ate50";
+
 /**
  * Os 7 passos de "Monte a câmera": embalagem, nome, quando é a festa, revelação, filme, quem vê, criar.
  * O evento sempre nasce no Grátis (poses do Grátis); o tamanho da festa é escolhido depois, no painel (/painel/<id>/plano).
@@ -199,11 +202,12 @@ export function CreateWizard() {
       // de criar; com o catálogo carregado, só vale faixa paga dele (catálogo ainda carregando: o painel valida o código).
       const wantedCode = wantedPlanFromUrl();
       const wanted = !pendingCode && wantedCode && (plans === null || plans.some((p) => p.code === wantedCode && !p.isFree)) ? wantedCode : null;
-      // oferta do funil de quiz (lead guardado neste navegador, prazo conferido no servidor): segue direto para o Pix do plano da oferta
-      const funnel = !pendingCode && validapayCheckoutEnabled() ? await claimFunnelOffer(eventId) : null;
+      void claimFunnelOffer(eventId); // de qual quiz veio; não segura a criação
+      // o plano de 50 segue direto para o pagamento: quem o escolheu já viu o preço, e não há presente que o baixe
+      const direto = wanted === DIRETO_AO_PIX && validapayCheckoutEnabled();
       const result: CreatedEvent = {
-        eventId, title: r.event.title, paid: !!funnel || !!wanted, ready: true,
-        destination: { kind: "plan", href: funnel ? `/painel/${eventId}/checkout-validapay?plano=${encodeURIComponent(funnel.planCode)}`
+        eventId, title: r.event.title, paid: !!wanted, ready: true,
+        destination: { kind: "plan", href: direto ? `/painel/${eventId}/checkout-validapay?plano=${DIRETO_AO_PIX}`
           : wanted ? `/painel/${eventId}/plano?plano=${encodeURIComponent(wanted)}` : `/criar/pronto/${eventId}` },
       };
       retainCreated(result);

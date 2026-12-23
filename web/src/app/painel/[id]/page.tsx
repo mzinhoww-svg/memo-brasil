@@ -3,7 +3,6 @@
 import { HostWhatsappOptIn } from "@/features/host-whatsapp/HostWhatsappOptIn";
 import { UpgradeBanner, limitState } from "@/features/billing/UpgradeBanner";
 import { WelcomeOffer } from "@/features/billing/WelcomeOffer";
-import { FunnelOfferBanner } from "@/features/funnel/FunnelOfferBanner";
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -60,7 +59,6 @@ export default function VisaoGeral() {
   const urls = usePhotoUrls(cor === "revelada" ? recentes : SEM_FOTOS, "thumb");
 
   const extra = <>
-    <FunnelOfferBanner eventId={event.id} />
     <UpgradeBanner eventId={event.id} isFree={info.loaded && (info.current?.isFree ?? true)} guests={guests} capacity={event.capacity}
       posesFull={posesFull} ended={eventStatus(event, now) === "encerrado"} />
     {/* o presente de boas-vindas some quando o aviso de limite aparece (o aviso já mostra o desconto) */}

@@ -6,7 +6,6 @@ import { handleFunnelLead } from "../_shared/wa-funnel.ts";
 import { adminClient, corsPreflight, corsResponder, logWa, siteOrigin, waConfig } from "../_shared/wa-runtime.ts";
 
 const FN = "funnel-lead";
-const OFFER_MINUTES = 30; // igual ao padrão de funnel_leads.offer_expires_at
 
 async function ipKey(req: Request): Promise<string> {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "0";
@@ -45,7 +44,7 @@ Deno.serve(async (req) => {
       terms: async () => {
         const { data, error } = await admin.from("plans").select("price_cents, max_guests").eq("code", "ate50").maybeSingle();
         if (error || !data || typeof data.price_cents !== "number" || typeof data.max_guests !== "number") throw new Error("terms");
-        return { priceCents: data.price_cents, maxGuests: data.max_guests, minutes: OFFER_MINUTES };
+        return { priceCents: data.price_cents, maxGuests: data.max_guests };
       },
       siteOrigin: siteOrigin(),
       createOptin: cfg ? (i) => createOptin(cfg, i) : null,

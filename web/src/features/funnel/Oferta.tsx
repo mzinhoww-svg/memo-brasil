@@ -1,18 +1,17 @@
 "use client";
 
 /**
- * Página da oferta do funil (`/oferta?l=<lead>`): devolve o resultado do quiz, mostra a câmera travada e a oferta com o tempo que
- * resta de verdade (o prazo e o relógio vêm do servidor). Quem chega sem lead (link direto, por exemplo de uma mensagem do
- * Instagram) ganha um lead na hora e os mesmos 30 minutos. Vencida, a página leva ao catálogo normal.
+ * Página da oferta do funil (`/oferta?l=<lead>`): devolve o resultado do quiz e vende o plano de até 50 convidados, pelo preço
+ * dele no servidor e sem prazo: link antigo também compra. Quem chega sem lead (link direto, por exemplo de uma mensagem do
+ * Instagram) ganha um lead na hora.
  */
 import { useEffect, useState } from "react";
 import { FunilButton } from "./FunilButton";
 import { Icon } from "@/components/revela/Icon";
 import { ScreenSkeleton } from "@/components/revela/ScreenSkeleton";
 import { validapayCheckoutEnabled } from "@/features/billing/checkout-provider";
-import { brl, createLead, formatRemaining, isLeadId, readLead, rememberLead, viewLead, type LeadView } from "./api";
+import { brl, createLead, isLeadId, readLead, rememberLead, viewLead, type LeadView } from "./api";
 import { PHOTOS_PER_GUEST, PROFILES, type ProfileId } from "./quizzes";
-import { useCountdown } from "./useCountdown";
 
 export const DIRECT_QUIZ = "direto";
 const LOCKED = ["Câmera do casamento com o nome de vocês", "QR Code pronto para imprimir e pôr nas mesas", "Revelação de todas as fotos na hora marcada"];
@@ -48,7 +47,6 @@ export function Oferta({ leadParam, view = viewLead, create = createLead }: Ofer
   }, [leadParam, view, create, attempt]);
 
   const lead = state.kind === "pronto" ? state.lead : null;
-  const left = useCountdown(lead ? lead.expiresAtMs : null, lead?.clockOffsetMs ?? 0);
 
   if (state.kind === "carregando") return <ScreenSkeleton label="Abrindo o seu resultado…" />;
   if (state.kind === "erro" || !lead) {
@@ -68,7 +66,6 @@ export function Oferta({ leadParam, view = viewLead, create = createLead }: Ofer
   const profile = lead.profile && lead.profile in PROFILES ? PROFILES[lead.profile as ProfileId] : null;
   const lost = lead.guests ? lead.guests * PHOTOS_PER_GUEST : null;
   const price = brl(lead.priceCents);
-  const open = lead.active && left > 0 && !lead.paid;
   const bigger = lead.guests !== null && lead.guests > lead.maxGuests;
   const checkoutHref = lead.eventId
     ? (validapayCheckoutEnabled() ? `/painel/${lead.eventId}/checkout-validapay?plano=${encodeURIComponent(lead.planCode)}` : `/painel/${lead.eventId}`)
@@ -94,7 +91,7 @@ export function Oferta({ leadParam, view = viewLead, create = createLead }: Ofer
       </div>
 
       <section className="app-card app-card--borda funil-plano" aria-labelledby="funil-plano-titulo">
-        <h2 id="funil-plano-titulo" className="titulo-card app-h1">O seu plano{open ? ", travado" : ""}</h2>
+        <h2 id="funil-plano-titulo" className="titulo-card app-h1">O seu plano{lead.paid ? "" : ", travado"}</h2>
         <ul className="funil-travas">
           {LOCKED.map((t) => <li key={t} className="funil-trava" data-livre={lead.paid || undefined}>{trava} {t}</li>)}
           <li className="funil-trava" data-livre={lead.paid || undefined}>{trava} Até {lead.maxGuests} convidados{lead.maxShots ? `, ${lead.maxShots} poses cada` : ""}</li>
@@ -106,25 +103,16 @@ export function Oferta({ leadParam, view = viewLead, create = createLead }: Ofer
           <p className="app-p"><strong>Tudo certo.</strong> A sua câmera para até {lead.maxGuests} convidados está liberada.</p>
           {lead.eventId && <FunilButton href={`/painel/${lead.eventId}/qr`}>Ver o QR do evento</FunilButton>}
         </div>
-      ) : open ? (
+      ) : (
         <div className="app-stack">
           <p className="app-p">
             Destrave tudo por <strong>{price}</strong> no Pix, pagamento único.
             {bigger && ` Sua festa passa de ${lead.maxGuests}? Comece com ${lead.maxGuests} e aumente depois pagando só a diferença.`}
           </p>
-          <p className="funil-relogio" role="timer" aria-label="Tempo que resta da oferta" data-testid="funil-relogio">
-            A oferta acaba em <strong>{formatRemaining(left)}</strong>
-          </p>
           <FunilButton href={checkoutHref ?? `/criar?plano=${encodeURIComponent(lead.planCode)}`}>
             {checkoutHref ? `Pagar ${price} no Pix` : `Destravar por ${price} no Pix`}
           </FunilButton>
           <p className="corpo-sm app-muted">{checkoutHref ? "O seu evento já está criado. Falta só o Pix." : "Você monta a câmera em 1 minuto e paga no Pix em seguida. Sem assinatura."}</p>
-        </div>
-      ) : (
-        <div className="app-stack" data-testid="funil-vencida">
-          <p className="app-p"><strong>A oferta de {price} acabou.</strong> Você ainda pode montar a câmera: é grátis até 10 convidados, e os planos maiores ficam na página de preços.</p>
-          <FunilButton href="/criar">Montar a câmera grátis</FunilButton>
-          <FunilButton kind="line" href="/precos">Ver os preços</FunilButton>
         </div>
       )}
     </div>

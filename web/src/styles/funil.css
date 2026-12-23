@@ -8,6 +8,4 @@
 .funil-plano { gap: var(--space-3); }
 .funil-travas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .funil-trava { font: 400 1rem/1.5rem var(--font-sans); color: var(--ink-muted); display: flex; gap: var(--space-2); }
-.funil-relogio { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--acao-suave); color: var(--acao); font: 600 1.0625rem/1.5rem var(--font-sans); text-align: center; }
-.funil-relogio strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .funil-barra-fill { transition: none; } }

@@ -22,11 +22,11 @@ describe("preços pelo número de convidados", () => {
     expect(screen.getByRole("slider")).toHaveAttribute("aria-valuetext", "160 convidados");
     expect(within(cartao("ate200")).getByRole("link", { name: "Escolher até 200 convidados" })).toHaveAttribute("href", "/criar?plano=ate200");
   });
-  it("escolher a faixa troca o cartão: grátis, oferta com os UTMs, plano e contato de vendas", () => {
+  it("escolher a faixa troca o cartão: grátis, planos e contato de vendas", () => {
     render(<Planos tiers={PRICING_FALLBACK} />);
     const casos: [string, string, string][] = [
       ["gratis", "Criar evento grátis", "/criar"],
-      ["ate50", "Ver a oferta de R$ 9,90", "/oferta?utm_source=site&utm_medium=home&utm_campaign=oferta50"],
+      ["ate50", "Escolher até 50 convidados", "/criar?plano=ate50"],
       ["ate150", "Escolher até 150 convidados", "/criar?plano=ate150"],
       ["ate300", "Escolher até 300 convidados", "/criar?plano=ate300"],
       ["sob-medida", "Falar no WhatsApp", salesContactHref()],
@@ -48,7 +48,7 @@ describe("preços pelo número de convidados", () => {
   });
   it("plano sem limite no catálogo dispensa o 'sob medida'", () => {
     const livre = montarFaixas(tiersFromPlans([{ code: "livre", name: "", maxGuests: null, maxShots: 36, priceCents: 9900, isFree: false, features: [] }]));
-    expect(livre.map((f) => f.id)).toEqual(["ate50", "livre"]);
+    expect(livre.map((f) => f.id)).toEqual(["livre"]);
   });
   it("o contato de vendas aparece sempre, mesmo com plano sem limite ou catálogo vazio", () => {
     for (const planos of [tiersFromPlans([{ code: "livre", name: "", maxGuests: null, maxShots: 36, priceCents: 9900, isFree: false, features: [] }]), []]) {
