@@ -166,7 +166,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
       {p.retro}
       <section className="cv-section festa-fotos" aria-labelledby="cv-fotos-h">
         <div className="cv-section__h">
-          {p.total > 0 && who === "t" ? <h2 id="cv-fotos-h" className="cv-num">{`${p.total.toLocaleString("pt-BR")} ${p.total === 1 ? "foto" : "fotos"} de ${p.people.length} ${p.people.length === 1 ? "pessoa" : "pessoas"}`}{p.guardada && <small className="cv-sub">Só você vê por enquanto</small>}</h2>
+          {p.total > 0 && who === "t" ? <h2 id="cv-fotos-h" className="cv-num">{`${p.total.toLocaleString("pt-BR")} ${p.total === 1 ? "foto" : "fotos"}${p.people.length > 0 ? ` de ${p.people.length} ${p.people.length === 1 ? "pessoa" : "pessoas"}` : ""}`}{p.guardada && <small className="cv-sub">Só você vê por enquanto</small>}</h2>
             : <h2 id="cv-fotos-h" className="cv-num">{who === "t" ? "0 fotos" : `${shown.length} de ${p.people.find((y) => y.id === who)?.name}`}</h2>}
           {shown.length > 0 && <div className="row" style={{ gap: 4 }}>
             <button type="button" className={`cv-iconbtn${view === "lista" ? "" : " cv-iconbtn--ghost"}`} aria-pressed={view === "lista"} aria-label="Ver em lista" onClick={() => setView("lista")}><IcLista /></button>

@@ -20,27 +20,29 @@ describe("Landing (seções de texto da home para o Google)", () => {
     for (const p of ["Grátis", "R$ 9,90", "R$ 29,90", "R$ 53,90"]) expect(within(precos).getAllByText(p).length).toBeGreaterThan(0);
     expect(within(precos).getByRole("button", { name: /Até 150 convidados/ })).toHaveAttribute("aria-pressed", "true");
     expect(within(precos).getByRole("link", { name: "Escolher até 150 convidados" })).toHaveAttribute("href", "/criar?plano=ate150");
-    expect(screen.getByText(/Mais de 300 convidados\?/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Falar no WhatsApp/ })).toHaveAttribute("href", salesContactHref());
+    fireEvent.click(within(precos).getByRole("button", { name: /Mais de 300/ }));
+    expect(within(precos).getByRole("link", { name: /Falar no WhatsApp/ })).toHaveAttribute("href", salesContactHref());
     // os links das outras faixas já estão no HTML, para quem lê a página sem JavaScript
     const hrefs = [...precos.querySelectorAll("a[data-cta]")].map((a) => a.getAttribute("href"));
     for (const h of ["/criar", "/criar?plano=ate150", "/criar?plano=ate300"]) expect(hrefs).toContain(h);
   });
   it("oferta de entrada: preço que vale no banco, prazo dito com clareza e link para a página da oferta", () => {
     render(<Landing tiers={PRICING_FALLBACK} />);
-    const oferta = screen.getByRole("region", { name: "Festa de até 50 convidados? R$ 9,90 no Pix." });
-    expect(within(oferta).getByText(/vale 30 minutos a partir do momento em que você abre/)).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("faixa-ate50"));
+    const oferta = screen.getByTestId("cartao-ate50");
+    expect(within(oferta).getByText(/Vale 30 minutos a partir do momento em que você abre/)).toBeInTheDocument();
     expect(within(oferta).getByRole("link", { name: "Ver a oferta de R$ 9,90" })).toHaveAttribute("href", "/oferta?utm_source=site&utm_medium=home&utm_campaign=oferta50");
   });
-  it("'Usar esta' leva ao assistente com a embalagem escolhida; sem WebGL, as imagens também escolhem", () => {
+  it("escolher a câmera troca a imagem e o link do assistente; o nome digitado aparece na placa", () => {
     render(<Landing tiers={PRICING_FALLBACK} />);
-    const turma = screen.getByTestId("turma");
-    expect(within(turma).getAllByRole("button", { pressed: false })).toHaveLength(4);
+    const turma = screen.getByTestId("turma"), usar = within(turma).getByRole("link", { name: "Usar esta câmera" });
+    expect(within(turma).getAllByRole("button", { pressed: true })).toHaveLength(1);
+    expect(usar).toHaveAttribute("href", "/criar?embalagem=casamento");
     fireEvent.click(within(turma).getByRole("button", { name: "Noite" }));
-    expect(within(turma).getByTestId("guia")).toHaveTextContent("Verde de garrafa.");
-    expect(within(turma).getByRole("link", { name: "Usar esta" })).toHaveAttribute("href", "/criar?embalagem=noite");
-    fireEvent.click(within(turma).getByRole("button", { name: "Próxima câmera" }));
-    expect(within(turma).getByRole("link", { name: "Usar esta" })).toHaveAttribute("href", "/criar?embalagem=festa");
+    expect(usar).toHaveAttribute("href", "/criar?embalagem=noite");
+    expect(within(turma).getByRole("img", { name: "Câmera Noite" })).toBeInTheDocument();
+    fireEvent.change(within(turma).getByRole("textbox", { name: "Nome da festa" }), { target: { value: "Bia faz 30" } });
+    expect(within(turma).getByText("Bia faz 30")).toBeInTheDocument();
   });
   it("dúvidas visíveis e JSON-LD com FAQPage e as ofertas em reais", () => {
     const { container } = render(<Landing tiers={PRICING_FALLBACK} />);

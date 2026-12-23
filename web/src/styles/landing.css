@@ -174,6 +174,8 @@
 /* ── Preço pelo número de convidados ── */
 .nv-preco { background: var(--bg); }
 .nv-preco .nv-cab { grid-template-columns: minmax(0, 1fr); }
+.nv-contato { margin-top: 24px; }
+.nv-contato a { text-decoration: underline; }
 .nv-calc { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; margin-top: clamp(24px, 3vw, 44px); }
 .nv-gente { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; font-weight: 600; font-size: 1.125rem; }
 .nv-gente output { font: 800 min(26vw, clamp(3.75rem, 9vw, 8rem))/1 var(--font-sans); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
@@ -203,10 +205,6 @@
 .nv-valor p { margin: 16px 0 24px; color: var(--ink-muted); }
 .nv-valor .rv-btn { margin-top: auto; }
 .nv-valor small { margin-top: 16px; font-size: .9375rem; color: var(--ink-muted); }
-.nv-extras { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; margin-top: clamp(28px, 4vw, 52px); }
-.nv-extras > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; padding: clamp(22px, 2.4vw, 32px); border-radius: 28px; background: var(--surface-3); }
-.nv-extras h3 { font: 400 clamp(1.25rem, 1.9vw, 1.625rem)/1.15 var(--font-display); overflow-wrap: normal; }
-.nv-extras p { margin-top: 10px; color: var(--ink-muted); max-width: 40em; }
 
 /* ── Dúvidas ── */
 .nv-duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 28px 64px; }
@@ -230,7 +228,7 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
 .rv-rodape a { min-width: 44px; justify-content: center; }
 
 @media (max-width: 960px) {
-  .nv-cab, .nv-calc, .nv-duas, .nv-miolo, .nv-cena, .nv-extras { grid-template-columns: minmax(0, 1fr); }
+  .nv-cab, .nv-calc, .nv-duas, .nv-miolo, .nv-cena { grid-template-columns: minmax(0, 1fr); }
   .nv-cam { width: 100%; max-width: 480px; margin: auto; }
   .nv-titulo { font-size: min(16vw, clamp(2.5rem, 11.4vw, 5.25rem)); }
   /* `visibility` junto do `display`: é por ela que o medidor de contraste sabe que o texto não está na tela */
