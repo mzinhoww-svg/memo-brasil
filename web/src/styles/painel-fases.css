@@ -68,12 +68,13 @@
 @media (max-width: 767px) { .pr-tira__filme span:nth-child(n + 5) { display: none; } }
 @media (min-width: 1080px) {
   .dz .dz-cols { display: block; }
-  .dz .dz-side { display: none; }
+  .dz .dz-side { display: none; visibility: hidden; }
   .dz .dz-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-4); }
   .dz .dz-main > .pr-hero { margin-top: 0; }
   .dz .dz-passo, .dz .dz-passo > * { margin-top: 0; height: 100%; box-sizing: border-box; }
   .dz .dz-passo .dz-next__a { margin-top: auto; }
   .dz .dz-main > :is(.pr-tira, .dz-extra) { grid-column: 1 / -1; }
 }
-.dz-so-largo { display: none; }
-@media (min-width: 1080px) { .dz-so-largo { display: inline; } }
+/* `visibility` junto do `display`: é por ela que o medidor de contraste sabe que o texto não está na tela */
+.dz-so-largo { display: none; visibility: hidden; }
+@media (min-width: 1080px) { .dz-so-largo { display: inline; visibility: visible; } }
