@@ -69,7 +69,7 @@ describe("TrustBlock e textos", () => {
   it("Grátis omite o título", () => expect(trustTitle(plan({ code: "gratis", isFree: true, maxGuests: 10, priceCents: 0 }))).toBeNull());
   it("mensagem do MM013 e textos exatos", () => {
     expect(PLAN_TEXT.expirado).toBe("Nada foi cobrado. Quando quiser, comece um novo pagamento.");
-    expect(PLAN_TEXT.sub).toBe("Pagamento único. Cada convidado tem 36 poses. Pix ou cartão, sem assinatura.");
+    expect(PLAN_TEXT.sub).toBe("Pagamento único. Cada convidado tem 36 poses. Sem assinatura.");
     expect(PLAN_TEXT.provedor).toBe("Seu pedido está guardado; tente de novo em 1 minuto.");
   });
   it("joinGuests e rank", () => {

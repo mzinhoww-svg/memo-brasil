@@ -143,7 +143,7 @@ export function PricesEditor({ plans, env, impact = {} }: { plans: PlanRow[]; en
   return (
     <MasterPlanosView
       rows={rows} preview={pv.plans} previewCta={pv.cta} previewShift={pv.shift} errors={errs} historyHref="/master/auditoria?a=plan."
-      payNote="Pix ou cartão" provider="ValidaPay"
+      payNote="Pix" provider="ValidaPay"
       dirty={diffs.length ? {
         title: `${diffs.length} ${diffs.length === 1 ? "alteração não publicada" : "alterações não publicadas"}`, summary, blocked,
         onDiscard: () => setDraft(plans), onPublish: () => setOpen(true),

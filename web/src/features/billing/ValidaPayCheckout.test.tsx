@@ -23,6 +23,46 @@ describe("sandbox native checkout", () => {
     expect(await screen.findByRole("radio", { name: "Pix" })).toBeInTheDocument();
     expect(screen.queryByRole("radio", { name: "Cartão de crédito" })).not.toBeInTheDocument();
   });
+  it("com o cartão desligado, nem a frase dos dados do cartão aparece; ligado, a opção e a frase voltam", async () => {
+    const { unmount } = render(<ValidaPayCheckout eventId="event" planCode="festa" />);
+    await screen.findByRole("radio", { name: "Pix" });
+    expect(document.body.textContent).not.toMatch(/cart[ãa]o/i);
+    unmount();
+    api.config.mockResolvedValue({ enabled: true, environment: "sandbox", publicId: "public", requires3DS: true });
+    render(<ValidaPayCheckout eventId="event" planCode="festa" />);
+    expect(await screen.findByRole("radio", { name: "Cartão de crédito" })).toBeInTheDocument();
+    expect(screen.getByText(/Os dados do cartão não passam pelo Revela/)).toBeInTheDocument();
+  });
+  const comPresente = (expiresAt = "2099-12-26T14:00:00Z") => ({ payable: true, amountCents: 1990, discount: { pct: 33, listCents: 2990, expiresAt } });
+  it("com desconto: preço cheio riscado, quanto sai, prazo no fuso do evento e o valor final no botão", async () => {
+    api.quote.mockResolvedValue(comPresente());
+    render(<ValidaPayCheckout eventId="event" planCode="festa" timezone="America/Cuiaba" />);
+    expect(await screen.findByRole("button", { name: /^Pagar R\$ 19\.9 com Pix$/ })).toBeInTheDocument();
+    expect(document.querySelector(".order-p s")).toHaveTextContent("em vez de R$ 29,90");
+    expect(screen.getByTestId("desconto")).toHaveTextContent("Vale até sábado, 26/12, às 10h− R$ 10,00");
+  });
+  it.each<[string, object]>([
+    ["sem desconto", { payable: true, amountCents: 2900 }],
+    ["prazo vencido", comPresente("2020-01-01T00:00:00Z")],
+    ["preço cheio igual ao cobrado", { payable: true, amountCents: 2990, discount: { pct: 0, listCents: 2990, expiresAt: "2099-12-26T14:00:00Z" } }],
+  ])("%s: só o total, sem riscado", async (_nome, cotacao) => {
+    api.quote.mockResolvedValue(cotacao);
+    render(<ValidaPayCheckout eventId="event" planCode="festa" />);
+    await screen.findByRole("radio", { name: "Pix" });
+    expect(document.querySelector(".order-p s")).toBeNull();
+    expect(screen.queryByTestId("desconto")).toBeNull();
+  });
+  it("a reserva veio com outro valor: some o desconto da cotação antiga e pede para confirmar", async () => {
+    api.quote.mockResolvedValue(comPresente());
+    api.call.mockResolvedValue({ orderId: "order", environment: "sandbox", status: "criado", planCode: "festa", amountCents: 2990, canAbandon: true });
+    render(<ValidaPayCheckout eventId="event" planCode="festa" />);
+    fireEvent.change(await screen.findByLabelText("CPF ou CNPJ"), { target: { value: "12345678901" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Pagar R\$ .* com Pix$/ }));
+    expect(await screen.findByText(/O valor foi atualizado/)).toBeInTheDocument();
+    expect(screen.queryByTestId("desconto")).toBeNull();
+    expect(screen.getByRole("button", { name: /^Pagar R\$ 29\.9 com Pix$/ })).toBeInTheDocument();
+    expect(api.call).toHaveBeenCalledTimes(1);
+  });
   it("prevents duplicate Pix submission and displays copy-and-paste data in the app", async () => {
     let complete: (x: unknown) => void = () => undefined;
     api.call.mockImplementation((body) => body.action === "reserve" ? new Promise((resolve) => { complete = resolve; }) : Promise.resolve({ orderId: "order", environment: "sandbox", status: "pendente", planCode: "festa", amountCents: 2900, emv: "000201-test" }));

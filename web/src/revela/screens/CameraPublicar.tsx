@@ -29,7 +29,7 @@ export interface CameraPublicarProps {
 
 export function CameraPublicar({
   image = "/revela/turma/landing-casamento.webp", wrapLabel = "Casamento", posesLabel = "27 por pessoa", revealLabel = "dom, 12:00",
-  plans = PLANS_REF, selected = "casamento", payNote = "Pix ou cartão, sem sair do app", next = "Continuar · R$ 189", busy, error, pack, legal, codeNotice, onSelect, onBack, onNext,
+  plans = PLANS_REF, selected = "casamento", payNote = "Pix, sem sair do app", next = "Continuar · R$ 189", busy, error, pack, legal, codeNotice, onSelect, onBack, onNext,
 }: CameraPublicarProps = {}) {
   return (
     <WizardSheet step={7} title={plans.length ? "Escolha o plano" : "Tudo pronto"}

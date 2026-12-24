@@ -52,10 +52,12 @@ function rpc(banco: Banco, nome: string, args: Record<string, string>): { status
       else if (!banco.vistos.get(args.p_kind)) banco.vistos.set(args.p_kind, args.p_step);
       return { body: null };
     case "payments_quote": {
-      const cheio = PLANOS.find((p) => p.code === args.p_plan)!.priceCents;
+      const cheio = PLANOS.find((p) => p.code === args.p_plan)!.priceCents as number;
       const amountCents = args.p_plan === "ate150" ? (banco.vistos.has("limite") ? 2392 : 1990) : cheio;
-      return { body: { planCode: args.p_plan, fromPlanCode: null, amountCents, payable: true, reason: "ok" } };
+      return { body: { planCode: args.p_plan, fromPlanCode: null, amountCents, payable: true, reason: "ok",
+        ...(amountCents < cheio ? { listCents: cheio, discountPct: Math.round((1 - amountCents / cheio) * 100), offerExpiresAt: hora(48) } : {}) } };
     }
+    case "event_upgrade_offer": return { body: { kind: "boas_vindas", percent: 33, listCents: 2990, amountCents: 1990, expiresAt: hora(48) } };
     case "list_public_plans": return { body: PLANOS };
     case "list_public_pose_packs": case "list_comments_for_moderation": return { body: [] };
     case "effective_entitlement": return { body: [{ plan_code: "gratis", source: "gratis" }] };

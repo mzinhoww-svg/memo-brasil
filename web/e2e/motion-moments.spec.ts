@@ -248,10 +248,10 @@ test("câmera pronta (15): confete em canvas por cima, sem bloquear os botões",
   await page.goto("/dev/revela/Camera-pronta");
   await drewConfetti(page);
   await expect(page.locator('img[src*="obj-confetti"]')).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /Compartilhar convite/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Mandar no WhatsApp/ })).toBeVisible();
   const reachable = await page.evaluate(() => {
-    const b = [...document.querySelectorAll("button")].find((x) => /Compartilhar/.test(x.textContent ?? ""))!.getBoundingClientRect();
-    return !!document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.closest("button");
+    const b = [...document.querySelectorAll("a")].find((x) => /Mandar no WhatsApp/.test(x.textContent ?? ""))!.getBoundingClientRect();
+    return !!document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.closest("a");
   });
   expect(reachable).toBe(true);
 });

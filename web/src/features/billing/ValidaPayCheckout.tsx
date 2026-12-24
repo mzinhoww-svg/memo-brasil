@@ -10,11 +10,11 @@ import { PagamentoProcessando } from "@/revela/screens/PagamentoProcessando";
 import { PagamentoAprovado } from "@/revela/screens/PagamentoAprovado";
 import { PagamentoFalhou } from "@/revela/screens/PagamentoFalhou";
 import { PopupOferta } from "./PopupOferta";
-import { fotosDoEvento, textosDoPopup } from "./upsell-copy";
+import { fotosDoEvento, prazo, textosDoPopup } from "./upsell-copy";
 import { useUpsell } from "./useUpsell";
 import { listPosePacks, listPublicPlans } from "./api";
 import { lookupPlans } from "./pose-packs";
-import type { PublicPlan } from "./types";
+import type { PublicPlan, Quote } from "./types";
 import { useRouter } from "next/navigation";
 import { browserSupabase } from "@/lib/supabase/client";
 import { formatBRL, quote } from "./api";
@@ -50,6 +50,8 @@ export function ValidaPayCheckout(props: ValidaPayCheckoutProps) {
 function PlanCheckout({ eventId, planCode, eventTitle = "sua festa", wrap = "festa", backHref = `/painel/${eventId}/plano`, onSwitchPlan, timezone = "America/Cuiaba", category = "festa" }: ValidaPayCheckoutProps) {
   const [config, setConfig] = useState<SandboxConfig | null>(null);
   const [amount, setAmount] = useState<number | null>(null);
+  /** Última cotação: dela saem o preço cheio e o prazo do desconto. */
+  const [quoted, setQuoted] = useState<Quote | null>(null);
   const [order, setOrder] = useState<SandboxReceipt | null>(null);
   /** O evento já tinha pedido ao abrir, mesmo vencido, recusado ou de outro plano: não é a hora de oferecer outro. */
   const [hadOrder, setHadOrder] = useState(false);
@@ -108,7 +110,7 @@ function PlanCheckout({ eventId, planCode, eventTitle = "sua festa", wrap = "fes
               const messages = { ja_incluido: "Este plano já está incluído no seu evento.", evento_encerrado: "O evento foi encerrado e não permite novas compras.", plano_inativo: "Este plano não está disponível para compra.", valor_minimo: "O valor disponível não permite esta compra.", ok: "Este plano não está disponível para compra." };
               setError(messages[quoted.reason] ?? messages.plano_inativo); setLoadFailed(true); return;
             }
-            setAmount(quoted.amountCents);
+            setAmount(quoted.amountCents); setQuoted(quoted);
           }
         } else setAmount(restore.amountCents);
       } catch (cause) { if (!stopped) { setLoadFailed(true); fail(cause, "Não foi possível abrir o checkout. Confira sua conexão e tente novamente."); } }
@@ -243,6 +245,9 @@ function PlanCheckout({ eventId, planCode, eventTitle = "sua festa", wrap = "fes
   const money = (cents: number) => (cents % 100 === 0 ? `R$ ${cents / 100}` : formatBRL(cents));
   const exact = (cents: number) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
   const shown = order?.amountCents ?? amount ?? 0;
+  // o desconto só aparece enquanto o valor da tela é o da cotação: reserva com outro preço, ou prazo vencido, mostra só o total
+  const offer = quoted?.discount && amount === quoted.amountCents && quoted.discount.listCents > quoted.amountCents && Date.parse(quoted.discount.expiresAt) > tick ? quoted.discount : null;
+  const discount = offer ? { list: exact(offer.listCents), off: exact(offer.listCents - quoted!.amountCents), until: prazo(offer.expiresAt, timezone) } : undefined;
   const camSrc = `/revela/turma/landing-${wrapOf(wrap)}.webp`;
   const planCaption = plan ? `${plan.maxGuests === null ? "convidados sem limite" : `${plan.maxGuests} convidados`} · ${plan.maxShots === null ? "poses livres" : `${plan.maxShots} poses cada`}` : undefined;
   const cardEnabled = !!config?.publicId;
@@ -261,7 +266,7 @@ function PlanCheckout({ eventId, planCode, eventTitle = "sua festa", wrap = "fes
       setAmount(null); setOrder(null); setQr(null); setCopied(false); setStep("resumo");
       const quoted = await quote(eventId, planCode);
       if (!quoted.payable) throw new Error("not_payable");
-      setAmount(quoted.amountCents);
+      setAmount(quoted.amountCents); setQuoted(quoted);
     } catch (cause) { setLoadFailed(true); fail(cause, "Não foi possível trocar a forma de pagamento. Consulte o pagamento e tente novamente."); }
     finally { submitting.current = false; setBusy(false); }
   };
@@ -373,7 +378,7 @@ function PlanCheckout({ eventId, planCode, eventTitle = "sua festa", wrap = "fes
     <>
       {conflictNotice}
       {order?.canAbandon === true && <button type="button" className="rv-btn rv-btn--text" disabled={busy} style={{ position: "fixed", right: 8, top: 8, zIndex: 30 }} onClick={() => void abandon()}>{mismatch ? "Abandonar reserva e escolher outro plano" : "Trocar forma de pagamento"}</button>}
-      <PagamentoResumo cam={camSrc} planName={plan?.name ?? effectivePlan} caption={planCaption ?? ""} price={amount !== null ? money(amount) : "—"} priceExact={amount !== null ? exact(amount) : "—"} eventName={eventTitle}
+      <PagamentoResumo cam={camSrc} planName={plan?.name ?? effectivePlan} caption={planCaption ?? ""} price={amount !== null ? money(amount) : "—"} priceExact={amount !== null ? exact(amount) : "—"} discount={discount} eventName={eventTitle}
         method={method} cardEnabled={cardEnabled} askDocument document={doc} busy={busy} error={error ?? (order ? "O pagamento anterior não foi concluído. Você pode tentar novamente." : undefined)}
         onMethod={(m) => { setMethod(m); setError(null); }} onDocument={setDoc} onBack={back}
         onPay={() => { if (method === "card") setStep("cartao"); else void submit(); }} />

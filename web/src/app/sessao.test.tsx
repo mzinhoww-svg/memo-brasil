@@ -104,25 +104,25 @@ describe("home (UX-13, E6)", () => {
 });
 
 describe("criar/pronto (UX-12, O7)", () => {
-  const ev = { id: "e1", code: "ABCD2345", title: "Ana & Rui", startAt: 1, place: "", palette: "salvia", eventFont: "birthstone", theme: undefined };
+  const ev = { id: "e1", code: "ABCD2345", title: "Ana & Rui", category: "casamento", startAt: Date.parse("2027-03-14T23:00:00Z"), durationHours: 6, shotsPerPerson: 36, revealEnabled: true, revealAt: null, revealedAt: null, timezone: "America/Cuiaba", place: "", palette: "salvia", eventFont: "birthstone", theme: undefined };
   it("clipboard negado não diz copiado", async () => {
     eventData = { ...eventData, event: ev, access: "organizador" };
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: vi.fn().mockRejectedValue(new Error("negado")) } });
     const { default: Pronto } = await import("./criar/pronto/[id]/page");
     render(<Pronto />);
-    await userEvent.click(screen.getByRole("button", { name: "Compartilhar convite" }));
+    await userEvent.click(screen.getByRole("button", { name: "Copiar link" }));
     expect(await screen.findByText("Não conseguimos copiar. O link está selecionado.")).toBeInTheDocument();
-    expect(screen.queryByText(/Convite copiado/)).toBeNull();
+    expect(screen.queryByText(/Link copiado/)).toBeNull();
     await waitFor(() => expect(document.activeElement).toBe(screen.getByTestId("link-convite")));
   });
-  it("clipboard ok diz copiado", async () => {
+  it("clipboard ok copia só o link e diz copiado", async () => {
     eventData = { ...eventData, event: ev, access: "organizador" };
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
     const { default: Pronto } = await import("./criar/pronto/[id]/page");
     render(<Pronto />);
-    await userEvent.click(screen.getByRole("button", { name: "Compartilhar convite" }));
-    expect(await screen.findByRole("button", { name: "Convite copiado" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Copiar link" }));
+    expect(await screen.findByRole("button", { name: "Link copiado" })).toBeInTheDocument();
     expect(writeText).toHaveBeenCalled();
   });
 });

@@ -11,7 +11,7 @@ test("UXA-101/102/103: Evento criado em 320 e 1440", async ({ page, context }) =
     await expect(h1).toBeVisible();
     const m = await page.evaluate(() => {
       const h = document.querySelector("h1")!;
-      const share = [...document.querySelectorAll("button")].find((b) => /Compartilhar convite/.test(b.textContent ?? ""))!;
+      const share = [...document.querySelectorAll("a")].find((b) => /Mandar no WhatsApp/.test(b.textContent ?? ""))!;
       return {
         lines: Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)),
         overflow: document.documentElement.scrollWidth > window.innerWidth,
@@ -21,8 +21,8 @@ test("UXA-101/102/103: Evento criado em 320 e 1440", async ({ page, context }) =
     expect(m.overflow).toBe(false);
     expect(m.lines).toBeLessThanOrEqual(6); // UXA-102: título (com "está pronta") sem palavra solta nem explosão de linhas
     expect(m.shareH).toBeGreaterThanOrEqual(44);
-    await page.getByRole("button", { name: "Compartilhar convite" }).click();
-    await expect(page.getByRole("button", { name: "Convite copiado" })).toBeVisible();
+    await page.getByRole("button", { name: "Copiar link" }).click();
+    await expect(page.getByRole("button", { name: "Link copiado" })).toBeVisible();
   }
 });
 

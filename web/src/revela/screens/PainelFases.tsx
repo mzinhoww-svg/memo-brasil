@@ -9,9 +9,8 @@
  */
 import Link from "next/link";
 import "@/styles/painel-fases.css";
-import { NextStep } from "@/components/revela/NextStep";
+import { NextStep, type NextStepProps } from "@/components/revela/NextStep";
 import { FaseIcone } from "@/components/revela/FaseTag";
-import type { IconName } from "@/components/revela/Icon";
 import { PhaseRail } from "@/components/revela/PhaseRail";
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { Fase } from "@/domain/reveal";
@@ -31,7 +30,7 @@ export interface PainelFasesProps {
   cor?: Fase;
   hero: BlocoPrincipal;
   facts: { guests: string; guestsOf: string; reports: number };
-  proximo: { titulo: string; texto: string; acao: string; href: string; icone?: IconName; tom?: "alerta" };
+  proximo: NextStepProps;
   links: Record<Atalho, { sub: string; href: string }>;
   settingsHref: string;
   /** Últimas fotos. Sem `src`, o quadro fica guardado (azul com cadeado): o anfitrião só vê antes da hora se quiser. */
@@ -180,7 +179,7 @@ export function painelFasesExemplo(fase: EtapaPainel): PainelFasesProps {
   if (fase === "preparar") return { ...comum, fase,
     hero: { k: "Ficam guardadas até a revelação", n: "3", note: "dias para a festa · sáb, 14 mar, 16:30" },
     facts: { guests: "0", guestsOf: "de 250", reports: 0 },
-    proximo: { titulo: "Espalhe o convite", texto: "Ninguém entrou ainda. Imprima o QR para as mesas ou mande o link no grupo da família.", acao: "Ver convites e QR", href: base, icone: "qr" } };
+    proximo: { titulo: "Faltam 3 dias", texto: "Ninguém entrou ainda. Mande o convite no grupo da festa.", acao: "Mandar no WhatsApp", href: base, icone: "enviar", whatsapp: true } };
   if (fase === "festa") return { ...comum, fase,
     hero: { k: "Fotos guardadas", n: "418", note: "38 na última hora" },
     facts: { guests: "32", guestsOf: "de 250", reports: 2 },

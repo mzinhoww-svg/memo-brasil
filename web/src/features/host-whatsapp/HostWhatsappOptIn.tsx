@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
+import { addDays, daysBetween, longDay } from "@/features/events/wizard-time";
+import { epochToZoned, zonedToEpoch } from "@/domain/reveal";
 import { getHostWhatsappStatus, HostWhatsappError, requestHostWhatsappLink, subscribeHostWhatsapp, type HostWhatsappStatus } from "./api";
+
+type Quando = { startAt: number; timezone: string };
 
 const ERRORS = {
   gateway: "O WhatsApp não respondeu agora. Tente de novo em instantes.",
@@ -28,8 +32,18 @@ const COPY = {
   },
 } as const;
 
-export function HostWhatsappOptIn({ variant = "painel" }: { variant?: keyof typeof COPY } = {}) {
+/** Título da pergunta na criação: com dois dias ou mais, diz o dia da véspera (o lembrete das 10 h). `null` = festa hoje, não há o que lembrar. */
+export function tituloDaCriacao(event: Quando, now: number): string | null {
+  const dias = daysBetween(now, event.startAt, event.timezone);
+  if (dias <= 0) return null;
+  if (dias === 1) return COPY.criacao.title;
+  return `Quer um lembrete na véspera, ${longDay(zonedToEpoch(addDays(epochToZoned(event.startAt, event.timezone).date, -1), "12:00", event.timezone), event.timezone)}?`;
+}
+
+export function HostWhatsappOptIn({ variant = "painel", event }: { variant?: keyof typeof COPY; /** Só na criação: a data decide a pergunta. */ event?: Quando } = {}) {
   const copy = COPY[variant];
+  const [now] = useState(() => Date.now());
+  const title = variant === "criacao" && event ? tituloDaCriacao(event, now) : copy.title;
   const [dismissed, setDismissed] = useState(false);
   const [status, setStatus] = useState<HostWhatsappStatus | null>(null);
   const [link, setLink] = useState<string | null>(null);
@@ -46,7 +60,7 @@ export function HostWhatsappOptIn({ variant = "painel" }: { variant?: keyof type
     finally { setBusy(false); }
   }
 
-  if (!status?.enabled || dismissed) return null;
+  if (!status?.enabled || dismissed || title === null) return null;
   if (status.optin) {
     return (
       <section className="app-card stack" data-testid="host-wa-ativado">
@@ -57,7 +71,7 @@ export function HostWhatsappOptIn({ variant = "painel" }: { variant?: keyof type
   }
   return (
     <section className="app-card stack" aria-labelledby="host-wa-titulo">
-      <h2 id="host-wa-titulo" className="titulo-card app-h1">{copy.title}</h2>
+      <h2 id="host-wa-titulo" className="titulo-card app-h1">{title}</h2>
       <p className="app-p app-muted">{copy.body}</p>
       {error && <p className="rv-field-erro" role="alert">{error}</p>}
       {link ? (

@@ -114,9 +114,9 @@ test("painel com id inválido mostra não encontrado em menos de 2 s", async ({ 
 test("clipboard negado não diz copiado e deixa o link selecionado", async ({ page }) => {
   await createViaWizard(page, {});
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: () => Promise.reject(new Error("negado")) } }));
-  await page.getByRole("button", { name: "Compartilhar convite" }).click();
+  await page.getByRole("button", { name: "Copiar link" }).click();
   await expect(page.getByText("Não conseguimos copiar. O link está selecionado.")).toBeAttached();
-  await expect(page.getByRole("button", { name: "Convite copiado" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Link copiado" })).toHaveCount(0);
   expect(await page.evaluate(() => document.activeElement?.getAttribute("data-testid"))).toBe("link-convite");
 });
 

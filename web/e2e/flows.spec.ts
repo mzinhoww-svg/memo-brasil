@@ -12,7 +12,11 @@ test("anfitrião cria um evento pelo wizard e vê o convite com código e QR", a
   // 15 · "A câmera de ... está pronta": o QR agora fica numa tela própria, aberta por "QR para as mesas"
   await expect(page.getByRole("heading", { level: 1, name: /A câmera de Emy e Igor\s*está pronta/ })).toBeVisible();
   await expect(page.getByAltText("Câmera do evento pronta")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Compartilhar convite" })).toBeVisible();
+  // o convite sai em um toque: o WhatsApp abre com nome, data e link prontos
+  const convite = decodeURIComponent((await page.getByRole("link", { name: "Mandar no WhatsApp" }).getAttribute("href"))!);
+  expect(convite).toMatch(/^https:\/\/wa\.me\/\?text=/);
+  expect(convite).toContain("Emy e Igor");
+  expect(convite).toContain(`/e/${code}`);
   await expect(page.getByLabel("Link do convite")).toHaveValue(new RegExp(`/e/${code}$`));
   await page.getByRole("link", { name: "QR para as mesas" }).click();
   await page.waitForURL(/\/painel\/[^/]+\/qr$/);
@@ -73,7 +77,7 @@ test("cria evento grátis pelos 7 passos e chega em 'A câmera está pronta'", a
   await expect(page.getByRole("heading", { name: /^(Escolha o plano|Tudo pronto)$/ })).toBeVisible();
   await expect(page.getByText("7/7")).toBeVisible();
   if (await page.getByRole("radio").count()) await expect(page.getByRole("radio", { name: /^Grátis/ })).toBeChecked();
-  await expect(page.getByText(/paga com Pix ou cartão/)).toHaveCount(0);
+  await expect(page.getByText(/paga com Pix/)).toHaveCount(0);
   await page.getByRole("button", { name: "Criar câmera" }).click();
   await acceptTerms(page);
   await page.waitForURL(/\/criar\/pronto\//);

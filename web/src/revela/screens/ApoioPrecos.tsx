@@ -17,7 +17,7 @@ const INCLUI = ["Câmera com embalagem e o nome do evento", "QR Code pronto para
 
 export interface ApoioPrecosProps { plans?: PrecoView[]; /** Catálogo ainda chegando: esqueleto no lugar dos planos, para a página não parecer vazia. */ loading?: boolean; payNote?: string; payProvider?: string; salesHref?: string; onBack?: () => void; onNext?: () => void }
 
-export function ApoioPrecos({ plans = PRECOS_REF, loading = false, payNote = "Pix ou cartão, sem sair do app", payProvider = "ValidaPay", salesHref, onBack, onNext }: ApoioPrecosProps = {}) {
+export function ApoioPrecos({ plans = PRECOS_REF, loading = false, payNote = "Pix, sem sair do app", payProvider = "ValidaPay", salesHref, onBack, onNext }: ApoioPrecosProps = {}) {
   return (
     <CascaSite titulo="Quantos convidados vão à festa?" frase="Pagamento único por evento, sem assinatura. Convidados não pagam nada e não precisam baixar app." pose="aponta" onBack={onBack}>
       <div className="preco-linhas" aria-busy={loading || undefined}>

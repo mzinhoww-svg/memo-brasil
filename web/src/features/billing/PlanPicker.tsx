@@ -55,6 +55,12 @@ const chooseLabel = (name: string, paidNow: boolean) => {
   return paidNow ? `Trocar para ${faixa}` : faixa === name ? `Escolher ${name}` : `Quero ${faixa}`;
 };
 
+/** Quanto falta para encher, sem dizer que alguém será barrado: há uma folga configurável no Master. */
+export function avisoDeLugares(left: number, plan: Pick<PublicPlan, "isFree" | "maxGuests">): string {
+  const falta = left === 0 ? "Todos os lugares foram usados." : left === 1 ? "Falta 1 lugar." : `Faltam ${left} lugares.`;
+  return `${falta} ${plan.isFree ? "No grátis cabem" : "No seu plano cabem"} ${plan.maxGuests} convidados.`;
+}
+
 /**
  * B1 (escolha) e B7 (pagamentos desligados). Preços e valor a pagar vêm do servidor.
  * Roda dentro do quadro do painel: o título é da rota, o botão de pagar vai para o rodapé fixo (`PainelFoot`) e o texto de
@@ -168,7 +174,7 @@ export function PlanPicker({ eventId, plans, currentCode, settings, busy, error,
         <PlanoConteudo
           current={current ? `${current.name} · ${current.isFree ? "Grátis" : money(current.priceCents)}` : "Grátis"}
           gauges={gauges}
-          warning={left !== null && left <= 5 ? `Faltam ${left} lugares. Quem chegar depois vê "câmera lotada".` : null}
+          warning={left !== null && left <= 5 ? avisoDeLugares(left, current!) : null}
           plans={higher.map(comOferta)}
           selected={chosen} error={blockedText ?? error ?? undefined}
           onSelect={(code) => { if (higher.some((p) => p.code === code)) { setSelected(code); setPackChoice(null); } }}
