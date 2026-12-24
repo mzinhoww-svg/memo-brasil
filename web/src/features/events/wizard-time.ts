@@ -3,6 +3,8 @@ import { epochToZoned, zonedToEpoch } from "@/domain/reveal";
 
 const HOUR = 3_600_000;
 const HALF = 30 * 60_000;
+/** O banco aceita começo até 400 dias depois da criação; o assistente para em um ano. */
+const MAX_AHEAD_MS = 365 * 24 * HOUR;
 
 export const addDays = (date: string, n: number): string => {
   const [y, m, d] = date.split("-").map(Number);
@@ -13,7 +15,7 @@ export const addDays = (date: string, n: number): string => {
 export interface WindowInput { date: string; start: string; end: string; timezone: string }
 export type WindowResult =
   | { ok: true; startMs: number; endMs: number; endsNextDay: boolean; endDate: string; hoursFromNow: number }
-  | { ok: false; error: "invalida" | "curta" };
+  | { ok: false; error: "invalida" | "curta" | "longe" };
 
 export function resolveWindow(i: WindowInput, now: number): WindowResult {
   const startMs = zonedToEpoch(i.date, i.start, i.timezone);
@@ -24,12 +26,14 @@ export function resolveWindow(i: WindowInput, now: number): WindowResult {
   if (!Number.isFinite(endMs)) return { ok: false, error: "invalida" };
   const hoursFromNow = (endMs - now) / HOUR;
   if (hoursFromNow < MIN_DURATION_HOURS) return { ok: false, error: "curta" };
+  if (startMs - now > MAX_AHEAD_MS) return { ok: false, error: "longe" };
   return { ok: true, startMs, endMs, endsNextDay, endDate, hoursFromNow };
 }
 
 export const WINDOW_ERROR_TEXT = {
   invalida: "Escolha o dia e os horários da festa.",
   curta: "Escolha um horário no futuro, pelo menos 30 minutos a partir de agora.",
+  longe: "Escolha uma data dentro de um ano.",
 } as const;
 
 /** Janela padrão: hoje, a partir da próxima meia hora cheia, por 6 horas. */

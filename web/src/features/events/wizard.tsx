@@ -184,8 +184,9 @@ export function CreateWizard() {
         try { await recordConsent(currentConsent("organizador", null, { termsAccepted: true, privacyAcknowledged: true })); } catch { return setErrors({ create: CONSENT_FAILED }); }
       }
       const startNow = now();
-      const hoursNow = (w.endMs - startNow) / 3_600_000;
-      const input = buildCreateInput({ title, category, durationHours: hoursNow, reveal: buildRevealInput(choice, w.endMs, { date: customDate ?? "", time: customTime ?? "", timezone }), desiredShots: plans ? freeShots(plans) : WIZARD_DEFAULTS.shots, cameraStyle: wrap, filmLook: film, everyoneSeesAll, downloadHigh });
+      const startAt = Math.max(w.startMs, startNow); // festa futura guarda o dia escolhido; começo que já passou vira agora
+      const hoursNow = (w.endMs - startAt) / 3_600_000;
+      const input = buildCreateInput({ title, category, startAt, durationHours: hoursNow, reveal: buildRevealInput(choice, w.endMs, { date: customDate ?? "", time: customTime ?? "", timezone }), desiredShots: plans ? freeShots(plans) : WIZARD_DEFAULTS.shots, cameraStyle: wrap, filmLook: film, everyoneSeesAll, downloadHigh });
       const r = await createEvent(repos, me, input, startNow);
       if (!r.ok) {
         if (r.errors.reveal) {

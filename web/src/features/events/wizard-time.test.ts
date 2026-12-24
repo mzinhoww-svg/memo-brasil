@@ -18,6 +18,10 @@ describe("janela da festa (passo 3)", () => {
   it("termina em menos de 30 min a partir de agora: recusa", () => {
     expect(resolveWindow({ date: "2027-03-14", start: "11:00", end: "12:10", timezone: TZ }, NOW)).toEqual({ ok: false, error: "curta" });
   });
+  it("festa a mais de um ano: recusa; dentro de um ano: aceita", () => {
+    expect(resolveWindow({ date: "2028-03-20", start: "19:00", end: "01:00", timezone: TZ }, NOW)).toEqual({ ok: false, error: "longe" });
+    expect(resolveWindow({ date: "2028-03-01", start: "19:00", end: "01:00", timezone: TZ }, NOW)).toMatchObject({ ok: true });
+  });
   it("horário inválido: recusa", () => {
     expect(resolveWindow({ date: "", start: "16:30", end: "02:00", timezone: TZ }, NOW)).toEqual({ ok: false, error: "invalida" });
   });

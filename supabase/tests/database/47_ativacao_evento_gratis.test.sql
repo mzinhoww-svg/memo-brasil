@@ -37,6 +37,16 @@ select ok(not exists (select 1 from public.host_outbox where event_id = '0000000
 select ok(exists (select 1 from public.host_outbox where event_id = '00000000-0000-4000-8000-0000000047e2' and kind = 'ativ_vespera'), 'véspera continua');
 update public.host_outbox set status = 'cancelado' where event_id = '00000000-0000-4000-8000-0000000047e2' and kind = 'ativ_criado';
 
+-- ===================================================== festa daqui a 45 dias: entra e agenda; contar a duração desde hoje é recusado
+insert into public.events (id, title, category, host_id, host_name, duration_hours, start_at, timezone) values
+  ('00000000-0000-4000-8000-0000000047e9', 'Festa longe', 'outro', '00000000-0000-4000-8000-0000000047a1', 'Bia', 6,
+   ((current_date + 45) + time '19:00') at time zone 'America/Cuiaba', 'America/Cuiaba');
+select is((select array_agg(kind order by send_after) from public.host_outbox where event_id = '00000000-0000-4000-8000-0000000047e9'),
+          array['ativ_criado', 'ativ_3d', 'ativ_vespera'], 'festa em 45 dias agenda os três lembretes');
+select throws_ok($$insert into public.events (title, category, host_id, host_name, duration_hours, start_at) values
+  ('Contada desde hoje', 'outro', '00000000-0000-4000-8000-0000000047a1', 'Bia', 45 * 24, now())$$, '23514', null, 'duração acima de 30 dias é recusada: o app precisa mandar o começo da festa');
+update public.host_outbox set status = 'cancelado' where event_id = '00000000-0000-4000-8000-0000000047e9';
+
 -- ===================================================== mudança de data reagenda; data que não comporta cancela
 update public.events set start_at = ((current_date + 20) + time '20:00') at time zone 'America/Cuiaba' where id = '00000000-0000-4000-8000-0000000047e1';
 select is((select send_after from public.host_outbox where event_id = '00000000-0000-4000-8000-0000000047e1' and kind = 'ativ_3d'),

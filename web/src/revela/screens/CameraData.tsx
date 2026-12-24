@@ -56,7 +56,7 @@ export function CameraData({
   error, busy, onDate, onStart, onEnd, onBack, onNext, minDate,
 }: CameraDataProps = {}) {
   return (
-    <WizardSheet step={3} title="Quando é a festa?" caption="Os convidados só fotografam entre o começo e o fim." onBack={onBack} onNext={onNext} busy={busy}>
+    <WizardSheet step={3} title="Quando é a festa?" caption="A câmera fecha no fim da festa. Antes disso, dá para entrar e testar." onBack={onBack} onNext={onNext} busy={busy}>
       <div className="wz-palco wz-abre" data-fase="guardada">
         <span>Câmera aberta</span>
         <b>{start} às {end}</b>

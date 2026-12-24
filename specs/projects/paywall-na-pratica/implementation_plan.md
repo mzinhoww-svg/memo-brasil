@@ -20,7 +20,7 @@ A fase 1 pode ir sozinha. As fases 2 e 4 vão no ar juntas. A 5 vem antes da 6 e
 ## Fases
 
 - [x] Fase 0: Tela de plano
-- [ ] Fase 1: Guardar a data da festa
+- [x] Fase 1: Guardar a data da festa
 - [ ] Fase 2: Perguntar o dia de verdade
 - [ ] Fase 3: Telas de antes da festa
 - [ ] Fase 4: Mudar a data depois de criar
@@ -51,16 +51,16 @@ Botão claro, planos inteiros no celular, só Pix.
 
 Corrige a criação acima de 30 dias e o começo perdido. É a fase mais urgente.
 
-- [ ] 1.1 Teste que falha: evento para daqui a 45 dias guarda o começo escolhido e dura menos de 24 h (`features/events/service.test.ts`)
-- [ ] 1.2 Teste que falha: começo no passado com fim no futuro vira "agora"
-- [ ] 1.3 `service.ts`: `startAt` em `EventInput`; começo, fim e revelação calculados a partir dele
-- [ ] 1.4 `wizard-input.ts`: repassar `startAt`
-- [ ] 1.5 `wizard.tsx`, `create()`: `startAt = max(começo, agora)`; duração do começo ao fim
-- [ ] 1.6 `wizard-time.ts`: erro `longe` acima de 365 dias, com texto e teste
-- [ ] 1.7 `setEndIn`: recusar fim a menos de 30 min do começo, com teste
-- [ ] 1.8 pgTAP: evento em 45 dias entra; `ativ_3d` e `ativ_vespera` são agendados; festa de hoje não agenda nenhum
-- [ ] 1.9 Teste de navegador: criar festa para daqui a 45 dias e chegar em "Câmera pronta"
-- [ ] 1.10 Conferir com relógio de teste: entrar e fotografar antes do começo, encerrar antes do começo, revelação nas quatro opções
+- [x] 1.1 Teste que falha: evento para daqui a 45 dias guarda o começo escolhido e dura menos de 24 h (`features/events/service.test.ts`)
+- [x] 1.2 Teste que falha: começo no passado com fim no futuro vira "agora"
+- [x] 1.3 `service.ts`: `startAt` em `EventInput`; começo, fim e revelação calculados a partir dele
+- [x] 1.4 `wizard-input.ts`: repassar `startAt`
+- [x] 1.5 `wizard.tsx`, `create()`: `startAt = max(começo, agora)`; duração do começo ao fim
+- [x] 1.6 `wizard-time.ts`: erro `longe` acima de 365 dias, com texto e teste
+- [x] 1.7 `setEndIn`: antes do começo, o novo fim conta a partir do começo da festa, com teste
+- [x] 1.8 pgTAP: evento em 45 dias entra; `ativ_3d` e `ativ_vespera` são agendados; festa de hoje não agenda nenhum
+- [x] 1.9 Teste de navegador: criar festa para daqui a 45 dias e chegar em "Câmera pronta"
+- [x] 1.10 Conferir com relógio de teste: entrar e fotografar antes do começo, encerrar antes do começo, revelação nas quatro opções
 
 **Pronta quando:** Festa para daqui a 45 dias é criada e o painel mostra a data certa.  
 **Voltar atrás:** Reverter o PR. Eventos já criados continuam válidos.
