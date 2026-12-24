@@ -1,8 +1,9 @@
 "use client";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAdmin } from "@/features/admin/context";
 import { Skeleton } from "@/components/revela";
+import { markStep } from "@/features/billing/steps";
 import { ValidaPayCheckout } from "@/features/billing/ValidaPayCheckout";
 
 function Checkout() {
@@ -11,6 +12,7 @@ function Checkout() {
   const path = usePathname();
   const query = useSearchParams();
   const plan = query.get("plano") ?? "festa";
+  useEffect(() => { markStep(event.id, "pagamento_aberto"); }, [event.id]);
   // quem veio da oferta não escolheu plano: a volta é para o painel, não para a lista de planos
   const backHref = `/painel/${event.id}${query.get("de") === "presente" ? "" : "/plano"}`;
   // replace: ocupa a entrada de histórico do popup, e o voltar do navegador cai no plano de antes

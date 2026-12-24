@@ -7,6 +7,7 @@ import { useAdmin } from "@/features/admin/context";
 import dynamic from "next/dynamic";
 import { qrMatrix } from "@/features/invitations/qr-export";
 import { inviteUrl } from "@/features/invitations/links";
+import { markStep } from "@/features/billing/steps";
 import { copyText, shareInvite } from "@/features/invitations/share";
 import { siteOrigin } from "@/lib/site";
 import { inviteMessage } from "@/features/invitations/message";
@@ -32,11 +33,12 @@ export default function Compartilhar() {
   const text = inviteMessage(event, url, now);
 
   async function copy() {
-    if (await copyText(url)) { setCopied(true); setTimeout(() => setCopied(false), 2000); }
+    if (await copyText(url)) { markStep(event.id, "convite_enviado"); setCopied(true); setTimeout(() => setCopied(false), 2000); }
     else flash("Não conseguimos copiar. Selecione o link e copie.");
   }
   async function stories() {
     const r = await shareInvite(event, origin, undefined, now);
+    if (r !== "falhou") markStep(event.id, "convite_enviado");
     if (r === "copiado") flash("Convite copiado. Cole nos Stories.");
     else if (r === "falhou") flash("Não conseguimos compartilhar agora.");
   }
@@ -48,7 +50,7 @@ export default function Compartilhar() {
         link={`${origin.replace(/^https?:\/\//, "")}/e/${event.code}`} copied={copied}
         onClose={() => router.push(`/painel/${event.id}`)}
         onCopy={() => void copy()}
-        onWhatsapp={() => window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")}
+        onWhatsapp={() => { markStep(event.id, "convite_enviado"); window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer"); }}
         onStories={() => void stories()}
         onQr={() => setShowQr(true)}
         onDownload={() => setDownloading(true)}

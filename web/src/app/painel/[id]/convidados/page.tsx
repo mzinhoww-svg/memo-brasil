@@ -10,6 +10,7 @@ import { computeRevealStatus } from "@/domain/reveal";
 import { hhmm } from "@/features/guest/format";
 import { relativeTime } from "@/features/app/hooks";
 import { useApp } from "@/features/app/provider";
+import { markStep } from "@/features/billing/steps";
 import { shareInvite } from "@/features/invitations/share";
 import { siteOrigin } from "@/lib/site";
 import type { Participant } from "@/repositories";
@@ -44,6 +45,7 @@ export default function Convidados() {
   }
   async function invite() {
     const r = await shareInvite(event, siteOrigin(), undefined, now);
+    if (r !== "falhou") markStep(event.id, "convite_enviado");
     flash(r === "compartilhado" ? "Convite compartilhado." : r === "copiado" ? "Convite copiado." : "Não conseguimos copiar o convite.");
   }
 
