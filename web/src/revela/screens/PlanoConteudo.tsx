@@ -20,7 +20,7 @@ export interface PlanoConteudoProps {
 
 export function PlanoConteudo({
   current = "Festa · R$ 29", gauges = [{ label: "Convidados", text: "28 de 30", pct: 93, warn: true }, { label: "Poses por pessoa", text: "24 de 24", pct: 100 }],
-  warning = 'Faltam 2 lugares. Quem chegar depois vê "câmera lotada".', plans = PLANS_REF, selected = "celebracao", payNote = "Pix ou cartão, sem sair do app", error, onSelect, extra, afterPlans, children,
+  warning = 'Faltam 2 lugares. Quem chegar depois vê "câmera lotada".', plans = PLANS_REF, selected = "celebracao", payNote = "Pix, sem sair do app", error, onSelect, extra, afterPlans, children,
 }: PlanoConteudoProps = {}) {
   const [nome, preco] = current.split(" · ");
   return (
@@ -43,7 +43,7 @@ export function PlanoConteudo({
       </TopoAba>
       {extra}
       {plans.length > 0 && <h2 className="rv-group-h">Aumentar para</h2>}
-      {plans.length > 0 && <PlanCards plans={plans} selected={selected} onSelect={onSelect} />}
+      {plans.length > 0 && <PlanCards stacked plans={plans} selected={selected} onSelect={onSelect} />}
       {afterPlans}
       <div className="grow" />
       <div className="paynote">

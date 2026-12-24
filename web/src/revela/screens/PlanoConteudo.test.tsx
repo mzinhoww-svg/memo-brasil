@@ -12,7 +12,7 @@ describe("PlanoConteudo (miolo do painel)", () => {
     expect(screen.getByText(/Faltam 2 lugares/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Aumentar para" })).toBeInTheDocument();
     expect(screen.getByRole("radiogroup", { name: "Plano do evento" })).toBeInTheDocument();
-    expect(screen.getByText("Pix ou cartão, sem sair do app")).toBeInTheDocument();
+    expect(screen.getByText("Pix, sem sair do app")).toBeInTheDocument();
   });
 
   it("não tem `.scr`, cabeçalho, seta de voltar, título nem botão", () => {

@@ -26,7 +26,7 @@ describe("PlanPicker initialPlan no ramo nativo (NEXT_PUBLIC_VALIDAPAY_CHECKOUT=
     vi.stubEnv("NEXT_PUBLIC_VALIDAPAY_CHECKOUT", "1");
     render(<PlanPicker eventId="e" plans={PLANS} currentCode="gratis" settings={S} busy={false} onPay={() => undefined} onRedeemed={() => undefined} initialPlan="festa" />);
     expect(screen.getByRole("radio", { name: /^Festa/ })).toBeChecked();
-    expect(screen.getByRole("button", { name: /Escolher para Festa/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Escolher Festa/ })).toBeInTheDocument();
   });
   it("plano desconhecido cai no recomendado (Casamento)", () => {
     vi.stubEnv("NEXT_PUBLIC_VALIDAPAY_CHECKOUT", "1");

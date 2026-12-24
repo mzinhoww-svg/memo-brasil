@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
  * EMULAÇÃO de viewport no Chromium: não substitui aparelho físico (iOS Safari: barra dinâmica, teclado).
  */
 const NATIVO = process.env.NEXT_PUBLIC_VALIDAPAY_CHECKOUT === "1";
-const BOTAO = NATIVO ? /^Escolher para Festa · R\$ 29$/ : /^Pagar com Mercado Pago · R\$\s29,00$/; // o primeiro plano acima do atual vem escolhido
+const BOTAO = NATIVO ? /^Escolher Festa · R\$ 29$/ : /^Pagar com Mercado Pago · R\$\s29,00$/; // o primeiro plano acima do atual vem escolhido
 const TAMANHOS = [
   { nome: "390×844", width: 390, height: 844 },
   { nome: "360×640", width: 360, height: 640 },
@@ -70,19 +70,24 @@ for (const vp of TAMANHOS) {
   });
 }
 
-test("plano no quadro: nota de pagamento no fluxo (não no rodapé) e carrossel de planos com rolagem nativa", async ({ page }) => {
+test("plano no quadro: nota de pagamento no fluxo (não no rodapé) e planos empilhados, nenhum cortado", async ({ page }) => {
   await abrir(page, { width: 390, height: 844 });
   const rodape = page.locator(".pf-foot");
   await expect(rodape.getByRole("button")).toHaveCount(1);
   if (NATIVO) {
-    await expect(page.locator(".pf-body").getByText("Pix ou cartão, sem sair do app")).toBeVisible();
-    await expect(rodape.getByText("Pix ou cartão, sem sair do app")).toHaveCount(0);
-    const trilha = page.locator(".cx-track").first();
-    expect(await trilha.evaluate((el) => getComputedStyle(el).overflowX)).toBe("auto");
-    await expect(page.getByRole("radiogroup", { name: "Plano do evento" })).toBeVisible();
+    await expect(page.locator(".pf-body").getByText("Pix, sem sair do app")).toBeVisible();
+    await expect(rodape.getByText("Pix, sem sair do app")).toHaveCount(0);
+    const lista = page.getByRole("radiogroup", { name: "Plano do evento" });
+    await expect(lista).toBeVisible();
+    // nenhum plano cortado dos lados: todos cabem na largura da tela
+    for (const c of await lista.getByRole("radio").all()) {
+      const b = (await c.boundingBox())!;
+      expect(b.x).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.width).toBeLessThanOrEqual(390);
+    }
     // tocar em outro cartão troca o rótulo do botão
     await page.getByRole("radio", { name: /^Celebração/ }).click();
-    await expect(rodape.getByRole("button", { name: /^Escolher para Celebração · R\$ 89$/ })).toBeVisible();
+    await expect(rodape.getByRole("button", { name: /^Escolher Celebração · R\$ 89$/ })).toBeVisible();
   } else {
     await expect(page.getByTestId("resumo-pedido")).toContainText("Pagamento único");
     await expect(page.locator(".pf-body").getByText(/Você conclui o pagamento no Mercado Pago/)).toBeVisible();
@@ -92,6 +97,23 @@ test("plano no quadro: nota de pagamento no fluxo (não no rodapé) e carrossel 
   await page.getByRole("button", { name: "Voltar" }).click();
   await page.waitForURL(/\/dev\/plano-painel$/);
   await expect(page.locator(".pf-foot").getByRole("button")).toBeVisible();
+});
+
+test("faixas à venda: os três planos à vista, frase do botão certa e em uma linha", async ({ page }) => {
+  test.skip(!NATIVO, "ramo nativo");
+  for (const width of [390, 360]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/dev/plano-painel?faixas=1");
+    const botao = page.locator(".pf-foot").getByRole("button", { name: "Quero 150 convidados · R$ 29,90" });
+    await expect(botao).toBeVisible();
+    expect(await botao.evaluate((el) => { const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size; })).toBe(1);
+    await expect(page.getByRole("radio")).toHaveCount(3);
+    for (const c of await page.getByRole("radio").all()) {
+      const b = (await c.boundingBox())!;
+      expect(b.x).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.width).toBeLessThanOrEqual(width);
+    }
+  }
 });
 
 test("plano no quadro: ocupado deixa o botão desabilitado com rótulo de carregamento", async ({ page }) => {

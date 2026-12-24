@@ -77,7 +77,7 @@ test.describe("painel · Plano: cartão Mais poses (bancada /dev/plano-painel)",
     await page.goto("/dev/plano-painel");
     await expect(page.getByTestId("cartao-mais-poses")).toHaveCount(0);
     await page.goto("/dev/plano-painel?atual=festa&pacotes=0");
-    await expect(page.getByRole("button", { name: /^Escolher para|^Trocar para/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Escolher |^Quero |^Trocar para/ })).toBeVisible();
     await expect(page.getByTestId("cartao-mais-poses")).toHaveCount(0);
   });
 });
