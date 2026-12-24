@@ -3,10 +3,20 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const api = vi.hoisted(() => ({ getHostWhatsappStatus: vi.fn(), requestHostWhatsappLink: vi.fn(), subscribeHostWhatsapp: vi.fn(() => () => undefined) }));
 vi.mock("./api", async (orig) => ({ ...(await orig<typeof import("./api")>()), ...api }));
-import { HostWhatsappOptIn } from "./HostWhatsappOptIn";
+import { HostWhatsappOptIn, tituloDaCriacao } from "./HostWhatsappOptIn";
 import { HostWhatsappError } from "./api";
 
 beforeEach(() => { Object.values(api).forEach((m) => m.mockReset()); api.subscribeHostWhatsapp.mockReturnValue(() => undefined); });
+
+describe("tituloDaCriacao", () => {
+  const festa = { startAt: Date.parse("2026-03-14T23:00:00Z"), timezone: "America/Cuiaba" }; // sábado, 19:00
+  it.each([
+    ["2026-01-28T12:00:00Z", "Quer um lembrete na véspera, sexta-feira, 13 de março?"],
+    ["2026-03-12T12:00:00Z", "Quer um lembrete na véspera, sexta-feira, 13 de março?"],
+    ["2026-03-13T20:00:00Z", "Quer receber no WhatsApp os lembretes do seu evento?"],
+    ["2026-03-14T12:00:00Z", null],
+  ])("%s: %s", (agora, titulo) => expect(tituloDaCriacao(festa, Date.parse(agora))).toBe(titulo));
+});
 
 describe("HostWhatsappOptIn (avisos do evento e do pagamento para o anfitrião)", () => {
   it("recurso desligado ou fora da nuvem: não aparece", async () => {
@@ -38,6 +48,12 @@ describe("HostWhatsappOptIn (avisos do evento e do pagamento para o anfitrião)"
     fireEvent.click(await screen.findByRole("button", { name: "Receber avisos no WhatsApp" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/WhatsApp não respondeu/);
     expect(screen.getByRole("button", { name: "Tentar de novo" })).toBeInTheDocument();
+  });
+  it("na criação de festa de hoje: não pergunta nem mostra o estado", async () => {
+    api.getHostWhatsappStatus.mockResolvedValue({ enabled: true, optin: true });
+    const { container } = render(<HostWhatsappOptIn variant="criacao" event={{ startAt: Date.now(), timezone: "America/Cuiaba" }} />);
+    await waitFor(() => expect(api.getHostWhatsappStatus).toHaveBeenCalled());
+    expect(container).toBeEmptyDOMElement();
   });
   it("na criação do evento: pergunta opcional com SAIR, e 'Agora não' esconde", async () => {
     api.getHostWhatsappStatus.mockResolvedValue({ enabled: true, optin: false });

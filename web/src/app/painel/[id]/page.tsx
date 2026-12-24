@@ -19,6 +19,11 @@ import { usePlanInfo } from "@/features/admin/PlanInfo";
 import { capacityState } from "@/features/billing/capacity";
 import { usePhotoUrls } from "@/features/app/hooks";
 import { useApp } from "@/features/app/provider";
+import { passoSemConvidado } from "@/features/admin/sem-convidado";
+import { markStep } from "@/features/billing/steps";
+import { inviteUrl } from "@/features/invitations/links";
+import { whatsappInvite } from "@/features/invitations/message";
+import { siteOrigin } from "@/lib/site";
 import { blocoPrincipal, type EtapaPainel } from "@/features/admin/bloco-principal";
 import { plural } from "@/lib/plural";
 import { PainelFases, type PainelFasesProps } from "@/revela/screens/PainelFases";
@@ -63,8 +68,9 @@ export default function VisaoGeral() {
   const extra = <>
     <UpgradeBanner eventId={event.id} isFree={info.loaded && (info.current?.isFree ?? true)} guests={guests} capacity={event.capacity}
       posesFull={posesFull} ended={eventStatus(event, now) === "encerrado"} />
-    {/* o presente de boas-vindas some quando o aviso de limite aparece (o aviso já mostra o desconto) */}
-    {info.loaded && (info.current?.isFree ?? true) && eventStatus(event, now) !== "encerrado" && !limitState(guests, event.capacity, posesFull)
+    {/* até o primeiro convidado, a única tarefa é chamar gente: nenhuma oferta. O presente não ganha prazo por ter esperado.
+        Depois, ele some quando o aviso de limite aparece (o aviso já mostra o desconto) */}
+    {guests > 0 && info.loaded && (info.current?.isFree ?? true) && eventStatus(event, now) !== "encerrado" && !limitState(guests, event.capacity, posesFull)
       && <WelcomeOffer eventId={event.id} mode="show" />}
     <HostWhatsappOptIn />
   </>;
@@ -77,12 +83,13 @@ export default function VisaoGeral() {
   const tz = event.timezone;
   const end = endAt(event);
   const hero = blocoPrincipal({ event, fase, cor, now, photos: live.length, lastHour, guests });
+  const semConvidado = guests === 0 ? passoSemConvidado(event, now, { whatsapp: whatsappInvite(event, inviteUrl(siteOrigin(), event.code), now), qr: `${base}/qr` }) : null;
+  if (semConvidado?.whatsapp) semConvidado.onAcao = () => markStep(event.id, "convite_enviado");
   const proximo: PainelFasesProps["proximo"] =
     reports > 0 && fase !== "preparar" ? { titulo: `Revise ${nf(reports)} ${plural(reports, "denúncia", "denúncias")}`, texto: "Só você vê as denúncias. Mantenha ou esconda cada uma.", acao: "Abrir moderação", href: `${base}/moderacao`, tom: "alerta" }
-    : fase === "preparar" && guests === 0 ? { titulo: "Espalhe o convite", texto: "Ninguém entrou ainda. Imprima o QR para as mesas ou mande o link do convite.", acao: "Ver convites e QR", href: `${base}/convites`, icone: "qr" }
+    : semConvidado ? semConvidado
     : fase === "preparar" && moments === 0 ? { titulo: "Monte a programação", texto: "Os convidados veem os horários e cada foto leva o momento em que foi tirada.", acao: "Abrir programação", href: `${base}/momentos`, icone: "calendario" }
     : fase === "preparar" ? { titulo: "Tudo pronto para a festa", texto: `${nf(guests)} ${plural(guests, "convidado já entrou", "convidados já entraram")}. Compartilhe de novo perto do dia.`, acao: "Compartilhar convite", href: `${base}/compartilhar`, icone: "enviar" }
-    : fase === "festa" && guests === 0 ? { titulo: "Mostre o QR", texto: "A festa começou e ninguém entrou na câmera. Deixe o QR nas mesas e na entrada.", acao: "Ver o QR", href: `${base}/qr`, icone: "qr" }
     : fase === "festa" ? { titulo: "Fale com os convidados", texto: "Um aviso curto aparece na tela de todo mundo. Bom para o bolo ou a primeira dança.", acao: "Escrever aviso", href: `${base}/aviso`, icone: "comentario" }
     : live.length === 0 ? { titulo: "Nenhuma foto no filme", texto: "A festa acabou e ninguém fotografou. Se a data mudou, ajuste o dia da festa.", acao: "Abrir ajustes", href: `${base}/configuracoes`, icone: "calendario" }
     : fase === "laboratorio" ? { titulo: "Revise antes de revelar", texto: "O filme fechou. Até a revelação, só você vê as fotos: esconda o que não deve aparecer.", acao: `Ver ${plural(live.length, "a foto", `as ${nf(live.length)} fotos`)}`, href: `${base}/conteudo`, icone: "olho" }

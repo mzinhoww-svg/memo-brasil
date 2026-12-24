@@ -9,7 +9,7 @@ const etapas = () => within(screen.getByRole("list", { name: "Fases do evento" }
 describe("painel por fases", () => {
   it.each(FASES)("%s: um só botão cheio, sem laboratório e sem 12 meses", (fase) => {
     const { container } = render(<PainelFases {...painelFasesExemplo(fase)} />);
-    expect(container.querySelectorAll(".rv-btn--primary, .rv-btn--cta")).toHaveLength(1);
+    expect(container.querySelectorAll(".rv-btn--primary, .rv-btn--cta, .rv-btn--whatsapp")).toHaveLength(1);
     expect(container.textContent).not.toMatch(/laborat|12 meses/i);
     expect(etapas().map((e) => e.querySelector("b")?.textContent)).toEqual(["Preparar", "Festa", "Filme", "Revelado"]);
     expect(etapas()[FASES.indexOf(fase)]).toHaveAttribute("aria-current", "step");

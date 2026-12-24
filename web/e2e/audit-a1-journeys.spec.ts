@@ -16,8 +16,8 @@ test("J1 criar -> convite (código/link/QR) -> entrar -> limites de rolo e de ca
   const { code, id } = await createViaWizard(page, { reveal: "desligada", shots: "5", capacity: "5" });
   const pronto = { codigo: code, alfabeto_ok: /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(code), qr: await page.getByAltText(/QR Code do convite/).waitFor({ timeout: 5000 }).then(() => true, () => false), link: (await page.locator(".meta").first().innerText()) };
   // texto de convite AC-16 (via navigator.clipboard negado -> botão vira "Convite copiado")
-  await page.getByRole("button", { name: "Compartilhar convite" }).click();
-  pronto["botao_apos_compartilhar"] = await page.getByRole("button", { name: /Convite copiado|Compartilhar convite/ }).innerText();
+  await page.getByRole("button", { name: "Copiar link" }).click();
+  pronto["botao_apos_compartilhar"] = await page.getByRole("button", { name: /Link copiado|Copiar link/ }).innerText();
   // /entrar: minúsculas, link inteiro, inexistente
   const ent: Record<string, string> = {};
   for (const [k, v] of Object.entries({ minusculas: code.toLowerCase(), link: `https://x.test/e/${code}?mesa=8`, inexistente: "ZZZZZZZZ", com_letras_proibidas: "0O1IL000" })) {

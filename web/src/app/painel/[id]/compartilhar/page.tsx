@@ -10,7 +10,7 @@ import { inviteUrl } from "@/features/invitations/links";
 import { markStep } from "@/features/billing/steps";
 import { copyText, shareInvite } from "@/features/invitations/share";
 import { siteOrigin } from "@/lib/site";
-import { inviteMessage } from "@/features/invitations/message";
+import { whatsappInvite } from "@/features/invitations/message";
 import { QRCompartilhar } from "@/revela/screens/QRCompartilhar";
 import { QrSvg, useFlash } from "@/revela/painel-ui";
 import { wrapOf } from "@/domain/options";
@@ -30,7 +30,6 @@ export default function Compartilhar() {
   const url = inviteUrl(origin, event.code);
   const modules = useMemo(() => qrMatrix(inviteUrl(siteOrigin(), event.code)), [event.code]);
   const tables = useMemo(() => Array.from({ length: event.tables }, (_, i) => `Mesa ${String(i + 1).padStart(2, "0")}`), [event.tables]);
-  const text = inviteMessage(event, url, now);
 
   async function copy() {
     if (await copyText(url)) { markStep(event.id, "convite_enviado"); setCopied(true); setTimeout(() => setCopied(false), 2000); }
@@ -50,7 +49,7 @@ export default function Compartilhar() {
         link={`${origin.replace(/^https?:\/\//, "")}/e/${event.code}`} copied={copied}
         onClose={() => router.push(`/painel/${event.id}`)}
         onCopy={() => void copy()}
-        onWhatsapp={() => { markStep(event.id, "convite_enviado"); window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer"); }}
+        onWhatsapp={() => { markStep(event.id, "convite_enviado"); window.open(whatsappInvite(event, url, now), "_blank", "noopener,noreferrer"); }}
         onStories={() => void stories()}
         onQr={() => setShowQr(true)}
         onDownload={() => setDownloading(true)}

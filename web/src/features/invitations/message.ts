@@ -68,3 +68,9 @@ export function inviteMessage(e: InviteEvent, url: string, now = Date.now()): st
   ];
   return [OPENERS[e.category](e.title), "", ...how, "", `👉 ${url}`, code].join("\n");
 }
+
+/** Link que abre o WhatsApp com o convite pronto, para a pessoa escolher a conversa. */
+export const whatsappInvite = (e: InviteEvent, url: string, now = Date.now()) => `https://wa.me/?text=${encodeURIComponent(inviteMessage(e, url, now))}`;
+
+/** Primeira frase do convite, sem as marcas de negrito do WhatsApp, para mostrar o que vai ser enviado. */
+export const invitePreview = (e: InviteEvent, url: string, now = Date.now()) => inviteMessage(e, url, now).split("\n", 1)[0].replaceAll("*", "");

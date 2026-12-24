@@ -25,8 +25,8 @@ A fase 1 pode ir sozinha. As fases 2 e 4 vão no ar juntas. A 5 vem antes da 6 e
 - [x] Fase 3: Telas de antes da festa
 - [x] Fase 4: Mudar a data depois de criar
 - [x] Fase 5: Medir os passos
-- [ ] Fase 6: Convite em um toque
-- [ ] Fase 7: Painel até o primeiro convidado
+- [x] Fase 6: Convite em um toque
+- [x] Fase 7: Painel até o primeiro convidado
 - [ ] Fase 8: Lembrete no WhatsApp
 - [ ] Fase 9: Tirar a promessa de cartão do resto do site
 - [ ] Fase 10: Preço claro no pagamento
@@ -133,14 +133,14 @@ Precisa entrar antes das fases 6 e 7, para haver "antes".
 
 De 52 eventos, 40 não tiveram nenhum convidado.
 
-- [ ] 6.1 `CameraPronta`: "Mandar no WhatsApp" como botão principal
-- [ ] 6.2 "Copiar link" visível, com aviso honesto quando não copia
-- [ ] 6.3 "QR para as mesas" como terceiro; painel fica no topo
-- [ ] 6.4 Presente abaixo dos botões
-- [ ] 6.5 Prévia curta do convite acima do botão
-- [ ] 6.6 Mesmo botão principal em `QRCompartilhar`
-- [ ] 6.7 Teste de navegador: o link do WhatsApp leva nome, data e endereço do evento
-- [ ] 6.8 Capturas em 360 e 390: botão principal visível sem rolar
+- [x] 6.1 `CameraPronta`: "Mandar no WhatsApp" como botão principal
+- [x] 6.2 "Copiar link" visível, com aviso honesto quando não copia
+- [x] 6.3 "QR para as mesas" como terceiro; painel fica no topo
+- [x] 6.4 Presente abaixo dos botões
+- [x] 6.5 Prévia curta do convite acima do botão
+- [x] 6.6 Mesmo botão principal em `QRCompartilhar`
+- [x] 6.7 Teste de navegador: o link do WhatsApp leva nome, data e endereço do evento
+- [x] 6.8 Capturas em 360 e 390: botão principal visível sem rolar
 
 **Pronta quando:** O convite sai com um toque da tela final.  
 **Voltar atrás:** Reverter o PR.
@@ -149,13 +149,13 @@ De 52 eventos, 40 não tiveram nenhum convidado.
 
 Um passo por vez, sem oferta antes da hora.
 
-- [ ] 7.1 `lembreteDoPainel`: título e botão por situação, com teste para cada linha da spec
-- [ ] 7.2 Situação nova: mais de 3 dias antes
-- [ ] 7.3 Cartão no topo do painel vazio e escondido no primeiro convidado
-- [ ] 7.4 Presente e cartão de plano só depois do primeiro convidado
-- [ ] 7.5 Presente que vence antes do primeiro convidado: não renova; conferir e registrar
-- [ ] 7.6 Marcar `convite_enviado` também aqui
-- [ ] 7.7 Teste de navegador: entra o primeiro convidado, o cartão some e o plano aparece
+- [x] 7.1 `passoSemConvidado` (`features/admin/sem-convidado.ts`, no lugar de `PainelLembrete`): título e botão por situação, com teste para cada linha da spec
+- [x] 7.2 Situação nova: mais de 3 dias antes
+- [x] 7.3 Cartão no topo do painel vazio e escondido no primeiro convidado
+- [x] 7.4 Presente e cartão de plano só depois do primeiro convidado
+- [x] 7.5 Presente que vence antes do primeiro convidado não renova: `claim_welcome_offer` cria uma vez só, e o painel só deixa de mostrar
+- [x] 7.6 Marcar `convite_enviado` também aqui
+- [x] 7.7 Teste de navegador: entra o primeiro convidado, o cartão some e o plano aparece
 
 **Pronta quando:** Painel vazio tem uma ação principal só.  
 **Voltar atrás:** Reverter o PR.
@@ -164,12 +164,12 @@ Um passo por vez, sem oferta antes da hora.
 
 Quase ninguém autoriza, então os lembretes não chegam.
 
-- [ ] 8.1 `HostWhatsappOptIn`: pergunta com o dia da véspera
-- [ ] 8.2 Esconder a pergunta em festa de hoje
-- [ ] 8.3 pgTAP: evento a 45 dias, com e sem autorização; sem autorização nada sai
-- [ ] 8.4 Conferir que véspera com presente continua uma mensagem só (`with_offer`)
+- [x] 8.1 `HostWhatsappOptIn`: pergunta com o dia da véspera
+- [x] 8.2 Esconder a pergunta em festa de hoje
+- [x] 8.3 pgTAP 47: evento a 45 dias agenda os lembretes; sem autorização nada sai
+- [x] 8.4 pgTAP 59: véspera com presente continua uma mensagem só (`with_offer`)
 - [ ] 8.5 Conferir pelo banco a primeira véspera real: uma mensagem, no horário certo
-- [ ] 8.6 Nada de envio por script: só a fila, uma pessoa a cada 60 a 90 s
+- [x] 8.6 Nada de envio por script: só a fila, uma pessoa a cada 60 a 90 s
 
 **Pronta quando:** A primeira véspera real sai uma vez, às 10 h, para quem autorizou.  
 **Voltar atrás:** Desligar `regua.ativ_vespera` ou `regua.ativ_3d` no Master.

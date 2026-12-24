@@ -53,6 +53,9 @@
 .pronta__festa { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); border-radius: var(--radius-lg); background: var(--fase); color: var(--sobre-fase); text-align: center; }
 .pronta__festa h1 { margin: 0; font-size: clamp(1.375rem, 7vw, 1.875rem); line-height: 1.1; overflow-wrap: anywhere; }
 .pronta__acoes { display: grid; gap: var(--space-2); margin-top: var(--space-1); }
+.pronta__convite { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px; background: var(--surface-1); font: 400 0.9375rem/1.375rem var(--font-sans); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pronta__link { display: grid; gap: var(--space-2); font: 600 0.9375rem/1.375rem var(--font-sans); }
+.pronta__link input { width: 100%; min-height: 48px; padding: 0 var(--space-3); border: 1.5px solid var(--contorno); border-radius: var(--radius-md); background: var(--surface-1); color: var(--ink); font: 400 1rem/1 var(--font-sans); }
 .pronta__par { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 .pronta__par .rv-btn { padding-inline: var(--space-2); font-size: 0.9375rem; }
 
