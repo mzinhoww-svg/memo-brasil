@@ -246,9 +246,9 @@ Mostra onde os eventos param.
 
 Para nenhuma conversa futura mudar preço por palpite.
 
-- [ ] 13.1 `docs/decisoes-de-preco.md` com a regra e as decisões já tomadas: preços de 16/12, plano de 50 normal e popup em 23/12
+- [x] 13.1 `docs/decisoes-de-preco.md` com a regra e as decisões já tomadas: preços de 16/12, plano de 50 normal e popup em 23/12
 - [ ] 13.2 Skill `paywall-revela`: pagamento único por evento, planos atuais, 25 vendas por lado, receita líquida por evento criado
-- [ ] 13.3 Levar a calculadora `pw.py` com os testes; deixar de fora as referências de assinatura e App Store
+- [x] 13.3 Calculadora própria e curta em `scripts/preco.mjs`, com testes; ficam de fora as referências de assinatura e App Store
 - [ ] 13.4 Provar a skill em três perguntas: subir o preço, ligar oferta nova, comparar dois planos
 - [ ] 13.5 Propor a skill para o Mazinho salvar
 
