@@ -53,3 +53,31 @@ test("passo 2 com teclado aberto (360×340): campo e Próximo alcançáveis", as
   // o corpo da página não rola: quem rola é a folha
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)).toBe(true);
 });
+
+/** Festa daqui a 45 dias: já foi recusada pelo banco (duração contada desde a criação passava de 30 dias). */
+test("festa daqui a 45 dias: cria, guarda o dia escolhido e o painel conta os dias", async ({ page }) => {
+  test.setTimeout(90_000);
+  const dia = new Date(Date.now() + 45 * 86_400_000).toISOString().slice(0, 10);
+  const next = () => page.getByRole("button", { name: "Próximo" }).click();
+  await page.goto("/criar");
+  await seedHost(page, "Emy");
+  await next();
+  await page.getByLabel("Nome do evento").fill("Casa nova");
+  await next();
+  await page.getByLabel("Dia", { exact: true }).fill(dia);
+  await page.getByLabel("Começa", { exact: true }).fill("19:00");
+  await page.getByLabel("Termina", { exact: true }).fill("01:00");
+  await next();
+  await page.getByRole("button", { name: /Quando a festa acabar/ }).click();
+  await next();
+  await next();
+  await next();
+  await page.getByRole("button", { name: /Criar câmera/ }).click();
+  await page.waitForURL(/\/criar\/pronto\//);
+  const id = page.url().split("/criar/pronto/")[1].split(/[/?#]/)[0];
+  await page.goto(`/painel/${id}`);
+  await expect(page.getByText(/dias para a festa · .* 19:00/)).toBeVisible();
+  // o convidado entra antes do começo
+  await page.goto("/eventos");
+  await expect(page.getByText(/19:00/).first()).toBeVisible();
+});

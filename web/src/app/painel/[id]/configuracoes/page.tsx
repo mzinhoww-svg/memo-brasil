@@ -17,7 +17,7 @@ import { wrapOf } from "@/domain/options";
 import { useApp } from "@/features/app/provider";
 import { limitChoices } from "@/features/billing/limits";
 import { RedeemCodeSheet, type RedeemCodeProps } from "@/features/billing/RedeemCode";
-import { endEventNow, setEndIn, updateSettings } from "@/features/events/service";
+import { endBase, endEventNow, setEndIn, updateSettings } from "@/features/events/service";
 import { RevealSettings } from "@/features/events/RevealSettings";
 import { AnfitriaoAjustes } from "@/revela/screens/AnfitriaoAjustes";
 import { useFlash } from "@/revela/painel-ui";
@@ -120,7 +120,7 @@ export default function Configuracoes() {
           <p className="app-p">{ended ? "Terminou" : "Termina"} em {formatDate(endAt(event))} · {formatTime(endAt(event))}.</p>
           {locked ? <p className="app-p app-muted">Este álbum já terminou e tem fotos. Não dá para reabrir.</p> : (
             <div className="app-stack-sm">
-              <span className="rv-group-label">Mudar o fim para daqui a</span>
+              <span className="rv-group-label">{now < event.startAt ? "Depois de começar, a festa dura" : "Mudar o fim para daqui a"}</span>
               <Chips label="Mudar o fim">
                 {EXTEND.map((h) => <Chip key={h} onClick={() => setConfirm(h)}>{h === 1 ? "1 hora" : h === 24 ? "1 dia" : `${h} horas`}</Chip>)}
               </Chips>
@@ -166,7 +166,7 @@ export default function Configuracoes() {
 
       {confirm !== undefined && (
         <ConfirmSheet history title={confirm === "encerrar" ? "Encerrar agora?" : "Mudar o fim do evento?"}
-          body={`${confirm === "encerrar" ? "Ninguém posta mais. " : "O fim muda para " + formatDate(clock() + confirm * 3_600_000) + " · " + formatTime(clock() + confirm * 3_600_000) + ". "}${endConsequence(event, confirm === "encerrar" ? clock() : clock() + confirm * 3_600_000, clock())}`}
+          body={`${confirm === "encerrar" ? "Ninguém posta mais. " : "O fim muda para " + formatDate(endBase(event, clock()) + confirm * 3_600_000) + " · " + formatTime(endBase(event, clock()) + confirm * 3_600_000) + ". "}${endConsequence(event, confirm === "encerrar" ? clock() : endBase(event, clock()) + confirm * 3_600_000, clock())}`}
           confirmLabel={confirm === "encerrar" ? "Encerrar agora" : "Confirmar novo fim"}
           onCancel={() => setConfirm(undefined)} onConfirm={async () => {
             if (typeof confirm === "number") { await extend(confirm); }

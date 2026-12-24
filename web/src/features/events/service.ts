@@ -8,6 +8,8 @@ import { deleteEventCascade, RepositoryError, type Repositories, type User } fro
 export interface EventInput {
   title: string;
   category: EventCategory;
+  /** Começo da festa (epoch). Ausente ou no passado = agora. A duração conta a partir dele. */
+  startAt?: number;
   durationHours: number;
   reveal: RevealInput;
   cameraStyle: CameraStyle;
@@ -35,9 +37,10 @@ export const DEFAULT_MOMENTS: Record<MemoEvent["category"], string[]> = {
 export type CreateResult = { ok: true; event: MemoEvent } | { ok: false; errors: DraftErrors & { reveal?: RevealErrors; save?: true } };
 
 export async function createEvent(repos: Repositories, host: User, input: EventInput, now: number): Promise<CreateResult> {
-  const errors = validateDraft({ title: input.title, startAt: now, durationHours: input.durationHours }, now);
+  const startAt = Math.max(input.startAt ?? now, now);
+  const errors = validateDraft({ title: input.title, startAt, durationHours: input.durationHours }, now);
   if (Object.keys(errors).length) return { ok: false, errors };
-  const endMs = now + input.durationHours * 3_600_000;
+  const endMs = startAt + input.durationHours * 3_600_000;
   const reveal = resolveReveal(input.reveal, endMs, now);
   if (!reveal.ok) return { ok: false, errors: { reveal: reveal.errors } };
   let code = generateShareCode();
@@ -49,7 +52,7 @@ export async function createEvent(repos: Repositories, host: User, input: EventI
     category: input.category,
     hostId: host.id,
     hostName: host.name,
-    startAt: now,
+    startAt,
     durationHours: input.durationHours,
     cameraStyle: input.cameraStyle,
     ...(input.filmLook ? { filmLook: input.filmLook } : {}),
@@ -105,13 +108,16 @@ export async function mutateEvent<R>(repos: Repositories, eventId: string, notFo
 
 export type UpdateResult = { ok: true; event: MemoEvent } | { ok: false; reason: "encerrado-com-fotos" | "termino-curto" | "inexistente" };
 
-/** Altera a duração/fim. Álbum encerrado com fotos não reabre (REA F-36). */
-export async function setEndIn(repos: Repositories, eventId: string, hoursFromNow: number, now: number): Promise<UpdateResult> {
+/** De onde se conta um novo fim: agora ou, se a festa ainda não começou, o começo dela. */
+export const endBase = (e: Pick<MemoEvent, "startAt">, now: number): number => Math.max(now, e.startAt);
+
+/** Altera a duração/fim, em horas a partir de `endBase`. Álbum encerrado com fotos não reabre (REA F-36). */
+export async function setEndIn(repos: Repositories, eventId: string, hours: number, now: number): Promise<UpdateResult> {
   return mutateEvent<UpdateResult>(repos, eventId, { ok: false, reason: "inexistente" }, async (e) => {
     const photoCount = await repos.photos.count(eventId, { excludeStatus: "removida" });
     if (!canEditEnd(e, photoCount, now)) return { fail: { ok: false, reason: "encerrado-com-fotos" } };
-    if (hoursFromNow < 0.5) return { fail: { ok: false, reason: "termino-curto" } };
-    const moved: MemoEvent = { ...e, endedAt: undefined, durationHours: (now + hoursFromNow * 3_600_000 - e.startAt) / 3_600_000 };
+    if (hours < 0.5) return { fail: { ok: false, reason: "termino-curto" } };
+    const moved: MemoEvent = { ...e, endedAt: undefined, durationHours: (endBase(e, now) + hours * 3_600_000 - e.startAt) / 3_600_000 };
     return { next: withStatus(syncRevealWithEnd(moved, now), now), done: (event) => ({ ok: true, event }) };
   });
 }

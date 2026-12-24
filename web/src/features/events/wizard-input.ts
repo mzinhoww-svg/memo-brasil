@@ -12,6 +12,7 @@ export const IDENTITY_DEFAULTS: { cameraStyle: CameraStyle; filmLook: FilmLook; 
 export interface WizardForm {
   title: string;
   category: EventCategory;
+  startAt?: number;
   durationHours: number;
   reveal: RevealInput;
   /** Escolha do passo Poses: só orienta o plano; NÃO é enviada acima do Grátis. */
@@ -29,6 +30,7 @@ export function buildCreateInput(f: WizardForm): EventInput {
   return {
     title: f.title,
     category: f.category,
+    ...(f.startAt !== undefined ? { startAt: f.startAt } : {}),
     durationHours: f.durationHours,
     reveal: f.reveal,
     ...IDENTITY_DEFAULTS,

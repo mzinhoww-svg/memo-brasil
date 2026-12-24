@@ -23,7 +23,7 @@ O que precisa de cuidado:
 
 | Ponto | Regra nova |
 |---|---|
-| `setEndIn` | fim novo precisa ser ao menos 30 min depois do começo; senão `termino-curto`. Hoje daria duração negativa |
+| `setEndIn` | antes do começo, as horas contam a partir do começo da festa (`endBase`). Contar de agora daria duração negativa |
 | `endEventNow` antes do começo | continua valendo: `event_end` devolve o menor instante |
 | Entrar e fotografar antes | o banco só confere o fim; não muda |
 | Retrospectiva e feed | foto anterior ao começo não pode sumir nem quebrar a linha do tempo |
