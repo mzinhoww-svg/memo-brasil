@@ -1,6 +1,6 @@
 "use client";
 /* Cartões de plano (radiogroup) em carrossel de rolagem nativa. Rolar nunca seleciona: só toque ou teclado. */
-import { useCallback, useEffect, useRef, type KeyboardEvent } from "react";
+import { Fragment, useCallback, useEffect, useRef, type KeyboardEvent } from "react";
 import { Carousel, type CarouselHandle } from "./Carousel";
 import type { PlanView } from "./screens/CameraPublicar";
 
@@ -10,9 +10,11 @@ export interface PlanCardsProps {
   selected: string;
   onSelect?: (code: string) => void;
   label?: string;
+  /** Um plano embaixo do outro, todos à vista (tela de plano). Sem isto, carrossel de rolagem lateral. */
+  stacked?: boolean;
 }
 
-export function PlanCards({ plans, selected, onSelect, label = "Plano do evento" }: PlanCardsProps) {
+export function PlanCards({ plans, selected, onSelect, label = "Plano do evento", stacked = false }: PlanCardsProps) {
   const carousel = useRef<CarouselHandle>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
   const idx = Math.max(0, plans.findIndex((p) => p.code === selected));
@@ -37,23 +39,26 @@ export function PlanCards({ plans, selected, onSelect, label = "Plano do evento"
     onSelect?.(plans[to].code);
   }, [onSelect, plans]);
 
+  const cartoes = plans.map((p, i) => (
+    <div
+      key={p.code} ref={(el) => { cards.current[i] = el; }} role="radio" aria-checked={p.code === selected} aria-label={`${p.tier}, ${p.price}${p.was ? `, em vez de ${p.was}` : ""}`}
+      tabIndex={i === idx ? 0 : -1} className={`rv-plan${p.code === selected ? " rv-plan--on" : ""}`}
+      onClick={() => onSelect?.(p.code)} onKeyDown={(e) => move(e, i, p.code)}
+    >
+      <span className="rv-plan__tier">{p.tier}</span>
+      <span className="rv-plan__price">{p.price}</span>
+      {p.was && <s className="rv-plan__was">{p.was}</s>}
+      <span className="rv-plan__note">{p.lines.filter(Boolean).map((l, n) => <Fragment key={l}>{n > 0 && <br />}{l}</Fragment>)}</span>
+    </div>
+  ));
+
+  if (stacked) return <div className="planos-lista" role="radiogroup" aria-label={label}>{cartoes}</div>;
   return (
     <Carousel
       ref={carousel} count={plans.length} className="cx--plans" trackRole="radiogroup" trackLabel={label}
       trackFocusable={false} showDots={false} snapStop="normal"
     >
-      {plans.map((p, i) => (
-        <div
-          key={p.code} ref={(el) => { cards.current[i] = el; }} role="radio" aria-checked={p.code === selected} aria-label={`${p.tier}, ${p.price}${p.was ? `, em vez de ${p.was}` : ""}`}
-          tabIndex={i === idx ? 0 : -1} className={`rv-plan${p.code === selected ? " rv-plan--on" : ""}`}
-          onClick={() => onSelect?.(p.code)} onKeyDown={(e) => move(e, i, p.code)}
-        >
-          <span className="rv-plan__tier">{p.tier}</span>
-          <span className="rv-plan__price">{p.price}</span>
-          {p.was && <s className="rv-plan__was">{p.was}</s>}
-          <span className="rv-plan__note">{p.lines[0]}<br />{p.lines[1]}</span>
-        </div>
-      ))}
+      {cartoes}
     </Carousel>
   );
 }

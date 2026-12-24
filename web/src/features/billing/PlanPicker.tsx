@@ -46,8 +46,14 @@ const GARANTIAS = ["As fotos já tiradas continuam no evento", "Sem app para os 
 const money = (cents: number) => (cents % 100 === 0 ? `R$ ${cents / 100}` : formatBRL(cents));
 const planView = (p: PublicPlan): PlanView => ({
   code: p.code, tier: p.name, price: p.isFree ? "Grátis" : money(p.priceCents),
-  lines: [p.maxGuests === null ? "convidados sem limite" : `${p.maxGuests} convidados`, p.maxShots === null ? "poses livres" : `${p.maxShots} poses cada`],
+  lines: [p.maxGuests === null ? "convidados sem limite" : p.name.includes(`${p.maxGuests} convidados`) ? "" : `${p.maxGuests} convidados`, p.maxShots === null ? "poses livres" : `${p.maxShots} poses cada`],
 });
+
+/** Rótulo do botão: "Quero 150 convidados" para as faixas ("Até 150 convidados"), "Escolher Festa" para os planos com nome próprio. */
+const chooseLabel = (name: string, paidNow: boolean) => {
+  const faixa = name.replace(/^Até /, "");
+  return paidNow ? `Trocar para ${faixa}` : faixa === name ? `Escolher ${name}` : `Quero ${faixa}`;
+};
 
 /**
  * B1 (escolha) e B7 (pagamentos desligados). Preços e valor a pagar vêm do servidor.
@@ -170,7 +176,7 @@ export function PlanPicker({ eventId, plans, currentCode, settings, busy, error,
         />
         {higher.length > 0 && <PainelFoot>
           <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={confirm} disabled={busy || !plan || !!blockedText} aria-busy={busy || undefined}>
-            {busy ? "Abrindo pagamento…" : plan && nowPay !== undefined ? `${rank >= 0 && current && !current.isFree ? "Trocar" : "Escolher"} para ${plan.name}${packOn ? " + Mais poses" : ""} · ${money(nowPay)}` : "Escolha um plano"}
+            {busy ? "Abrindo pagamento…" : plan && nowPay !== undefined ? `${chooseLabel(plan.name, rank >= 0 && !!current && !current.isFree)}${packOn ? " + Mais poses" : ""} · ${money(nowPay)}` : "Escolha um plano"}
           </button>
         </PainelFoot>}
       </div>

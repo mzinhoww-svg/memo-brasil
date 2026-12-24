@@ -9,6 +9,8 @@ import { SECTIONS } from "@/app/painel/[id]/PainelShell";
 
 const P = (code: string, name: string, g: number | null, s: number | null, cents: number, free = false): PublicPlan => ({ code, name, maxGuests: g, maxShots: s, priceCents: cents, isFree: free, features: [] });
 const PLANS = [P("gratis", "Grátis", 10, 10, 0, true), P("festa", "Festa", 30, 24, 2900), P("celebracao", "Celebração", 100, 24, 8900), P("casamento", "Casamento", 250, 36, 18900), P("grande", "Grande", 500, null, 34900)];
+/** `?faixas=1`: os planos por tamanho de festa que estão à venda. */
+const FAIXAS = [PLANS[0], P("ate50", "Até 50 convidados", 50, 36, 990), { ...P("ate150", "Até 150 convidados", 150, 36, 2990), highlighted: true }, P("ate300", "Até 300 convidados", 300, 36, 5390)];
 /** Pacotes "Mais poses" de exemplo (+R$ 19,90 sobre o plano-base), como `list_public_pose_packs` devolveria. */
 const PACKS: PosePack[] = [
   { code: "festa_36", baseCode: "festa", name: "Festa + Mais poses", maxGuests: 30, maxShots: 36, baseMaxShots: 24, priceCents: 4890, extraCents: 1990, available: true },
@@ -34,7 +36,7 @@ export function PlanoPainelHarness() {
     <PainelFrame title="Plano" eventName="Nosso casamento" backHref={base} tabs={tabs}>
       <div className="plano-pagina pf-pad">
         <PlanPicker
-          eventId="harness" plans={PLANS} currentCode={pack?.baseCode ?? atual} packs={packs} hasPack={!!pack} settings={SETTINGS} busy={q?.get("ocupado") === "1"}
+          eventId="harness" plans={q?.get("faixas") === "1" ? FAIXAS : PLANS} currentCode={pack?.baseCode ?? atual} packs={packs} hasPack={!!pack} settings={SETTINGS} busy={q?.get("ocupado") === "1"}
           error={q?.get("erro") === "longo" ? LONG : null} usage={{ guests: 8, shots: pack ? 36 : atual === "gratis" ? 10 : 24 }}
           onPay={(c) => setPaid(c)} onRedeemed={() => undefined}
         />

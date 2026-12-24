@@ -32,6 +32,17 @@
 .cx--plans .cx-controls { display: none; margin-top: var(--space-2); gap: var(--space-2); }
 @media (hover: hover) and (pointer: fine) { .cx--plans .cx-controls { display: flex; } }
 
+/* planos empilhados (tela de plano): nome e poses à esquerda, preço à direita, todos à vista sem rolar para o lado */
+.planos-lista { display: grid; gap: 8px; }
+.planos-lista > .rv-plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; min-height: 64px; padding: 12px 44px 12px 16px; cursor: pointer; }
+.planos-lista > .rv-plan:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.planos-lista .rv-plan__tier { grid-area: 1 / 1; font-size: 1rem; line-height: 1.375rem; }
+.planos-lista .rv-plan__note { grid-area: 2 / 1; font-size: 0.8125rem; }
+.planos-lista .rv-plan__price { grid-area: 1 / 2 / span 2; font-size: 1.5rem; }
+.planos-lista .rv-plan__was { grid-area: 2 / 2; justify-self: end; }
+.planos-lista .rv-plan:has(.rv-plan__was) .rv-plan__price { grid-row: 1; }
+.planos-lista .rv-plan--on::after { top: 50%; right: 16px; margin-top: -7px; }
+
 /* cartões de mesa do QR (src/revela/screens/QRConvite.tsx) */
 /* folga embaixo para a sombra do cartão não ser cortada pela rolagem */
 .cx-track:has(> .cx-slide) { padding-bottom: 60px; margin-bottom: -44px; }

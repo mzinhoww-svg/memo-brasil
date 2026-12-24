@@ -27,7 +27,7 @@ const body = (c: HTMLElement) => c.querySelector<HTMLElement>(".pf-body")!;
 beforeEach(() => { api.quote.mockReset(); onPay.mockReset(); });
 
 describe.each([
-  ["com a flag (ramo nativo, ValidaPay)", true, /^Escolher para Casamento · R\$ 189$/],
+  ["com a flag (ramo nativo, ValidaPay)", true, /^Escolher Casamento · R\$ 189$/],
   ["sem a flag (ramo Mercado Pago)", false, /^Pagar com Mercado Pago · R\$\s189,00$/],
 ] as const)("PlanPicker no quadro do painel %s", (_n, native, cta) => {
   beforeEach(() => { flag.native = native; });
@@ -106,7 +106,7 @@ describe("PlanPicker: o que muda entre os ramos", () => {
     expect(within(b).getByText("8 de 10")).toBeInTheDocument();
     expect(within(b).getByRole("heading", { level: 2, name: "Aumentar para" })).toBeInTheDocument();
     expect(within(b).getByRole("radiogroup", { name: "Plano do evento" })).toBeInTheDocument();
-    expect(within(b).getByText("Pix ou cartão, sem sair do app")).toBeInTheDocument();
+    expect(within(b).getByText("Pix, sem sair do app")).toBeInTheDocument();
     expect(within(b).queryByTestId("resumo-pedido")).toBeNull();
   });
 
@@ -126,9 +126,9 @@ describe("PlanPicker: o que muda entre os ramos", () => {
     flag.native = true;
     api.quote.mockResolvedValue({ planCode: "festa", fromPlanCode: null, amountCents: 2900, payable: true, reason: "ok" });
     const { container } = render(inFrame(<PlanPicker {...props} />));
-    await within(foot(container)).findByRole("button", { name: "Escolher para Casamento · R$ 189" });
+    await within(foot(container)).findByRole("button", { name: "Escolher Casamento · R$ 189" });
     await userEvent.click(screen.getByRole("radio", { name: /^Festa/ }));
-    expect(await within(foot(container)).findByRole("button", { name: /Escolher para Festa/ })).toBeInTheDocument();
+    expect(await within(foot(container)).findByRole("button", { name: /Escolher Festa/ })).toBeInTheDocument();
     expect(screen.queryByRole("radio", { name: /^Grátis/ })).toBeNull(); // "Aumentar para" lista só as faixas maiores
   });
 
