@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { seedHost } from "./helpers";
+import { seedHost, escolheHoje } from "./helpers";
 
 /** Os 8 passos do assistente em 360×640 (o celular mais apertado): a ação principal é alcançável e nada passa da largura. */
 test("assistente em 360×640: ação principal alcançável e sem rolagem lateral nos 7 passos", async ({ page }) => {
@@ -21,6 +21,7 @@ test("assistente em 360×640: ação principal alcançável e sem rolagem latera
   await check(1); await page.getByRole("button", { name: "Próximo" }).click(); // 1 embalagem
   await page.getByLabel("Nome do evento").fill("Teste 360");
   await next(2);
+  await escolheHoje(page);
   await next(3);
   await page.getByRole("button", { name: /Quando a festa acabar/ }).click();
   await next(4);
@@ -64,6 +65,7 @@ test("festa daqui a 45 dias: cria, guarda o dia escolhido e o painel conta os di
   await next();
   await page.getByLabel("Nome do evento").fill("Casa nova");
   await next();
+  await page.getByRole("radio", { name: "Outro dia" }).click();
   await page.getByLabel("Dia", { exact: true }).fill(dia);
   await page.getByLabel("Começa", { exact: true }).fill("19:00");
   await page.getByLabel("Termina", { exact: true }).fill("01:00");
@@ -77,7 +79,15 @@ test("festa daqui a 45 dias: cria, guarda o dia escolhido e o painel conta os di
   const id = page.url().split("/criar/pronto/")[1].split(/[/?#]/)[0];
   await page.goto(`/painel/${id}`);
   await expect(page.getByText(/dias para a festa · .* 19:00/)).toBeVisible();
-  // o convidado entra antes do começo
+  // mudar o dia em Ajustes chega ao painel
+  await page.goto(`/painel/${id}/configuracoes`);
+  await page.getByRole("button", { name: /Data da festa/ }).click();
+  await page.getByRole("dialog").getByLabel("Dia", { exact: true }).fill(new Date(Date.now() + 60 * 86_400_000).toISOString().slice(0, 10));
+  await expect(page.getByRole("dialog").getByText(/^Quem já entrou/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Salvar data" }).click();
+  await expect(page.getByText(/^Data salva:/)).toBeVisible();
+  await page.goto(`/painel/${id}`);
+  await expect(page.getByText(/^(59|60|61)$/)).toBeVisible();
   await page.goto("/eventos");
   await expect(page.getByText(/19:00/).first()).toBeVisible();
 });

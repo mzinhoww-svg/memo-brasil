@@ -13,6 +13,8 @@ export interface CvFestaBase {
   stamp: string;
   title: string;
   live: boolean;
+  /** hora do começo ("19:00") enquanto a festa não começou: no lugar de "ao vivo" */
+  startsAt?: string;
   /** P2: "Revela dom, 12:00" (antes) ou "Revelou dom, 12:00" (depois) */
   revealLine: string;
   /** aviso do anfitrião em vigor */
@@ -25,7 +27,8 @@ export interface CvFestaBase {
   hostBar?: ReactNode;
 }
 
-function Kicker({ stamp, live }: { stamp: string; live: boolean }) {
+function Kicker({ stamp, live, startsAt }: { stamp: string; live: boolean; startsAt?: string }) {
+  if (startsAt) return <span>{stamp} · começa às {startsAt}</span>;
   return <>{live && <i className="rv-live-dot" aria-hidden="true" />}<span>{stamp}{live ? " · ao vivo" : ""}</span></>;
 }
 
@@ -71,8 +74,9 @@ export interface CvFestaLabProps extends CvFestaBase {
 
 /** Festa antes da revelação. Estrutura dominante (DESIGN 6.8): quantidade no azul + contagem + poses da pessoa. */
 export function CvFestaLab(p: CvFestaLabProps) {
+  const longe = (p.countdown?.h ?? 0) >= 48; // a dois dias ou mais, conta em dias
   return (
-    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<><FaseTag fase="guardada" /> <b>{p.revealLine}</b></>} tabs={p.tabs}>
+    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} startsAt={p.startsAt} />} sub={<><FaseTag fase="guardada" /> <b>{p.revealLine}</b></>} tabs={p.tabs}>
       {p.hostBar}
       <section className="festa-filme" aria-labelledby="cv-lab-n">
         <span className="festa-filme__k">No filme da festa</span>
@@ -86,10 +90,12 @@ export function CvFestaLab(p: CvFestaLabProps) {
       {p.countdown && (
         <section className="cv-block festa-hora" aria-label="Quando revela">
           <p className="cv-label">O filme abre em</p>
-          <div className="cv-count" role="timer" aria-label={`Revela em ${p.countdown.h} horas e ${p.countdown.m} minutos`}>
-            <div><Odo value={p.countdown.h} padText /><span>horas</span></div>
+          <div className="cv-count" role="timer" aria-label={longe ? `Revela em ${Math.floor(p.countdown.h / 24)} dias e ${p.countdown.h % 24} horas` : `Revela em ${p.countdown.h} horas e ${p.countdown.m} minutos`}>
+            {longe ? <><div><Odo value={Math.floor(p.countdown.h / 24)} padText /><span>dias</span></div>
+            <div><Odo value={p.countdown.h % 24} padText /><span>horas</span></div>
+            <div><Odo value={p.countdown.m} padText /><span>min</span></div></> : <><div><Odo value={p.countdown.h} padText /><span>horas</span></div>
             <div><Odo value={p.countdown.m} padText /><span>min</span></div>
-            <div><Odo value={p.countdown.s} padText /><span>seg</span></div>
+            <div><Odo value={p.countdown.s} padText /><span>seg</span></div></>}
           </div>
         </section>
       )}
@@ -159,7 +165,7 @@ export function CvFestaRevelada(p: CvFestaReveladaProps) {
   const setView = p.onView ?? setViewState;
   const shown = p.onWho || who === "t" ? p.photos : p.photos.filter((x) => x.author === p.people.find((y) => y.id === who)?.name);
   return (
-    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} />} sub={<><FaseTag fase={p.guardada ? "guardada" : "revelada"} /> <b>{p.revealLine}</b></>} tabs={p.tabs} scrollRef={p.scrollRef} onScroll={p.onScroll}>
+    <CvScreen title={p.title} kicker={<Kicker stamp={p.stamp} live={p.live} startsAt={p.startsAt} />} sub={<><FaseTag fase={p.guardada ? "guardada" : "revelada"} /> <b>{p.revealLine}</b></>} tabs={p.tabs} scrollRef={p.scrollRef} onScroll={p.onScroll}>
       {p.hostBar}
       {p.notice && <p className="festa-recado" role="note"><IcAviso /><span className="rv-sr-only">Do anfitrião: </span>{p.notice}</p>}
       <AgendaRow agenda={p.agenda} onAgenda={p.onAgenda} />

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { escolheHoje } from "./helpers";
 
 /** Passo 1 e passo 3 do assistente no celular: a câmera não é cortada pelas bordas e a linha de data/hora recebe o toque no campo nativo. */
 for (const [w, h] of [[390, 844], [360, 640]] as const) {
@@ -19,6 +20,7 @@ for (const [w, h] of [[390, 844], [360, 640]] as const) {
     await page.getByRole("button", { name: /Próximo|Continuar/ }).click();
     await page.getByLabel("Nome do evento").fill("Teste");
     await page.getByRole("button", { name: /Próximo|Continuar/ }).click();
+    await escolheHoje(page);
     for (const i of [0, 1, 2]) {
       await page.locator(".rv-row").nth(i).scrollIntoViewIfNeeded(); // no celular baixo a última linha fica abaixo da ação
       const row = (await page.locator(".rv-row").nth(i).boundingBox())!;

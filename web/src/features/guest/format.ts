@@ -13,6 +13,13 @@ export function stampDay(ts: number, tz = "America/Cuiaba"): string {
 }
 export const hhmm = (ts: number, tz = "America/Cuiaba") => part(ts, tz, { hour: "2-digit", minute: "2-digit", hour12: false });
 
+const SEIS_DIAS = 6 * 86_400_000;
+/** "dom" quando está perto de `now`; "14 mar" quando está a mais de 6 dias. */
+export function nearOrDate(ts: number, tz: string, now?: number): string {
+  if (now === undefined || Math.abs(ts - now) <= SEIS_DIAS) return part(ts, tz, { weekday: "short" }).replace(".", "");
+  return `${part(ts, tz, { day: "numeric" })} ${part(ts, tz, { month: "short" }).replace(".", "")}`;
+}
+
 /** "Revela domingo, 12:00" */
 export function revealLine(ts: number, tz = "America/Cuiaba"): string {
   return `Revela ${part(ts, tz, { weekday: "long" })}, ${hhmm(ts, tz)}`;
@@ -51,11 +58,11 @@ export function momentStates(e: Pick<MemoEvent, "startAt" | "timezone" | "moment
 
 /**
  * P2: a hora da revelação sempre à vista, curta ("Revela dom, 12:00"; depois, "Revelou dom, 12:00").
+ * Com `now`, a mais de 6 dias o dia da semana vira data ("Revela 14 mar, 12:00"): "dom" sozinho não diz qual domingo.
  * Evento sem revelação marcada: as fotos aparecem na hora.
  */
-export function revealShort(e: Pick<MemoEvent, "revealEnabled" | "revealAt" | "timezone">, revealed: boolean): string {
+export function revealShort(e: Pick<MemoEvent, "revealEnabled" | "revealAt" | "timezone">, revealed: boolean, now?: number): string {
   if (!e.revealEnabled || !e.revealAt) return "Fotos aparecem na hora";
   const tz = tzOf(e);
-  const wd = part(e.revealAt, tz, { weekday: "short" }).replace(".", "");
-  return `${revealed ? "Revelou" : "Revela"} ${wd}, ${hhmm(e.revealAt, tz)}`;
+  return `${revealed ? "Revelou" : "Revela"} ${nearOrDate(e.revealAt, tz, now)}, ${hhmm(e.revealAt, tz)}`;
 }

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { epochToZoned } from "@/domain/reveal";
 import { createEvent, type EventInput } from "./service";
 import { RepositoryError, type Repositories, type User } from "@/repositories";
 
@@ -16,7 +17,7 @@ describe("createEvent", () => {
 import { createMemoryRepositories } from "@/repositories/memory";
 import { endAt, eventStatus } from "@/domain/event";
 import { joinEvent } from "@/features/participants/service";
-import { endEventNow, setEndIn, updateSettings } from "./service";
+import { endEventNow, setEndIn, updateSchedule, updateSettings } from "./service";
 
 describe("updateSettings hostName", () => {
   it("o anfitrião edita o nome que aparece no convite", async () => {
@@ -30,9 +31,9 @@ describe("updateSettings hostName", () => {
   });
 });
 
+const H = 3_600_000;
+const NOW = Date.UTC(2027, 0, 10, 15);
 describe("data da festa", () => {
-  const H = 3_600_000;
-  const NOW = Date.UTC(2027, 0, 10, 15);
   const reveal = { enabled: true, kind: "ao-terminar", days: 1, date: "", time: "", timezone: "America/Cuiaba" } as const;
 
   it("festa daqui a 45 dias guarda o começo escolhido, dura só a festa e revela no fim dela", async () => {
@@ -55,6 +56,44 @@ describe("data da festa", () => {
     const fim = await endEventNow(repos, r.event.id, NOW + H);
     expect(fim && endAt(fim)).toBe(NOW + H);
     expect(fim && eventStatus(fim, NOW + H)).toBe("encerrado");
+  });
+});
+
+describe("mudar a data da festa", () => {
+  const D = 24 * H;
+  const cria = async (reveal: unknown = { enabled: true, kind: "ao-terminar", days: 1, date: "", time: "", timezone: "America/Cuiaba" }) => {
+    const repos = createMemoryRepositories();
+    const r = await createEvent(repos, host, { ...input, startAt: NOW + 10 * D, durationHours: 6, reveal: reveal as never }, NOW);
+    if (!r.ok) throw new Error("não criou");
+    return { repos, e: r.event };
+  };
+  it("festa futura vai para outro dia e a revelação do fim acompanha", async () => {
+    const { repos, e } = await cria();
+    const r = await updateSchedule(repos, e.id, { startMs: NOW + 40 * D, endMs: NOW + 40 * D + 5 * H }, NOW);
+    expect(r.ok && [r.event.startAt, endAt(r.event), r.event.revealAt]).toEqual([NOW + 40 * D, NOW + 40 * D + 5 * H, NOW + 40 * D + 5 * H]);
+  });
+  it("revelação em dia fixo anda os mesmos dias; se ainda ficar antes do fim, pede outra data", async () => {
+    const z = epochToZoned(NOW + 11 * D, "America/Cuiaba");
+    const { repos, e } = await cria({ enabled: true, kind: "data", days: 1, date: z.date, time: z.time, timezone: "America/Cuiaba" });
+    const r = await updateSchedule(repos, e.id, { startMs: e.startAt + 7 * D, endMs: endAt(e) + 7 * D }, NOW);
+    expect(r.ok && r.event.revealAt).toBe(e.revealAt! + 7 * D);
+    const perto = await cria({ enabled: true, kind: "data", days: 1, ...epochToZoned(endAt(e) + H, "America/Cuiaba"), timezone: "America/Cuiaba" });
+    expect(await updateSchedule(perto.repos, perto.e.id, { startMs: perto.e.startAt, endMs: endAt(perto.e) + 2 * H }, NOW)).toEqual({ ok: false, reason: "revelacao-antes" });
+  });
+  it("em andamento: adia para frente, ou mantém o começo quando só muda o fim", async () => {
+    const { repos, e } = await cria();
+    const durante = e.startAt + H;
+    const fim = await updateSchedule(repos, e.id, { startMs: e.startAt - H, endMs: endAt(e) + 2 * H }, durante);
+    expect(fim.ok && [fim.event.startAt, endAt(fim.event)]).toEqual([e.startAt, endAt(e) + 2 * H]);
+    const adia = await updateSchedule(repos, e.id, { startMs: durante + 7 * D, endMs: durante + 7 * D + 6 * H }, durante);
+    expect(adia.ok && adia.event.startAt).toBe(durante + 7 * D);
+  });
+  it("encerrada com fotos não muda; mais de 400 dias depois da criação também não", async () => {
+    const { repos, e } = await cria();
+    expect(await updateSchedule(repos, e.id, { startMs: NOW + 401 * D, endMs: NOW + 401 * D + H }, NOW)).toEqual({ ok: false, reason: "longe" });
+    vi.spyOn(repos.photos, "count").mockResolvedValue(1);
+    const depois = endAt(e) + H;
+    expect(await updateSchedule(repos, e.id, { startMs: depois + D, endMs: depois + D + H }, depois)).toEqual({ ok: false, reason: "encerrado-com-fotos" });
   });
 });
 

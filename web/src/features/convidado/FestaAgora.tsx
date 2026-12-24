@@ -5,7 +5,7 @@ import { eventStatus, isRevealed, retrospectiveOpen, shotsLeft } from "@/domain/
 import { useNow } from "@/features/app/hooks";
 import { useGuest } from "@/features/events/guest-context";
 import { HostBar } from "@/features/feed/HostBar";
-import { countdown, momentStates, revealShort, stampDay } from "@/features/guest/format";
+import { countdown, hhmm, momentStates, revealShort, stampDay } from "@/features/guest/format";
 import { isPending } from "@/features/photos/upload-queue";
 import { useQueuedUsed, useUploadQueue } from "@/features/photos/upload-queue-provider";
 import { WhatsappOptIn } from "@/features/whatsapp/WhatsappOptIn";
@@ -52,7 +52,7 @@ export function FestaLab() {
   return (
     <>
       <CvFestaLab
-        stamp={stampDay(event.startAt, event.timezone)} title={event.title} live={live} revealLine={revealShort(event, false)}
+        stamp={stampDay(event.startAt, event.timezone)} title={event.title} live={live} startsAt={now < event.startAt ? hhmm(event.startAt, event.timezone) : undefined} revealLine={revealShort(event, false, now)}
         notice={notice} agenda={agenda.resumo} onAgenda={agenda.onAgenda}
         tabs={{ ...tabs, camera: left === 0 ? null : tabs.camera }}
         hostBar={<HostBar />}

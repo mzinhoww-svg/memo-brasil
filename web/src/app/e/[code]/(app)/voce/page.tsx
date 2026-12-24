@@ -103,7 +103,7 @@ export default function Voce() {
     return (
       <>
         <CvVoce
-          tabs={tabs} revealLine={revealShort(event, isRevealed(event, now))} name={user.name} avatar={user.name.trim().charAt(0).toUpperCase() || "?"} sub={sub}
+          tabs={tabs} revealLine={revealShort(event, isRevealed(event, now), now)} name={user.name} avatar={user.name.trim().charAt(0).toUpperCase() || "?"} sub={sub}
           used={used} total={total} notifyOn={notify} onNotify={() => void toggleNotify()} emailLabel={email ?? "Adicionar e-mail"} onEmail={() => void editEmail()}
           whatsapp={<WhatsappOptIn variant="linha" eventId={event.id} revealed={isRevealed(event, now)} />} contact={<ContactPhoneRows />}
           face={face} onFace={() => router.push(`/e/${event.code}/minhas-fotos`)} host={hostNav}

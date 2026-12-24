@@ -34,7 +34,14 @@ export const WINDOW_ERROR_TEXT = {
   invalida: "Escolha o dia e os horários da festa.",
   curta: "Escolha um horário no futuro, pelo menos 30 minutos a partir de agora.",
   longe: "Escolha uma data dentro de um ano.",
+  "sem-dia": "Escolha o dia da festa.",
 } as const;
+
+/** Primeira pergunta do passo 3: a festa é hoje ou em outro dia. Nada vem escolhido. */
+export type WhenChoice = "hoje" | "outro";
+/** Janela sugerida para cada escolha. Em "outro dia" o dia fica vazio, para a pessoa escolher. */
+export const windowFor = (when: WhenChoice, now: number, timezone: string): WindowInput =>
+  when === "hoje" ? defaultWindow(now, timezone) : { date: "", start: "19:00", end: "01:00", timezone };
 
 /** Janela padrão: hoje, a partir da próxima meia hora cheia, por 6 horas. */
 export function defaultWindow(now: number, timezone: string): WindowInput {
@@ -54,6 +61,11 @@ export function longDay(epoch: number, tz: string, year = false): string {
 
 export type RevealChoiceId = "ao-acabar" | "manha" | "um-dia" | "dia";
 export interface RevealOption { id: RevealChoiceId; label: string; at?: number }
+
+/** Quantos dias de calendário separam dois instantes, no fuso do evento. */
+export function daysBetween(from: number, to: number, tz: string): number {
+  return Math.round((Date.parse(epochToZoned(to, tz).date) - Date.parse(epochToZoned(from, tz).date)) / (24 * HOUR));
+}
 
 /** Quatro opções do passo 5, calculadas a partir do fim da festa no fuso do evento. */
 export function revealOptions(endMs: number, tz: string): RevealOption[] {

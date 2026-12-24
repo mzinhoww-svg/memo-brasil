@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { seedHost } from "./helpers";
+import { seedHost, escolheHoje } from "./helpers";
 
 /**
  * Poses por plano e pacote "Mais poses".
@@ -33,7 +33,7 @@ async function chegarNoPlano(page: Page, catalogo: unknown) {
   await seedHost(page, "Emy");
   await next();
   await page.getByLabel("Nome do evento").fill("Festa da Ana");
-  await next(); await next(); await next(); await next(); await next(); // quando, revelar, filme, quem vê, plano
+  await next(); await escolheHoje(page); await next(); await next(); await next(); await next(); // quando, revelar, filme, quem vê, plano
   await expect(page.getByText("7/7")).toBeVisible();
 }
 
@@ -89,7 +89,7 @@ test("link com ?plano=festa: criar no Grátis e seguir direto para o plano escol
   await seedHost(page, "Emy");
   await next();
   await page.getByLabel("Nome do evento").fill("Festa da Ana");
-  await next(); await next(); await next(); await next(); await next();
+  await next(); await escolheHoje(page); await next(); await next(); await next(); await next();
   await expect(page.getByTestId("aviso-aceite")).toContainText("Ao continuar, você aceita os Termos de Uso");
   await page.getByRole("button", { name: "Criar câmera" }).click();
   await expect(page.getByRole("dialog", { name: "Antes de criar" })).toHaveCount(0);

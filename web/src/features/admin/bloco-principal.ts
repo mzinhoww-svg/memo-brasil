@@ -1,13 +1,13 @@
 import type { MemoEvent } from "@/domain/event";
 import type { Fase } from "@/domain/reveal";
 import { plural } from "@/lib/plural";
+import { daysBetween } from "@/features/events/wizard-time";
 import { shortWhen } from "./panel-format";
 
 /** Etapa da festa no painel (a cor é outra coisa: ver `Fase` em domain/reveal.ts). */
 export type EtapaPainel = "preparar" | "festa" | "laboratorio" | "revelado";
 export interface BlocoPrincipal { k: string; n: string; note: string }
 
-const DIA = 86_400_000;
 const nf = (n: number) => n.toLocaleString("pt-BR");
 
 /**
@@ -21,7 +21,7 @@ export function blocoPrincipal({ event, fase, cor, now, photos, lastHour, guests
   const guardadas = cor === "guardada";
   const k = guardadas ? "Fotos guardadas" : event.revealEnabled ? "Fotos reveladas" : "Fotos na hora";
   if (fase === "preparar") {
-    const dias = Math.max(0, Math.ceil((event.startAt - now) / DIA));
+    const dias = Math.max(0, daysBetween(now, event.startAt, tz)); // dias de calendário: festa amanhã à noite é "1", não "2"
     const quando = shortWhen(event.startAt, tz);
     const espera = guardadas ? "Ficam guardadas até a revelação" : k;
     return dias === 0 ? { k: espera, n: "Hoje", note: quando } : { k: espera, n: String(dias), note: `${plural(dias, "dia", "dias")} para a festa · ${quando}` };

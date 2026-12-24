@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { acceptTerms, seedHost } from "./helpers";
+import { acceptTerms, seedHost, escolheHoje } from "./helpers";
 
 test("assistente Revela: os passos com as telas do desenho (contador de 7), e a câmera é criada com o filme escolhido", async ({ page }) => {
   const next = () => page.getByRole("button", { name: "Próximo" }).click();
@@ -30,6 +30,8 @@ test("assistente Revela: os passos com as telas do desenho (contador de 7), e a 
   // 3 · Quando é a festa?
   await expect(page.getByRole("heading", { name: "Quando é a festa?" })).toBeVisible();
   await expect(page.getByText("3/7")).toBeVisible();
+  await expect(page.getByLabel("Começa")).toHaveCount(0); // nada vem escolhido
+  await escolheHoje(page);
   await expect(page.getByText("Câmera aberta", { exact: true })).toBeVisible();
   await expect(page.getByText(/^Horário de .+\. Dá para mudar depois nos ajustes\.$/)).toBeVisible();
   await page.getByLabel("Começa").fill("22:00");

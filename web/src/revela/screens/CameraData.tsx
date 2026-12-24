@@ -1,5 +1,6 @@
 "use client";
 /* Camera-data.html (passo 3): mesmo markup e classes da referência; dados reais por props (padrão = desenho). */
+import { useEffect, useRef } from "react";
 import { WizardSheet } from "../WizardSheet";
 
 const CAL = (
@@ -22,7 +23,28 @@ const CHEV = (
   </span>
 );
 
+export interface FestaCamposProps {
+  date: string; start: string; end: string; dayLabel: string; endLabel: string; minDate?: string;
+  onDate?: (v: string) => void; onStart?: (v: string) => void; onEnd?: (v: string) => void;
+}
+
+/** Dia, começo e fim da festa: os mesmos campos no assistente e em Ajustes. */
+export function FestaCampos({ date, start, end, dayLabel, endLabel, minDate, onDate, onStart, onEnd }: FestaCamposProps) {
+  return (
+    <div className="rv-group">
+      <PickRow on icon={CAL} meta="Dia" text={dayLabel} type="date" value={date} label="Dia" onChange={onDate} min={minDate} />
+      <PickRow icon={CLOCK} meta="Começa" text={start} type="time" value={start} label="Começa" onChange={onStart} />
+      <PickRow icon={CLOCK} meta="Termina" text={endLabel} type="time" value={end} label="Termina" onChange={onEnd} />
+    </div>
+  );
+}
+
+const WHEN = [["hoje", "É hoje"], ["outro", "Outro dia"]] as const;
+
 export interface CameraDataProps {
+  /** "É hoje" ou "Outro dia"; sem escolha, os campos ainda não aparecem. `undefined` só pelo desenho de referência. */
+  when?: "hoje" | "outro" | null;
+  onWhen?: (v: "hoje" | "outro") => void;
   /** Valores dos campos (aaaa-mm-dd / HH:MM) e rótulos prontos. */
   date?: string; start?: string; end?: string;
   dayLabel?: string; endLabel?: string; cityLabel?: string;
@@ -53,23 +75,28 @@ function PickRow({ icon, meta, text, type, value, label, onChange, min, on }: { 
 
 export function CameraData({
   date = "2027-03-14", start = "16:30", end = "02:00", dayLabel = "sábado, 14 de março de 2027", endLabel = "02:00 · domingo, 15 de março", cityLabel = "Cuiabá",
-  error, busy, onDate, onStart, onEnd, onBack, onNext, minDate,
+  when = "outro", error, busy, onWhen, onDate, onStart, onEnd, onBack, onNext, minDate,
 }: CameraDataProps = {}) {
+  const grupo = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (error && !when) grupo.current?.querySelector("button")?.focus(); }, [error, when]);
   return (
     <WizardSheet step={3} title="Quando é a festa?" caption="A câmera fecha no fim da festa. Antes disso, dá para entrar e testar." onBack={onBack} onNext={onNext} busy={busy}>
-      <div className="wz-palco wz-abre" data-fase="guardada">
-        <span>Câmera aberta</span>
-        <b>{start} às {end}</b>
-        <span>{dayLabel}</span>
-      </div>
-      <div style={{ alignSelf: "stretch" }}>
-        <div className="rv-group">
-          <PickRow on icon={CAL} meta="Dia" text={dayLabel} type="date" value={date} label="Dia" onChange={onDate} min={minDate} />
-          <PickRow icon={CLOCK} meta="Começa" text={start} type="time" value={start} label="Começa" onChange={onStart} />
-          <PickRow icon={CLOCK} meta="Termina" text={endLabel} type="time" value={end} label="Termina" onChange={onEnd} />
+      {when && (
+        <div className="wz-palco wz-abre" data-fase="guardada">
+          <span>Câmera aberta</span>
+          <b>{start} às {end}</b>
+          <span>{dayLabel}</span>
         </div>
+      )}
+      <div style={{ alignSelf: "stretch" }}>
+        <div ref={grupo} className="rv-choices" style={{ gridTemplateColumns: "1fr 1fr" }} role="radiogroup" aria-label="A festa é hoje ou em outro dia?">
+          {WHEN.map(([id, label]) => (
+            <button key={id} type="button" role="radio" aria-checked={when === id} className={`rv-choice${when === id ? " rv-choice--on" : ""}`} onClick={() => onWhen?.(id)}>{label}</button>
+          ))}
+        </div>
+        {when && <div style={{ marginTop: "12px" }}><FestaCampos {...{ date, start, end, dayLabel, endLabel, minDate, onDate, onStart, onEnd }} /></div>}
         {error && <p className="rv-caption" role="alert" style={{ marginTop: "10px", color: "var(--danger)" }}>{error}</p>}
-        <p className="rv-caption" style={{ marginTop: "10px" }}>Horário de {cityLabel}. Dá para mudar depois nos ajustes.</p>
+        {when && <p className="rv-caption" style={{ marginTop: "10px" }}>Horário de {cityLabel}. Dá para mudar depois nos ajustes.</p>}
       </div>
     </WizardSheet>
   );

@@ -12,6 +12,10 @@ describe("bloco principal do painel", () => {
     expect(blocoPrincipal({ ...base, fase: "preparar", now: inicio - DIA }).note).toMatch(/^dia para a festa/);
     expect(blocoPrincipal({ ...base, fase: "preparar" }).n).toBe("Hoje");
   });
+  it("conta dias do calendário da festa: amanhã à noite é 1 dia, hoje mais tarde é Hoje", () => {
+    expect(blocoPrincipal({ ...base, fase: "preparar", now: inicio - 1.4 * DIA })).toMatchObject({ n: "1", note: expect.stringMatching(/^dia para a festa/) });
+    expect(blocoPrincipal({ ...base, fase: "preparar", now: inicio - 0.3 * DIA }).n).toBe("Hoje");
+  });
   it("na festa e no filme as fotos estão guardadas", () => {
     expect(blocoPrincipal({ ...base, fase: "festa", lastHour: 38 })).toEqual({ k: "Fotos guardadas", n: "1.248", note: "38 na última hora" });
     expect(blocoPrincipal({ ...base, fase: "laboratorio" })).toMatchObject({ k: "Fotos guardadas", note: expect.stringMatching(/^Revelam dom/) });

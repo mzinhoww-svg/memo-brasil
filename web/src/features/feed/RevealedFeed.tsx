@@ -19,7 +19,7 @@ import { MoreSheet } from "@/features/photos/components";
 import { photoReasonAt } from "@/features/moderation/report-reasons";
 import { reportPhoto } from "@/features/photos/service";
 import { canDownloadOriginal, DOWNLOAD_DENIED_TEXT, downloadPhoto, DownloadNotAllowedError, reactorsOf } from "@/features/photos/share";
-import { stampDay } from "@/features/guest/format";
+import { hhmm, stampDay } from "@/features/guest/format";
 import { DENUNCIA_MOTIVOS_FOTO, DenunciaFoto, FeedDenunciar } from "@/revela/screens/FeedDenunciar";
 import type { FeedPostData, FeedStory, FeedView } from "@/revela/screens/FeedEvento";
 import { useFirstOpen } from "@/lib/motion/use-moments";
@@ -211,7 +211,7 @@ export function RevealedFeed() {
       <>
         <CvFestaRevelada
           guardada={revealStatus === "pendente"}
-          stamp={stampDay(event.startAt, event.timezone)} title={event.title} live={eventStatus(event, now) === "ativo"} revealLine={revealShort(event, revealed)}
+          stamp={stampDay(event.startAt, event.timezone)} title={event.title} live={eventStatus(event, now) === "ativo"} startsAt={now < event.startAt ? hhmm(event.startAt, event.timezone) : undefined} revealLine={revealShort(event, revealed, now)}
           notice={cvNotice} agenda={agenda.resumo} onAgenda={agenda.onAgenda} tabs={cvTabs}
           hostBar={viewer.host ? (
             <div style={{ marginBottom: "var(--space-3)" }}>

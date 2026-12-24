@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
-import { acceptTerms, createViaWizard, enterAsGuest, seedHost, dateIn, denyCamera, openInviteAsGuest, postViaFile, switchPerson, weekdayOf } from "./helpers";
+import { acceptTerms, createViaWizard, enterAsGuest, seedHost, dateIn, denyCamera, openInviteAsGuest, postViaFile, switchPerson, weekdayOf, escolheHoje } from "./helpers";
 
 const PNG = fs.readFileSync(path.resolve(__dirname, "../public/pwa/icon-192.png"));
 const TZ = "America/Cuiaba";
@@ -30,6 +30,7 @@ test("wizard valida nome do evento e término curto, com mensagens que dizem o q
   await expect(page.getByRole("heading", { name: "Quando é a festa?" })).toBeVisible();
   // término daqui a 10 minutos (horário do aparelho): curto demais
   const soon = await page.evaluate(() => { const d = new Date(Date.now() + 10 * 60_000); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; });
+  await escolheHoje(page);
   await page.getByLabel("Começa").fill("00:00");
   await page.getByLabel("Termina").fill(soon);
   await next();
@@ -54,6 +55,7 @@ test("cria evento grátis pelos 7 passos e chega em 'A câmera está pronta'", a
   await next();
 
   await expect(page.getByRole("heading", { name: "Quando é a festa?" })).toBeVisible();
+  await escolheHoje(page);
   await next();
 
   await expect(page.getByRole("heading", { name: "Quando revelar?" })).toBeVisible();
@@ -92,6 +94,7 @@ test("nenhum texto 'demonstração' ou 'teria valor' no assistente", async ({ pa
     expect(t).not.toContain("demonstração");
     expect(t).not.toContain("teria valor");
     if (i === 1) await page.getByLabel("Nome do evento").fill("Festa");
+    if (i === 2) await escolheHoje(page);
     if (i < 6) await next();
   }
   await expect(page.getByRole("heading", { name: /^(Escolha o plano|Tudo pronto)$/ })).toBeVisible();
@@ -104,6 +107,7 @@ test("revelar no dia seguinte marca o aviso às 12h no fuso do evento", async ({
   await next();
   await page.getByLabel("Nome do evento").fill("Manhã");
   await next();
+  await escolheHoje(page);
   await next(); // 3 quando é a festa
   await expect(page.getByRole("heading", { name: "Quando revelar?" })).toBeVisible();
   await page.getByRole("button", { name: /No dia seguinte/ }).click();

@@ -47,7 +47,7 @@ export default function MeusEventos() {
     return (
     <li key={e.id} className="app-card app-card--borda" style={{ listStyle: "none" }}>
       <div className="app-between">
-        {live ? <LiveIndicator /> : <span className="app-muted">Encerrado</span>}
+        {live && nowMs >= e.startAt ? <LiveIndicator /> : <span className="app-muted">{live ? `Começa ${shortWhen(e.startAt, e.timezone)}` : "Encerrado"}</span>}
         <span className="meta app-muted">{formatDate(e.startAt)}</span>
       </div>
       <span className="titulo-card">{e.title}</span>
