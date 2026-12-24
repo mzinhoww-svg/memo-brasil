@@ -42,6 +42,20 @@ test("aceitar abre o pagamento de 150 com o preço do popup; voltar cai no de 50
   expect(banco.vistos.get("antes_de_pagar")).toBe("aceitou");
 });
 
+test("com presente, o resumo mostra o preço cheio, o desconto e o prazo; sem ele, só o total", async ({ page }, info) => {
+  await supabaseFalso(page);
+  await page.goto(`${CHECKOUT}?plano=ate150`);
+  await expect(pagar(page, "19,90")).toBeVisible();
+  await expect(page.locator(".order-p s")).toHaveText(/em vez de\s+R\$ 29,90/);
+  await expect(page.getByTestId("desconto")).toHaveText(/DescontoVale até .+ às? \d+h.*− R\$ 10,00/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).include("main").analyze()).violations).toEqual([]);
+  await page.screenshot({ path: info.outputPath("pagamento-desconto.png") });
+  await page.goto(`${CHECKOUT}?plano=ate50`);
+  await expect(pagar(page, "9,90")).toBeVisible();
+  await expect(page.getByTestId("desconto")).toHaveCount(0);
+});
+
 test("recarregar o pagamento de 150 continua nele", async ({ page }) => {
   await supabaseFalso(page);
   await abrir(page);

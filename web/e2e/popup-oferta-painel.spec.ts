@@ -59,3 +59,15 @@ test("com 9 de 10 nem pergunta; sem a migração, o painel é o de sempre", asyn
   await semPopup(page);
   expect(pedidosDoPopup(banco)).toEqual(["upsell_open:limite"]);
 });
+
+test("sem convidado o painel não oferece plano; com o primeiro, o presente aparece", async ({ page }) => {
+  const banco = await supabaseFalso(page, { convidados: 0 });
+  await page.goto(PAINEL);
+  await expect(page.getByRole("heading", { name: "A festa começou!" })).toBeVisible();
+  await page.waitForTimeout(700);
+  await expect(page.getByTestId("presente-boas-vindas")).toHaveCount(0);
+  banco.convidados = 1;
+  await page.reload();
+  await expect(page.getByTestId("presente-boas-vindas")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A festa começou!" })).toHaveCount(0);
+});

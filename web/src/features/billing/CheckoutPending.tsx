@@ -132,7 +132,7 @@ export function CheckoutPending({ order, plans, warning, eventId, returnHint, on
           </div>
           <section className="plano-como" aria-labelledby="como-pagar">
             <h2 id="como-pagar" className="titulo-card app-h1">Como pagar</h2>
-            <p className="app-p app-muted">{order.provider === "validapay" ? "Continue no Revela para consultar seu Pix ou cartão e acompanhar a confirmação." : order.provider === "mercadopago" ? "No Mercado Pago você escolhe a forma de pagamento (cartão e, quando houver, Pix). Quando terminar, volte para cá." : "Consulte o estado deste pedido no painel. Se já pagou, aguarde a confirmação antes de iniciar outro pagamento."}</p>
+            <p className="app-p app-muted">{order.provider === "validapay" ? "Continue no Revela para ver o pagamento e acompanhar a confirmação." : order.provider === "mercadopago" ? "No Mercado Pago você escolhe a forma de pagamento (cartão e, quando houver, Pix). Quando terminar, volte para cá." : "Consulte o estado deste pedido no painel. Se já pagou, aguarde a confirmação antes de iniciar outro pagamento."}</p>
           </section>
           <p className="app-p app-muted">Pode fechar esta tela. O pedido fica guardado no painel e o plano libera sozinho quando o pagamento for confirmado.</p>
           <p className="app-p app-muted">{order.provider === "validapay" ? "Pagamento processado pela ValidaPay." : order.provider === "mercadopago" ? "Pagamento processado pelo Mercado Pago." : "Pedido histórico processado pela AbacatePay."}</p>

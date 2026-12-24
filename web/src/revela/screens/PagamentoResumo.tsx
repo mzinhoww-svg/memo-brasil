@@ -2,13 +2,14 @@
 /* Gerado de design-system/revela/html/Pagamento-resumo.html por scripts/html-to-tsx.mjs. Markup, classes, textos e estilos inline = referência. */
 export interface PagamentoResumoProps {
   cam?: string; planName?: string; caption?: string; price?: string; eventName?: string; priceExact?: string;
+  /** Só com desconto de verdade na cotação: preço cheio, quanto sai e até quando vale. */ discount?: { list: string; off: string; until: string };
   method?: "pix" | "card"; /** Cartão só aparece com a chave validapay_card ligada. */ cardEnabled?: boolean;
   /** O provedor exige CPF/CNPJ no Pix; o desenho não tem o campo, então só aparece quando falta. */ askDocument?: boolean; document?: string; busy?: boolean; error?: string;
   onMethod?: (m: "pix" | "card") => void; onDocument?: (v: string) => void; onBack?: () => void; onPay?: () => void;
 }
 
 export function PagamentoResumo({
-  cam = "/revela/turma/landing-casamento.webp", planName = "Casamento", caption = "250 convidados · 36 poses cada", price = "R$ 189", eventName = "Ana & Leo", priceExact = "R$ 189,00",
+  cam = "/revela/turma/landing-casamento.webp", planName = "Casamento", caption = "250 convidados · 36 poses cada", price = "R$ 189", eventName = "Ana & Leo", priceExact = "R$ 189,00", discount,
   method = "pix", cardEnabled = true, askDocument = false, document: doc = "", busy, error, onMethod, onDocument, onBack, onPay,
 }: PagamentoResumoProps = {}) {
   return (
@@ -40,7 +41,7 @@ export function PagamentoResumo({
             <span className="rv-caption">
               {caption}
             </span>
-            <b className="order-p">{price}</b>
+            <b className="order-p">{price}{discount && <s><span className="rv-sr-only"> em vez de </span>{discount.list}</s>}</b>
           </div>
         </div>
         <div className="rv-group" style={{ "marginTop": "14px" }}>
@@ -49,9 +50,18 @@ export function PagamentoResumo({
               {`Câmera ${eventName}`}
             </div>
             <span className="rv-row__end muted">
-              {priceExact}
+              {discount ? discount.list : priceExact}
             </span>
           </div>
+          {discount && (
+            <div className="rv-row" data-testid="desconto">
+              <div className="rv-row__text">
+                Desconto
+                <span className="rv-row__meta">{`Vale até ${discount.until}`}</span>
+              </div>
+              <span className="rv-row__end">{`− ${discount.off}`}</span>
+            </div>
+          )}
           <div className="rv-row">
             <div className="rv-row__text">
               <b>
@@ -102,7 +112,7 @@ export function PagamentoResumo({
             <rect x="5" y="11" width="14" height="10" rx="2" />
             <path d="M8 11V7a4 4 0 0 1 8 0v4" />
           </svg>
-          Processado pela ValidaPay. Os dados do cartão não passam pelo Revela.
+          {`Processado pela ValidaPay.${cardEnabled ? " Os dados do cartão não passam pelo Revela." : ""}`}
         </p>
         <button type="button" className="rv-btn rv-btn--block rv-btn--primary" onClick={onPay} disabled={busy} aria-busy={busy || undefined}>
           {busy ? "Preparando…" : method === "pix" ? `Pagar ${price} com Pix` : `Pagar ${price} com cartão`}

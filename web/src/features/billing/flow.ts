@@ -124,7 +124,7 @@ export function formatDateTime(iso: string | undefined): string {
 
 export const PLAN_TEXT = {
   titulo: "Quantos convidados vão à festa?",
-  sub: "Pagamento único. Cada convidado tem 36 poses. Pix ou cartão, sem assinatura.",
+  sub: "Pagamento único. Cada convidado tem 36 poses. Sem assinatura.",
   expirado: "Nada foi cobrado. Quando quiser, comece um novo pagamento.",
   provedor: "Seu pedido está guardado; tente de novo em 1 minuto.",
   outroPlano: (nome: string) => `Você já tem um pagamento aberto do plano ${nome}. Conclua esse ou deixe expirar antes de escolher outro plano.`,

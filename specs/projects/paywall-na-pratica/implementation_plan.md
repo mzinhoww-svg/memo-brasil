@@ -28,8 +28,8 @@ A fase 1 pode ir sozinha. As fases 2 e 4 vão no ar juntas. A 5 vem antes da 6 e
 - [x] Fase 6: Convite em um toque
 - [x] Fase 7: Painel até o primeiro convidado
 - [ ] Fase 8: Lembrete no WhatsApp
-- [ ] Fase 9: Tirar a promessa de cartão do resto do site
-- [ ] Fase 10: Preço claro no pagamento
+- [x] Fase 9: Tirar a promessa de cartão do resto do site
+- [x] Fase 10: Preço claro no pagamento
 - [ ] Fase 11: Compra real de ponta a ponta
 - [ ] Fase 12: Funil no Master
 - [ ] Fase 13: Regra de decisão e skill do Revela
@@ -178,15 +178,15 @@ Quase ninguém autoriza, então os lembretes não chegam.
 
 Mais de dez lugares ainda dizem "Pix ou cartão".
 
-- [ ] 9.1 `payment-copy.ts`: `paymentMethods(cardEnabled)` como fonte única
-- [ ] 9.2 Páginas públicas: `PrecosView`, `Calculadora`, `AjudaView`, `ApoioPrecos`
-- [ ] 9.3 Criação: `PlanStep`, `CameraPublicar`
-- [ ] 9.4 Compra: `TrustBlock`, `flow.ts`, `CheckoutPending`
-- [ ] 9.5 `PagamentoResumo`: frase dos dados do cartão só com cartão disponível
-- [ ] 9.6 Prévia do Master: `PricesEditor`, `MasterPlanos`
-- [ ] 9.7 Atualizar `PlanStep.test`, `flow.test`, `public-recovery.test`, `produto-planos.spec`, `flows.spec`
-- [ ] 9.8 Teste que procura "cartão" nas telas públicas com o cartão desligado
-- [ ] 9.9 Teste com o cartão ligado: a opção e o texto voltam no pagamento
+- [x] 9.1 `features/billing/payment-methods.ts`: `paymentMethods(cardEnabled)` como fonte única; fora do pagamento, só Pix
+- [x] 9.2 Páginas públicas: `PrecosView`, `Calculadora`, `AjudaView`, `ApoioPrecos`
+- [x] 9.3 Criação: `PlanStep`, `CameraPublicar`
+- [x] 9.4 Compra: `TrustBlock`, `flow.ts`, `CheckoutPending`
+- [x] 9.5 `PagamentoResumo`: frase dos dados do cartão só com cartão disponível
+- [x] 9.6 Prévia do Master: `PricesEditor`, `MasterPlanos`
+- [x] 9.7 Atualizar `PlanStep.test`, `flow.test`, `public-recovery.test`, `produto-planos.spec`, `flows.spec`
+- [x] 9.8 Teste que procura "cartão" nas telas públicas com o cartão desligado
+- [x] 9.9 Teste com o cartão ligado: a opção e o texto voltam no pagamento
 
 **Pronta quando:** Com o cartão desligado, nenhuma tela o oferece.  
 **Voltar atrás:** Reverter o PR.
@@ -195,13 +195,13 @@ Mais de dez lugares ainda dizem "Pix ou cartão".
 
 Quem tem presente vê só R$ 19,90, sem saber que é desconto.
 
-- [ ] 10.1 `ValidaPayCheckout`: passar `listCents` e `offerExpiresAt` da cotação
-- [ ] 10.2 `PagamentoResumo`: preço cheio riscado, preço final e prazo
-- [ ] 10.3 Sem desconto, nada muda; sem prazo, não inventar um
-- [ ] 10.4 Cotação que muda com a tela aberta: pedir confirmação, como já faz
-- [ ] 10.5 Trocar o aviso de "câmera lotada" por "No grátis cabem 10 convidados."
-- [ ] 10.6 Testes: com presente, sem presente, oferta de 20%, diferença de quem já pagou
-- [ ] 10.7 Rodar `playwright.validapay` e `playwright.popup`
+- [x] 10.1 `ValidaPayCheckout`: passar `listCents` e `offerExpiresAt` da cotação
+- [x] 10.2 `PagamentoResumo`: preço cheio riscado, preço final e prazo
+- [x] 10.3 Sem desconto, nada muda; sem prazo, não inventar um
+- [x] 10.4 Cotação que muda com a tela aberta: pedir confirmação, como já faz
+- [x] 10.5 Trocar o aviso de "câmera lotada" por "No grátis cabem 10 convidados."
+- [x] 10.6 Testes: com presente, sem presente, oferta de 20%, diferença de quem já pagou
+- [x] 10.7 Rodar `playwright.validapay` e `playwright.popup`
 
 **Pronta quando:** O valor da tela é igual ao do Pix gerado em todos os casos.  
 **Voltar atrás:** Reverter o PR.

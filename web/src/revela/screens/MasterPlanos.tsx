@@ -42,7 +42,7 @@ function Toggle({ on, label, onClick, disabled }: { on: boolean; label: string; 
 }
 
 /** Prévia do paywall no celular (a mesma do app do anfitrião), com os valores ainda não publicados. */
-export function PhonePreview({ plans = REF_PREVIEW, cta = "Continuar · R$ 199", payNote = "Pix ou cartão", provider = "ValidaPay", shift = 150 }: { plans?: PreviewPlan[]; cta?: string; payNote?: string; provider?: string; shift?: number }) {
+export function PhonePreview({ plans = REF_PREVIEW, cta = "Continuar · R$ 199", payNote = "Pix", provider = "ValidaPay", shift = 150 }: { plans?: PreviewPlan[]; cta?: string; payNote?: string; provider?: string; shift?: number }) {
   return (
     <div className="phonepv" role="group" aria-label="Prévia do paywall no celular">
       <div className="phonepv-in">

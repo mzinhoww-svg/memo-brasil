@@ -49,7 +49,7 @@ export function Calculadora({ faixas, inicial }: { faixas: Faixa[]; inicial: num
             {f.externo
               ? <a className="rv-btn rv-btn--block rv-btn--primary" data-cta href={f.href} target="_blank" rel="noopener noreferrer">{f.acao}</a>
               : <Link className="rv-btn rv-btn--block rv-btn--primary" data-cta href={f.href} prefetch={false}>{f.acao}</Link>}
-            <small>Pagamento único, sem assinatura. Pix ou cartão.</small>
+            <small>Pagamento único, sem assinatura. Pague com Pix.</small>
           </div>
         ))}
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { paymentMethods } from "@/features/billing/payment-methods";
 import { useRouter } from "next/navigation";
 import { validapayCheckoutEnabled } from "@/features/billing/checkout-provider";
 import type { PublicPlan } from "@/features/billing/types";
@@ -25,6 +26,6 @@ export function PrecosView({ iniciais = null }: { /** Catálogo lido no servidor
   const paid = plans ? hasPaidPlans(plans) : false;
   const views: PrecoView[] = tiersFromPlans(plans ?? []).map((t) => ({ code: t.code, name: t.label, line: shotsLine(plans, t.code), price: t.price, on: paid && t.highlighted }));
   const vp = validapayCheckoutEnabled();
-  const payNote = failed ? "Não deu para carregar os preços agora" : plans && !paid ? "Os planos pagos voltam em breve" : vp ? "Pix ou cartão, sem sair do app" : "Pix ou cartão, pelo Mercado Pago";
+  const payNote = failed ? "Não deu para carregar os preços agora" : plans && !paid ? "Os planos pagos voltam em breve" : vp ? `${paymentMethods()}, sem sair do app` : `${paymentMethods(true)}, pelo Mercado Pago`;
   return <ApoioPrecos plans={views} loading={!plans && !failed} payNote={payNote} payProvider={vp ? "ValidaPay" : "Mercado Pago"} salesHref={paid ? salesContactHref(undefined, contactFrom(settings)) : undefined} onBack={() => router.back()} onNext={() => router.push("/criar")} />;
 }

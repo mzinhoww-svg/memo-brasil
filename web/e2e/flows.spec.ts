@@ -77,7 +77,7 @@ test("cria evento grátis pelos 7 passos e chega em 'A câmera está pronta'", a
   await expect(page.getByRole("heading", { name: /^(Escolha o plano|Tudo pronto)$/ })).toBeVisible();
   await expect(page.getByText("7/7")).toBeVisible();
   if (await page.getByRole("radio").count()) await expect(page.getByRole("radio", { name: /^Grátis/ })).toBeChecked();
-  await expect(page.getByText(/paga com Pix ou cartão/)).toHaveCount(0);
+  await expect(page.getByText(/paga com Pix/)).toHaveCount(0);
   await page.getByRole("button", { name: "Criar câmera" }).click();
   await acceptTerms(page);
   await page.waitForURL(/\/criar\/pronto\//);

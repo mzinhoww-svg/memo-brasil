@@ -23,7 +23,7 @@ const valor = (cents: number) => (cents % 100 === 0 ? preco(cents).replace(/,00$
 const numero = (n: number) => n.toLocaleString("pt-BR");
 
 /** "sábado, 26/12, às 10h", no fuso do evento. */
-function prazo(iso: string, tz: string): string {
+export function prazo(iso: string, tz: string): string {
   const partes = (timeZone: string) => new Intl.DateTimeFormat("pt-BR", { timeZone, weekday: "long", day: "2-digit", month: "2-digit", hour: "numeric", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(iso));
   let p: Intl.DateTimeFormatPart[];
   try { p = partes(tz); } catch { p = partes(FUSO_PADRAO); }
