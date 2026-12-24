@@ -32,7 +32,7 @@ A fase 1 pode ir sozinha. As fases 2 e 4 vão no ar juntas. A 5 vem antes da 6 e
 - [x] Fase 10: Preço claro no pagamento
 - [ ] Fase 11: Compra real de ponta a ponta
 - [ ] Fase 12: Funil no Master
-- [ ] Fase 13: Regra de decisão e skill do Revela
+- [x] Fase 13: Regra de decisão e skill do Revela
 - [ ] Fase 14: Ler os números
 
 ### Fase 0: Tela de plano
@@ -247,17 +247,17 @@ Mostra onde os eventos param.
 Para nenhuma conversa futura mudar preço por palpite.
 
 - [x] 13.1 `docs/decisoes-de-preco.md` com a regra e as decisões já tomadas: preços de 16/12, plano de 50 normal e popup em 23/12
-- [ ] 13.2 Skill `paywall-revela`: pagamento único por evento, planos atuais, 25 vendas por lado, receita líquida por evento criado
+- [x] 13.2 Skill `paywall-revela`: pagamento único por evento, planos atuais, 25 vendas por lado, receita líquida por evento criado
 - [x] 13.3 Calculadora própria e curta em `scripts/preco.mjs`, com testes; ficam de fora as referências de assinatura e App Store
-- [ ] 13.4 Provar a skill em três perguntas: subir o preço, ligar oferta nova, comparar dois planos
-- [ ] 13.5 Propor a skill para o Mazinho salvar
+- [x] 13.4 Provar a skill em três perguntas: subir o preço, ligar oferta nova, comparar dois planos (as três respostas estão na skill, com os números de 24/12: esperar)
+- [x] 13.5 Skill proposta em 24/12; salvar é com o Mazinho
 
 **Pronta quando:** Com os números de hoje, a skill responde "esperar".  
 **Voltar atrás:** Apagar a skill.
 
 ### Fase 14: Ler os números
 
-30 dias depois de a fase 7 entrar no ar.
+30 dias depois de a fase 7 entrar no ar. Leitura agendada para 24/01/2027.
 
 - [ ] 14.1 Comparar eventos com convidado: antes, 12 de 52 (23%)
 - [ ] 14.2 Comparar `/criar` com `/criar/pronto`: antes, 34 de 83 visitantes
