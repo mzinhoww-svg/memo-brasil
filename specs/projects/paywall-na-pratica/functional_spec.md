@@ -38,7 +38,7 @@ Em Ajustes, "Data da festa" abre os mesmos campos do assistente.
 
 - Só enquanto o evento não acabou. Depois do fim com fotos, continua valendo "não dá para reabrir".
 - Se já há convidados: "Quem já entrou continua. Mande o convite de novo com a data nova."
-- Revelação "quando a festa acabar" acompanha o fim novo. Revelação em dia fixo antes do fim novo: pede outra data.
+- Revelação "quando a festa acabar" acompanha o fim novo. Revelação em dia fixo anda os mesmos dias que a festa, e a folha mostra a data nova antes de salvar. Se ainda ficar antes do fim, pede outra data.
 - Presente de boas-vindas já criado não ganha prazo.
 
 ## 4. Até o primeiro convidado

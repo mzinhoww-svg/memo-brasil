@@ -11,6 +11,8 @@ import { ConvidadoLotado } from "@/revela/screens/ConvidadoLotado";
 import { wrapOf } from "@/domain/options";
 import { ConvidadoCarregando } from "@/revela/screens/ConvidadoCarregando";
 import { eventStatus } from "@/domain/event";
+import { longDay } from "@/features/events/wizard-time";
+import { hhmm } from "@/features/guest/format";
 import { normalizeShareCode } from "@/domain/share-code";
 import { computeRevealStatus, faseDe } from "@/domain/reveal";
 import { formatDate, prefetchEventData, useEventData } from "@/features/app/hooks";
@@ -296,6 +298,7 @@ export default function Convite() {
           stamp={dateStamp ?? ""}
           printDate={formatDate(event.startAt)}
           poses={event.shotsPerPerson}
+          antes={now() < event.startAt ? `A festa é ${longDay(event.startAt, event.timezone)}, às ${hhmm(event.startAt, event.timezone)}. Você já pode entrar.` : undefined}
           welcome={event.theme?.welcomeMessage}
           name={name}
           visibilidade={fase === "guardada" ? undefined : event.everyoneSeesAll ? "Suas fotos aparecem na hora para todos." : "Suas fotos aparecem na hora, só para você e o anfitrião."}

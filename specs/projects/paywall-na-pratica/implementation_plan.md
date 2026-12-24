@@ -21,9 +21,9 @@ A fase 1 pode ir sozinha. As fases 2 e 4 vão no ar juntas. A 5 vem antes da 6 e
 
 - [x] Fase 0: Tela de plano
 - [x] Fase 1: Guardar a data da festa
-- [ ] Fase 2: Perguntar o dia de verdade
-- [ ] Fase 3: Telas de antes da festa
-- [ ] Fase 4: Mudar a data depois de criar
+- [x] Fase 2: Perguntar o dia de verdade
+- [x] Fase 3: Telas de antes da festa
+- [x] Fase 4: Mudar a data depois de criar
 - [ ] Fase 5: Medir os passos
 - [ ] Fase 6: Convite em um toque
 - [ ] Fase 7: Painel até o primeiro convidado
@@ -69,14 +69,14 @@ Corrige a criação acima de 30 dias e o começo perdido. É a fase mais urgente
 
 O padrão "hoje, 6 horas" é aceito sem ler.
 
-- [ ] 2.1 `wizard-time.ts`: `todayWindow()` e `otherDayWindow()` (19:00 à 01:00, sem dia), com teste de fuso e virada de meia-noite
-- [ ] 2.2 `CameraData`: botões "É hoje" e "Outro dia" como grupo de rádio
-- [ ] 2.3 Campos de dia e hora só depois da escolha
-- [ ] 2.4 "Continuar" sem escolha: "Escolha o dia da festa.", com foco no grupo
-- [ ] 2.5 Legenda nova: "A câmera fecha no fim da festa. Antes disso, dá para entrar e testar."
-- [ ] 2.6 Voltar e avançar no assistente mantém a escolha
-- [ ] 2.7 Atualizar os testes de navegador que criam evento, em todas as configurações do Playwright
-- [ ] 2.8 Capturas em 360, 390 e 1440; axe
+- [x] 2.1 `wizard-time.ts`: `windowFor("hoje" | "outro")` (19:00 à 01:00, sem dia), com teste de fuso e virada de meia-noite
+- [x] 2.2 `CameraData`: botões "É hoje" e "Outro dia" como grupo de rádio
+- [x] 2.3 Campos de dia e hora só depois da escolha
+- [x] 2.4 "Continuar" sem escolha: "Escolha o dia da festa.", com foco no grupo
+- [x] 2.5 Legenda nova: "A câmera fecha no fim da festa. Antes disso, dá para entrar e testar."
+- [x] 2.6 Voltar e avançar no assistente mantém a escolha
+- [x] 2.7 Atualizar os testes de navegador que criam evento, em todas as configurações do Playwright
+- [x] 2.8 Capturas em 360, 390 e 1440; axe
 
 **Pronta quando:** Ninguém cria evento sem ter escolhido o dia.  
 **Voltar atrás:** Reverter o PR; a fase 1 continua valendo.
@@ -85,14 +85,14 @@ O padrão "hoje, 6 horas" é aceito sem ler.
 
 Com a data certa, telas que nunca apareceram passam a aparecer.
 
-- [ ] 3.1 Listar todo uso de `startAt` e ver cada tela com festa em 45 dias, 3 dias, véspera e durante
-- [ ] 3.2 Painel: conferir a fase "preparar" e o bloco principal
-- [ ] 3.3 `PainelLembrete`: conferir os quatro lembretes no fuso do evento
-- [ ] 3.4 `/eventos`: data no lugar de "ao vivo"
-- [ ] 3.5 Convidado (`/e/[code]`): "A festa é sábado, 16:30. Você já pode entrar."
-- [ ] 3.6 Retrospectiva, feed e momentos com foto tirada antes do começo
-- [ ] 3.7 Convite antes, durante e depois (`message.ts`)
-- [ ] 3.8 Master: evento futuro não conta como "ao vivo"
+- [x] 3.1 Listar todo uso de `startAt` e ver cada tela com festa em 45 dias, 3 dias, véspera e durante
+- [x] 3.2 Painel: conferir a fase "preparar" e o bloco principal
+- [x] 3.3 `PainelLembrete` não está em nenhuma tela: o passo do painel sai de `proximo`, em `painel/[id]/page.tsx`. Fica para a fase 7
+- [x] 3.4 `/eventos`: data no lugar de "ao vivo"
+- [x] 3.5 Convidado (`/e/[code]`): "A festa é sábado, 16:30. Você já pode entrar."
+- [x] 3.6 Retrospectiva, feed e momentos com foto tirada antes do começo
+- [x] 3.7 Convite antes, durante e depois (`message.ts`)
+- [x] 3.8 Master: evento futuro não conta como "ao vivo"
 
 **Pronta quando:** As quatro situações conferidas em captura, sem texto contraditório.  
 **Voltar atrás:** Reverter o PR.
@@ -101,13 +101,13 @@ Com a data certa, telas que nunca apareceram passam a aparecer.
 
 Quem errou, ou adiou a festa, precisa corrigir. Publicar junto com a fase 2.
 
-- [ ] 4.1 `updateSchedule` em `service.ts`, com os casos: futuro, em andamento, encerrado com fotos, revelação fixa antes do fim novo
-- [ ] 4.2 `AnfitriaoAjustes`: linha "Data da festa"
-- [ ] 4.3 Folha com os campos do assistente, reaproveitados
-- [ ] 4.4 Aviso quando já há convidados
-- [ ] 4.5 pgTAP: mudar a data reagenda lembretes pendentes e cancela os que não cabem
-- [ ] 4.6 pgTAP: o prazo do presente não aumenta
-- [ ] 4.7 Teste de navegador: mudar o dia e ver painel e convite com a data nova
+- [x] 4.1 `updateSchedule` em `service.ts`, com os casos: futuro, em andamento, encerrado com fotos, revelação fixa antes do fim novo
+- [x] 4.2 `AnfitriaoAjustes`: linha "Data da festa"
+- [x] 4.3 Folha com os campos do assistente, reaproveitados
+- [x] 4.4 Aviso quando já há convidados
+- [x] 4.5 pgTAP: mudar a data reagenda lembretes pendentes e cancela os que não cabem
+- [x] 4.6 pgTAP: o prazo do presente não aumenta
+- [x] 4.7 Teste de navegador: mudar o dia e ver painel e convite com a data nova
 
 **Pronta quando:** A data muda em Ajustes e chega ao painel, ao convite e aos lembretes.  
 **Voltar atrás:** Reverter o PR.

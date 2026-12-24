@@ -88,7 +88,7 @@ export default function VisaoGeral() {
     : fase === "laboratorio" ? { titulo: "Revise antes de revelar", texto: "O filme fechou. Até a revelação, só você vê as fotos: esconda o que não deve aparecer.", acao: `Ver ${plural(live.length, "a foto", `as ${nf(live.length)} fotos`)}`, href: `${base}/conteudo`, icone: "olho" }
     : { titulo: "Baixe o álbum", texto: "Todas as fotos em alta, num ZIP, e a lista de quem fotografou.", acao: "Abrir downloads", href: `${base}/downloads`, icone: "baixar" };
   const marcos: PainelFasesProps["marcos"] = [
-    "criado", weekdayTime(event.startAt, tz), weekdayTime(end, tz), event.revealAt ? weekdayTime(event.revealAt, tz) : "no fim",
+    "criado", weekdayTime(event.startAt, tz, now), weekdayTime(end, tz, now), event.revealAt ? weekdayTime(event.revealAt, tz, now) : "no fim",
   ];
   return (
     <>

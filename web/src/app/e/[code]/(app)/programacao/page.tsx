@@ -21,5 +21,5 @@ export default function Programacao() {
   const tabs = useCvTabs("festa");
   const place = event.place || "Local a combinar";
   if (!direcao) return <ConvidadoProgramacao place={place} address="" moments={momentStates(event, now)} onBack={back} />;
-  return <CvProgramacao place={place} moments={momentStates(event, now)} sub={revealShort(event, isRevealed(event, now))} back={{ href, onBack: back, label: "Voltar à Festa" }} tabs={tabs} />;
+  return <CvProgramacao place={place} moments={momentStates(event, now)} sub={revealShort(event, isRevealed(event, now), now)} back={{ href, onBack: back, label: "Voltar à Festa" }} tabs={tabs} />;
 }

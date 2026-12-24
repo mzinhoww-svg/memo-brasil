@@ -7,6 +7,7 @@ vi.mock("@/features/billing/api", async (orig) => ({ ...(await orig<typeof impor
 import { guardarNome, lerNome } from "./nome-do-site";
 import { CreateWizard } from "./wizard";
 const next = () => fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
+const hoje = () => fireEvent.click(screen.getByRole("radio", { name: "É hoje" }));
 beforeEach(() => { vi.clearAllMocks(); sessionStorage.clear(); mocks.signIn.mockResolvedValue({ id: "u", name: "Ana" }); mocks.lookup.mockResolvedValue(null); mocks.save.mockImplementation(async (e) => e); });
 
 describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => {
@@ -46,7 +47,7 @@ describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => 
     const campo = await screen.findByLabelText("Nome do evento");
     await waitFor(() => expect(campo).toHaveValue("Bia faz 30"));
     fireEvent.change(campo, { target: { value: "Bia faz 31" } });
-    for (let i = 0; i < 5; i++) next();
+    next(); hoje(); for (let i = 0; i < 4; i++) next();
     expect(lerNome()).toBe("Bia faz 30");
     fireEvent.click(await screen.findByRole("button", { name: /Criar câmera|Continuar ·/ }));
     await waitFor(() => expect(mocks.push).toHaveBeenCalled());
@@ -59,7 +60,7 @@ describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => 
       render(<CreateWizard />);
       next();
       fireEvent.change(screen.getByLabelText("Nome do evento"), { target: { value: "Ana & Leo" } });
-      for (let i = 0; i < 5; i++) next();
+      next(); hoje(); for (let i = 0; i < 4; i++) next();
       expect(await screen.findByTestId("aviso-codigo")).toHaveTextContent("Código de cortesia MMT-7KQ4-AB12 será aplicado ao criar o evento.");
     } finally { localStorage.clear(); }
   });
@@ -70,7 +71,7 @@ describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => 
       render(<CreateWizard />);
       next();
       fireEvent.change(screen.getByLabelText("Nome do evento"), { target: { value: "Ana & Leo" } });
-      for (let i = 0; i < 5; i++) next();
+      next(); hoje(); for (let i = 0; i < 4; i++) next();
       expect(await screen.findByText("Presente: plano Casamento, sem pagamento.")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Criar câmera" })).toBeInTheDocument();
       expect(screen.queryByText(/R\$/)).toBeNull();
@@ -83,7 +84,7 @@ describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => 
       render(<CreateWizard />);
       next();
       fireEvent.change(screen.getByLabelText("Nome do evento"), { target: { value: "Ana & Leo" } });
-      for (let i = 0; i < 5; i++) next();
+      next(); hoje(); for (let i = 0; i < 4; i++) next();
       await waitFor(() => expect(screen.queryByTestId("aviso-codigo")).toBeNull());
       expect(screen.getByRole("button", { name: "Criar câmera" })).toBeInTheDocument();
     } finally { localStorage.clear(); mocks.peek.mockReset(); mocks.peek.mockResolvedValue(null); }
@@ -92,7 +93,7 @@ describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => 
     render(<CreateWizard />);
     next();
     fireEvent.change(screen.getByLabelText("Nome do evento"), { target: { value: "Ana & Leo" } });
-    for (let i = 0; i < 3; i++) next(); // nome → festa → revelar → filme
+    next(); hoje(); for (let i = 0; i < 2; i++) next(); // nome → festa → revelar → filme
     expect(screen.getByRole("heading", { name: "Qual filme?" })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Filme 35mm" })).toBeChecked();
     expect(screen.getByAltText("Sem filme")).toHaveAttribute("src", "/revela/demo/filme-natural.webp");

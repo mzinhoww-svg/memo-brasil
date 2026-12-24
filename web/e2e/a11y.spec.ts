@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { createViaWizard, seedHost, setTheme } from "./helpers";
+import { createViaWizard, seedHost, setTheme, escolheHoje } from "./helpers";
 
 for (const width of [390, 1280]) {
   test(`axe: 0 violações em /, /precos, /ajuda, /painel/[id] e /painel/[id]/configuracoes a ${width}px`, async ({ page }) => {
@@ -47,6 +47,7 @@ for (const width of [390, 1280]) {
       for (const v of r.violations) problems.push(`passo ${passo} [${v.impact}] ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
       if (passo === 2) await page.getByLabel("Nome do evento").fill("Axe");
       if (passo === 4) await page.getByRole("button", { name: /Quando a festa acabar/ }).click();
+      if (passo === 3) await escolheHoje(page);
       if (passo < 7) await page.getByRole("button", { name: "Próximo" }).click();
     }
     expect(problems, problems.join("\n")).toEqual([]);

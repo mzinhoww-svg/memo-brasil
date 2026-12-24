@@ -12,6 +12,7 @@ vi.mock("@/features/billing/checkout-nav", () => ({ goToCheckout: mocks.openChec
 import { CreateWizard } from "./wizard";
 
 const next = () => fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
+const hoje = () => fireEvent.click(screen.getByRole("radio", { name: "É hoje" }));
 function toName() { render(<CreateWizard />); next(); fireEvent.change(screen.getByLabelText("Nome do evento"), { target: { value: "Ana & Leo" } }); }
 
 beforeEach(() => {
@@ -22,14 +23,14 @@ beforeEach(() => {
 describe("assistente sem poses nem plano: o evento nasce no Grátis", () => {
   it("depois da revelação vem o filme (sem o passo Poses)", () => {
     toName();
-    for (let i = 0; i < 3; i++) next(); // nome → festa → revelar → filme
+    next(); hoje(); next(); next(); // nome → festa → revelar → filme
     expect(screen.getByRole("heading", { name: "Qual filme?" })).toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Poses por pessoa" })).toBeNull();
   });
 
   it("publicar: sem cartões de plano nem preço; cria no Grátis (10 poses) e vai ao convite, sem checkout", async () => {
     toName();
-    for (let i = 0; i < 5; i++) next();
+    next(); hoje(); for (let i = 0; i < 4; i++) next();
     const cta = await screen.findByRole("button", { name: "Criar câmera" });
     expect(screen.queryByRole("radio", { name: /Até 150 convidados/ })).toBeNull();
     expect(screen.queryByText(/R\$/)).toBeNull();
@@ -45,7 +46,7 @@ describe("assistente sem poses nem plano: o evento nasce no Grátis", () => {
     localStorage.setItem("mm-codigo-pendente", JSON.stringify({ c: "MMT-7KQ4-AB12", t: Date.now() }));
     mocks.redeem.mockResolvedValue({ applied: true, reason: "ok", planCode: "ate150", code: "MMT-7KQ4-AB12" });
     toName();
-    for (let i = 0; i < 5; i++) next();
+    next(); hoje(); for (let i = 0; i < 4; i++) next();
     expect(await screen.findByTestId("aviso-codigo")).toBeInTheDocument();
     fireEvent.click(await screen.findByRole("button", { name: "Criar câmera" }));
     await vi.waitFor(() => expect(mocks.redeem).toHaveBeenCalledOnce());
@@ -55,7 +56,7 @@ describe("assistente sem poses nem plano: o evento nasce no Grátis", () => {
     window.history.replaceState(null, "", "/criar?plano=ate150");
     try {
       toName();
-      for (let i = 0; i < 5; i++) next();
+      next(); hoje(); for (let i = 0; i < 4; i++) next();
       fireEvent.click(await screen.findByRole("button", { name: "Criar câmera" }));
       await vi.waitFor(() => expect(mocks.push).toHaveBeenCalledWith(expect.stringMatching(/^\/painel\/[^/]+\/plano\?plano=ate150$/)));
     } finally { window.history.replaceState(null, "", "/"); }
@@ -65,7 +66,7 @@ describe("assistente sem poses nem plano: o evento nasce no Grátis", () => {
     vi.stubEnv("NEXT_PUBLIC_VALIDAPAY_CHECKOUT", "1");
     try {
       toName();
-      for (let i = 0; i < 5; i++) next();
+      next(); hoje(); for (let i = 0; i < 4; i++) next();
       fireEvent.click(await screen.findByRole("button", { name: "Criar câmera" }));
       await vi.waitFor(() => expect(mocks.push).toHaveBeenCalledWith(expect.stringMatching(/^\/painel\/[^/]+\/checkout-validapay\?plano=ate50$/)));
       expect(mocks.save.mock.calls[0][0]).toMatchObject({ shotsPerPerson: 10 });
@@ -76,7 +77,7 @@ describe("assistente sem poses nem plano: o evento nasce no Grátis", () => {
     try {
       toName();
       await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); // catálogo carregado (como depois de 5 passos)
-      for (let i = 0; i < 5; i++) next();
+      next(); hoje(); for (let i = 0; i < 4; i++) next();
       fireEvent.click(await screen.findByRole("button", { name: "Criar câmera" }));
       await vi.waitFor(() => expect(mocks.push).toHaveBeenCalledWith(expect.stringMatching(/^\/criar\/pronto\//)));
     } finally { window.history.replaceState(null, "", "/"); }

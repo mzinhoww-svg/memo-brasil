@@ -98,5 +98,10 @@ select is(public.payments_quote('00000000-0000-4000-8000-0000000055e2', 'ate150'
 select is(public.payments_quote('00000000-0000-4000-8000-0000000055e1', 'ate150') ->> 'amountCents', '1990', 'limite com o presente valendo: segue o preço do presente');
 reset role;
 
+-- mudar a data da festa não estica o prazo do presente
+create temporary table prazo_antes on commit drop as select expires_at from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000000055e1';
+update public.events set start_at = start_at + interval '40 days' where id = '00000000-0000-4000-8000-0000000055e1';
+select is((select expires_at from public.upgrade_offers where event_id = '00000000-0000-4000-8000-0000000055e1'), (select expires_at from prazo_antes), 'data da festa mudada: o prazo do presente continua o mesmo');
+
 select * from finish();
 rollback;

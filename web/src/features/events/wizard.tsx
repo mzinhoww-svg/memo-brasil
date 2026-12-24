@@ -14,7 +14,7 @@ import { createEvent } from "./service";
 import { recordEventOrigin } from "@/lib/access/first-touch";
 import { REVEAL_ERROR_TEXT, resolveReveal } from "./reveal-input";
 import { buildRevealInput, type RevealChoice } from "./reveal-choice";
-import { WINDOW_ERROR_TEXT, REVEAL_BEFORE_END_TEXT, defaultWindow, longDay, noticeLine, resolveWindow, revealOptions, shortWhen, type WindowInput } from "./wizard-time";
+import { WINDOW_ERROR_TEXT, REVEAL_BEFORE_END_TEXT, defaultWindow, longDay, noticeLine, resolveWindow, revealOptions, shortWhen, windowFor, type WhenChoice, type WindowInput } from "./wizard-time";
 import { WizardDirection, type WizardDir } from "@/revela/wizard-motion";
 import { embalagemEmVoo } from "@/lib/motion/voo-mascote";
 import { Cam3D } from "@/components/revela/Cam3D";
@@ -76,6 +76,7 @@ export function CreateWizard() {
   const category: EventCategory = wrap === "casamento" ? "casamento" : "festa";
   const [downloadHigh, setDownloadHigh] = useState(true); // "Permitir baixar em alta": grava events.guest_download_high
   const [timezone] = useState(defaultTimezone);
+  const [when, setWhen] = useState<WhenChoice | null>(null); // "É hoje" ou "Outro dia": ninguém cria sem ter escolhido o dia
   const [win, setWin] = useState<WindowInput>(() => defaultWindow(now(), defaultTimezone()));
   const [choice, setChoice] = useState<RevealChoice>("manha");
   const [revCustom, setRevCustom] = useState(""); // aaaa-mm-ddTHH:MM no fuso do evento
@@ -157,7 +158,8 @@ export function CreateWizard() {
   function next() {
     const e: typeof errors = {};
     if (step === 1 && !title.trim()) e.title = "Escolha o nome do evento. Todos os convidados vão ver.";
-    if (step === 2 && !windowNow.ok) e.termino = WINDOW_ERROR_TEXT[windowNow.error];
+    if (step === 2 && (!when || !win.date)) e.termino = WINDOW_ERROR_TEXT["sem-dia"];
+    else if (step === 2 && !windowNow.ok) e.termino = WINDOW_ERROR_TEXT[windowNow.error];
     if (step === 3) {
       const r = resolveReveal(revealInput(), endMs(), now());
       setRevealErrors(r.ok ? undefined : r.errors);
@@ -310,6 +312,7 @@ export function CreateWizard() {
       const w = windowNow.ok ? windowNow : undefined;
       return (
         <CameraData
+          when={when} onWhen={(v) => { if (v !== when) { setWhen(v); setWin(windowFor(v, now(), tz)); } setErrors((x) => ({ ...x, termino: undefined })); }}
           date={win.date} start={win.start} end={win.end} cityLabel={cityLabel} busy={busy} error={errors.termino}
           dayLabel={Number.isFinite(zonedToEpoch(win.date, win.start, tz)) ? longDay(zonedToEpoch(win.date, win.start, tz), tz, true) : "Escolha o dia"}
           endLabel={w ? `${win.end} · ${longDay(w.endMs, tz)}` : win.end}

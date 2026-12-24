@@ -1,7 +1,8 @@
-import { canEditEnd, endAt, validateDraft, type DraftErrors, type MemoEvent, type EventFontId, type PaletteId } from "@/domain/event";
+import { canEditEnd, endAt, eventStatus, isRevealed, validateDraft, type DraftErrors, type MemoEvent, type EventFontId, type PaletteId } from "@/domain/event";
 import { generateShareCode } from "@/domain/share-code";
 import type { CameraStyle, Capacity, EventCategory, FilmLook, Shots } from "@/domain/options";
-import { canEditReveal, computeRevealStatus, syncRevealWithEnd, type RevealErrors } from "@/domain/reveal";
+import { canEditReveal, computeRevealStatus, epochToZoned, syncRevealWithEnd, zonedToEpoch, type RevealErrors } from "@/domain/reveal";
+import { addDays, daysBetween } from "./wizard-time";
 import { resolveReveal, type RevealInput } from "./reveal-input";
 import { deleteEventCascade, RepositoryError, type Repositories, type User } from "@/repositories";
 
@@ -119,6 +120,35 @@ export async function setEndIn(repos: Repositories, eventId: string, hours: numb
     if (hours < 0.5) return { fail: { ok: false, reason: "termino-curto" } };
     const moved: MemoEvent = { ...e, endedAt: undefined, durationHours: (endBase(e, now) + hours * 3_600_000 - e.startAt) / 3_600_000 };
     return { next: withStatus(syncRevealWithEnd(moved, now), now), done: (event) => ({ ok: true, event }) };
+  });
+}
+
+/** O banco recusa começo mais de 400 dias depois da criação do evento (relógio de retenção das fotos). */
+const MAX_START_AFTER_CREATION = 400 * 24 * 3_600_000;
+
+export type ScheduleResult = { ok: true; event: MemoEvent } | { ok: false; reason: "encerrado-com-fotos" | "longe" | "revelacao-antes" | "inexistente" };
+
+/** Como o evento fica com outro começo e outro fim. Festa em andamento mantém o começo se o novo também já passou. */
+export function rescheduled(e: MemoEvent, startMs: number, endMs: number, now: number): MemoEvent {
+  const startAt = startMs > now ? startMs : eventStatus(e, now) === "ativo" && e.startAt <= now ? e.startAt : now;
+  const moved: MemoEvent = { ...e, startAt, endedAt: undefined, durationHours: (endMs - startAt) / 3_600_000 };
+  // revelação em dia fixo anda os mesmos dias que a festa; a que já aconteceu não volta
+  if (e.revealEnabled && e.revealAnchor === "data" && e.revealAt !== null && !isRevealed(e, now)) {
+    const z = epochToZoned(e.revealAt, e.timezone);
+    moved.revealAt = zonedToEpoch(addDays(z.date, daysBetween(endAt(e), endMs, e.timezone)), z.time, e.timezone);
+  }
+  return syncRevealWithEnd(moved, now);
+}
+
+/** Muda dia, começo e fim da festa. Os lembretes no WhatsApp são reagendados pelo banco. */
+export async function updateSchedule(repos: Repositories, eventId: string, when: { startMs: number; endMs: number }, now: number): Promise<ScheduleResult> {
+  return mutateEvent<ScheduleResult>(repos, eventId, { ok: false, reason: "inexistente" }, async (e) => {
+    const photoCount = await repos.photos.count(eventId, { excludeStatus: "removida" });
+    if (!canEditEnd(e, photoCount, now)) return { fail: { ok: false, reason: "encerrado-com-fotos" } };
+    const moved = rescheduled(e, when.startMs, when.endMs, now);
+    if (moved.startAt > e.createdAt + MAX_START_AFTER_CREATION) return { fail: { ok: false, reason: "longe" } };
+    if (moved.revealEnabled && moved.revealAt !== null && !isRevealed(e, now) && moved.revealAt < when.endMs) return { fail: { ok: false, reason: "revelacao-antes" } };
+    return { next: withStatus(moved, now), done: (event) => ({ ok: true, event }) };
   });
 }
 

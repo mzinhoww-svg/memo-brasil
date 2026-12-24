@@ -66,6 +66,28 @@ describe("Ajustes (painel) com repositório em memória", () => {
     expect(Number((toast.parentElement as HTMLElement).style.zIndex)).toBeGreaterThan(dialogZ);
   });
 
+  it("Data da festa: muda o dia, a revelação fixa anda junto, e o painel mostra a data nova", async () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByRole("button", { name: /Data da festa/ }));
+    const dlg = screen.getByRole("dialog", { name: "Data da festa" });
+    fireEvent.change(within(dlg).getByLabelText("Dia"), { target: { value: "2026-03-28" } });
+    fireEvent.click(within(dlg).getByRole("button", { name: "Salvar data" }));
+    await waitFor(async () => expect((await stored()).startAt).toBe(base.startAt + 14 * 24 * HOUR));
+    expect((await stored()).durationHours).toBe(6);
+    expect(await screen.findByText(/^Data salva: sáb, 28/)).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("Data da festa: dia vazio não salva e diz o que falta", async () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByRole("button", { name: /Data da festa/ }));
+    const dlg = screen.getByRole("dialog", { name: "Data da festa" });
+    fireEvent.change(within(dlg).getByLabelText("Dia"), { target: { value: "" } });
+    fireEvent.click(within(dlg).getByRole("button", { name: "Salvar data" }));
+    expect(within(dlg).getByRole("alert")).toHaveTextContent("Escolha o dia da festa.");
+    expect((await stored()).startAt).toBe(base.startAt);
+  });
+
   it("'Mais': salvar o nome do anfitrião confirma dentro da folha (role=status)", async () => {
     render(<Harness />);
     fireEvent.click(screen.getByRole("button", { name: /^Mais$/ }));

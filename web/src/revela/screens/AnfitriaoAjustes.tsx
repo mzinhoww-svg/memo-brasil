@@ -8,6 +8,7 @@ export interface AjustesProps {
   name?: string;
   cam?: string;
   plan?: string;
+  starts?: string;
   closes?: string;
   reveals?: string;
   film?: string;
@@ -20,6 +21,8 @@ export interface AjustesProps {
   onWrap?: () => void;
   onName?: () => void;
   onPlan?: () => void;
+  /** Ausente depois que o evento terminou com fotos: a data não muda mais. */
+  onDate?: () => void;
   onCloses?: () => void;
   onReveals?: () => void;
   onFilm?: () => void;
@@ -29,11 +32,11 @@ export interface AjustesProps {
 }
 
 export const AJUSTES_REF: Required<AjustesProps> = {
-  name: "Ana & Leo", cam: "/revela/turma/landing-casamento.webp", plan: "Casamento, até 250 convidados", closes: "sáb, 14 mar, 23:59", reveals: "dom, 15 mar, 12:00", film: "35mm", poses: "27 por pessoa", feedOn: true, canEnd: true,
-  onClose: () => undefined, onMore: () => undefined, onWrap: () => undefined, onName: () => undefined, onPlan: () => undefined, onCloses: () => undefined, onReveals: () => undefined, onFilm: () => undefined, onPoses: () => undefined, onFeed: () => undefined, onEnd: () => undefined,
+  name: "Ana & Leo", cam: "/revela/turma/landing-casamento.webp", plan: "Casamento, até 250 convidados", starts: "sáb, 14 mar, 16:30", closes: "sáb, 14 mar, 23:59", reveals: "dom, 15 mar, 12:00", film: "35mm", poses: "27 por pessoa", feedOn: true, canEnd: true,
+  onClose: () => undefined, onMore: () => undefined, onWrap: () => undefined, onName: () => undefined, onPlan: () => undefined, onDate: () => undefined, onCloses: () => undefined, onReveals: () => undefined, onFilm: () => undefined, onPoses: () => undefined, onFeed: () => undefined, onEnd: () => undefined,
 };
 
-export function AnfitriaoAjustes({ name = AJUSTES_REF.name, cam = AJUSTES_REF.cam, plan = AJUSTES_REF.plan, closes = AJUSTES_REF.closes, reveals = AJUSTES_REF.reveals, film = AJUSTES_REF.film, poses = AJUSTES_REF.poses, feedOn = AJUSTES_REF.feedOn, canEnd = AJUSTES_REF.canEnd, onClose, onMore, onWrap, onName, onPlan, onCloses, onReveals, onFilm, onPoses, onFeed, onEnd }: AjustesProps = {}) {
+export function AnfitriaoAjustes({ name = AJUSTES_REF.name, cam = AJUSTES_REF.cam, plan = AJUSTES_REF.plan, starts = AJUSTES_REF.starts, closes = AJUSTES_REF.closes, reveals = AJUSTES_REF.reveals, film = AJUSTES_REF.film, poses = AJUSTES_REF.poses, feedOn = AJUSTES_REF.feedOn, canEnd = AJUSTES_REF.canEnd, onClose, onMore, onWrap, onName, onPlan, onDate, onCloses, onReveals, onFilm, onPoses, onFeed, onEnd }: AjustesProps = {}) {
   return (
     <>
     <div className="scr">
@@ -49,8 +52,15 @@ export function AnfitriaoAjustes({ name = AJUSTES_REF.name, cam = AJUSTES_REF.ca
         </TopoAba>
         <h2 className="rv-group-h">A festa</h2>
         <div className="rv-group">
+          {onDate && (
+            <RowAction onClick={onDate}>
+              <Icon name="calendario" decorative />
+              <div className="rv-row__text"><span className="rv-row__meta">Data da festa</span>{starts}</div>
+              <Chevron />
+            </RowAction>
+          )}
           <RowAction onClick={onCloses}>
-            <Icon name="calendario" decorative />
+            <Icon name="cadeado" decorative />
             <div className="rv-row__text"><span className="rv-row__meta">Fecha</span>{closes}</div>
             <Chevron />
           </RowAction>

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { createViaWizard, enterAsGuest, openInviteAsGuest, seedHost } from "./helpers";
+import { createViaWizard, enterAsGuest, openInviteAsGuest, seedHost, escolheHoje } from "./helpers";
 
 const PNG = fs.readFileSync(path.resolve(__dirname, "../public/pwa/icon-192.png"));
 
@@ -94,12 +94,13 @@ test("Dia vazio é rejeitado e a janela padrão continua recuperável", async ({
   await page.getByLabel("Nome do evento").fill("Data explícita");
   await next();
   await expect(page.getByRole("heading", { name: "Quando é a festa?" })).toBeVisible();
+  await escolheHoje(page);
   const day = page.getByLabel("Dia", { exact: true });
   const valid = await day.inputValue();
   await day.fill("");
   await next();
   await expect(page.getByRole("heading", { name: "Quando é a festa?" })).toBeVisible();
-  await expect(page.getByText("Escolha o dia e os horários da festa.")).toBeVisible();
+  await expect(page.getByText("Escolha o dia da festa.")).toBeVisible();
   await day.fill(valid);
   await next();
   await expect(page.getByRole("heading", { name: "Quando revelar?" })).toBeVisible();

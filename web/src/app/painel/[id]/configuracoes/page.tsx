@@ -18,18 +18,19 @@ import { useApp } from "@/features/app/provider";
 import { limitChoices } from "@/features/billing/limits";
 import { RedeemCodeSheet, type RedeemCodeProps } from "@/features/billing/RedeemCode";
 import { endBase, endEventNow, setEndIn, updateSettings } from "@/features/events/service";
+import { DateSheet } from "@/features/events/DateSheet";
 import { RevealSettings } from "@/features/events/RevealSettings";
 import { AnfitriaoAjustes } from "@/revela/screens/AnfitriaoAjustes";
 import { useFlash } from "@/revela/painel-ui";
 
 const EXTEND = [1, 3, 6, 24];
-type Panel = "nome" | "fim" | "revela" | "poses" | "mais" | "codigo" | undefined;
+type Panel = "nome" | "data" | "fim" | "revela" | "poses" | "mais" | "codigo" | undefined;
 
 /** Ajustes do evento (17): plano, fim, revelação, filme, poses e o feed; o resto vive nas folhas abertas pelos mesmos botões. */
 export default function Configuracoes() {
   const { repos, now: clock, scheduler } = useApp();
   const router = useRouter();
-  const { event, now, photos, refresh } = useAdmin();
+  const { event, now, photos, participants, refresh } = useAdmin();
   const [panel, setPanel] = useState<Panel>();
   const [title, setTitle] = useState(event.title);
   const [hostName, setHostName] = useState(event.hostName);
@@ -88,6 +89,7 @@ export default function Configuracoes() {
         name={event.title}
         cam={`/revela/turma/landing-${wrapOf(event.cameraStyle)}.webp`}
         plan={`${planName}, ${event.capacity === null ? "convidados sem limite" : `até ${event.capacity} convidados`}`}
+        starts={shortWhen(event.startAt, event.timezone)}
         closes={shortWhen(endAt(event), event.timezone)}
         reveals={reveals}
         film={event.filmLook === "natural" ? "natural" : "35mm"}
@@ -99,6 +101,7 @@ export default function Configuracoes() {
         onWrap={() => router.push(`/painel/${event.id}/aparencia`)}
         onName={() => openPanel("nome")}
         onPlan={() => router.push(`/painel/${event.id}/plano`)}
+        onDate={locked ? undefined : () => openPanel("data")}
         onCloses={() => openPanel("fim")}
         onReveals={() => openPanel("revela")}
         onFilm={() => router.push(`/painel/${event.id}/aparencia`)}
@@ -113,6 +116,10 @@ export default function Configuracoes() {
           footer={<div className="app-stack-sm">{status}<Button block disabled={!title.trim() || title.trim() === event.title} onClick={async () => { if (await save({ title: title.trim() })) setPanel(undefined); }}>Salvar nome</Button></div>}>
           <Field label="Nome do evento" value={title} maxLength={60} onChange={(e) => { setNote(undefined); setTitle(e.target.value); }} />
         </Sheet>
+      )}
+
+      {panel === "data" && (
+        <DateSheet event={event} now={now} guests={participants.filter((p) => p.userId !== event.hostId).length} onClose={() => setPanel(undefined)} onSaved={async (text) => { setPanel(undefined); flash(text); await refresh(); }} />
       )}
 
       {panel === "fim" && (

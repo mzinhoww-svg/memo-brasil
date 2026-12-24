@@ -63,6 +63,9 @@ export async function seedHost(page: Page, name: string): Promise<void> {
   if (out === "planted") { await page.reload(); await page.getByRole("heading", { level: 1, name: "Escolha a câmera" }).waitFor(); }
 }
 
+/** Passo 3 do assistente: ninguém avança sem dizer o dia. "É hoje" = próxima meia hora + 6 h. */
+export const escolheHoje = (page: Page) => page.getByRole("radio", { name: "É hoje" }).click();
+
 /**
  * Percorre os 7 passos de "Monte a câmera" pela interface real e para no passo 7 (criar):
  * embalagem → nome → quando é a festa (6 h) → quando revelar → filme → quem vê o quê → tudo pronto.
@@ -75,6 +78,7 @@ export async function wizardToSummary(page: Page, opts: { title?: string; reveal
   await next(); // 1 embalagem (Festa)
   await page.getByLabel("Nome do evento").fill(opts.title ?? "Emy e Igor");
   await next(); // 2 nome
+  await escolheHoje(page);
   await next(); // 3 quando é a festa: hoje, próxima meia hora + 6 h
   const reveal = opts.reveal ?? "ao-terminar";
   // O assistente tem quatro opções (acabar, dia seguinte, um dia depois, escolher dia e hora) no fuso do aparelho.

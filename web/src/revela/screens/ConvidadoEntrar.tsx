@@ -14,6 +14,8 @@ export interface ConvidadoEntrarProps {
   /** Poses por pessoa; `null` = livre. */
   poses?: number | null;
   welcome?: string;
+  /** Festa que ainda não começou: "A festa é sábado, 6 de março, às 19:00. Você já pode entrar." */
+  antes?: string;
   /** Quem vê as fotos e quando (o padrão vale para evento com revelação por vir). */
   visibilidade?: string;
   name?: string;
@@ -42,7 +44,7 @@ const PHONE = (
 );
 
 export function ConvidadoEntrar({
-  title = "Ana & Leo", wrap = "casamento", stamp = "Sáb, 14 mar 2027", printDate, poses = 27, welcome, visibilidade = "Ninguém vê as fotos antes da revelação.", name = "Bia Moraes", phone = "",
+  title = "Ana & Leo", wrap = "casamento", stamp = "Sáb, 14 mar 2027", printDate, poses = 27, welcome, antes, visibilidade = "Ninguém vê as fotos antes da revelação.", name = "Bia Moraes", phone = "",
   nameError, phoneError, phoneHelp, showPhone = true, busy, inside, cta, extra, onName, onPhone, onSubmit,
 }: ConvidadoEntrarProps = {}) {
   const [focus, setFocus] = useState<"name" | "phone" | null>("name");
@@ -63,6 +65,7 @@ export function ConvidadoEntrar({
           {title}
         </h1>
         {welcome && <p className="rv-body muted" data-testid="mensagem-evento" style={{ "margin": "8px 0 0", "textAlign": "center" }}>{welcome}</p>}
+        {antes && <p className="rv-body muted" style={{ "margin": "8px 0 0", "textAlign": "center" }}>{antes}</p>}
         <div className="quota">
           <div className="rv-counter">
             <b>
