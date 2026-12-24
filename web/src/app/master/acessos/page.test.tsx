@@ -39,9 +39,17 @@ const CONV = { days: 7, rows: [
 const WEEK = { weeks: 8, rows: [
   { week: "2026-11-16", events: 7, activated: 2, hosts: 6, hostsWhatsapp: 1, atLimit: 1, offersCreated: 1, offersOpened: 1, offersPaid: 0, paid: 0, orders: 3, ordersExpired: 1 },
 ] };
+const FUNIL = { weeks: 8, generatedAt: "2026-12-29T12:00:00Z", measuredSince: "2026-12-24T18:00:00Z", rows: [
+  { week: "2026-12-21", created: 10, invited: 6, guest1: 5, guest10: 1, plan: 3, checkout: 2, paid: 1 },
+  { week: "2026-12-14", created: 0, invited: 0, guest1: 0, guest10: 0, plan: 0, checkout: 0, paid: 0 },
+], sales: [
+  { plan: "Festa", code: "ate150", sold: 2, grossCents: 5980, refundedCents: 0, feeCents: 160 },
+  { plan: "Até 50", code: "ate50", sold: 1, grossCents: 990, refundedCents: 0, feeCents: null },
+] };
 const as = (role: PlatformRole | null, data: unknown = STATS, error: { code?: string; message: string } | null = null) => {
   m.rpc.mockImplementation(async (name: string) => (name === "admin_conversion_by_origin" && !error ? { data: CONV, error: null }
-    : name === "admin_conversion_weekly" && !error ? { data: WEEK, error: null } : { data, error }));
+    : name === "admin_conversion_weekly" && !error ? { data: WEEK, error: null }
+    : name === "admin_event_funnel" && !error ? { data: FUNIL, error: null } : { data, error }));
   m.session.mockResolvedValue({ access: role ? "ok" : "forbidden", role, sb: role ? { rpc: m.rpc } : null, user: { name: "x" } });
 };
 const open = async (ui: Promise<ReactNode>) => render(<>{await ui}</>);
@@ -56,6 +64,30 @@ describe("Master · Acessos", () => {
     expect(screen.getByRole("heading", { name: "Semana a semana" })).toBeInTheDocument();
     for (const t of ["16/11", "2 · 29%", "1 de 6", "1 · 1 · 0", "1 de 3"]) expect(screen.getByText(t)).toBeInTheDocument();
     expect(m.rpc).toHaveBeenCalledWith("admin_conversion_weekly", { p_weeks: 8 });
+  });
+  it("funil do evento: % dos criados, 'sem dado' antes da medição e semana vazia sem divisão por zero", async () => {
+    as("master");
+    await open(Acessos({ searchParams: sp({ dias: "7" }) }));
+    expect(m.rpc).toHaveBeenCalledWith("admin_event_funnel", { p_weeks: 8 });
+    expect(screen.getByRole("heading", { name: "Da câmera criada à compra" })).toBeInTheDocument();
+    for (const t of ["6 · 60%", "5 · 50%", "3 · 30%", "2 · 20%"]) expect(screen.getByText(t)).toBeInTheDocument();
+    expect(screen.getAllByText("sem dado").length).toBe(3); // convite, plano e pagamento da semana anterior à medição
+    expect(screen.getAllByText("0 · —").length).toBe(3);
+  });
+  it("vendas por plano: líquido com a taxa, aviso sem ela e aviso de poucas vendas", async () => {
+    as("master");
+    await open(Acessos({ searchParams: sp({ dias: "7" }) }));
+    expect(screen.getByText("R$ 58,20")).toBeInTheDocument();
+    expect(screen.getByText("taxa não informada")).toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent("Poucas vendas para comparar (3 no total; o mínimo é 25 em cada plano).");
+  });
+  it("sem a função no banco, a tela abre como antes", async () => {
+    as("master");
+    const antes = m.rpc.getMockImplementation()!;
+    m.rpc.mockImplementation(async (n: string, a?: unknown) => (n === "admin_event_funnel" ? { data: null, error: { message: "não existe" } } : antes(n, a)));
+    await open(Acessos({ searchParams: sp({ dias: "7" }) }));
+    expect(screen.queryByRole("heading", { name: "Da câmera criada à compra" })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Semana a semana" })).toBeInTheDocument();
   });
   it("conversão por origem: eventos, com convidado, pagos e receita por origem do primeiro acesso", async () => {
     as("master");

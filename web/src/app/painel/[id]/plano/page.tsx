@@ -12,6 +12,7 @@ import { currentPlan, currentPlanCode } from "@/features/billing/entitlement";
 import { PLAN_TEXT, checkoutErrorMessage, clearIdempotencyKey, idempotencyKeyFor, parseReturn, reconcileCheckout, type ReturnHint } from "@/features/billing/flow";
 import { validapayCheckoutEnabled } from "@/features/billing/checkout-provider";
 import { goToCheckout } from "@/features/billing/checkout-nav";
+import { markStep } from "@/features/billing/steps";
 import { CheckoutPending, ProviderDown } from "@/features/billing/CheckoutPending";
 import { PlanPicker } from "@/features/billing/PlanPicker";
 import { HostWhatsappOptIn } from "@/features/host-whatsapp/HostWhatsappOptIn";
@@ -75,6 +76,8 @@ function PlanoCorpo() {
     }
   }, [eventId]);
   useEffect(() => { const t = setTimeout(() => void load(), 0); return () => clearTimeout(t); }, [load]);
+
+  useEffect(() => { markStep(eventId, "plano_visto"); }, [eventId]);
 
   // buscas por código incluem as variantes "Mais poses" (ocultas do seletor)
   const lookup = useMemo(() => {

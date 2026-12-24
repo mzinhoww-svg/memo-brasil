@@ -24,7 +24,7 @@ A fase 1 pode ir sozinha. As fases 2 e 4 vão no ar juntas. A 5 vem antes da 6 e
 - [x] Fase 2: Perguntar o dia de verdade
 - [x] Fase 3: Telas de antes da festa
 - [x] Fase 4: Mudar a data depois de criar
-- [ ] Fase 5: Medir os passos
+- [x] Fase 5: Medir os passos
 - [ ] Fase 6: Convite em um toque
 - [ ] Fase 7: Painel até o primeiro convidado
 - [ ] Fase 8: Lembrete no WhatsApp
@@ -116,14 +116,14 @@ Quem errou, ou adiou a festa, precisa corrigir. Publicar junto com a fase 2.
 
 Precisa entrar antes das fases 6 e 7, para haver "antes".
 
-- [ ] 5.1 Migração `event_steps` e `event_step_mark`
-- [ ] 5.2 pgTAP: só o anfitrião grava, segunda gravação não altera, passo inválido recusado, tabela fechada
-- [ ] 5.3 `features/billing/steps.ts`: `markStep()`, que falha em silêncio
-- [ ] 5.4 Marcar `plano_visto` em `/painel/[id]/plano`
-- [ ] 5.5 Marcar `pagamento_aberto` em `checkout-validapay`
-- [ ] 5.6 Marcar `convite_enviado` nos botões atuais de Câmera pronta e Compartilhar
-- [ ] 5.7 Conferir se a política de privacidade já cobre a medição; se não, propor o texto
-- [ ] 5.8 Aplicar a migração (confirmação de 60 s do Mazinho) e só depois publicar a web
+- [x] 5.1 Migração `event_steps` e `event_step_mark`
+- [x] 5.2 pgTAP: só o anfitrião grava, segunda gravação não altera, passo inválido recusado, tabela fechada
+- [x] 5.3 `features/billing/steps.ts`: `markStep()`, que falha em silêncio
+- [x] 5.4 Marcar `plano_visto` em `/painel/[id]/plano`
+- [x] 5.5 Marcar `pagamento_aberto` em `checkout-validapay`
+- [x] 5.6 Marcar `convite_enviado` nos botões atuais de Câmera pronta e Compartilhar
+- [x] 5.7 Política de privacidade: já cobre (item 2, "Dados do evento, convites, configurações e horários"); os passos não guardam dado pessoal novo
+- [x] 5.8 Migração aplicada em 24/12 antes da web, numa só com a da fase 12 (`20261224000100_funil_evento.sql`)
 - [ ] 5.9 Conferir em evento de teste que as três linhas aparecem
 
 **Pronta quando:** Os três passos são gravados uma vez por evento.  
@@ -229,15 +229,15 @@ Quem faz: Mazinho paga; Claude confere o banco.
 
 Mostra onde os eventos param.
 
-- [ ] 12.1 Migração `admin_event_funnel(p_weeks)`
-- [ ] 12.2 pgTAP com um evento em cada passo, teste e equipe de fora, sem permissão recusado
-- [ ] 12.3 `access-stats.ts`: tipos e contas, com teste de divisão por zero
-- [ ] 12.4 `MasterAcessos`: tabela do funil; blocos no celular
-- [ ] 12.5 "Sem dado" antes do início da medição
-- [ ] 12.6 Vendas por plano e receita líquida, com a taxa da fase 11
-- [ ] 12.7 Aviso "Poucas vendas para comparar (N de 25)"
-- [ ] 12.8 Conferir os totais com uma consulta direta ao banco
-- [ ] 12.9 Aplicar a migração (confirmação do Mazinho), depois publicar a web
+- [x] 12.1 `admin_event_funnel(p_weeks)`, na mesma migração da fase 5
+- [x] 12.2 pgTAP com um evento em cada passo, teste e equipe de fora, sem permissão recusado
+- [x] 12.3 `access-stats.ts`: tipos e contas, com teste de divisão por zero
+- [x] 12.4 `MasterAcessos`: tabela do funil; blocos no celular
+- [x] 12.5 "Sem dado" antes do início da medição
+- [ ] 12.6 Vendas por plano e receita líquida no ar; falta gravar a taxa medida na fase 11 em `platform_settings.validapay_fee`
+- [x] 12.7 Aviso "Poucas vendas para comparar (N de 25)"
+- [x] 12.8 Conferir os totais com uma consulta direta ao banco
+- [x] 12.9 Migração aplicada em 24/12, antes da web
 
 **Pronta quando:** Os números do Master batem com o banco.  
 **Voltar atrás:** Reverter a web. A função pode ficar.
@@ -275,6 +275,6 @@ Teste escrito antes da correção; tipos, lint e vitest verdes; pgTAP quando há
 
 ## O que só o Mazinho faz
 
-- Confirmar as migrações das fases 5 e 12 no Supabase (60 segundos, melhor no computador).
+- ~~Confirmar a migração das fases 5 e 12 no Supabase~~ (feita em 24/12).
 - Pagar o Pix da fase 11 e testar em iPhone e Android.
 - Salvar a skill da fase 13.

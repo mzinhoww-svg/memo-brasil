@@ -8,6 +8,7 @@ import { useEventData } from "@/features/app/hooks";
 import { inviteUrl } from "@/features/invitations/links";
 import { inviteMessage } from "@/features/invitations/message";
 import { HostWhatsappOptIn } from "@/features/host-whatsapp/HostWhatsappOptIn";
+import { markStep } from "@/features/billing/steps";
 import { WelcomeOffer } from "@/features/billing/WelcomeOffer";
 import { wrapOf } from "@/domain/options";
 
@@ -36,12 +37,13 @@ export default function Pronto() {
     if (navigator.share) {
       try {
         await navigator.share({ title: event!.title, text });
+        markStep(event!.id, "convite_enviado");
         return;
       } catch {
         /* cancelado: cai para copiar */
       }
     }
-    if (await copyText(text)) setCopied(true);
+    if (await copyText(text)) { setCopied(true); markStep(event!.id, "convite_enviado"); }
     else failCopy();
   }
   /** Copia de verdade ou avisa: nunca diz "copiado" sem ter copiado (UX-12). */

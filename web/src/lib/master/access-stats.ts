@@ -55,3 +55,20 @@ export type OriginConversion = { days: number; rows: OriginConversionRow[]; rows
 export type WeeklyRow = { week: string; events: number; activated: number; hosts: number; hostsWhatsapp: number; atLimit: number;
   offersCreated: number; offersOpened: number; offersPaid: number; paid: number; orders: number; ordersExpired: number };
 export type WeeklyConversion = { weeks: number; rows: WeeklyRow[] };
+
+/** Funil do evento (RPC admin_event_funnel): os mesmos eventos em todas as colunas, por semana de criação, a mais recente primeiro. */
+export type FunnelRow = { week: string; created: number; invited: number; guest1: number; guest10: number; plan: number; checkout: number; paid: number };
+/** Vendas de todos os tempos por plano. `feeCents` nulo = taxa da ValidaPay ainda não informada. */
+export type PlanSales = { plan: string; code: string; sold: number; grossCents: number; refundedCents: number; feeCents: number | null };
+export type EventFunnel = { weeks: number; generatedAt: string; measuredSince: string | null; rows: FunnelRow[]; sales: PlanSales[] };
+
+/** Vendas mínimas por grupo antes de comparar preço ou oferta (specs/projects/paywall-na-pratica). */
+export const MIN_SALES = 25;
+
+/** Convite, plano e pagamento só são medidos desde `measuredSince`: uma semana que terminou antes não tem zero, tem "sem dado". */
+export function weekMeasured(week: string, measuredSince: string | null): boolean {
+  return measuredSince !== null && Date.parse(`${week}T00:00:00-04:00`) + 7 * 86_400_000 > Date.parse(measuredSince);
+}
+
+/** O que sobra da venda: bruto menos estorno menos taxa. `null` sem a taxa, para não mostrar um líquido que não é. */
+export const netCents = (s: PlanSales): number | null => (s.feeCents === null ? null : s.grossCents - s.refundedCents - s.feeCents);
