@@ -420,6 +420,9 @@ verify_jwt = true
 [functions.purge-storage]
 verify_jwt = false # a função compara o token com o service_role por conta própria; chave nova (sb_secret) não é JWT
 
+[functions.blog-imagens]
+verify_jwt = true # não recebe parâmetros: só copia as imagens dos artigos já publicados
+
 [functions.payments-checkout]
 verify_jwt = true
 
