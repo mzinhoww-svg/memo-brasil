@@ -1,6 +1,8 @@
 """Transforma docs/blog/artigos/*.md em docs/blog/artigos.json, pronto para inserir em public.blog_artigos (ver docs/blog/README.md)."""
 from pathlib import Path
 AQUI = Path(__file__).parent
+# Artigos do Sorank que já estão no ar desde 25/12/2026.
+NO_AR = {'melhores-cameras-colaborativas-para-eventos','melhores-cameras-colaborativas-para-casamento','revela-ou-eternuar-para-fotos-de-casamento','melhores-formas-de-reunir-fotos-de-casamento','camera-colaborativa-ou-fotografo-para-casamento'}
 import re,html,glob,json
 O='https://fotosdocasamento.online'
 def inl(t):
@@ -42,6 +44,6 @@ slugs={a['slug']:a['at'] for a in arts}
 for a in arts:
     for s in re.findall(O+r'/blog/([a-z0-9-]+)',a['h']):
         if s in slugs: assert slugs[s]<a['at'],(a['slug'],s)
-        else: assert s in('melhores-cameras-colaborativas-para-eventos','melhores-cameras-colaborativas-para-casamento'),s
+        else: assert s in NO_AR,s
 (AQUI/'artigos.json').write_text(json.dumps(arts,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 for a in arts: print(a['at'],a['slug'],len(a['title']))
