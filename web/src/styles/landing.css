@@ -254,6 +254,10 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
   .nv-promessa > .nv-gratis { grid-row: 3; width: 100%; margin-bottom: 10px; padding: 10px 16px; }
   .nv-acoes { grid-row: 4; }
   .nv-cam { grid-row: 5; padding-top: 62px; }
+  /* a frase legal divide a linha com a mascote; os links dela ficam acima da área vazia da câmera */
+  .nv-acoes { position: relative; z-index: 2; }
+  .nv-acoes .nv-nota { max-width: calc(100% - 118px); }
+  .nv-cena:has(.nv-acoes .nv-nota) .nv-cam { margin-top: -50px; }
   .nv-promessa > .nv-nota { grid-row: 6; }
   .nv-avisos { grid-row: 7; }
   .nv-bicho { width: 92px; right: 18px; }
@@ -274,7 +278,12 @@ body:has(.nv-fim) .rv-rodape > * { width: 100%; max-width: 1280px; margin-inline
 }
 
 /* celular com a barra do navegador aberta: o visor fica mais baixo para a foto aparecer inteira */
-@media (max-width: 700px) and (max-height: 740px) { .nv-visor { aspect-ratio: 16 / 10; } .nv-corpo { padding-top: 12px; } }
+@media (max-width: 700px) and (max-height: 740px) { .nv-visor { aspect-ratio: 16 / 10; } .nv-corpo { padding-top: 12px; }
+  .nv-promessa > .nv-gratis { margin-bottom: 8px; padding-block: 7px; }
+  .nv-cam { padding-top: 34px; }
+  .nv-bicho { width: 54px; }
+  .nv-acoes .nv-nota { max-width: calc(100% - 78px); }
+  .nv-cena:has(.nv-acoes .nv-nota) .nv-cam { margin-top: -26px; } }
 
 /* Botão fixo do celular: aparece depois que o topo sai da tela e some quando o fim da página chega, para nunca cobrir o rodapé. */
 .home-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface-1); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .2s ease; }
