@@ -14,15 +14,19 @@ async function rpc<T>(nome: string, args: object, cache: RequestInit & { next?: 
   return (await r.json()) as T;
 }
 
-/** Sem cache: o artigo aparece no instante em que é gravado. Lança se o banco falhar, porque a página não pode dizer "não existe". */
+/** Artigo com data de publicação no futuro está na fila: só aparece quando a hora chega. O minuto de folga cobre relógios de servidores diferentes. */
+const noAr = (a: Pick<Artigo, "published_at">) => Date.parse(a.published_at) <= Date.now() + 60_000;
+
+/** Sem cache: o artigo aparece no instante em que é gravado (ou na hora marcada). Lança se o banco falhar, porque a página não pode dizer "não existe". */
 export async function lerArtigo(slug: string): Promise<Artigo | null> {
   if (!supabaseConfig() || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return null;
-  return rpc<Artigo | null>("blog_artigo", { p_slug: slug });
+  const a = await rpc<Artigo | null>("blog_artigo", { p_slug: slug });
+  return a && noAr(a) ? a : null;
 }
 
 /** Mais novos primeiro. */
 export async function listarArtigos(): Promise<ArtigoResumo[]> {
-  return supabaseConfig() ? rpc<ArtigoResumo[]>("blog_lista", {}) : [];
+  return supabaseConfig() ? (await rpc<ArtigoResumo[]>("blog_lista", {})).filter(noAr) : [];
 }
 
 export const TAG_CORRECOES = "blog-correcoes";

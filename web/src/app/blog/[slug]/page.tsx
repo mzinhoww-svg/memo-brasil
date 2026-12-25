@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CascaBlog } from "@/features/blog/CascaBlog";
+import { listarArtigos } from "@/features/blog/dados";
 import { JsonLd } from "@/features/blog/pagina";
 import { diaPorExtenso, lerVista } from "@/features/blog/vista";
 import { WIDE_IMAGE } from "@/features/share/previews";
@@ -24,8 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PaginaDoArtigo({ params }: Props) {
-  const v = await lerVista((await params).slug);
+  const { slug } = await params;
+  const [v, artigos] = await Promise.all([lerVista(slug), listarArtigos().catch(() => [])]);
   if (!v) notFound();
+  const outros = artigos.filter((a) => a.slug !== slug).slice(0, 4);
   return (
     <CascaBlog>
       <main>
@@ -40,6 +44,12 @@ export default async function PaginaDoArtigo({ params }: Props) {
           {/* o HTML já saiu limpo de limparHtml */}
           <div className="blog-corpo" data-corpo={v.marca} dangerouslySetInnerHTML={{ __html: v.html }} />
         </article>
+        {outros.length > 0 && (
+          <nav className="blog-outros" aria-labelledby="blog-outros">
+            <h2 id="blog-outros">Leia também</h2>
+            <ul>{outros.map((a) => <li key={a.slug}><Link href={`/blog/${a.slug}`} prefetch={false}>{a.correcoes.h1 ?? a.title}</Link></li>)}</ul>
+          </nav>
+        )}
       </main>
       {v.jsonLd && <JsonLd dados={v.jsonLd} />}
     </CascaBlog>
