@@ -277,6 +277,19 @@ describe("correção de auditoria num artigo", () => {
     expect((await gerir({ acao: "desfazer", id: lista.correcoes[0].id })).status).toBe(200);
     expect((await ver(CAMINHO)).title).toBe("Fotos dos convidados");
   });
+  it("artigo com data futura fica na fila: fora da página, da lista e do sitemap até a hora", async () => {
+    await pedir(evento("article.published"));
+    await pedir(evento("article.published", artigo({ id: "a2", slug: "na-fila", title: "Na fila" })), { "idempotency-key": "k2" });
+    await pg.exec("update public.blog_artigos set published_at = now() + interval '1 day', updated_at = now() + interval '1 day' where slug = 'na-fila'");
+    expect((await desenhar("/blog/na-fila")).status).toBe(404);
+    expect((await ver("/blog")).html).not.toContain("Na fila");
+    expect((await ver(CAMINHO)).html).not.toContain("Na fila");
+    expect((await sitemap()).map((e) => e.url)).not.toContain(`${SITE}/blog/na-fila`);
+    await pg.exec("update public.blog_artigos set published_at = now(), updated_at = now() where slug = 'na-fila'");
+    expect((await desenhar("/blog/na-fila")).status).toBe(200);
+    expect((await ver(CAMINHO)).html).toContain('href="/blog/na-fila"');
+  });
+
   it("excluir tira o artigo do ar, da lista e do sitemap", async () => {
     expect(await (await gerir({ acao: "excluir_artigo", id: "a1" })).json()).toEqual({ excluido: "fotos-dos-convidados" });
     expect((await desenhar(CAMINHO)).status).toBe(404);
