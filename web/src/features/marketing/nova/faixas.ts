@@ -11,6 +11,7 @@ export interface Faixa {
   acao: string;
   href: string;
   externo?: boolean;
+  gratis?: boolean;
 }
 
 /** Linhas da calculadora: o catálogo público e, acima do maior plano, o contato de vendas. */
@@ -18,6 +19,7 @@ export function montarFaixas(tiers: Tier[]): Faixa[] {
   const linhas: Faixa[] = tiers.map((t) => ({
     id: t.code, ate: t.maxGuests, rotulo: t.label, preco: t.price, texto: t.note,
     acao: t.priceCents > 0 ? `Escolher ${t.label.toLowerCase()}` : "Criar evento grátis",
+    gratis: t.priceCents === 0,
     href: t.priceCents > 0 ? `/criar?plano=${encodeURIComponent(t.code)}` : "/criar",
   }));
   linhas.sort((a, b) => (a.ate ?? Infinity) - (b.ate ?? Infinity));

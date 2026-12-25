@@ -9,6 +9,7 @@ import { H1Site, ImgSite } from "@/features/blog/correcao";
 import { DemoFilme } from "./DemoFilme";
 import { EVENTOS } from "./demo-cenas";
 import { INICIO, reduzir } from "./demo-estado";
+import { SeloGratis } from "./SeloGratis";
 
 export interface TopoProps {
   /** Destino de "Tenho um convite". */
@@ -17,7 +18,7 @@ export interface TopoProps {
   banner?: ReactNode;
   /** Botão principal e o que fica junto dele. */
   actions: ReactNode;
-  /** Convidados no plano grátis; sem ele, a nota não aparece. */
+  /** Convidados no plano grátis; sem ele, o selo não aparece. */
   gratisAte?: number | null;
   /** Avisos e atalhos do app abaixo dos botões. */
   extra?: ReactNode;
@@ -70,8 +71,8 @@ export function Topo({ inviteHref = "/entrar#codigo", banner, actions, gratisAte
               <p data-on={revelada || undefined}>Pronto. Agora todo mundo vê.</p>
             </div>
             <p className="nv-sub">A câmera descartável <span>{evento.frase}</span>, no celular de cada convidado, sem app.</p>
+            <SeloGratis ate={gratisAte} />
             <div className="nv-acoes">{actions}</div>
-            {gratisAte ? <p className="nv-nota nv-gratis">Grátis até {gratisAte} convidados.</p> : null}
             {!hideLegal && <p className="nv-nota">Ao continuar, você aceita os <Link href="/termos">Termos</Link> e a <Link href="/privacidade">Privacidade</Link>.</p>}
             {extra && <div className="nv-avisos">{extra}</div>}
           </div>

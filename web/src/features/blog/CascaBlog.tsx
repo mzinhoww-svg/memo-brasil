@@ -1,3 +1,4 @@
+import { CTA } from "@/features/marketing/cta";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/revela/Logo";
@@ -18,7 +19,7 @@ export function CascaBlog({ children }: { children: ReactNode }) {
       <aside className="blog-fim" aria-labelledby="blog-fim">
         <h2 id="blog-fim">A câmera dos convidados para a sua festa</h2>
         <p>Eles fotografam pelo celular, sem app, e as fotos se revelam juntas na hora que você marcar.</p>
-        <Link href="/criar" prefetch={false} className="rv-btn rv-btn--primary">Criar a câmera do meu evento</Link>
+        <Link href="/criar" prefetch={false} className="rv-btn rv-btn--primary">{CTA}</Link>
       </aside>
     </div>
   );

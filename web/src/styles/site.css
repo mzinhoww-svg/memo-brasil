@@ -33,6 +33,7 @@
 .preco-linhas .pplan span { font-size: 1rem; line-height: 1.4; }
 .preco-linhas .pplan strong { font-size: min(9vw, 2rem); }
 .preco-linhas .pplan.on { padding-left: 52px; }
+.preco-linhas .pplan strong[data-gratis] { padding: 8px 16px 10px; border-radius: 999px; background: var(--acao); color: var(--sobre-acao); font-size: min(7vw, 1.625rem); }
 .preco-inclui { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font: 500 1rem/1.4 var(--font-sans); }
 .preco-inclui li { display: flex; gap: 10px; }
 .preco-inclui svg { flex: none; }

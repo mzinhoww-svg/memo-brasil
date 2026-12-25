@@ -4,9 +4,9 @@ import { CascaSite } from "@/components/revela/CascaSite";
 import { Icon } from "@/components/revela/Icon";
 import { WhatsappLogo } from "@/components/revela/WhatsappLogo";
 
-export interface PrecoView { code: string; name: string; line: string; price: string; on?: boolean }
+export interface PrecoView { code: string; name: string; line: string; price: string; on?: boolean; gratis?: boolean }
 export const PRECOS_REF: PrecoView[] = [
-  { code: "gratis", name: "Até 10 convidados", line: "10 poses por convidado", price: "Grátis" },
+  { code: "gratis", name: "Até 10 convidados", line: "10 poses por convidado, sem cartão", price: "Grátis", gratis: true },
   { code: "ate50", name: "Até 50 convidados", line: "36 poses por convidado", price: "R$ 9,90" },
   { code: "ate150", name: "Até 150 convidados", line: "36 poses por convidado", price: "R$ 29,90", on: true },
   { code: "ate300", name: "Até 300 convidados", line: "36 poses por convidado", price: "R$ 53,90" },
@@ -29,7 +29,7 @@ export function ApoioPrecos({ plans = PRECOS_REF, loading = false, payNote = "Pi
               <b>{p.name}</b>
               <span>{p.line}</span>
             </div>
-            <strong>{p.price}</strong>
+            <strong data-gratis={p.gratis || undefined}>{p.price}</strong>
           </div>
         ))}
       </div>

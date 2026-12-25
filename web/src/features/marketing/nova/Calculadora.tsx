@@ -35,7 +35,7 @@ export function Calculadora({ faixas, inicial }: { faixas: Faixa[]; inicial: num
         <ul className="nv-faixas">
           {faixas.map((f, i) => (
             <li key={f.id}>
-              <button type="button" aria-pressed={i === atual} onClick={() => setPos(posicaoDe(faixas, f.ate))} data-testid={`faixa-${f.id}`}><span>{f.rotulo}</span><b>{f.preco}</b></button>
+              <button type="button" aria-pressed={i === atual} onClick={() => setPos(posicaoDe(faixas, f.ate))} data-testid={`faixa-${f.id}`}><span>{f.rotulo}</span><b data-gratis={f.gratis || undefined}>{f.preco}</b></button>
             </li>
           ))}
         </ul>
@@ -49,7 +49,7 @@ export function Calculadora({ faixas, inicial }: { faixas: Faixa[]; inicial: num
             {f.externo
               ? <a className="rv-btn rv-btn--block rv-btn--primary" data-cta href={f.href} target="_blank" rel="noopener noreferrer">{f.acao}</a>
               : <Link className="rv-btn rv-btn--block rv-btn--primary" data-cta href={f.href} prefetch={false}>{f.acao}</Link>}
-            <small>Pagamento único, sem assinatura. Pague com Pix.</small>
+            <small>{f.gratis ? "Sem cartão para criar. Se a festa crescer, dá para aumentar depois." : "Pagamento único, sem assinatura. Pague com Pix."}</small>
           </div>
         ))}
       </div>

@@ -8,6 +8,7 @@ import { Button } from "@/components/revela/Button";
 import { Icon } from "@/components/revela/Icon";
 import { KnownPeople } from "@/components/revela/KnownPeople";
 import { AberturaSplash } from "@/revela/screens/AberturaSplash";
+import { CTA } from "@/features/marketing/cta";
 import { Topo } from "@/features/marketing/nova/Topo";
 import { useApp } from "@/features/app/provider";
 import { BackendNotice } from "@/features/app/backend-notice";
@@ -50,7 +51,6 @@ function LoginErrorBanner() {
 const SPLASH_KEY = "mm-abertura";
 /** Igual à soma da animação de `.rv-splash` (revela-guest.css). */
 const DURACAO_DA_ABERTURA = 600;
-export const CTA = "Criar a câmera do meu evento";
 
 /* A área observada vai muito além da tela para o lado de onde o elemento vem: assim um salto (âncora do menu) também dispara o aviso. */
 const LONGE_ABAIXO = "0px 0px 100000px 0px", LONGE_ACIMA = "100000px 0px 0px 0px";

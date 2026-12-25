@@ -24,7 +24,7 @@ export function PrecosView({ iniciais = null }: { /** Catálogo lido no servidor
   const failed = falhou && !plans;
   const router = useRouter();
   const paid = plans ? hasPaidPlans(plans) : false;
-  const views: PrecoView[] = tiersFromPlans(plans ?? []).map((t) => ({ code: t.code, name: t.label, line: shotsLine(plans, t.code), price: t.price, on: paid && t.highlighted }));
+  const views: PrecoView[] = tiersFromPlans(plans ?? []).map((t) => ({ code: t.code, name: t.label, line: `${shotsLine(plans, t.code)}${t.priceCents === 0 ? ", sem cartão" : ""}`, gratis: t.priceCents === 0, price: t.price, on: paid && t.highlighted }));
   const vp = validapayCheckoutEnabled();
   const payNote = failed ? "Não deu para carregar os preços agora" : plans && !paid ? "Os planos pagos voltam em breve" : vp ? `${paymentMethods()}, sem sair do app` : `${paymentMethods(true)}, pelo Mercado Pago`;
   return <ApoioPrecos plans={views} loading={!plans && !failed} payNote={payNote} payProvider={vp ? "ValidaPay" : "Mercado Pago"} salesHref={paid ? salesContactHref(undefined, contactFrom(settings)) : undefined} onBack={() => router.back()} onNext={() => router.push("/criar")} />;
