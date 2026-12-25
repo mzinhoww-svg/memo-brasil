@@ -8,8 +8,11 @@ import { supabaseConfig } from "@/lib/supabase/env";
 
 export type Tier = { code: string; label: string; price: string; priceCents: number; note: string; highlighted: boolean; /** `null` = sem limite. */ maxGuests: number | null };
 
+/** Convidados que cabem no plano grátis; sem plano grátis no catálogo, `undefined`. */
+export const convidadosGratis = (tiers: Tier[]) => tiers.find((t) => t.priceCents === 0)?.maxGuests ?? undefined;
+
 const NOTES: Record<string, string> = {
-  gratis: "Para testar ou para um encontro pequeno. 10 poses por convidado.",
+  gratis: "Para testar ou para um encontro pequeno. 10 poses por convidado, sem cartão.",
   ate50: "Para aniversário, chá e casamento íntimo. 36 poses por convidado.",
   ate150: "O tamanho da maioria dos casamentos. Menos de 20 centavos por convidado.",
   ate300: "Para festas grandes, com pista cheia até o fim.",

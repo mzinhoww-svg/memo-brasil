@@ -27,6 +27,16 @@ describe("Landing (seções de texto da home para o Google)", () => {
     const hrefs = [...precos.querySelectorAll("a[data-cta]")].map((a) => a.getAttribute("href"));
     for (const h of ["/criar", "/criar?plano=ate50", "/criar?plano=ate150", "/criar?plano=ate300"]) expect(hrefs).toContain(h);
   });
+  it("o grátis se destaca nos preços e no fim da página, com o número do catálogo", () => {
+    const { unmount } = render(<Landing tiers={PRICING_FALLBACK} />);
+    expect(screen.getByText("Até 10 convidados é grátis.")).toBeInTheDocument();
+    expect(screen.getByTestId("selo-gratis")).toHaveTextContent("Grátis até 10 convidados Sem cartão para criar.");
+    expect(screen.getByTestId("cartao-gratis").textContent).not.toMatch(/Pix/);
+    unmount();
+    render(<Landing tiers={PRICING_FALLBACK.filter((t) => t.priceCents > 0)} />);
+    expect(screen.queryByTestId("selo-gratis")).toBeNull();
+    expect(screen.queryByText(/é grátis/)).toBeNull();
+  });
   it("até 50 convidados é um plano como os outros: R$ 9,90, sem prazo", () => {
     render(<Landing tiers={PRICING_FALLBACK} />);
     fireEvent.click(screen.getByTestId("faixa-ate50"));

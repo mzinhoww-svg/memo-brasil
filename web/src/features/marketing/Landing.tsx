@@ -6,7 +6,7 @@ import { Festa } from "./nova/Festa";
 import { Fim } from "./nova/Fim";
 import { Planos } from "./nova/Planos";
 import { TurmaComNome } from "./nova/TurmaComNome";
-import type { Tier } from "./pricing";
+import { convidadosGratis, type Tier } from "./pricing";
 
 /** Dados estruturados (Google): organização, produto com as faixas pagas em reais e as dúvidas frequentes. */
 export function landingJsonLd(tiers: Tier[]) {
@@ -39,7 +39,7 @@ export function Landing({ tiers }: { tiers: Tier[] }) {
       <Festa />
       <Planos tiers={tiers} />
       <Duvidas />
-      <Fim />
+      <Fim gratisAte={convidadosGratis(tiers)} />
     </>
   );
 }

@@ -184,7 +184,7 @@ for (const [width, height] of [[390, 844], [360, 740]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     const topo = page.getByTestId("topo"), caixa = async (l: ReturnType<Page["locator"]>) => (await l.boundingBox())!;
-    const gratis = await caixa(topo.getByText("Grátis até 10 convidados."));
+    const gratis = await caixa(topo.getByTestId("selo-gratis"));
     expect(gratis.y + gratis.height).toBeLessThanOrEqual(height);
     for (const l of [topo.locator(".nv-acoes"), topo.locator(".nv-bicho"), topo.locator(".nv-corpo")]) {
       const o = await caixa(l);

@@ -3,7 +3,7 @@ import { Superficie } from "@/components/revela/Superficie";
 import { metadadosCorrigidos, PaginaCorrigida } from "@/features/blog/pagina";
 import { HomeHero } from "@/features/home/HomeHero";
 import { Landing, landingJsonLd } from "@/features/marketing/Landing";
-import { loadPublicTiers } from "@/features/marketing/pricing";
+import { convidadosGratis, loadPublicTiers } from "@/features/marketing/pricing";
 import { WIDE_IMAGE } from "@/features/share/previews";
 import { BARRA } from "@/lib/barra-sistema";
 
@@ -30,7 +30,7 @@ export default async function Home() {
     <Superficie tipo="site">
       <PaginaCorrigida caminho="/" jsonLd={landingJsonLd(tiers)}>
         <main>
-          <HomeHero gratisAte={tiers.find((t) => t.priceCents === 0)?.maxGuests} />
+          <HomeHero gratisAte={convidadosGratis(tiers)} />
           <Landing tiers={tiers} />
         </main>
       </PaginaCorrigida>
