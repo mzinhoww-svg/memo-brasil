@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- cenas em WebP estático com medidas declaradas */
 import { useEffect, useRef } from "react";
+import { ImgSite } from "@/features/blog/correcao";
 import { encenarFesta } from "./cena-festa";
 import { fotoDaCena } from "./demo-cenas";
 
@@ -27,19 +27,19 @@ export function Festa() {
         <ol ref={rolo} className="nv-rolo" data-testid="rolo">
           <li>
             <div className="nv-quadro nv-quadro--guardada" aria-hidden="true">
-              <div className="nv-placa"><b>Fotografe a festa</b><div className="nv-qr"><img src="/revela/demo/landing-qr.svg" alt="" width={200} height={200} loading="lazy" /><i className="nv-leitura" /></div><span>Aponte a câmera do celular</span></div>
+              <div className="nv-placa"><b>Fotografe a festa</b><div className="nv-qr"><ImgSite src="/revela/demo/landing-qr.svg" alt="" width={200} height={200} loading="lazy" /><i className="nv-leitura" /></div><span>Aponte a câmera do celular</span></div>
             </div>
             <h3>{PASSOS[0].t}</h3><p>{PASSOS[0].d}</p>
           </li>
           <li>
             <div className="nv-quadro nv-quadro--mesa" aria-hidden="true">
-              <div className="nv-tel"><img {...fotoDaCena(FOTO)} sizes="400px" alt="" loading="lazy" decoding="async" /><span>19 poses</span><i className="nv-tel-clarao" /></div>
+              <div className="nv-tel"><ImgSite {...fotoDaCena(FOTO)} sizes="400px" alt="" loading="lazy" decoding="async" /><span>19 poses</span><i className="nv-tel-clarao" /></div>
             </div>
             <h3>{PASSOS[1].t}</h3><p>{PASSOS[1].d}</p>
           </li>
           <li>
             <div className="nv-quadro nv-quadro--revelada" aria-hidden="true">
-              {["aniversario-2", "formatura-1", FOTO].map((id) => <img key={id} className="nv-copia" {...fotoDaCena(id)} sizes="220px" alt="" loading="lazy" decoding="async" />)}
+              {["aniversario-2", "formatura-1", FOTO].map((id) => <ImgSite key={id} className="nv-copia" {...fotoDaCena(id)} sizes="220px" alt="" loading="lazy" decoding="async" />)}
             </div>
             <h3>{PASSOS[2].t}</h3><p>{PASSOS[2].d}</p>
           </li>

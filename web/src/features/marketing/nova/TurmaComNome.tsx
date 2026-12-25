@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- imagens em WebP estático com medidas declaradas */
 import Link from "next/link";
+import { ImgSite } from "@/features/blog/correcao";
 import { useRef, useState, type MouseEvent } from "react";
 import { guardarNome, NOME_MAX } from "@/features/events/nome-do-site";
 import { decolar } from "@/lib/motion/voo-mascote";
@@ -34,7 +34,7 @@ export function TurmaComNome() {
           <div className="nv-tn__opcoes" role="group" aria-label="Câmeras">
             {TURMA.map((t) => (
               <button key={t.id} type="button" aria-pressed={t.id === id} onClick={() => setId(t.id)}>
-                <img src={imagemDaMascote(t.id)} alt="" width={570} height={481} loading="lazy" decoding="async" />
+                <ImgSite src={imagemDaMascote(t.id)} alt="" width={570} height={481} loading="lazy" decoding="async" />
                 <span>{t.nome}</span>
               </button>
             ))}
@@ -45,8 +45,8 @@ export function TurmaComNome() {
           <Link href={`/criar?embalagem=${m.id}`} prefetch={false} className="rv-btn rv-btn--primary" data-cta onClick={levar}>Usar esta câmera</Link>
         </div>
         <div className="nv-tn__cena" data-camera={id}>
-          {cenas.map((c) => <img key={c.id} className="nv-tn__foto" {...fotoDaCena(c.id)} sizes="(max-width: 700px) 50vw, 380px" alt="" loading="lazy" decoding="async" />)}
-          <img ref={camera} className="nv-tn__cam" src={imagemDaMascote(m.id)} alt={`Câmera ${m.nome}`} width={570} height={481} loading="lazy" decoding="async" />
+          {cenas.map((c) => <ImgSite key={c.id} className="nv-tn__foto" {...fotoDaCena(c.id)} sizes="(max-width: 700px) 50vw, 380px" alt="" loading="lazy" decoding="async" />)}
+          <ImgSite ref={camera} className="nv-tn__cam" src={imagemDaMascote(m.id)} alt={`Câmera ${m.nome}`} width={570} height={481} loading="lazy" decoding="async" />
           {/* repete o campo ao lado: fora da leitura de tela */}
           <p className="nv-tn__placa" aria-hidden="true" data-longo={placa.length > 22 || undefined}>{placa}</p>
         </div>

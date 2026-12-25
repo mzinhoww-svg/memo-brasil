@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
 import nextConfig from "../../next.config";
 import { siteOrigin } from "@/lib/site";
-import { metadata as home } from "./page";
-import { metadata as ajuda } from "./ajuda/page";
-import { metadata as precos } from "./precos/page";
-import { metadata as privacidade } from "./privacidade/page";
-import { metadata as termos } from "./termos/page";
+import { generateMetadata as home } from "./page";
+import { generateMetadata as ajuda } from "./ajuda/page";
+import { generateMetadata as precos } from "./precos/page";
+import { generateMetadata as privacidade } from "./privacidade/page";
+import { generateMetadata as termos } from "./termos/page";
 import { GET as llms } from "./llms.txt/route";
 import robots from "./robots";
 import sitemap from "./sitemap";
 
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "" }) }));
 
-const PUBLICAS = { "/": home, "/precos": precos, "/ajuda": ajuda, "/privacidade": privacidade, "/termos": termos };
+const PUBLICAS = { "/": await home(), "/precos": await precos(), "/ajuda": await ajuda(), "/privacidade": await privacidade(), "/termos": await termos() };
 
 describe("SEO: robots, noindex e sitemap", () => {
   it("robots só bloqueia o que o robô não deve abrir", () => {
@@ -32,8 +32,8 @@ describe("SEO: robots, noindex e sitemap", () => {
     }
     for (const p of Object.keys(PUBLICAS)) expect(regras).not.toContain(`${p}/:path*`);
   });
-  it("sitemap lista as páginas públicas no domínio canônico, home com prioridade máxima", () => {
-    const s = sitemap();
+  it("sitemap lista as páginas públicas no domínio canônico, home com prioridade máxima", async () => {
+    const s = await sitemap();
     expect(s.map((e) => e.url)).toEqual(["/", "/precos", "/ajuda", "/privacidade", "/termos"].map((p) => `${siteOrigin()}${p === "/" ? "" : p}`));
     expect(s[0].priority).toBe(1);
   });

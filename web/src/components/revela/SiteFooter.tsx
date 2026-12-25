@@ -8,7 +8,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { Signature } from "./Signature";
 
 /** Só nas rotas públicas; o app do convidado e o painel ficam sem rodapé. */
-const PUBLIC_PATHS = new Set(["/"]);
+const comRodape = (path: string | null) => path === "/" || /^\/blog(\/|$)/.test(path ?? "");
 
 /** Contato público: e-mail de `get_public_settings()`; padrão do projeto quando vazio ou indisponível. */
 export const contactFrom = (s: PublicSettings | null): string => s?.supportEmail || CONTACT_EMAIL;
@@ -16,7 +16,7 @@ export const contactFrom = (s: PublicSettings | null): string => s?.supportEmail
 export function SiteFooter() {
   const path = usePathname();
   const [settings, setSettings] = useState<PublicSettings | null>(null);
-  const show = PUBLIC_PATHS.has(path ?? "");
+  const show = comRodape(path);
   useEffect(() => {
     if (!show) return;
     let alive = true;
@@ -31,6 +31,7 @@ export function SiteFooter() {
     <footer className="app-col app-col--card app-fluid rv-rodape" aria-label="Rodapé">
       <nav className="app-row" aria-label="Links do rodapé" style={{ flexWrap: "wrap", gap: "var(--space-4)", justifyContent: "center" }}>
         <Link href="/precos" className="rv-link">Preços</Link>
+        <Link href="/blog" className="rv-link">Blog</Link>
         <Link href="/termos" className="rv-link">Termos</Link>
         <Link href="/privacidade" className="rv-link">Privacidade</Link>
         <Link href="/ajuda" className="rv-link">Ajuda</Link>

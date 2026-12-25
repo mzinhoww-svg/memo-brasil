@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
+import { H1Site } from "@/features/blog/correcao";
 import { Mascote } from "@/revela/Mascote";
 
 export type PoseMascote = "aponta" | "oi" | "noite" | "perdida" | "erro" | "negativo";
@@ -16,7 +17,7 @@ export function CascaSite({ titulo, frase, pose, onBack, lado, children }: { tit
           <Link href="/" className="site-marca" aria-label="Revela, início"><Logo tamanho={32} /></Link>
         </div>
         <div className="site-chamada">
-          <h1 className="site-titulo">{titulo}</h1>
+          <H1Site className="site-titulo">{titulo}</H1Site>
           {frase && <p className="site-frase">{frase}</p>}
           {lado}
         </div>

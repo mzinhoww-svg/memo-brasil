@@ -45,6 +45,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: repoRoot,
+  // Título, descrição e canônico sempre no <head> do HTML, para qualquer leitor. Sem isto, nas páginas lidas a cada visita (blog) o Next só faz assim para os robôs que ele conhece.
+  htmlLimitedBots: /.*/,
   // Fixa em "0" quando não definido: o código do relógio de teste sai do bundle de produção.
   env: {
     NEXT_PUBLIC_MM_TEST_CLOCK: process.env.NEXT_PUBLIC_MM_TEST_CLOCK ?? "0",
@@ -63,6 +65,10 @@ const nextConfig: NextConfig = {
       { source: "/master/analytics", destination: "/master", permanent: true },
     ];
   },
+  // Chave do IndexNow (`/<chave>.txt`): só chega aqui o que não é arquivo nem rota do site.
+  async rewrites() {
+    return [{ source: "/:chave([A-Za-z0-9-]{8,128}).txt", destination: "/api/sorank/indexnow/:chave" }];
+  },
   async headers() {
     const security = [
       { key: "X-Content-Type-Options", value: "nosniff" },
@@ -75,6 +81,8 @@ const nextConfig: NextConfig = {
     const foraDoGoogle = ["/painel", "/master", "/e", "/c", "/q", "/conta", "/eventos", "/criar", "/entrar", "/email", "/oferta", "/offline", "/exemplo"];
     return [
       { source: "/:path*", headers: security },
+      // As imagens dos artigos e das correções do Sorank vêm de outros servidores. Vale para as páginas públicas, inclusive a home, de onde se chega ao blog sem recarregar.
+      ...(isProd ? ["/", "/blog/:path*", "/precos", "/ajuda", "/termos", "/privacidade"].map((source) => ({ source, headers: [{ key: "Content-Security-Policy", value: csp.replace("img-src 'self'", "img-src 'self' https:") }] })) : []),
       ...foraDoGoogle.map((p) => ({ source: `${p}/:path*`, headers: [{ key: "X-Robots-Tag", value: "noindex" }] })),
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
     ];

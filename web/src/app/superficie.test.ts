@@ -10,7 +10,7 @@ import { TELAS } from "../../e2e/marca/telas";
 const APP = __dirname;
 /** Primeiro trecho da rota e a superfície que a especificação dá a ele (functional_spec.md, seção 2). */
 const ESPERADA: Record<string, string> = {
-  "": "site", precos: "site", oferta: "site", ajuda: "site", exemplo: "site", termos: "site", privacidade: "site", email: "site",
+  "": "site", precos: "site", oferta: "site", ajuda: "site", exemplo: "site", termos: "site", privacidade: "site", email: "site", blog: "site",
   criar: "anfitriao", entrar: "anfitriao", eventos: "anfitriao", painel: "anfitriao", conta: "anfitriao",
   e: "convidado", q: "convidado", c: "convidado",
 };
