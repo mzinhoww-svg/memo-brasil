@@ -3,7 +3,7 @@ import { apagarNome, lerNome } from "@/features/events/nome-do-site";
 import { describe, expect, it } from "vitest";
 import { salesContactHref } from "@/lib/contact";
 import { FAQ } from "./faq";
-import { Landing } from "./Landing";
+import { Landing, landingJsonLd } from "./Landing";
 import { PRICING_FALLBACK } from "./pricing";
 
 describe("Landing (seções de texto da home para o Google)", () => {
@@ -60,9 +60,9 @@ describe("Landing (seções de texto da home para o Google)", () => {
     apagarNome();
   });
   it("dúvidas visíveis e JSON-LD com FAQPage e as ofertas em reais", () => {
-    const { container } = render(<Landing tiers={PRICING_FALLBACK} />);
+    render(<Landing tiers={PRICING_FALLBACK} />);
     for (const f of FAQ) expect(screen.getByText(f.q)).toBeInTheDocument();
-    const ld = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!);
+    const ld = JSON.parse(JSON.stringify(landingJsonLd(PRICING_FALLBACK)));
     const faq = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "FAQPage");
     expect(faq.mainEntity).toHaveLength(FAQ.length);
     expect(FAQ).toHaveLength(5);

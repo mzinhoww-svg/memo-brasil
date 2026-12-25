@@ -57,7 +57,7 @@ Tema por superfície (`components/revela/Superficie.tsx`):
 
 | Superfície | Rotas | Aparência |
 |---|---|---|
-| site | `/`, `/precos`, `/oferta`, `/ajuda`, `/exemplo`, `/termos`, `/privacidade`, `/email/sair` | clara, fixa |
+| site | `/`, `/blog`, `/precos`, `/oferta`, `/ajuda`, `/exemplo`, `/termos`, `/privacidade`, `/email/sair` | clara, fixa |
 | anfitrião | `/criar`, `/entrar`, `/eventos`, `/painel`, `/conta` | segue o aparelho |
 | convidado | `/e`, `/q`, `/c` | escura, fixa |
 | sistema | `/offline`, erro, não encontrada | escura |

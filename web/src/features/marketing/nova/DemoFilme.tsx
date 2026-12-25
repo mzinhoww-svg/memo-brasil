@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- WebP estático em 480 e 960 px, com enquadramento próprio */
 import { useEffect, useRef, type CSSProperties, type Dispatch, type KeyboardEvent, type PointerEvent } from "react";
+import { ImgSite } from "@/features/blog/correcao";
 import { Icon } from "@/components/revela/Icon";
 import { EVENTOS, fotoDaCena } from "./demo-cenas";
 import { cenaAtual, POSES, type AcaoDemo, type EstadoDemo, type Mira } from "./demo-estado";
@@ -64,13 +64,13 @@ export function DemoFilme({ estado, despachar, aoRevelar }: { estado: EstadoDemo
         aria-label={revelada ? `As quatro fotos reveladas: ${evento.cenas.map((c) => c.alt).join("; ")}.` : `Visor da câmera, mostrando ${evento.cenas[cena].alt}. Toque para fotografar. Arraste, ou use as setas, para enquadrar.`}>
         {revelada ? (
           <div className="nv-copias">
-            {estado.poses.map((p, i) => <span key={p.cena} style={{ "--k": i } as CSSProperties}><img {...fotoDaCena(evento.cenas[p.cena].id)} sizes="240px" alt="" /></span>)}
+            {estado.poses.map((p, i) => <span key={p.cena} style={{ "--k": i } as CSSProperties}><ImgSite {...fotoDaCena(evento.cenas[p.cena].id)} sizes="240px" alt="" /></span>)}
           </div>
         ) : (
           <>
             {/* a chave troca a imagem a cada disparo: o visor vira para a cena seguinte por baixo do clarão */}
             <div key={`${estado.evento}-${cena}`} className={`nv-plano${estado.evento || cena ? " nv-plano--vira" : ""}`}>
-              <img {...fotoDaCena(evento.cenas[cena].id)} sizes={SIZES} alt="" draggable={false} fetchPriority="high" style={enquadre(estado.mira)} />
+              <ImgSite {...fotoDaCena(evento.cenas[cena].id)} sizes={SIZES} alt="" draggable={false} fetchPriority="high" style={enquadre(estado.mira)} />
             </div>
             <div className="nv-mira"><i /><i /><i /><i /></div>
             {feitas > 0 && <div key={`c${feitas}`} className="nv-clarao" />}
@@ -91,7 +91,7 @@ export function DemoFilme({ estado, despachar, aoRevelar }: { estado: EstadoDemo
             // Guardada é quadro azul com cadeado, nunca o negativo da foto (especificação, regra 1.8); o protótipo mostrava o negativo.
             return (
               <div key={i} data-pose={!pose ? "vazia" : estado.fase}>
-                {pose && (revelada ? <img {...fotoDaCena(evento.cenas[pose.cena].id)} sizes="110px" alt="" style={enquadre(pose)} /> : <Icon name="cadeado" decorative size={22} />)}
+                {pose && (revelada ? <ImgSite {...fotoDaCena(evento.cenas[pose.cena].id)} sizes="110px" alt="" style={enquadre(pose)} /> : <Icon name="cadeado" decorative size={22} />)}
               </div>
             );
           })}

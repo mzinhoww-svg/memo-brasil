@@ -9,7 +9,7 @@ import { TurmaComNome } from "./nova/TurmaComNome";
 import type { Tier } from "./pricing";
 
 /** Dados estruturados (Google): organização, produto com as faixas pagas em reais e as dúvidas frequentes. */
-function jsonLd(tiers: Tier[]) {
+export function landingJsonLd(tiers: Tier[]) {
   const origin = siteOrigin();
   return {
     "@context": "https://schema.org",
@@ -40,7 +40,6 @@ export function Landing({ tiers }: { tiers: Tier[] }) {
       <Planos tiers={tiers} />
       <Duvidas />
       <Fim />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(tiers)).replace(/</g, "\\u003c") }} />
     </>
   );
 }

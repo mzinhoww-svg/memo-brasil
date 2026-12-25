@@ -1,11 +1,11 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- mascotes em WebP estático com medidas declaradas */
 /* A arquitetura previa este topo no servidor. Ele é do navegador porque o título, o fundo e a mascote mudam junto com a câmera de teste;
    o texto continua no HTML do servidor, que é o que o Google lê. */
 import Link from "next/link";
 import { useReducer, useRef, type ReactNode } from "react";
 import { Logo } from "@/components/revela/Logo";
 import { Icon } from "@/components/revela/Icon";
+import { H1Site, ImgSite } from "@/features/blog/correcao";
 import { DemoFilme } from "./DemoFilme";
 import { EVENTOS } from "./demo-cenas";
 import { INICIO, reduzir } from "./demo-estado";
@@ -64,7 +64,7 @@ export function Topo({ inviteHref = "/entrar#codigo", banner, actions, gratisAte
         <div className="nv-cena">
           <div className="nv-promessa">
             {/* O h1 não muda (especificação). A frase grande troca com a demonstração, então fica fora da leitura de tela. */}
-            <h1 className="rv-sr-only">A câmera dos convidados para o seu evento.</h1>
+            <H1Site className="rv-sr-only">A câmera dos convidados para o seu evento.</H1Site>
             <div className="nv-titulo" aria-hidden="true" data-testid="frase-do-topo">
               <p data-on={!revelada || undefined}>Todos fotografam. Ninguém espia.</p>
               <p data-on={revelada || undefined}>Pronto. Agora todo mundo vê.</p>
@@ -77,7 +77,7 @@ export function Topo({ inviteHref = "/entrar#codigo", banner, actions, gratisAte
           </div>
           <div className="nv-cam">
             <div className="nv-bicho" key={`${estado.evento}-${estado.fase}`} data-oba={revelada || estado.evento > 0 || undefined}>
-              <img src={`/revela/turma/landing-${revelada ? "negativo" : evento.mascote}.webp`} alt="" width={570} height={481} />
+              <ImgSite src={`/revela/turma/landing-${revelada ? "negativo" : evento.mascote}.webp`} alt="" width={570} height={481} />
             </div>
             <DemoFilme estado={estado} despachar={despachar} aoRevelar={revelar} />
           </div>
