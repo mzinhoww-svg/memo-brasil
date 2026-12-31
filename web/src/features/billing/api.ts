@@ -92,6 +92,16 @@ export function normalizeCode(input: string): string {
   return body && /^[A-Z0-9]{8}$/.test(body) ? `MMT-${body.slice(0, 4)}-${body.slice(4)}` : compact;
 }
 
+/**
+ * Como mostrar o código. Os gerados pelo Master nunca têm I, L, O nem 0 e aparecem como `MMT-XXXX-XXXX`; cupom de campanha é
+ * uma palavra de 8 caracteres com pelo menos uma dessas (ex.: REVELA50) e aparece como foi divulgado.
+ */
+export function displayCode(input: string): string {
+  const code = normalizeCode(input);
+  const body = /^MMT-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code) ? code.slice(4).replace("-", "") : "";
+  return /[ILO0]/.test(body) ? body : code;
+}
+
 // ---------------------------------------------------------------- mapeamento
 type Json = Record<string, unknown>;
 const str = (v: unknown): string | undefined => (typeof v === "string" && v !== "" ? v : undefined);

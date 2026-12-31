@@ -27,13 +27,13 @@ import { CameraData } from "@/revela/screens/CameraData";
 import { CameraRevelacao, type RevealChoiceView } from "@/revela/screens/CameraRevelacao";
 import { CameraPublicar, type PlanView } from "@/revela/screens/CameraPublicar";
 import { hostFallbackName, suggestEventNames } from "./name-suggestions";
-import { clearPendingCode, freeShots, readPendingCode } from "./plan-catalog";
+import { clearPendingCode, freeShots, readPendingCode, savePendingCode } from "./plan-catalog";
 import type { AfterCreate } from "./after-create";
 import { goToCheckout } from "@/features/billing/checkout-nav";
 import { validapayCheckoutEnabled } from "@/features/billing/checkout-provider";
 import { claimFunnelOffer } from "@/features/funnel/api";
 import { CodeApplied, REDEEM_TEXT, RedeemCode, redeemMessage } from "@/features/billing/RedeemCode";
-import { listPublicPlans, peekCode, redeemCode } from "@/features/billing/api";
+import { displayCode, listPublicPlans, normalizeCode, peekCode, redeemCode } from "@/features/billing/api";
 import type { GiftView, PublicPlan } from "@/features/billing/types";
 import { buildCreateInput, WIZARD_DEFAULTS } from "./wizard-input";
 import { defaultTimezone, zonedToEpoch, zoneLabel, type RevealErrors } from "@/domain/reveal";
@@ -147,6 +147,16 @@ export function CreateWizard() {
   const endMs = () => (windowNow.ok ? windowNow.endMs : now() + 6 * 3_600_000);
   const [customDate, customTime] = revCustom.split("T");
   const revealInput = () => buildRevealInput(choice, endMs(), { date: customDate ?? "", time: customTime ?? "", timezone });
+
+  /** Cupom digitado no último passo: confere sem gastar e guarda como o link `/c/<código>`. Devolve o texto do erro, se houver. */
+  async function aplicarCupom(raw: string): Promise<string | undefined> {
+    const g = await peekCode(raw);
+    if (g && g.status !== "ativo") return REDEEM_TEXT.invalido;
+    // sem resposta (rede): guarda mesmo assim, o servidor decide ao criar o evento
+    savePendingCode(raw);
+    setPendingCode(normalizeCode(raw));
+    setGift(g);
+  }
 
   /** Entre a embalagem e o nome a câmera aproxima até o rótulo (e volta); nos outros passos o corpo desliza. */
   function irPara(alvo: number) {
@@ -351,7 +361,8 @@ export function CreateWizard() {
             plans={giftView ? [giftView] : []} selected={giftView?.code ?? "gratis"} next={cta} busy={busy} error={errors.create}
             onBack={back}
             legal={{ termsHref: "/termos", privacyHref: "/privacidade" }}
-            codeNotice={giftView ? `Presente: plano ${giftView.tier}, sem pagamento.` : pendingCode ? `Código de cortesia ${pendingCode} será aplicado ao criar o evento.` : undefined}
+            codeNotice={giftView ? `Presente: plano ${giftView.tier}, sem pagamento.` : pendingCode ? `Código de cortesia ${displayCode(pendingCode)} será aplicado ao criar o evento.` : undefined}
+            onCoupon={pendingCode ? undefined : aplicarCupom}
             onNext={() => void create()}
           />
         </>

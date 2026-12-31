@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, Field, Sheet } from "@/components/revela";
-import { normalizeCode, redeemCode, type RedeemResult } from "./api";
+import { displayCode, normalizeCode, redeemCode, type RedeemResult } from "./api";
 import { joinGuests } from "./flow";
 import type { PublicPlan } from "./types";
 import { ScreenH1 } from "@/revela/painel-ui";
@@ -24,7 +24,7 @@ export function redeemMessage(reason: string): string {
 /** B8: cartão "Tenho um código". Letras maiúsculas automáticas; espaços e hífens são ignorados na conferência. */
 export type RedeemCodeProps = { eventId: string; initialValue?: string; initialError?: string; onApplied: (r: RedeemResult & { code: string }) => void; onClose?: () => void };
 export function RedeemCode({ eventId, onApplied, onClose, initialValue = "", initialError }: RedeemCodeProps) {
-  const [value, setValue] = useState(initialValue);
+  const [value, setValue] = useState(initialValue && displayCode(initialValue));
   const [error, setError] = useState<string | undefined>(initialError);
   const [busy, setBusy] = useState(false);
 
@@ -51,7 +51,7 @@ export function RedeemCode({ eventId, onApplied, onClose, initialValue = "", ini
         <h2 id="codigo-titulo" className="titulo-card app-h1">Tenho um código</h2>
         {onClose && <button type="button" className="plano-fechar" onClick={onClose} aria-label="Fechar">×</button>}
       </div>
-      <p className="app-p app-muted">Ganhou um código de presente ou de teste? Ele libera o plano sem pagar.</p>
+      <p className="app-p app-muted">Ganhou um cupom, um presente ou um código de teste? Ele libera o plano sem pagar.</p>
       <div className="plano-codigo-linha">
         <Field label="Código" value={value} onChange={(e) => setValue(e.target.value.toUpperCase())} error={error} placeholder="MMT-XXXX-XXXX" autoCapitalize="characters" autoComplete="off" spellCheck={false} code />
         <Button type="submit" disabled={busy || !value.trim()}>{busy ? "Aplicando…" : "Aplicar"}</Button>
@@ -79,7 +79,7 @@ export function CodeApplied({ plan, code, eventTitle, backHref, printHref }: { p
       <ScreenH1 className="titulo-tela app-h1" aria-live="polite">{name ? `Plano ${name} liberado.` : "Plano liberado."}</ScreenH1>
       {plan && <p className="app-p app-muted">{joinGuests(plan.maxGuests, plan.maxShots).replace(/\.$/, "")}, sem pagar nada. Presente de Revela.</p>}
       <dl className="plano-recibo">
-        <div><dt>Código</dt><dd>{code}</dd></div>
+        <div><dt>Código</dt><dd>{displayCode(code)}</dd></div>
         <div><dt>Valor</dt><dd>R$ 0,00</dd></div>
         <div><dt>Vale para</dt><dd>{eventTitle} · este evento</dd></div>
       </dl>

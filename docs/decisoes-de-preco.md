@@ -32,6 +32,15 @@ Os números de mercado de assinatura e de App Store não servem de meta: o Revel
 | 23/12/2026 | "Até 50" por R$ 9,90 vira plano normal, sem contador e sem desconto | sem vendas | Aprovado pelo Mazinho |
 | 23/12/2026 | Popup "Espera aí" ligado | sem vendas | Aprovado pelo Mazinho; decidir se fica depois de 30 aparições |
 | 24/12/2026 | **Esperar.** Preços, presente e popup ficam como estão até 25 vendas | 52 eventos, 12 com convidado, 0 com 10 convidados, 0 vendas | O funil para antes do preço: 40 de 52 eventos não tiveram nenhum convidado |
+| 31/12/2026 | **Cupons grátis nos reels**: `REVELA50` e `FESTAS50` liberam o "Até 50" (50 convidados, 36 poses) sem pagar. 100 eventos cada, até 31/01/2027. Preços, presente e popup não mudam | 0 vendas até 24/12 | Pedido do Mazinho, para testar "cupom grátis" como gancho. É o plano mais barato (R$ 9,90): no máximo 200 eventos, R$ 1.980 em preço de tabela |
+
+## Cupons de campanha
+
+- São códigos de cortesia (`courtesy_codes`), os mesmos de Master, Códigos. Um cupom de campanha é uma palavra de 8 caracteres com I, L, O ou 0, para aparecer na tela como foi divulgado.
+- Entram por `/c/REVELA50`, pelo campo "Tenho um cupom" no fim da criação da câmera, ou em Plano, "Tenho um código". Valem uma vez por evento; a mesma pessoa pode usar em outro evento. O evento precisa ser criado e o cupom aplicado antes do fim da validade.
+- Um código por série de reels, para saber qual gancho trouxe eventos: `REVELA50` nos reels de 8 passos, `FESTAS50` nos bumerangues. O número de usos fica em Master, Códigos.
+- Evento com cupom não conta como venda. Ao ler um teste de preço, separe os eventos com cupom dos demais.
+- Leitura em 01/02/2027: usos de cada código, eventos com convidado e eventos que passaram a um plano pago.
 
 ## Próxima leitura
 

@@ -9,7 +9,7 @@ import type { GiftView } from "@/features/billing/types";
 import { savePendingCode } from "@/features/events/plan-catalog";
 
 const UNAVAILABLE: Record<string, string> = {
-  usado: "Este presente já foi aberto. Cada link vale para uma pessoa só.",
+  usado: "Este presente já foi aberto. Os usos deste código acabaram.",
   expirado: "Este presente passou da validade.",
   revogado: "Este presente foi cancelado.",
   invalido: "Não encontramos este presente. Confira se o link veio completo.",
@@ -58,7 +58,7 @@ export default function CodigoLink() {
       <p className="rv-caption">Você recebeu um presente</p>
       <h1 className="titulo-tela app-h1">{gift?.planName ? `Plano ${gift.planName}, por conta da casa.` : "Um evento por conta da casa."}</h1>
       {lines.length > 0 && <p className="app-p" data-testid="presente-linhas">{lines.join(" · ")}</p>}
-      <p className="app-p app-muted">Sem pagamento. Crie o seu evento em poucos passos e o plano já vem aplicado. Este link vale para um evento só.</p>
+      <p className="app-p app-muted">Sem pagamento. Crie o seu evento em poucos passos e o plano já vem aplicado. O presente vale para um evento.</p>
       <Button block onClick={go}>Criar meu evento</Button>
     </main>
   );
