@@ -3,6 +3,7 @@
 import { contactFrom } from "@/components/revela/SiteFooter";
 import { useId } from "react";
 import { Button, Skeleton } from "@/components/revela";
+import { displayCode } from "@/features/billing/api";
 import { PlanCard } from "@/features/billing/PlanCard";
 import { TrustBlock } from "@/features/billing/TrustBlock";
 import type { PublicPlan, PublicSettings } from "@/features/billing/types";
@@ -35,7 +36,7 @@ export function PlanStep({ plans, settings, selected, onSelect, pendingCode }: P
         </section>
       )}
       {chosen && <TrustBlock plan={chosen} gracePct={settings?.capacityGracePct ?? 10} />}
-      {pendingCode && <p className="app-p" data-testid="codigo-pendente">Código {pendingCode} será aplicado ao criar.</p>}
+      {pendingCode && <p className="app-p" data-testid="codigo-pendente">Código {displayCode(pendingCode)} será aplicado ao criar.</p>}
     </div>
   );
 }

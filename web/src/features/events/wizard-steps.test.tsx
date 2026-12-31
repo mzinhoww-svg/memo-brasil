@@ -77,6 +77,26 @@ describe("passos 1, 2, 6 e 7 do assistente (telas 07, 08, 12, 13)", async () => 
       expect(screen.queryByText(/R\$/)).toBeNull();
     } finally { localStorage.clear(); mocks.peek.mockReset(); mocks.peek.mockResolvedValue(null); }
   });
+  it("8 · cupom digitado no último passo: confere, libera o plano e aparece como foi divulgado; inválido avisa", async () => {
+    try {
+      render(<CreateWizard />);
+      next();
+      fireEvent.change(screen.getByLabelText("Nome do evento"), { target: { value: "Ana & Leo" } });
+      next(); hoje(); for (let i = 0; i < 4; i++) next();
+      fireEvent.click(await screen.findByRole("button", { name: "Tenho um cupom" }));
+      mocks.peek.mockResolvedValue({ status: "invalido", planCode: null, planName: null, maxGuests: null, maxShots: null });
+      fireEvent.change(screen.getByLabelText("Cupom"), { target: { value: "nada" } });
+      fireEvent.click(screen.getByRole("button", { name: "Aplicar" }));
+      expect(await screen.findByText(/Esse código não existe/)).toBeInTheDocument();
+      expect(localStorage.getItem("mm-codigo-pendente")).toBeNull();
+      mocks.peek.mockResolvedValue({ status: "ativo", planCode: "ate50", planName: "Até 50 convidados", maxGuests: 50, maxShots: 36 });
+      fireEvent.change(screen.getByLabelText("Cupom"), { target: { value: "revela50" } });
+      fireEvent.click(screen.getByRole("button", { name: "Aplicar" }));
+      expect(await screen.findByText("Presente: plano Até 50 convidados, sem pagamento.")).toBeInTheDocument();
+      expect(screen.queryByTestId("cupom")).toBeNull();
+      expect(JSON.parse(localStorage.getItem("mm-codigo-pendente")!).c).toBe("MMT-REVE-LA50");
+    } finally { localStorage.clear(); mocks.peek.mockReset(); mocks.peek.mockResolvedValue(null); }
+  });
   it("8 · presente já usado: o código é descartado e o plano segue normal", async () => {
     localStorage.setItem("mm-codigo-pendente", JSON.stringify({ c: "MMT-7KQ4-AB12", t: Date.now() }));
     mocks.peek.mockResolvedValue({ status: "usado", planCode: "casamento", planName: "Casamento", maxGuests: 250, maxShots: 36 });

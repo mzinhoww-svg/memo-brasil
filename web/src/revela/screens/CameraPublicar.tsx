@@ -1,7 +1,9 @@
 "use client";
 /* Camera-publicar.html (passo 8): mesmo markup e classes da referência; planos do catálogo por props (padrão = desenho). */
 import Link from "next/link";
+import { useState } from "react";
 import { Cam3D } from "@/components/revela/Cam3D";
+import { Button, Field } from "@/components/revela";
 import { PackSwitch, type PackSwitchProps } from "../PackSwitch";
 import { PlanCards } from "../PlanCards";
 import { WizardSheet } from "../WizardSheet";
@@ -24,12 +26,35 @@ export interface CameraPublicarProps {
   legal?: { termsHref: string; privacyHref: string };
   /** Código de cortesia guardado neste aparelho: avisa que ele será aplicado ao criar o evento. */
   codeNotice?: string;
+  /** Campo "Tenho um cupom" no fim do passo: devolve o texto do erro, ou nada quando o cupom entrou. Sem isto, o campo não aparece. */
+  onCoupon?: (code: string) => Promise<string | undefined>;
   onSelect?: (code: string) => void; onBack?: () => void; onNext?: () => void;
+}
+
+function Cupom({ onApply }: { onApply: (code: string) => Promise<string | undefined> }) {
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState("");
+  const [error, setError] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  if (!open) return <Button variant="texto" onClick={() => setOpen(true)}>Tenho um cupom</Button>;
+  async function apply(e: React.FormEvent) {
+    e.preventDefault();
+    if (busy || !value.trim()) return;
+    setBusy(true);
+    setError(undefined);
+    try { setError(await onApply(value)); } finally { setBusy(false); }
+  }
+  return (
+    <form className="plano-codigo-linha" onSubmit={apply} data-testid="cupom">
+      <Field label="Cupom" value={value} onChange={(e) => setValue(e.target.value.toUpperCase())} error={error} autoCapitalize="characters" autoComplete="off" spellCheck={false} code />
+      <Button type="submit" disabled={busy || !value.trim()}>{busy ? "Conferindo…" : "Aplicar"}</Button>
+    </form>
+  );
 }
 
 export function CameraPublicar({
   image = "/revela/turma/landing-casamento.webp", wrapLabel = "Casamento", posesLabel = "27 por pessoa", revealLabel = "dom, 12:00",
-  plans = PLANS_REF, selected = "casamento", payNote = "Pix, sem sair do app", next = "Continuar · R$ 189", busy, error, pack, legal, codeNotice, onSelect, onBack, onNext,
+  plans = PLANS_REF, selected = "casamento", payNote = "Pix, sem sair do app", next = "Continuar · R$ 189", busy, error, pack, legal, codeNotice, onCoupon, onSelect, onBack, onNext,
 }: CameraPublicarProps = {}) {
   return (
     <WizardSheet step={7} title={plans.length ? "Escolha o plano" : "Tudo pronto"}
@@ -56,6 +81,7 @@ export function CameraPublicar({
       </div>
       {plans.length > 0 && <PlanCards plans={plans} selected={selected} onSelect={onSelect} />}
       {pack && <PackSwitch {...pack} />}
+      {onCoupon && <Cupom onApply={onCoupon} />}
       {error && <p className="rv-caption center" role="alert" style={{ color: "var(--danger)" }}>{error}</p>}
       {plans.length > 0 && <div className="paynote">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">

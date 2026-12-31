@@ -8,7 +8,7 @@ vi.mock("@/lib/supabase/client", () => ({ browserSupabase: () => mocks.client })
 
 import {
   BillingError, BillingUnavailableError, OpenOrderError, ProviderUnavailableError, formatBRL, getPublicSettings, listPosePacks, listPublicPlans,
-  normalizeCode, openOrder, orderStatus, quote, redeemCode, startCheckout,
+  displayCode, normalizeCode, openOrder, orderStatus, quote, redeemCode, startCheckout,
 } from "./api";
 
 const EVENT = "11111111-1111-4111-8111-111111111111";
@@ -70,6 +70,14 @@ describe("formatBRL", () => {
     expect(formatBRL(100)).toBe("R$ 1,00");
     expect(formatBRL(0)).toBe("R$ 0,00");
     expect(formatBRL(123456)).toBe("R$ 1.234,56");
+  });
+});
+
+describe("displayCode", () => {
+  it("cupom de campanha aparece como a palavra; código gerado, no formato MMT", () => {
+    expect(displayCode("revela50")).toBe("REVELA50");
+    expect(displayCode("MMT-REVE-LA50")).toBe("REVELA50");
+    expect(displayCode("7kq4xr2p")).toBe("MMT-7KQ4-XR2P");
   });
 });
 
